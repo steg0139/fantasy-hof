@@ -1194,6 +1194,29 @@
           "ties": 0,
           "wins": 2
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 122.35,
+              "playoff": false,
+              "score": 102.0,
+              "week": 4,
+              "year": 2017
+            },
+            {
+              "opp_score": 180.3,
+              "playoff": false,
+              "score": 141.2,
+              "week": 7,
+              "year": 2018
+            }
+          ],
+          "losses": 2,
+          "pa": 302.6,
+          "pf": 243.2,
+          "ties": 0,
+          "wins": 0
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -1297,29 +1320,6 @@
           "losses": 3,
           "pa": 394.9,
           "pf": 341.1,
-          "ties": 0,
-          "wins": 0
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 122.35,
-              "playoff": false,
-              "score": 102.0,
-              "week": 4,
-              "year": 2017
-            },
-            {
-              "opp_score": 180.3,
-              "playoff": false,
-              "score": 141.2,
-              "week": 7,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 302.6,
-          "pf": 243.2,
           "ties": 0,
           "wins": 0
         }
@@ -1841,6 +1841,29 @@
           "ties": 0,
           "wins": 1
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 120.35,
+              "playoff": false,
+              "score": 107.1,
+              "week": 7,
+              "year": 2017
+            },
+            {
+              "opp_score": 116.75,
+              "playoff": false,
+              "score": 124.25,
+              "week": 10,
+              "year": 2018
+            }
+          ],
+          "losses": 1,
+          "pa": 237.1,
+          "pf": 231.3,
+          "ties": 0,
+          "wins": 1
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -1937,29 +1960,6 @@
           "losses": 2,
           "pa": 345.8,
           "pf": 316.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 120.35,
-              "playoff": false,
-              "score": 107.1,
-              "week": 7,
-              "year": 2017
-            },
-            {
-              "opp_score": 116.75,
-              "playoff": false,
-              "score": 124.25,
-              "week": 10,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 237.1,
-          "pf": 231.3,
           "ties": 0,
           "wins": 1
         }
@@ -2119,6 +2119,22 @@
           "ties": 0,
           "wins": 1
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 107.4,
+              "playoff": false,
+              "score": 85.65,
+              "week": 3,
+              "year": 2017
+            }
+          ],
+          "losses": 1,
+          "pa": 107.4,
+          "pf": 85.7,
+          "ties": 0,
+          "wins": 0
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -2196,22 +2212,6 @@
           "pf": 116.9,
           "ties": 0,
           "wins": 1
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 107.4,
-              "playoff": false,
-              "score": 85.65,
-              "week": 3,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 107.4,
-          "pf": 85.7,
-          "ties": 0,
-          "wins": 0
         }
       },
       "id": "austin-ahner",
@@ -3471,6 +3471,34 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 98.55,
+              "playoff": false,
+              "score": 177.35,
+              "week": 6,
+              "year": 2018
+            },
+            {
+              "opp_score": 105.8,
+              "playoff": true,
+              "score": 132.8,
+              "week": 14,
+              "year": 2018
+            },
+            {
+              "opp_score": 122.85,
+              "playoff": false,
+              "score": 173.3,
+              "week": 1,
+              "year": 2019
+            },
+            {
+              "opp_score": 180.05,
+              "playoff": false,
+              "score": 121.45,
+              "week": 12,
+              "year": 2019
+            },
+            {
               "opp_score": 166.1,
               "playoff": false,
               "score": 219.6,
@@ -3499,11 +3527,11 @@
               "year": 2026
             }
           ],
-          "losses": 3,
-          "pa": 741.2,
-          "pf": 677.5,
+          "losses": 4,
+          "pa": 1248.5,
+          "pf": 1282.5,
           "ties": 0,
-          "wins": 1
+          "wins": 4
         },
         "kelli-bukwra": {
           "games": [
@@ -3802,43 +3830,6 @@
           "ties": 0,
           "wins": 8
         },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 98.55,
-              "playoff": false,
-              "score": 177.35,
-              "week": 6,
-              "year": 2018
-            },
-            {
-              "opp_score": 105.8,
-              "playoff": true,
-              "score": 132.8,
-              "week": 14,
-              "year": 2018
-            },
-            {
-              "opp_score": 122.85,
-              "playoff": false,
-              "score": 173.3,
-              "week": 1,
-              "year": 2019
-            },
-            {
-              "opp_score": 180.05,
-              "playoff": false,
-              "score": 121.45,
-              "week": 12,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 507.2,
-          "pf": 604.9,
-          "ties": 0,
-          "wins": 3
-        },
         "zach": {
           "games": [
             {
@@ -4132,6 +4123,29 @@
           "ties": 0,
           "wins": 0
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 124.0,
+              "playoff": false,
+              "score": 155.7,
+              "week": 1,
+              "year": 2018
+            },
+            {
+              "opp_score": 89.85,
+              "playoff": false,
+              "score": 126.9,
+              "week": 12,
+              "year": 2018
+            }
+          ],
+          "losses": 0,
+          "pa": 213.8,
+          "pf": 282.6,
+          "ties": 0,
+          "wins": 2
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -4179,29 +4193,6 @@
           "pf": 155.9,
           "ties": 0,
           "wins": 1
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 124.0,
-              "playoff": false,
-              "score": 155.7,
-              "week": 1,
-              "year": 2018
-            },
-            {
-              "opp_score": 89.85,
-              "playoff": false,
-              "score": 126.9,
-              "week": 12,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 213.8,
-          "pf": 282.6,
-          "ties": 0,
-          "wins": 2
         }
       },
       "id": "cami-anderson",
@@ -4859,6 +4850,22 @@
           "ties": 0,
           "wins": 1
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 134.15,
+              "playoff": false,
+              "score": 144.95,
+              "week": 8,
+              "year": 2019
+            }
+          ],
+          "losses": 0,
+          "pa": 134.2,
+          "pf": 144.9,
+          "ties": 0,
+          "wins": 1
+        },
         "matthew-kruc": {
           "games": [
             {
@@ -4976,22 +4983,6 @@
           "pf": 950.1,
           "ties": 0,
           "wins": 3
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 134.15,
-              "playoff": false,
-              "score": 144.95,
-              "week": 8,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 134.2,
-          "pf": 144.9,
-          "ties": 0,
-          "wins": 1
         },
         "zach": {
           "games": [
@@ -5553,6 +5544,20 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 159.65,
+              "playoff": false,
+              "score": 120.2,
+              "week": 8,
+              "year": 2017
+            },
+            {
+              "opp_score": 156.55,
+              "playoff": false,
+              "score": 131.4,
+              "week": 3,
+              "year": 2018
+            },
+            {
               "opp_score": 198.1,
               "playoff": false,
               "score": 190.7,
@@ -5581,9 +5586,9 @@
               "year": 2026
             }
           ],
-          "losses": 2,
-          "pa": 660.0,
-          "pf": 652.3,
+          "losses": 4,
+          "pa": 976.2,
+          "pf": 903.9,
           "ties": 0,
           "wins": 2
         },
@@ -5799,29 +5804,6 @@
           "pf": 1226.1,
           "ties": 0,
           "wins": 2
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 159.65,
-              "playoff": false,
-              "score": 120.2,
-              "week": 8,
-              "year": 2017
-            },
-            {
-              "opp_score": 156.55,
-              "playoff": false,
-              "score": 131.4,
-              "week": 3,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 316.2,
-          "pf": 251.6,
-          "ties": 0,
-          "wins": 0
         },
         "zach": {
           "games": [
@@ -6924,6 +6906,27 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 124.25,
+              "playoff": false,
+              "score": 151.45,
+              "week": 11,
+              "year": 2017
+            },
+            {
+              "opp_score": 112.6,
+              "playoff": false,
+              "score": 190.05,
+              "week": 11,
+              "year": 2018
+            },
+            {
+              "opp_score": 129.95,
+              "playoff": false,
+              "score": 163.3,
+              "week": 3,
+              "year": 2019
+            },
+            {
               "opp_score": 168.4,
               "playoff": false,
               "score": 158.75,
@@ -6960,10 +6963,10 @@
             }
           ],
           "losses": 2,
-          "pa": 781.5,
-          "pf": 925.5,
+          "pa": 1148.2,
+          "pf": 1430.4,
           "ties": 0,
-          "wins": 3
+          "wins": 6
         },
         "kelli-bukwra": {
           "games": [
@@ -7314,36 +7317,6 @@
           "pf": 1641.5,
           "ties": 0,
           "wins": 5
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 124.25,
-              "playoff": false,
-              "score": 151.45,
-              "week": 11,
-              "year": 2017
-            },
-            {
-              "opp_score": 112.6,
-              "playoff": false,
-              "score": 190.05,
-              "week": 11,
-              "year": 2018
-            },
-            {
-              "opp_score": 129.95,
-              "playoff": false,
-              "score": 163.3,
-              "week": 3,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 366.8,
-          "pf": 504.8,
-          "ties": 0,
-          "wins": 3
         },
         "zach": {
           "games": [
@@ -8128,6 +8101,13 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 94.35,
+              "playoff": false,
+              "score": 179.05,
+              "week": 4,
+              "year": 2019
+            },
+            {
               "opp_score": 166.85,
               "playoff": false,
               "score": 190.95,
@@ -8164,10 +8144,10 @@
             }
           ],
           "losses": 1,
-          "pa": 819.6,
-          "pf": 928.2,
+          "pa": 914.0,
+          "pf": 1107.2,
           "ties": 0,
-          "wins": 4
+          "wins": 5
         },
         "matthew-kruc": {
           "games": [
@@ -8421,22 +8401,6 @@
           "pf": 2635.4,
           "ties": 0,
           "wins": 7
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 94.35,
-              "playoff": false,
-              "score": 179.05,
-              "week": 4,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 94.3,
-          "pf": 179.1,
-          "ties": 0,
-          "wins": 1
         },
         "zach": {
           "games": [
@@ -9260,6 +9224,13 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 174.5,
+              "playoff": false,
+              "score": 207.45,
+              "week": 5,
+              "year": 2019
+            },
+            {
               "opp_score": 171.4,
               "playoff": false,
               "score": 173.1,
@@ -9296,10 +9267,10 @@
             }
           ],
           "losses": 3,
-          "pa": 855.2,
-          "pf": 854.6,
+          "pa": 1029.8,
+          "pf": 1062.1,
           "ties": 0,
-          "wins": 2
+          "wins": 3
         },
         "matthew-kruc": {
           "games": [
@@ -9504,22 +9475,6 @@
           "pf": 1273.9,
           "ties": 0,
           "wins": 3
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 174.5,
-              "playoff": false,
-              "score": 207.45,
-              "week": 5,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 174.5,
-          "pf": 207.4,
-          "ties": 0,
-          "wins": 1
         },
         "zach": {
           "games": [
@@ -10095,6 +10050,50 @@
           "ties": 0,
           "wins": 2
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 105.7,
+              "playoff": false,
+              "score": 118.3,
+              "week": 1,
+              "year": 2017
+            },
+            {
+              "opp_score": 124.6,
+              "playoff": false,
+              "score": 149.0,
+              "week": 12,
+              "year": 2017
+            },
+            {
+              "opp_score": 168.8,
+              "playoff": false,
+              "score": 162.8,
+              "week": 4,
+              "year": 2018
+            },
+            {
+              "opp_score": 201.75,
+              "playoff": false,
+              "score": 161.95,
+              "week": 6,
+              "year": 2019
+            },
+            {
+              "opp_score": 132.25,
+              "playoff": true,
+              "score": 139.9,
+              "week": 14,
+              "year": 2019
+            }
+          ],
+          "losses": 2,
+          "pa": 733.1,
+          "pf": 731.9,
+          "ties": 0,
+          "wins": 3
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -10300,50 +10299,6 @@
           "losses": 4,
           "pa": 924.1,
           "pf": 867.5,
-          "ties": 0,
-          "wins": 3
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 105.7,
-              "playoff": false,
-              "score": 118.3,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 124.6,
-              "playoff": false,
-              "score": 149.0,
-              "week": 12,
-              "year": 2017
-            },
-            {
-              "opp_score": 168.8,
-              "playoff": false,
-              "score": 162.8,
-              "week": 4,
-              "year": 2018
-            },
-            {
-              "opp_score": 201.75,
-              "playoff": false,
-              "score": 161.95,
-              "week": 6,
-              "year": 2019
-            },
-            {
-              "opp_score": 132.25,
-              "playoff": true,
-              "score": 139.9,
-              "week": 14,
-              "year": 2019
-            }
-          ],
-          "losses": 2,
-          "pa": 733.1,
-          "pf": 731.9,
           "ties": 0,
           "wins": 3
         },
@@ -11612,6 +11567,55 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 173.1,
+              "playoff": false,
+              "score": 108.05,
+              "week": 5,
+              "year": 2017
+            },
+            {
+              "opp_score": 142.8,
+              "playoff": true,
+              "score": 132.75,
+              "week": 15,
+              "year": 2017
+            },
+            {
+              "opp_score": 162.5,
+              "playoff": false,
+              "score": 103.25,
+              "week": 2,
+              "year": 2018
+            },
+            {
+              "opp_score": 146.45,
+              "playoff": false,
+              "score": 133.35,
+              "week": 13,
+              "year": 2018
+            },
+            {
+              "opp_score": 104.95,
+              "playoff": true,
+              "score": 178.95,
+              "week": 16,
+              "year": 2018
+            },
+            {
+              "opp_score": 137.7,
+              "playoff": false,
+              "score": 148.3,
+              "week": 2,
+              "year": 2019
+            },
+            {
+              "opp_score": 126.2,
+              "playoff": false,
+              "score": 145.2,
+              "week": 13,
+              "year": 2019
+            },
+            {
               "opp_score": 159.8,
               "playoff": false,
               "score": 123.55,
@@ -11633,11 +11637,11 @@
               "year": 2026
             }
           ],
-          "losses": 1,
-          "pa": 425.8,
-          "pf": 450.4,
+          "losses": 5,
+          "pa": 1419.5,
+          "pf": 1400.3,
           "ties": 0,
-          "wins": 2
+          "wins": 5
         },
         "kelli-bukwra": {
           "games": [
@@ -12038,64 +12042,6 @@
           "ties": 0,
           "wins": 12
         },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 173.1,
-              "playoff": false,
-              "score": 108.05,
-              "week": 5,
-              "year": 2017
-            },
-            {
-              "opp_score": 142.8,
-              "playoff": true,
-              "score": 132.75,
-              "week": 15,
-              "year": 2017
-            },
-            {
-              "opp_score": 162.5,
-              "playoff": false,
-              "score": 103.25,
-              "week": 2,
-              "year": 2018
-            },
-            {
-              "opp_score": 146.45,
-              "playoff": false,
-              "score": 133.35,
-              "week": 13,
-              "year": 2018
-            },
-            {
-              "opp_score": 104.95,
-              "playoff": true,
-              "score": 178.95,
-              "week": 16,
-              "year": 2018
-            },
-            {
-              "opp_score": 137.7,
-              "playoff": false,
-              "score": 148.3,
-              "week": 2,
-              "year": 2019
-            },
-            {
-              "opp_score": 126.2,
-              "playoff": false,
-              "score": 145.2,
-              "week": 13,
-              "year": 2019
-            }
-          ],
-          "losses": 4,
-          "pa": 993.7,
-          "pf": 949.8,
-          "ties": 0,
-          "wins": 3
-        },
         "zach": {
           "games": [
             {
@@ -12201,6 +12147,39 @@
     {
       "by_season": [
         {
+          "earnings": 0,
+          "fee": 0,
+          "final_rank": 2,
+          "losses": 6,
+          "pa": 1612.6,
+          "pf": 1627.6,
+          "team_name": "Team George",
+          "wins": 7,
+          "year": 2017
+        },
+        {
+          "earnings": 0,
+          "fee": 0,
+          "final_rank": 8,
+          "losses": 6,
+          "pa": 1858.8,
+          "pf": 1792.2,
+          "team_name": "Team George",
+          "wins": 7,
+          "year": 2018
+        },
+        {
+          "earnings": 0,
+          "fee": 0,
+          "final_rank": 10,
+          "losses": 9,
+          "pa": 1951.4,
+          "pf": 1885.8,
+          "team_name": "Team George",
+          "wins": 4,
+          "year": 2019
+        },
+        {
           "earnings": 45,
           "fee": 30,
           "final_rank": 3,
@@ -12238,17 +12217,17 @@
         "entry_fees_paid": 100,
         "gross_earnings": 45,
         "losers_bracket_titles": 0,
-        "losses": 21,
-        "median_losses": 44.0,
-        "median_wins": 36.0,
+        "losses": 42,
+        "median_losses": 82.0,
+        "median_wins": 76.0,
         "net_profit": -55,
-        "pa": 6756.3,
-        "pf": 6442.1,
-        "playoff_berths": 1,
+        "pa": 12179.1,
+        "pf": 11747.7,
+        "playoff_berths": 3,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.475,
-        "wins": 19
+        "win_pct": 0.4684,
+        "wins": 37
       },
       "display_name": "Kathleen",
       "h2h": {
@@ -12282,8 +12261,98 @@
           "ties": 0,
           "wins": 3
         },
+        "alyssa-roder": {
+          "games": [
+            {
+              "opp_score": 102.0,
+              "playoff": false,
+              "score": 122.35,
+              "week": 4,
+              "year": 2017
+            },
+            {
+              "opp_score": 141.2,
+              "playoff": false,
+              "score": 180.3,
+              "week": 7,
+              "year": 2018
+            }
+          ],
+          "losses": 0,
+          "pa": 243.2,
+          "pf": 302.6,
+          "ties": 0,
+          "wins": 2
+        },
+        "anna-scherber": {
+          "games": [
+            {
+              "opp_score": 107.1,
+              "playoff": false,
+              "score": 120.35,
+              "week": 7,
+              "year": 2017
+            },
+            {
+              "opp_score": 124.25,
+              "playoff": false,
+              "score": 116.75,
+              "week": 10,
+              "year": 2018
+            }
+          ],
+          "losses": 1,
+          "pa": 231.3,
+          "pf": 237.1,
+          "ties": 0,
+          "wins": 1
+        },
+        "austin-ahner": {
+          "games": [
+            {
+              "opp_score": 85.65,
+              "playoff": false,
+              "score": 107.4,
+              "week": 3,
+              "year": 2017
+            }
+          ],
+          "losses": 0,
+          "pa": 85.7,
+          "pf": 107.4,
+          "ties": 0,
+          "wins": 1
+        },
         "bob": {
           "games": [
+            {
+              "opp_score": 177.35,
+              "playoff": false,
+              "score": 98.55,
+              "week": 6,
+              "year": 2018
+            },
+            {
+              "opp_score": 132.8,
+              "playoff": true,
+              "score": 105.8,
+              "week": 14,
+              "year": 2018
+            },
+            {
+              "opp_score": 173.3,
+              "playoff": false,
+              "score": 122.85,
+              "week": 1,
+              "year": 2019
+            },
+            {
+              "opp_score": 121.45,
+              "playoff": false,
+              "score": 180.05,
+              "week": 12,
+              "year": 2019
+            },
             {
               "opp_score": 219.6,
               "playoff": false,
@@ -12313,14 +12382,67 @@
               "year": 2026
             }
           ],
-          "losses": 1,
-          "pa": 677.5,
-          "pf": 741.2,
+          "losses": 4,
+          "pa": 1282.5,
+          "pf": 1248.5,
           "ties": 0,
-          "wins": 3
+          "wins": 4
+        },
+        "cami-anderson": {
+          "games": [
+            {
+              "opp_score": 155.7,
+              "playoff": false,
+              "score": 124.0,
+              "week": 1,
+              "year": 2018
+            },
+            {
+              "opp_score": 126.9,
+              "playoff": false,
+              "score": 89.85,
+              "week": 12,
+              "year": 2018
+            }
+          ],
+          "losses": 2,
+          "pa": 282.6,
+          "pf": 213.8,
+          "ties": 0,
+          "wins": 0
+        },
+        "elliut-fonseca": {
+          "games": [
+            {
+              "opp_score": 144.95,
+              "playoff": false,
+              "score": 134.15,
+              "week": 8,
+              "year": 2019
+            }
+          ],
+          "losses": 1,
+          "pa": 144.9,
+          "pf": 134.2,
+          "ties": 0,
+          "wins": 0
         },
         "gabby": {
           "games": [
+            {
+              "opp_score": 120.2,
+              "playoff": false,
+              "score": 159.65,
+              "week": 8,
+              "year": 2017
+            },
+            {
+              "opp_score": 131.4,
+              "playoff": false,
+              "score": 156.55,
+              "week": 3,
+              "year": 2018
+            },
             {
               "opp_score": 190.7,
               "playoff": false,
@@ -12351,13 +12473,34 @@
             }
           ],
           "losses": 2,
-          "pa": 652.3,
-          "pf": 660.0,
+          "pa": 903.9,
+          "pf": 976.2,
           "ties": 0,
-          "wins": 2
+          "wins": 4
         },
         "jacob-stegman": {
           "games": [
+            {
+              "opp_score": 151.45,
+              "playoff": false,
+              "score": 124.25,
+              "week": 11,
+              "year": 2017
+            },
+            {
+              "opp_score": 190.05,
+              "playoff": false,
+              "score": 112.6,
+              "week": 11,
+              "year": 2018
+            },
+            {
+              "opp_score": 163.3,
+              "playoff": false,
+              "score": 129.95,
+              "week": 3,
+              "year": 2019
+            },
             {
               "opp_score": 158.75,
               "playoff": false,
@@ -12394,14 +12537,21 @@
               "year": 2026
             }
           ],
-          "losses": 3,
-          "pa": 925.5,
-          "pf": 781.5,
+          "losses": 6,
+          "pa": 1430.4,
+          "pf": 1148.2,
           "ties": 0,
           "wins": 2
         },
         "john-b": {
           "games": [
+            {
+              "opp_score": 179.05,
+              "playoff": false,
+              "score": 94.35,
+              "week": 4,
+              "year": 2019
+            },
             {
               "opp_score": 190.95,
               "playoff": false,
@@ -12438,14 +12588,21 @@
               "year": 2026
             }
           ],
-          "losses": 4,
-          "pa": 928.2,
-          "pf": 819.6,
+          "losses": 5,
+          "pa": 1107.2,
+          "pf": 914.0,
           "ties": 0,
           "wins": 1
         },
         "john-i": {
           "games": [
+            {
+              "opp_score": 207.45,
+              "playoff": false,
+              "score": 174.5,
+              "week": 5,
+              "year": 2019
+            },
             {
               "opp_score": 173.1,
               "playoff": false,
@@ -12482,14 +12639,107 @@
               "year": 2026
             }
           ],
-          "losses": 2,
-          "pa": 854.6,
-          "pf": 855.2,
+          "losses": 3,
+          "pa": 1062.1,
+          "pf": 1029.8,
           "ties": 0,
           "wins": 3
         },
+        "jon-stegman": {
+          "games": [
+            {
+              "opp_score": 118.3,
+              "playoff": false,
+              "score": 105.7,
+              "week": 1,
+              "year": 2017
+            },
+            {
+              "opp_score": 149.0,
+              "playoff": false,
+              "score": 124.6,
+              "week": 12,
+              "year": 2017
+            },
+            {
+              "opp_score": 162.8,
+              "playoff": false,
+              "score": 168.8,
+              "week": 4,
+              "year": 2018
+            },
+            {
+              "opp_score": 161.95,
+              "playoff": false,
+              "score": 201.75,
+              "week": 6,
+              "year": 2019
+            },
+            {
+              "opp_score": 139.9,
+              "playoff": true,
+              "score": 132.25,
+              "week": 14,
+              "year": 2019
+            }
+          ],
+          "losses": 3,
+          "pa": 731.9,
+          "pf": 733.1,
+          "ties": 0,
+          "wins": 2
+        },
         "josh-s": {
           "games": [
+            {
+              "opp_score": 108.05,
+              "playoff": false,
+              "score": 173.1,
+              "week": 5,
+              "year": 2017
+            },
+            {
+              "opp_score": 132.75,
+              "playoff": true,
+              "score": 142.8,
+              "week": 15,
+              "year": 2017
+            },
+            {
+              "opp_score": 103.25,
+              "playoff": false,
+              "score": 162.5,
+              "week": 2,
+              "year": 2018
+            },
+            {
+              "opp_score": 133.35,
+              "playoff": false,
+              "score": 146.45,
+              "week": 13,
+              "year": 2018
+            },
+            {
+              "opp_score": 178.95,
+              "playoff": true,
+              "score": 104.95,
+              "week": 16,
+              "year": 2018
+            },
+            {
+              "opp_score": 148.3,
+              "playoff": false,
+              "score": 137.7,
+              "week": 2,
+              "year": 2019
+            },
+            {
+              "opp_score": 145.2,
+              "playoff": false,
+              "score": 126.2,
+              "week": 13,
+              "year": 2019
+            },
             {
               "opp_score": 123.55,
               "playoff": false,
@@ -12512,14 +12762,125 @@
               "year": 2026
             }
           ],
-          "losses": 2,
-          "pa": 450.4,
-          "pf": 425.8,
+          "losses": 5,
+          "pa": 1400.3,
+          "pf": 1419.5,
+          "ties": 0,
+          "wins": 5
+        },
+        "kelli-bukwra": {
+          "games": [
+            {
+              "opp_score": 109.15,
+              "playoff": false,
+              "score": 116.9,
+              "week": 9,
+              "year": 2017
+            },
+            {
+              "opp_score": 114.1,
+              "playoff": false,
+              "score": 147.4,
+              "week": 8,
+              "year": 2018
+            }
+          ],
+          "losses": 0,
+          "pa": 223.2,
+          "pf": 264.3,
+          "ties": 0,
+          "wins": 2
+        },
+        "matthew-kruc": {
+          "games": [
+            {
+              "opp_score": 62.25,
+              "playoff": false,
+              "score": 175.3,
+              "week": 7,
+              "year": 2019
+            },
+            {
+              "opp_score": 76.95,
+              "playoff": true,
+              "score": 148.35,
+              "week": 15,
+              "year": 2019
+            }
+          ],
+          "losses": 0,
+          "pa": 139.2,
+          "pf": 323.6,
+          "ties": 0,
+          "wins": 2
+        },
+        "megan-stegman": {
+          "games": [
+            {
+              "opp_score": 122.55,
+              "playoff": false,
+              "score": 110.45,
+              "week": 2,
+              "year": 2017
+            },
+            {
+              "opp_score": 127.15,
+              "playoff": false,
+              "score": 157.65,
+              "week": 13,
+              "year": 2017
+            }
+          ],
+          "losses": 1,
+          "pa": 249.7,
+          "pf": 268.1,
           "ties": 0,
           "wins": 1
         },
         "nick-stegman": {
           "games": [
+            {
+              "opp_score": 158.15,
+              "playoff": false,
+              "score": 113.25,
+              "week": 10,
+              "year": 2017
+            },
+            {
+              "opp_score": 132.95,
+              "playoff": true,
+              "score": 128.6,
+              "week": 16,
+              "year": 2017
+            },
+            {
+              "opp_score": 140.2,
+              "playoff": false,
+              "score": 128.7,
+              "week": 5,
+              "year": 2018
+            },
+            {
+              "opp_score": 137.25,
+              "playoff": true,
+              "score": 93.7,
+              "week": 15,
+              "year": 2018
+            },
+            {
+              "opp_score": 141.95,
+              "playoff": false,
+              "score": 145.6,
+              "week": 11,
+              "year": 2019
+            },
+            {
+              "opp_score": 178.1,
+              "playoff": true,
+              "score": 142.05,
+              "week": 16,
+              "year": 2019
+            },
             {
               "opp_score": 221.6,
               "playoff": false,
@@ -12542,11 +12903,11 @@
               "year": 2026
             }
           ],
-          "losses": 2,
-          "pa": 561.0,
-          "pf": 451.2,
+          "losses": 7,
+          "pa": 1449.7,
+          "pf": 1203.1,
           "ties": 0,
-          "wins": 1
+          "wins": 2
         },
         "nicole": {
           "games": [
@@ -12580,6 +12941,34 @@
         },
         "ryan-b": {
           "games": [
+            {
+              "opp_score": 153.8,
+              "playoff": false,
+              "score": 91.95,
+              "week": 6,
+              "year": 2017
+            },
+            {
+              "opp_score": 137.45,
+              "playoff": true,
+              "score": 159.85,
+              "week": 14,
+              "year": 2017
+            },
+            {
+              "opp_score": 158.3,
+              "playoff": false,
+              "score": 159.8,
+              "week": 9,
+              "year": 2018
+            },
+            {
+              "opp_score": 127.75,
+              "playoff": false,
+              "score": 109.1,
+              "week": 10,
+              "year": 2019
+            },
             {
               "opp_score": 174.35,
               "playoff": false,
@@ -12616,14 +13005,21 @@
               "year": 2026
             }
           ],
-          "losses": 1,
-          "pa": 779.3,
-          "pf": 816.2,
+          "losses": 3,
+          "pa": 1356.6,
+          "pf": 1336.9,
           "ties": 0,
-          "wins": 4
+          "wins": 6
         },
         "zach": {
           "games": [
+            {
+              "opp_score": 174.5,
+              "playoff": false,
+              "score": 154.35,
+              "week": 9,
+              "year": 2019
+            },
             {
               "opp_score": 227.7,
               "playoff": false,
@@ -12667,15 +13063,18 @@
               "year": 2026
             }
           ],
-          "losses": 4,
-          "pa": 1001.9,
-          "pf": 982.0,
+          "losses": 5,
+          "pa": 1176.3,
+          "pf": 1136.4,
           "ties": 0,
           "wins": 2
         }
       },
       "id": "kathleen",
       "seasons_played": [
+        2017,
+        2018,
+        2019,
         2024,
         2025,
         2026
@@ -13085,6 +13484,29 @@
           "ties": 0,
           "wins": 0
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 116.9,
+              "playoff": false,
+              "score": 109.15,
+              "week": 9,
+              "year": 2017
+            },
+            {
+              "opp_score": 147.4,
+              "playoff": false,
+              "score": 114.1,
+              "week": 8,
+              "year": 2018
+            }
+          ],
+          "losses": 2,
+          "pa": 264.3,
+          "pf": 223.2,
+          "ties": 0,
+          "wins": 0
+        },
         "kenny-erickson": {
           "games": [
             {
@@ -13218,29 +13640,6 @@
           "pf": 755.8,
           "ties": 0,
           "wins": 3
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 116.9,
-              "playoff": false,
-              "score": 109.15,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 147.4,
-              "playoff": false,
-              "score": 114.1,
-              "week": 8,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 264.3,
-          "pf": 223.2,
-          "ties": 0,
-          "wins": 0
         }
       },
       "id": "kelli-bukwra",
@@ -13664,6 +14063,29 @@
           "ties": 0,
           "wins": 0
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 175.3,
+              "playoff": false,
+              "score": 62.25,
+              "week": 7,
+              "year": 2019
+            },
+            {
+              "opp_score": 148.35,
+              "playoff": true,
+              "score": 76.95,
+              "week": 15,
+              "year": 2019
+            }
+          ],
+          "losses": 2,
+          "pa": 323.6,
+          "pf": 139.2,
+          "ties": 0,
+          "wins": 0
+        },
         "nick-stegman": {
           "games": [
             {
@@ -13702,29 +14124,6 @@
           "pf": 159.6,
           "ties": 0,
           "wins": 1
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 175.3,
-              "playoff": false,
-              "score": 62.25,
-              "week": 7,
-              "year": 2019
-            },
-            {
-              "opp_score": 148.35,
-              "playoff": true,
-              "score": 76.95,
-              "week": 15,
-              "year": 2019
-            }
-          ],
-          "losses": 2,
-          "pa": 323.6,
-          "pf": 139.2,
-          "ties": 0,
-          "wins": 0
         },
         "zach": {
           "games": [
@@ -13913,6 +14312,29 @@
           "ties": 0,
           "wins": 1
         },
+        "kathleen": {
+          "games": [
+            {
+              "opp_score": 110.45,
+              "playoff": false,
+              "score": 122.55,
+              "week": 2,
+              "year": 2017
+            },
+            {
+              "opp_score": 157.65,
+              "playoff": false,
+              "score": 127.15,
+              "week": 13,
+              "year": 2017
+            }
+          ],
+          "losses": 1,
+          "pa": 268.1,
+          "pf": 249.7,
+          "ties": 0,
+          "wins": 1
+        },
         "kelli-bukwra": {
           "games": [
             {
@@ -13967,29 +14389,6 @@
           "pf": 300.8,
           "ties": 0,
           "wins": 2
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 110.45,
-              "playoff": false,
-              "score": 122.55,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 157.65,
-              "playoff": false,
-              "score": 127.15,
-              "week": 13,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 268.1,
-          "pf": 249.7,
-          "ties": 0,
-          "wins": 1
         }
       },
       "id": "megan-stegman",
@@ -15067,6 +15466,48 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 113.25,
+              "playoff": false,
+              "score": 158.15,
+              "week": 10,
+              "year": 2017
+            },
+            {
+              "opp_score": 128.6,
+              "playoff": true,
+              "score": 132.95,
+              "week": 16,
+              "year": 2017
+            },
+            {
+              "opp_score": 128.7,
+              "playoff": false,
+              "score": 140.2,
+              "week": 5,
+              "year": 2018
+            },
+            {
+              "opp_score": 93.7,
+              "playoff": true,
+              "score": 137.25,
+              "week": 15,
+              "year": 2018
+            },
+            {
+              "opp_score": 145.6,
+              "playoff": false,
+              "score": 141.95,
+              "week": 11,
+              "year": 2019
+            },
+            {
+              "opp_score": 142.05,
+              "playoff": true,
+              "score": 178.1,
+              "week": 16,
+              "year": 2019
+            },
+            {
               "opp_score": 150.45,
               "playoff": false,
               "score": 221.6,
@@ -15088,11 +15529,11 @@
               "year": 2026
             }
           ],
-          "losses": 1,
-          "pa": 451.2,
-          "pf": 561.0,
+          "losses": 2,
+          "pa": 1203.1,
+          "pf": 1449.7,
           "ties": 0,
-          "wins": 2
+          "wins": 7
         },
         "kelli-bukwra": {
           "games": [
@@ -15392,57 +15833,6 @@
           "pf": 3558.0,
           "ties": 0,
           "wins": 10
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 113.25,
-              "playoff": false,
-              "score": 158.15,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 128.6,
-              "playoff": true,
-              "score": 132.95,
-              "week": 16,
-              "year": 2017
-            },
-            {
-              "opp_score": 128.7,
-              "playoff": false,
-              "score": 140.2,
-              "week": 5,
-              "year": 2018
-            },
-            {
-              "opp_score": 93.7,
-              "playoff": true,
-              "score": 137.25,
-              "week": 15,
-              "year": 2018
-            },
-            {
-              "opp_score": 145.6,
-              "playoff": false,
-              "score": 141.95,
-              "week": 11,
-              "year": 2019
-            },
-            {
-              "opp_score": 142.05,
-              "playoff": true,
-              "score": 178.1,
-              "week": 16,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 751.9,
-          "pf": 888.6,
-          "ties": 0,
-          "wins": 5
         },
         "zach": {
           "games": [
@@ -17237,6 +17627,34 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 91.95,
+              "playoff": false,
+              "score": 153.8,
+              "week": 6,
+              "year": 2017
+            },
+            {
+              "opp_score": 159.85,
+              "playoff": true,
+              "score": 137.45,
+              "week": 14,
+              "year": 2017
+            },
+            {
+              "opp_score": 159.8,
+              "playoff": false,
+              "score": 158.3,
+              "week": 9,
+              "year": 2018
+            },
+            {
+              "opp_score": 109.1,
+              "playoff": false,
+              "score": 127.75,
+              "week": 10,
+              "year": 2019
+            },
+            {
               "opp_score": 216.65,
               "playoff": false,
               "score": 174.35,
@@ -17272,11 +17690,11 @@
               "year": 2026
             }
           ],
-          "losses": 4,
-          "pa": 816.2,
-          "pf": 779.3,
+          "losses": 6,
+          "pa": 1336.9,
+          "pf": 1356.6,
           "ties": 0,
-          "wins": 1
+          "wins": 3
         },
         "kelli-bukwra": {
           "games": [
@@ -17591,43 +18009,6 @@
           "ties": 0,
           "wins": 4
         },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 91.95,
-              "playoff": false,
-              "score": 153.8,
-              "week": 6,
-              "year": 2017
-            },
-            {
-              "opp_score": 159.85,
-              "playoff": true,
-              "score": 137.45,
-              "week": 14,
-              "year": 2017
-            },
-            {
-              "opp_score": 159.8,
-              "playoff": false,
-              "score": 158.3,
-              "week": 9,
-              "year": 2018
-            },
-            {
-              "opp_score": 109.1,
-              "playoff": false,
-              "score": 127.75,
-              "week": 10,
-              "year": 2019
-            }
-          ],
-          "losses": 2,
-          "pa": 520.7,
-          "pf": 577.3,
-          "ties": 0,
-          "wins": 2
-        },
         "zach": {
           "games": [
             {
@@ -17735,566 +18116,6 @@
         2024,
         2025,
         2026
-      ]
-    },
-    {
-      "by_season": [
-        {
-          "earnings": 0,
-          "fee": 0,
-          "final_rank": 2,
-          "losses": 6,
-          "pa": 1612.6,
-          "pf": 1627.6,
-          "team_name": "Team George",
-          "wins": 7,
-          "year": 2017
-        },
-        {
-          "earnings": 0,
-          "fee": 0,
-          "final_rank": 8,
-          "losses": 6,
-          "pa": 1858.8,
-          "pf": 1792.2,
-          "team_name": "Team George",
-          "wins": 7,
-          "year": 2018
-        },
-        {
-          "earnings": 0,
-          "fee": 0,
-          "final_rank": 10,
-          "losses": 9,
-          "pa": 1951.4,
-          "pf": 1885.8,
-          "team_name": "Team George",
-          "wins": 4,
-          "year": 2019
-        }
-      ],
-      "career": {
-        "entry_fees_paid": 0,
-        "gross_earnings": 0,
-        "losers_bracket_titles": 0,
-        "losses": 21,
-        "median_losses": 38.0,
-        "median_wins": 40.0,
-        "net_profit": 0,
-        "pa": 5422.8,
-        "pf": 5305.6,
-        "playoff_berths": 2,
-        "rings": 0,
-        "ties": 0,
-        "win_pct": 0.4615,
-        "wins": 18
-      },
-      "display_name": "Thomas George",
-      "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 102.0,
-              "playoff": false,
-              "score": 122.35,
-              "week": 4,
-              "year": 2017
-            },
-            {
-              "opp_score": 141.2,
-              "playoff": false,
-              "score": 180.3,
-              "week": 7,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 243.2,
-          "pf": 302.6,
-          "ties": 0,
-          "wins": 2
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 107.1,
-              "playoff": false,
-              "score": 120.35,
-              "week": 7,
-              "year": 2017
-            },
-            {
-              "opp_score": 124.25,
-              "playoff": false,
-              "score": 116.75,
-              "week": 10,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 231.3,
-          "pf": 237.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 85.65,
-              "playoff": false,
-              "score": 107.4,
-              "week": 3,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 85.7,
-          "pf": 107.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "bob": {
-          "games": [
-            {
-              "opp_score": 177.35,
-              "playoff": false,
-              "score": 98.55,
-              "week": 6,
-              "year": 2018
-            },
-            {
-              "opp_score": 132.8,
-              "playoff": true,
-              "score": 105.8,
-              "week": 14,
-              "year": 2018
-            },
-            {
-              "opp_score": 173.3,
-              "playoff": false,
-              "score": 122.85,
-              "week": 1,
-              "year": 2019
-            },
-            {
-              "opp_score": 121.45,
-              "playoff": false,
-              "score": 180.05,
-              "week": 12,
-              "year": 2019
-            }
-          ],
-          "losses": 3,
-          "pa": 604.9,
-          "pf": 507.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 155.7,
-              "playoff": false,
-              "score": 124.0,
-              "week": 1,
-              "year": 2018
-            },
-            {
-              "opp_score": 126.9,
-              "playoff": false,
-              "score": 89.85,
-              "week": 12,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 282.6,
-          "pf": 213.8,
-          "ties": 0,
-          "wins": 0
-        },
-        "elliut-fonseca": {
-          "games": [
-            {
-              "opp_score": 144.95,
-              "playoff": false,
-              "score": 134.15,
-              "week": 8,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 144.9,
-          "pf": 134.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "gabby": {
-          "games": [
-            {
-              "opp_score": 120.2,
-              "playoff": false,
-              "score": 159.65,
-              "week": 8,
-              "year": 2017
-            },
-            {
-              "opp_score": 131.4,
-              "playoff": false,
-              "score": 156.55,
-              "week": 3,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 251.6,
-          "pf": 316.2,
-          "ties": 0,
-          "wins": 2
-        },
-        "jacob-stegman": {
-          "games": [
-            {
-              "opp_score": 151.45,
-              "playoff": false,
-              "score": 124.25,
-              "week": 11,
-              "year": 2017
-            },
-            {
-              "opp_score": 190.05,
-              "playoff": false,
-              "score": 112.6,
-              "week": 11,
-              "year": 2018
-            },
-            {
-              "opp_score": 163.3,
-              "playoff": false,
-              "score": 129.95,
-              "week": 3,
-              "year": 2019
-            }
-          ],
-          "losses": 3,
-          "pa": 504.8,
-          "pf": 366.8,
-          "ties": 0,
-          "wins": 0
-        },
-        "john-b": {
-          "games": [
-            {
-              "opp_score": 179.05,
-              "playoff": false,
-              "score": 94.35,
-              "week": 4,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 179.1,
-          "pf": 94.3,
-          "ties": 0,
-          "wins": 0
-        },
-        "john-i": {
-          "games": [
-            {
-              "opp_score": 207.45,
-              "playoff": false,
-              "score": 174.5,
-              "week": 5,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 207.4,
-          "pf": 174.5,
-          "ties": 0,
-          "wins": 0
-        },
-        "jon-stegman": {
-          "games": [
-            {
-              "opp_score": 118.3,
-              "playoff": false,
-              "score": 105.7,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 149.0,
-              "playoff": false,
-              "score": 124.6,
-              "week": 12,
-              "year": 2017
-            },
-            {
-              "opp_score": 162.8,
-              "playoff": false,
-              "score": 168.8,
-              "week": 4,
-              "year": 2018
-            },
-            {
-              "opp_score": 161.95,
-              "playoff": false,
-              "score": 201.75,
-              "week": 6,
-              "year": 2019
-            },
-            {
-              "opp_score": 139.9,
-              "playoff": true,
-              "score": 132.25,
-              "week": 14,
-              "year": 2019
-            }
-          ],
-          "losses": 3,
-          "pa": 731.9,
-          "pf": 733.1,
-          "ties": 0,
-          "wins": 2
-        },
-        "josh-s": {
-          "games": [
-            {
-              "opp_score": 108.05,
-              "playoff": false,
-              "score": 173.1,
-              "week": 5,
-              "year": 2017
-            },
-            {
-              "opp_score": 132.75,
-              "playoff": true,
-              "score": 142.8,
-              "week": 15,
-              "year": 2017
-            },
-            {
-              "opp_score": 103.25,
-              "playoff": false,
-              "score": 162.5,
-              "week": 2,
-              "year": 2018
-            },
-            {
-              "opp_score": 133.35,
-              "playoff": false,
-              "score": 146.45,
-              "week": 13,
-              "year": 2018
-            },
-            {
-              "opp_score": 178.95,
-              "playoff": true,
-              "score": 104.95,
-              "week": 16,
-              "year": 2018
-            },
-            {
-              "opp_score": 148.3,
-              "playoff": false,
-              "score": 137.7,
-              "week": 2,
-              "year": 2019
-            },
-            {
-              "opp_score": 145.2,
-              "playoff": false,
-              "score": 126.2,
-              "week": 13,
-              "year": 2019
-            }
-          ],
-          "losses": 3,
-          "pa": 949.8,
-          "pf": 993.7,
-          "ties": 0,
-          "wins": 4
-        },
-        "kelli-bukwra": {
-          "games": [
-            {
-              "opp_score": 109.15,
-              "playoff": false,
-              "score": 116.9,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 114.1,
-              "playoff": false,
-              "score": 147.4,
-              "week": 8,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 223.2,
-          "pf": 264.3,
-          "ties": 0,
-          "wins": 2
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 62.25,
-              "playoff": false,
-              "score": 175.3,
-              "week": 7,
-              "year": 2019
-            },
-            {
-              "opp_score": 76.95,
-              "playoff": true,
-              "score": 148.35,
-              "week": 15,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 139.2,
-          "pf": 323.6,
-          "ties": 0,
-          "wins": 2
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 122.55,
-              "playoff": false,
-              "score": 110.45,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 127.15,
-              "playoff": false,
-              "score": 157.65,
-              "week": 13,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 249.7,
-          "pf": 268.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "nick-stegman": {
-          "games": [
-            {
-              "opp_score": 158.15,
-              "playoff": false,
-              "score": 113.25,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 132.95,
-              "playoff": true,
-              "score": 128.6,
-              "week": 16,
-              "year": 2017
-            },
-            {
-              "opp_score": 140.2,
-              "playoff": false,
-              "score": 128.7,
-              "week": 5,
-              "year": 2018
-            },
-            {
-              "opp_score": 137.25,
-              "playoff": true,
-              "score": 93.7,
-              "week": 15,
-              "year": 2018
-            },
-            {
-              "opp_score": 141.95,
-              "playoff": false,
-              "score": 145.6,
-              "week": 11,
-              "year": 2019
-            },
-            {
-              "opp_score": 178.1,
-              "playoff": true,
-              "score": 142.05,
-              "week": 16,
-              "year": 2019
-            }
-          ],
-          "losses": 5,
-          "pa": 888.6,
-          "pf": 751.9,
-          "ties": 0,
-          "wins": 1
-        },
-        "ryan-b": {
-          "games": [
-            {
-              "opp_score": 153.8,
-              "playoff": false,
-              "score": 91.95,
-              "week": 6,
-              "year": 2017
-            },
-            {
-              "opp_score": 137.45,
-              "playoff": true,
-              "score": 159.85,
-              "week": 14,
-              "year": 2017
-            },
-            {
-              "opp_score": 158.3,
-              "playoff": false,
-              "score": 159.8,
-              "week": 9,
-              "year": 2018
-            },
-            {
-              "opp_score": 127.75,
-              "playoff": false,
-              "score": 109.1,
-              "week": 10,
-              "year": 2019
-            }
-          ],
-          "losses": 2,
-          "pa": 577.3,
-          "pf": 520.7,
-          "ties": 0,
-          "wins": 2
-        },
-        "zach": {
-          "games": [
-            {
-              "opp_score": 174.5,
-              "playoff": false,
-              "score": 154.35,
-              "week": 9,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 174.5,
-          "pf": 154.3,
-          "ties": 0,
-          "wins": 0
-        }
-      },
-      "id": "thomas-george",
-      "seasons_played": [
-        2017,
-        2018,
-        2019
       ]
     },
     {
@@ -19043,6 +18864,13 @@
         "kathleen": {
           "games": [
             {
+              "opp_score": 154.35,
+              "playoff": false,
+              "score": 174.5,
+              "week": 9,
+              "year": 2019
+            },
+            {
               "opp_score": 187.7,
               "playoff": false,
               "score": 227.7,
@@ -19086,10 +18914,10 @@
             }
           ],
           "losses": 2,
-          "pa": 982.0,
-          "pf": 1001.9,
+          "pa": 1136.4,
+          "pf": 1176.3,
           "ties": 0,
-          "wins": 4
+          "wins": 5
         },
         "matthew-kruc": {
           "games": [
@@ -19350,22 +19178,6 @@
           "pf": 2030.3,
           "ties": 0,
           "wins": 7
-        },
-        "thomas-george": {
-          "games": [
-            {
-              "opp_score": 154.35,
-              "playoff": false,
-              "score": 174.5,
-              "week": 9,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 154.3,
-          "pf": 174.5,
-          "ties": 0,
-          "wins": 1
         }
       },
       "id": "zach",

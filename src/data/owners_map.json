@@ -112,7 +112,7 @@
       "active_years": null,
       "aliases": ["Kathleen Connolly", "Kathleen George", "katconnolly"],
       "display_name": "Kathleen",
-      "espn_owner_ids": ["{2B0ACEE7-CFEB-4117-B203-6DA580C15C2E}"]
+      "espn_owner_ids": ["{2B0ACEE7-CFEB-4117-B203-6DA580C15C2E}", "{74550066-943B-4F11-9500-66943B6F1191}"]
     },
     "kelli-bukwra": {
       "active_years": [2016, 2017, 2018],
@@ -155,12 +155,6 @@
       "aliases": ["Ryan", "Ryan Berthiaume"],
       "display_name": "Ryan B",
       "espn_owner_ids": ["{205633FA-7CA3-4782-8DF4-8B85EEBDF85F}"]
-    },
-    "thomas-george": {
-      "active_years": [2017, 2018, 2019],
-      "aliases": [],
-      "display_name": "Thomas George",
-      "espn_owner_ids": ["{74550066-943B-4F11-9500-66943B6F1191}"]
     },
     "zach": {
       "active_years": null,

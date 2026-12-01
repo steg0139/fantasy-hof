@@ -59,3 +59,20 @@ def test_owners_map_layout_roundtrips_and_only_appends(tmp_path):
     assert writer.write_owners_map(m.updated_owners_map(OWNERS_MAP), tmp_path) is True
     saved = json.loads((tmp_path / "owners_map.json").read_text())
     assert saved["managers"]["bravo-b"]["espn_owner_ids"] == ["{ID-2}", "{NEW}"]
+def test_two_owner_ids_for_one_manager_and_co_owned_team():
+    import copy
+    om = copy.deepcopy(OWNERS_MAP)
+    om["managers"]["alpha-a"]["espn_owner_ids"] = ["{ID-1}", "{ID-OLD}"]  # e.g. Kathleen + Thomas George
+    m = OwnerMatcher(om)
+    # old sole-owner seasons resolve to the merged manager
+    raw = make_raw(10, 5, 8, "none")
+    raw["teams"][1]["owners"] = ["{ID-OLD}"]
+    model, unmapped = normalize_season(raw, 2018, m, 2026)
+    assert model["teams"][1]["manager"] == "alpha-a" and unmapped == []
+    # co-owned team, either owner order, resolves to the merged manager
+    for owners in (["{ID-OLD}", "{ID-1}"], ["{ID-1}", "{ID-OLD}"]):
+        raw = make_raw(10, 5, 8, "none")
+        raw["teams"][1]["owners"] = owners
+        model, unmapped = normalize_season(raw, 2019, m, 2026)
+        assert model["teams"][1]["manager"] == "alpha-a" and unmapped == []
+    assert m.new_ids == {}

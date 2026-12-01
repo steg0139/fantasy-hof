@@ -297,11 +297,12 @@ def normalize_season(
     unmapped: List[Dict[str, Any]] = []
     teams: List[Dict[str, Any]] = []
     for t in raw.get("teams") or []:
-        owners = t.get("owners") or []
+        owners = [o.get("id") if isinstance(o, dict) else o for o in (t.get("owners") or [])]
         first_owner = owners[0] if owners else t.get("primaryOwner")
         if isinstance(first_owner, dict):
             first_owner = first_owner.get("id")
-        owner_id = str(first_owner or "")
+        # Co-owned team: use the first owner whose id is mapped, so any mapped co-owner resolves it.
+        owner_id = next((str(o) for o in owners if matcher.id_index.get(normalize_id(o))), str(first_owner or ""))
         member = members.get(normalize_id(owner_id), {})
         slug, _how = matcher.match(owner_id, member)
         team_name = t.get("name") or ("%s %s" % (t.get("location", ""), t.get("nickname", ""))).strip()
