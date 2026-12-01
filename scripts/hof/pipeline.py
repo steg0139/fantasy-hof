@@ -1,0 +1,156 @@
+"""Assemble every generated JSON file from normalized season models."""
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional, Tuple
+
+from .brackets import build_bracket
+from .draft_awards import build_draft_awards
+from .median import all_time_from, median_seasons_out
+from .normalize import decided
+from .payouts import resolve_finances
+from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
+from .waivers import build_waiver_gems
+
+SOURCE = "espn"
+
+
+def meta(generated_at: str, current_year: int) -> Dict[str, Any]:
+    return {"generated_at": generated_at, "is_mock": False, "current_year": current_year, "source": SOURCE}
+
+
+def assign_ranks(model: Dict[str, Any], info: Dict[str, Any]) -> None:
+    """Set final_rank, losers_bracket_rank and made_winners_bracket on each team."""
+    teams = model["teams"]
+    fmt = info["bracket"]["format"]
+    winners_places, losers_places = info["winners_places"], info["losers_places"]
+    for t in teams:
+        t["losers_bracket_rank"] = losers_places.get(t["team_id"])
+        t["made_winners_bracket"] = t["team_id"] in info["winner_teams"]
+        t["final_rank"] = None
+    if model["status"] != "final":
+        return
+    if fmt != "none" and winners_places:
+        n_winners = len(winners_places)
+        for t in teams:
+            tid = t["team_id"]
+            if tid in winners_places:
+                t["final_rank"] = winners_places[tid]
+            elif tid in losers_places:
+                t["final_rank"] = n_winners + losers_places[tid]
+        nxt = max(t["final_rank"] or 0 for t in teams) + 1
+        for t in sorted([t for t in teams if t["final_rank"] is None],
+                        key=lambda t: (t["regular_season_rank"], t["team_id"])):
+            t["final_rank"] = nxt
+            nxt += 1
+        return
+    ranks = [t.get("espn_final_rank") for t in teams]
+    if all(ranks) and len(set(ranks)) == len(ranks):
+        for t in teams:
+            t["final_rank"] = t["espn_final_rank"]
+
+
+def season_entry(model: Dict[str, Any]) -> Dict[str, Any]:
+    teams = [{
+        "team_id": t["team_id"], "manager": t["manager"], "team_name": t["team_name"],
+        "wins": t["wins"], "losses": t["losses"], "ties": t["ties"], "pf": t["pf"], "pa": t["pa"],
+        "regular_season_rank": t["regular_season_rank"], "final_rank": t["final_rank"],
+        "losers_bracket_rank": t["losers_bracket_rank"], "made_winners_bracket": t["made_winners_bracket"],
+    } for t in model["teams"]]
+    weeks: Dict[int, List[Dict[str, Any]]] = {}
+    for g in model["games"]:
+        if not decided(g):
+            continue
+        weeks.setdefault(g["week"], []).append({
+            "home": g["home"], "away": g["away"], "home_score": g["home_score"],
+            "away_score": g["away_score"], "is_playoff": g["is_playoff"],
+        })
+    final = model["status"] == "final"
+    champion = next((t["manager"] for t in teams if t["final_rank"] == 1), None) if final else None
+    n = len(teams)
+    last = next((t["manager"] for t in teams if t["final_rank"] == n), None) if final else None
+    return {
+        "year": model["year"], "status": model["status"], "weeks_played": model["weeks_played"],
+        "regular_season_weeks": model["regular_season_weeks"], "teams": teams,
+        "weeks": [{"week": w, "games": weeks[w]} for w in sorted(weeks)],
+        "champion": champion, "last_place": last, "finances": model["finances"],
+    }
+
+
+def model_from_output(entry: Dict[str, Any]) -> Dict[str, Any]:
+    """Rebuild the fields records and managers need from an existing seasons.json entry."""
+    games = []
+    for w in entry["weeks"]:
+        for g in w["games"]:
+            hs, as_ = g["home_score"], g["away_score"]
+            games.append({
+                "week": w["week"], "home": g["home"], "away": g["away"], "home_score": hs,
+                "away_score": as_, "winner": "HOME" if hs > as_ else "AWAY" if as_ > hs else "TIE",
+                "tier": "NONE", "is_playoff": g["is_playoff"],
+            })
+    return {"year": entry["year"], "status": entry["status"], "teams": [dict(t) for t in entry["teams"]],
+            "games": games, "finances": entry["finances"]}
+
+
+def build_outputs(
+    models: Dict[int, Dict[str, Any]],
+    owners_map: Dict[str, Any],
+    overrides: Dict[str, Any],
+    current_year: int,
+    generated_at: str,
+    unmapped: List[Dict[str, Any]],
+    carried: Optional[Dict[str, Any]] = None,
+) -> Tuple[Dict[str, Any], List[str]]:
+    """Return ({file name: object}, problems). `carried` holds existing entries for years that failed."""
+    carried = carried or {}
+    problems: List[str] = []
+    entries: Dict[int, Dict[str, Any]] = {}
+    brackets: Dict[str, Any] = {}
+    draft: Dict[str, Any] = {}
+    waivers: Dict[str, Any] = {}
+    for year, model in sorted(models.items()):
+        override = overrides.get("seasons", {}).get(str(year))
+        info = build_bracket(model, (override or {}).get("draft_order_next"))
+        problems += info["notes"]
+        assign_ranks(model, info)
+        finances, issues = resolve_finances(year, model["status"], override, model["teams"], model["games"])
+        model["finances"] = finances
+        problems += issues
+        entries[year] = season_entry(model)
+        brackets[str(year)] = info["bracket"]
+        awards = build_draft_awards(model)
+        if awards is not None:
+            draft[str(year)] = awards
+        gems = build_waiver_gems(model)
+        if gems or model["weekly"]:
+            waivers[str(year)] = gems
+    all_models: Dict[int, Dict[str, Any]] = dict(models)
+    median_seasons = median_seasons_out(models)
+    for year_s, entry in carried.get("seasons", {}).items():
+        year = int(year_s)
+        if year in models:
+            continue
+        entries[year] = entry
+        all_models[year] = model_from_output(entry)
+        for key, target in (("brackets", brackets), ("draft_awards", draft), ("waiver_gems", waivers),
+                            ("median", median_seasons)):
+            if year_s in carried.get(key, {}):
+                target[year_s] = carried[key][year_s]
+    all_time, totals = all_time_from(median_seasons)
+    prize = overrides.get("seasons", {}).get(str(current_year), {}).get("rules", {}).get(
+        "highest_week", DEFAULT_CURRENT_PRIZE)
+    unmapped_rows = list(unmapped) + list(carried.get("unmapped", []))
+    unmapped_rows = sorted({(u["year"], u["owner_id"], u["display_name"], u["team_name"])
+                            for u in unmapped_rows})
+    m = meta(generated_at, current_year)
+    outputs = {
+        "seasons": {"meta": m, "seasons": [entries[y] for y in sorted(entries)]},
+        "managers": {"meta": m, "managers": build_managers(all_models, owners_map, totals)},
+        "records": {"meta": m, "records": build_records(all_models, current_year, prize)},
+        "draft_awards": {"meta": m, "seasons": draft},
+        "waiver_gems": {"meta": m, "seasons": waivers},
+        "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
+        "brackets": {"meta": m, "brackets": brackets},
+        "unmapped_owners": {"meta": m, "unmapped": [
+            {"year": y, "owner_id": o, "display_name": d, "team_name": t} for (y, o, d, t) in unmapped_rows]},
+    }
+    return outputs, problems
