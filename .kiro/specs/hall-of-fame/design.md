@@ -156,6 +156,11 @@ Normalize the response to the same internal model as espn-api objects so downstr
 
 **Busts.** Candidates: round 1 to 3 or auction price >= 35. Expected finish = pick-slot rank within position (for round 1 to 3, the pick's overall rank within players drafted at that position). Bust score = `pos_finish - expected_pos_finish`, largest first. Keep top 5 per season. Auction uses price rank instead of pick order.
 
+**Kickers and defenses (K, D/ST).** Excluded from steals and busts unless extreme; the rules above do not apply to them. "Draft rank" is the pick's rank among players drafted at that position that season (auction: by price). Constants in `scripts/hof/draft_awards.py`:
+- Steal: draft rank among the last `SPECIAL_LATE_RANK = 2` at the position and position finish <= `SPECIAL_STEAL_TOP = 5`.
+- Bust: draft rank <= `SPECIAL_EARLY_RANK = 2` and position finish in the bottom `SPECIAL_BUST_BOTTOM = 10` (finish > players with a finish at the position - 10).
+Position finishes are unchanged. Finishes rank only players rostered at season end (about 13 to 20 K or D/ST), so "bottom 10" covers most of them. Waiver pickups are not affected.
+
 **Waivers.** From transactions, take ADD and WAIVER events for players not on any draft list. Points for team = sum of weekly points in the weeks the player was in a starting lineup slot of the acquiring team (bench points excluded). Keep top 5 per season.
 
 **Median simulator.** For each regular-season week, rank the N scores. Top N/2 get +1 W, bottom N/2 get +1 L, tied at the cutoff share a half. Add to the actual record. Rank by wins then PF. Playoff shift compares the top K actual vs top K median, where K is that season's playoff team count (8 for 2016 to 2022, 6 from 2023).
