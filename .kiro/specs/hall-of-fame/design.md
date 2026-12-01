@@ -1,0 +1,184 @@
+# Design: Fantasy Football League Hall of Fame
+
+## 1. Architecture
+
+```
+.env ──> scripts/fetch_espn_history.py ──> src/data/*.json ──> Next.js (static, build-time reads) ──> Vercel
+              ▲                                  ▲
+   owners_map.json, legacy_overrides.json,   committed mock data
+   lore.json (hand-edited inputs)
+```
+
+- Script and site are decoupled by JSON files. The site never calls ESPN.
+- Hand-edited inputs (never overwritten by the script): `owners_map.json` (script may append only `espn_owner_ids` on a match), `legacy_overrides.json`, `lore.json`.
+- Generated outputs (overwritten each run): `seasons.json`, `managers.json`, `records.json`, `draft_awards.json`, `waiver_gems.json`, `median_standings.json`, `brackets.json`, `unmapped_owners.json`.
+
+## 2. Repository layout
+
+```
+.kiro/specs/hall-of-fame/{requirements,design,tasks}.md
+scripts/
+  fetch_espn_history.py      # CLI entry, orchestration
+  hof/ fetch.py normalize.py brackets.py payouts.py draft_awards.py waivers.py median.py records.py
+  requirements.txt  tests/
+src/
+  app/ layout.tsx page.tsx brackets/ all-time/ draft-waivers/ median/ records/
+  components/ (BracketTree, StandingsTable, PayoutCard, Badge, SeasonSelect, ...)
+  data/ *.json
+  lib/ data.ts types.ts selectors.ts format.ts
+.env.example  .gitignore
+```
+
+## 3. Data schemas (TypeScript types in `src/lib/types.ts`, mirrored by JSON Schema in `scripts/schemas/` for validation)
+
+All generated files share `{ "meta": { "generated_at", "is_mock", "current_year", "source" }, ... }`. Monetary values are integer dollars. Scores are numbers with one decimal. `ManagerId` is a slug like `josh-s`.
+
+### owners_map.json
+```json
+{ "managers": {
+  "josh-s": { "display_name": "Josh S", "aliases": ["Josh","Josh Stegman"],
+              "espn_owner_ids": ["{PLACEHOLDER-JOSH-S}"], "active_years": null },
+  "elliut-fonseca": { "display_name": "Elliut Fonseca", "aliases": [],
+              "espn_owner_ids": ["{PLACEHOLDER-ELLIUT}"], "active_years": [2020,2021] } } }
+```
+Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-b, john-i, john-b, gabby, bob, elliut-fonseca.
+
+### legacy_overrides.json
+```json
+{ "seasons": { "2023": {
+    "teams": 10, "buy_in": 30, "pot": 300,
+    "rules": { "first": 120, "second": 60, "third": 30, "regular_season_first": 60, "highest_week": 30 },
+    "payouts": [ { "manager": "john-i", "category": "first", "amount": 120 }, ... ],
+    "highest_week": { "manager": "bob", "week": null, "score": 300.8 },
+    "draft_order_next": null } } }
+```
+- `category` enum: `first, second, third, regular_season_first, losers_bracket_winner, first_losers_bracket, highest_week`.
+- `payouts` present: used verbatim. Absent: computed from `rules` (2021, 2022, 2026).
+- `draft_order_next` (order for the following year's draft, array of `{choice, manager|null, note}`) overrides the computed order. 2024 holds the confirmed 2025 order (slot 9 is `null`, "TBD"). 2025 holds the partial 2026 order (#1, #10, #11, #12).
+- 2016 to 2019: `buy_in: 0, pot: 0, payouts: []`.
+- Rules for 2021/2022: `{first:100, second:60, regular_season_first:50, third:30, losers_bracket_winner:10}`. 2026: `{first:175, second:125, third:60, regular_season_first:80, highest_week:40}`.
+- The 2020 "First Losers Bracket" prize is categorized `first_losers_bracket` since it is the explicit label in the source. Treated like `losers_bracket_winner` for display.
+
+### seasons.json
+```json
+{ "meta": {...}, "seasons": [ {
+  "year": 2024, "status": "final|in_progress", "weeks_played": 17, "regular_season_weeks": 14,
+  "teams": [ { "team_id": 3, "manager": "nick-stegman", "team_name": "...",
+     "wins": 10, "losses": 4, "ties": 0, "pf": 1620.4, "pa": 1500.2,
+     "regular_season_rank": 2, "final_rank": 1, "losers_bracket_rank": null,
+     "made_winners_bracket": true } ],
+  "weeks": [ { "week": 1, "games": [ { "home": 3, "away": 7, "home_score": 120.1, "away_score": 98.3 } ] } ],
+  "champion": "nick-stegman", "last_place": "gabby",
+  "finances": { "buy_in": 30, "pot": 360, "payouts": [ {"manager","category","amount","computed": false} ] }
+} ] }
+```
+`final_rank` is 1 to N across the whole league (dual6: Winners 1 to 6, Losers placements map to 7 to 12 in reverse order only for Hall of Shame: last place is the Losers Bracket 6th place, i.e. worst finisher). Last place is the Losers Bracket 6th-place finisher.
+
+### brackets.json
+```json
+{ "meta":{}, "brackets": { "2024": {
+  "format": "single8|dual6|none",
+  "winners": { "seeds": [{"seed":1,"team_id":3}], "rounds": [
+     { "round": 1, "name": "Quarterfinal", "matchups": [
+        { "id": "W-R1-M1", "top": {"seed":3,"team_id":..,"score":..}, "bottom": {...}, "winner_team_id": .. } ] },
+     { "round": 2, "name": "Semifinal", ... }, { "round": 3, "name": "Final", ... } ],
+    "placements": [ {"place":1,"team_id":3,"manager":"nick-stegman"}, ... ] },
+  "losers": { same shape },
+  "draft_order_next": [ {"choice":1,"manager":"..","source":"losers_1st|override|...","confirmed":true} ] } } }
+```
+In the `dual6` format, seeds 1 and 2 are byes (they appear only from round 2). `single8` seasons (2016 to 2022) have one `winners` bracket of 8 seeds, no `losers` bracket (unless ESPN data supports reconstructing one), and no computed `draft_order_next`. `none` means no bracket data and the UI shows "No bracket data". Round 2: 1 vs lowest remaining seed, 2 vs the other. The bracket is reseeded or fixed per ESPN's setting. `format` is detected from ESPN data (playoff team count in settings, playoff matchup periods, byes), not by year. The script records matchups as ESPN returns them and does not assume.
+Placements 3rd to 6th use ESPN's consolation or placement games where they exist, otherwise round of elimination then seed.
+
+### managers.json
+```json
+{ "meta":{}, "managers": [ { "id","display_name","seasons_played":[2020,...],
+   "career": { "wins","losses","ties","win_pct","pf","pa","rings","losers_bracket_titles",
+               "playoff_berths","gross_earnings","entry_fees_paid","net_profit",
+               "median_wins","median_losses" },
+   "by_season": [ {"year","team_name","wins","losses","pf","pa","final_rank","earnings","fee"} ],
+   "h2h": { "<opponentId>": { "wins","losses","ties","pf","pa","games": [{"year","week","score","opp_score","playoff":false}] } } } ] }
+```
+Win % = (W + 0.5 T) / games. Net profit = gross earnings minus `buy_in` for each season the manager played with `year >= 2020`. Rings = championships. Playoff berths = seasons in Winners Bracket. H2H includes regular season and playoff games, flagged.
+
+### records.json
+```json
+{ "meta":{}, "records": {
+  "highest_week": { "score","manager","team_name","year","week","opponent" },
+  "lowest_week": {...}, "biggest_blowout": { "margin", "winner", "loser", "scores", "year","week" },
+  "closest_game": {...}, "highest_season_pf": { "pf","manager","year" },
+  "current_season_high": { "year":2026,"score","manager","team_name","week","opponent","prize":40 } } }
+```
+Each record also keeps a top-5 list. Highest week and all single-game records include playoff weeks. Each record carries an `is_playoff` flag.
+
+### draft_awards.json
+```json
+{ "meta":{}, "seasons": { "2024": {
+  "draft_type": "snake|auction",
+  "steals": [ { "player","position","manager","round":10,"pick":112,"price":null,
+                "pos_finish":6,"points":212.3,"score":..,"lore":"..." } ],
+  "busts":  [ ... ] } } }
+```
+
+### waiver_gems.json
+```json
+{ "seasons": { "2024": [ { "player","position","manager","acquired_week":3,"acquisition":"WAIVER|FA",
+   "points_for_team":187.4,"lore":"..." } ] } }
+```
+
+### median_standings.json
+```json
+{ "seasons": { "2024": { "teams": [ { "team_id","manager","actual":{"w","l","t","rank"},
+   "median":{"w","l","t","rank"},"rank_change":2,"playoff_shift":"gained|lost|none" } ] } },
+  "all_time": [ { "manager","median_wins","median_losses","median_win_pct","actual_win_pct","diff" } ] }
+```
+`rank_change = actual_rank - median_rank` (positive = moved up).
+
+### lore.json (hand-edited)
+Keyed by stable id such as `steal:2024:<player>`, `bust:...`, `waiver:...`, `shame:<year>`, to a string. Merged on render, never touched by the script.
+
+## 4. Algorithms (all pure functions, unit tested)
+
+**Owner mapping.** ESPN team `owners` entries (id, displayName, firstName, lastName). Match on `espn_owner_ids`, else normalized alias. Co-owned teams use the first owner. Unmatched go to `unmapped_owners.json`.
+
+**Fetching.** Verified endpoints, sent with the header `Cookie: espn_s2=...; SWID=...` (values from `.env`, never written to disk or logs):
+- Year >= 2018: `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{year}/segments/0/leagues/{LEAGUE_ID}?view=mTeam&view=mMatchup&view=mSettings&view=mDraftDetail&view=mTransactions2`.
+- Year <= 2017: `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/leagueHistory/{LEAGUE_ID}?seasonId={year}&view=...` (same views). The response is an array; take element 0.
+- 2026 works unauthenticated; past seasons need cookies.
+- 2015 returns 'Not Found'. A not-found year is logged as skipped and does not fail the run. An optional hand-entered 2015 file is supported only if trivial; otherwise omitted.
+
+Normalize the response to the same internal model as espn-api objects so downstream code has a single input type. Season facts (team count, playoff team count, regular-season weeks, current matchup period) are read from each season's settings and status, not hard-coded. Probed values: 2016 to 2019 12 teams/8 playoff/13 weeks; 2020 10/8/13; 2021 to 2022 10/8/11; 2023 10/6/11; 2024 to 2025 12/6/14; 2026 12/6/14 (in progress, currentMatchupPeriod 13). Retries with backoff, request timeout 30 s.
+
+**Payout computation** (when `payouts` absent): first, second, third from `final_rank` (Winners placements); `regular_season_first` from regular-season rank 1 (record, then PF tiebreak); `losers_bracket_winner` from Losers placement 1; `highest_week` from max single-week score across all weeks (playoffs included). Ties are flagged `needs_review` in the output. Sum is validated against the pot.
+
+**Draft order.** Computed from brackets per R4, then `draft_order_next` overrides replace matching choices and mark `confirmed: true`.
+
+**Steals.** Candidates: snake round >= 8 or auction price <= 5. Position finish by total season points among all rostered players at the position (ESPN player stats). Steal if finish <= 12 (top-12 at position). Sort by `(round or price)` descending then by finish ascending. Keep top 5 per season.
+
+**Busts.** Candidates: round 1 to 3 or auction price >= 35. Expected finish = pick-slot rank within position (for round 1 to 3, the pick's overall rank within players drafted at that position). Bust score = `pos_finish - expected_pos_finish`, largest first. Keep top 5 per season. Auction uses price rank instead of pick order.
+
+**Waivers.** From transactions, take ADD and WAIVER events for players not on any draft list. Points for team = sum of weekly points in the weeks the player was in a starting lineup slot of the acquiring team (bench points excluded). Keep top 5 per season.
+
+**Median simulator.** For each regular-season week, rank the N scores. Top N/2 get +1 W, bottom N/2 get +1 L, tied at the cutoff share a half. Add to the actual record. Rank by wins then PF. Playoff shift compares the top K actual vs top K median, where K is that season's playoff team count (8 for 2016 to 2022, 6 from 2023).
+
+**Net profit and earnings.** Gross earnings = sum of payouts. Entry fees from `buy_in` per season played (all 0 before 2020; data starts at 2016).
+
+## 5. Frontend design
+
+- Server Components read JSON via `src/lib/data.ts` (typed imports, validated at build time). Client Components only for interactivity: season selector, sortable table, H2H selector, bracket hover/focus highlighting.
+- Season state lives in the URL query string (`?season=2024`) so views are linkable. Pages use `useSearchParams` in a Suspense boundary, and remain statically exportable.
+- **BracketTree**: CSS grid, columns are rounds, SVG or CSS connector lines between matchups. Byes rendered as a seed card in round 2. Mobile: horizontal scroll with snap, with a list view fallback.
+- **StandingsTable**: sortable headers (`aria-sort`), sticky first column, collapses into cards below `md`.
+- **Badges**: emerald up arrow `▲ +2`, rose down arrow `▼ -3`, neutral dash. Gold for champions and dollar amounts.
+- Theme: Tailwind with `slate-950` background, `amber-400/500` accent, `emerald-400`, `rose-400`. Display font for headings, tabular numbers for scores.
+- `MockBadge` appears in the layout when any loaded file has `meta.is_mock`.
+
+## 6. Testing
+- Python: pytest with fixtures for owner matching, median math, bracket reconstruction, payout sum validation, steal/bust selection.
+- TypeScript: Vitest for selectors (net profit, win %, H2H aggregation), and a data validation test that checks every JSON file against its schema, payouts against pot, and Bob's 300.8 record.
+- `next build` and `tsc --noEmit` and lint run in CI.
+
+## 7. Risks
+- ESPN has no data for 2015 ('Not Found'), so the site starts at 2016.
+- ESPN pre-2018 data may lack lineup detail, so waivers and steals may be partial for those years. The UI shows "not available" for missing data rather than empty lists.
+- ESPN may change its API. The raw responses are cached under `scripts/.cache/` (gitignored) to avoid refetching.
+- Placeholder owner IDs must be replaced on first real run. The script reports unmatched owners.

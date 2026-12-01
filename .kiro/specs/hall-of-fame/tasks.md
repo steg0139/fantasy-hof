@@ -1,0 +1,45 @@
+# Tasks: Fantasy Football League Hall of Fame
+
+Implementation starts after the requirements and design are reviewed. Data covers 2016 to 2026 (ESPN has no 2015).
+
+- [ ] 1. Project scaffolding
+  - [ ] 1.1 Create Next.js (App Router, TypeScript, Tailwind) app, ESLint, Vitest. (R11)
+  - [ ] 1.2 Add `.gitignore` (`.env`, `scripts/.cache/`, `.venv/`), `.env.example`. (R1.1)
+  - [ ] 1.3 Define types in `src/lib/types.ts` and JSON Schemas in `scripts/schemas/`. (design §3)
+- [ ] 2. Hand-edited data
+  - [ ] 2.1 Create `owners_map.json` with 13 members and placeholder IDs. (R2)
+  - [ ] 2.2 Create `legacy_overrides.json` with 2016 to 2026 rules, payouts, and confirmed draft orders. (R3)
+  - [ ] 2.3 Create `lore.json` with a few sample notes.
+  - [ ] 2.4 Add a validation test: payouts sum to pot, categories valid, manager slugs exist. (R3.5)
+- [ ] 3. Mock data generator and files
+  - [ ] 3.1 Write a seeded generator (`scripts/make_mock_data.py`) that builds 2016 to 2026 seasons (8-team brackets for 2016 to 2022, dual 6/6 from 2023), weekly games, brackets, draft awards, waivers. (R8)
+  - [ ] 3.2 Generate all seven JSON files with `meta.is_mock: true`. Ensure the R3 payouts and Bob's 300.8 in 2023 hold.
+  - [ ] 3.3 Run schema validation on the output.
+- [ ] 4. Data library (`src/lib`)
+  - [ ] 4.1 Typed loaders in `data.ts`.
+  - [ ] 4.2 Selectors: career table, net profit, win %, H2H, trophy case, hall of shame, current-season high score. Unit tests. (R9)
+- [ ] 5. UI foundation
+  - [ ] 5.1 Layout, dark theme tokens, nav, MockBadge. (R10)
+  - [ ] 5.2 Shared components: SeasonSelect, SortableTable/cards, Badge, Card.
+- [ ] 6. Pages
+  - [ ] 6.1 Home / Trophy Room (high-score card, champion banner, trophy case, Hall of Shame). (R9.1)
+  - [ ] 6.2 Brackets and Draft Order with BracketTree supporting 8-team and dual 6/6 formats, and a "No bracket data" state. (R9.2, R4)
+  - [ ] 6.3 All-Time table and H2H comparator. (R9.3)
+  - [ ] 6.4 Draft and Waivers with season/all-time filter and lore. (R9.4)
+  - [ ] 6.5 Median Lab. (R9.5)
+  - [ ] 6.6 Record Book. (R9.6)
+  - [ ] 6.7 Mobile (360px) and keyboard/contrast pass. (R10)
+- [ ] 7. Python ingestion
+  - [ ] 7.1 `requirements.txt`, config loading from `.env`, CLI flags (`--year`, `--refresh`, `--dry-run`). (R1.1)
+  - [ ] 7.2 Fetch layer: `seasons/{year}/segments/0` for 2018 and later, `leagueHistory?seasonId=` (array, element 0) for 2017 and earlier, cookie header, retries, cache without headers. Skip years ESPN reports 'Not Found' (2015) without failing. Optional hand-entered 2015 file only if trivial. (R1.2, R1.3)
+  - [ ] 7.3 Normalization and owner mapping, `unmapped_owners.json`. (R2)
+  - [ ] 7.4 Detect bracket format per season from ESPN data (`single8`, `dual6`, `none`); reconstruct the real bracket in that format; Losers Bracket and draft order only for dual-format seasons (earlier Losers Brackets only if ESPN data supports it); overrides win. (R4)
+  - [ ] 7.5 Payout resolution and validation. (R3)
+  - [ ] 7.6 Steals/busts and waiver engines. (R5, R6)
+  - [ ] 7.7 Median simulator, using each season's regular-season week count and playoff team count from ESPN. (R7)
+  - [ ] 7.8 Records and manager aggregates (earnings, H2H). (R9)
+  - [ ] 7.9 Deterministic JSON writer; `is_mock: false`; no secrets in output. (R1.5, R1.6)
+  - [ ] 7.10 pytest suite for the above.
+- [ ] 8. Finish
+  - [ ] 8.1 README: setup, running the script, replacing placeholder owner IDs, deploying to Vercel.
+  - [ ] 8.2 `next build`, `tsc`, lint, Vitest, and pytest all pass.
