@@ -77,7 +77,7 @@ FIRST_NAMES = ["Marcus", "Dexter", "Terrell", "Cole", "Jalen", "Trevor", "Andre"
 LAST_NAMES = ["Webb", "Holloway", "Quinn", "Maddox", "Sterling", "Vance", "Ramsey", "Pruitt",
               "Okafor", "Delgado", "Whitfield", "Brandt", "Castillo", "Fairchild", "Gaines",
               "Hargrove", "Ingram", "Jericho", "Kessler", "Lombardi"]
-POSITIONS = ["QB", "RB", "WR", "TE"]  # no K or D/ST: they are steals/busts only in extreme cases
+POSITIONS = ["QB", "RB", "WR", "TE"]  # no K or D/ST: steals/busts only in extreme cases, waivers only if #1 at the position
 
 
 def meta() -> Dict[str, Any]:

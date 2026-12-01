@@ -90,3 +90,31 @@ def test_waivers_skip_drafted_players_and_missing_lineups():
     assert build_waiver_gems(s) == []
     s["weekly"] = {}
     assert build_waiver_gems(s) == []
+
+
+def _kdst_waiver_season(status):
+    players = {1: player("Top K", "K", 150.0), 2: player("Second K", "K", 140.0),
+               3: player("Top DEF", "D/ST", 160.0), 4: player("Second DEF", "D/ST", 150.0),
+               5: player("Plain RB", "RB", 10.0), 6: player("Unranked K", "K", None)}
+    weekly = {1: {3: [{"player_id": pid, "slot": 2, "points": 10.0 + pid} for pid in (1, 2, 3, 4, 5, 6)]}}
+    txs = [{"week": 3, "team_id": 1, "type": "WAIVER", "player_id": pid} for pid in (1, 2, 3, 4, 5, 6)]
+    return season([], players, weekly=weekly, transactions=txs, status=status)
+
+
+def test_waiver_kdst_only_if_number_one_at_position():
+    gems = build_waiver_gems(_kdst_waiver_season("final"))
+    # Second K, Second DEF and the K with no season total are excluded; the RB is unaffected.
+    assert sorted(g["player"] for g in gems) == ["Plain RB", "Top DEF", "Top K"]
+
+
+def test_waiver_kdst_excluded_while_season_in_progress():
+    gems = build_waiver_gems(_kdst_waiver_season("in_progress"))
+    assert [g["player"] for g in gems] == ["Plain RB"]
+
+
+def test_waiver_non_kdst_positions_ignore_finish():
+    players = {1: player("Top RB", "RB", 100.0), 2: player("Low RB", "RB", 1.0)}
+    weekly = {1: {3: [{"player_id": 1, "slot": 2, "points": 10.0}, {"player_id": 2, "slot": 2, "points": 9.0}]}}
+    txs = [{"week": 3, "team_id": 1, "type": "FREE_AGENT", "player_id": pid} for pid in (1, 2)]
+    gems = build_waiver_gems(season([], players, weekly=weekly, transactions=txs, status="in_progress"))
+    assert [g["player"] for g in gems] == ["Top RB", "Low RB"]

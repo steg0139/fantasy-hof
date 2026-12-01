@@ -64,6 +64,8 @@ Owners that match nothing get a placeholder slug `unmapped-<id>` and a row in `s
 
 Draft steals and busts exclude K and D/ST unless the case is extreme. The thresholds are named constants in `scripts/hof/draft_awards.py` (`SPECIAL_*`) and are described in `.kiro/specs/hall-of-fame/design.md`. Current values: a K or D/ST is a steal if it was among the last 2 drafted at its position (`SPECIAL_LATE_RANK = 2`) and finished top 5 (`SPECIAL_STEAL_TOP = 5`). It is a bust if it was among the first 2 drafted (`SPECIAL_EARLY_RANK = 2`) and finished in the bottom 10 (`SPECIAL_BUST_BOTTOM = 10`).
 
+Best Waiver Pickups include a K or D/ST only if it finished #1 at its position for the season by season points. Other positions are unchanged. While a season is in progress there is no final #1, so K and D/ST waiver entries are left out until the season is final (2026 shows none yet).
+
 ## Mock data vs real data
 
 `src/data/*.json` currently holds real ESPN data (`meta.is_mock: false`, `meta.source: "espn"`). `python3 scripts/make_mock_data.py` writes seeded mock data instead (`is_mock: true`); the site then shows a "mock data" badge. Running it overwrites the real data, so only use it for UI work, and restore with `git checkout src/data` or by rerunning the ESPN script.

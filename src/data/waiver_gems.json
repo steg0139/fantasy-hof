@@ -52,14 +52,6 @@
     ],
     "2019": [
       {
-        "acquired_week": 3,
-        "acquisition": "WAIVER",
-        "manager": "thomas-george",
-        "player": "49ers D/ST",
-        "points_for_team": 298.1,
-        "position": "D/ST"
-      },
-      {
         "acquired_week": 2,
         "acquisition": "WAIVER",
         "manager": "bob",
@@ -68,28 +60,36 @@
         "position": "TE"
       },
       {
-        "acquired_week": 11,
-        "acquisition": "FA",
-        "manager": "nick-stegman",
-        "player": "Jets D/ST",
-        "points_for_team": 160.5,
-        "position": "D/ST"
-      },
-      {
-        "acquired_week": 1,
-        "acquisition": "FA",
-        "manager": "nick-stegman",
-        "player": "Dan Bailey",
-        "points_for_team": 143.0,
-        "position": "K"
-      },
-      {
         "acquired_week": 10,
         "acquisition": "WAIVER",
         "manager": "josh-s",
         "player": "Ryan Tannehill",
         "points_for_team": 132.7,
         "position": "QB"
+      },
+      {
+        "acquired_week": 9,
+        "acquisition": "FA",
+        "manager": "john-i",
+        "player": "DeVante Parker",
+        "points_for_team": 100.3,
+        "position": "WR"
+      },
+      {
+        "acquired_week": 11,
+        "acquisition": "FA",
+        "manager": "matthew-kruc",
+        "player": "Deebo Samuel",
+        "points_for_team": 92.0,
+        "position": "WR"
+      },
+      {
+        "acquired_week": 4,
+        "acquisition": "FA",
+        "manager": "thomas-george",
+        "player": "Jamaal Williams",
+        "points_for_team": 91.5,
+        "position": "RB"
       }
     ],
     "2020": [
@@ -100,14 +100,6 @@
         "player": "Mike Davis",
         "points_for_team": 204.2,
         "position": "RB"
-      },
-      {
-        "acquired_week": 1,
-        "acquisition": "FA",
-        "manager": "ryan-b",
-        "player": "Younghoe Koo",
-        "points_for_team": 185.5,
-        "position": "K"
       },
       {
         "acquired_week": 1,
@@ -132,6 +124,14 @@
         "player": "Cole Beasley",
         "points_for_team": 148.9,
         "position": "WR"
+      },
+      {
+        "acquired_week": 2,
+        "acquisition": "FA",
+        "manager": "aidan",
+        "player": "Jerick McKinnon",
+        "points_for_team": 145.3,
+        "position": "RB"
       }
     ],
     "2021": [
@@ -152,28 +152,28 @@
         "position": "WR"
       },
       {
-        "acquired_week": 7,
+        "acquired_week": 2,
         "acquisition": "WAIVER",
-        "manager": "john-b",
-        "player": "Cardinals D/ST",
-        "points_for_team": 188.0,
-        "position": "D/ST"
-      },
-      {
-        "acquired_week": 6,
-        "acquisition": "WAIVER",
-        "manager": "josh-s",
-        "player": "Nick Folk",
-        "points_for_team": 134.0,
-        "position": "K"
+        "manager": "bob",
+        "player": "Elijah Mitchell",
+        "points_for_team": 108.8,
+        "position": "RB"
       },
       {
         "acquired_week": 10,
+        "acquisition": "WAIVER",
+        "manager": "aidan",
+        "player": "Daniel Carlson",
+        "points_for_team": 97.0,
+        "position": "K"
+      },
+      {
+        "acquired_week": 6,
         "acquisition": "FA",
-        "manager": "zach",
-        "player": "Eagles D/ST",
-        "points_for_team": 126.4,
-        "position": "D/ST"
+        "manager": "nick-stegman",
+        "player": "Christian Kirk",
+        "points_for_team": 87.7,
+        "position": "WR"
       }
     ],
     "2022": [
@@ -202,20 +202,20 @@
         "position": "QB"
       },
       {
-        "acquired_week": 10,
-        "acquisition": "FA",
-        "manager": "elliut-fonseca",
-        "player": "Rams D/ST",
-        "points_for_team": 186.7,
-        "position": "D/ST"
-      },
-      {
         "acquired_week": 5,
         "acquisition": "FA",
-        "manager": "zach",
-        "player": "Dolphins D/ST",
-        "points_for_team": 163.2,
-        "position": "D/ST"
+        "manager": "aidan",
+        "player": "Rachaad White",
+        "points_for_team": 154.4,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 8,
+        "acquisition": "WAIVER",
+        "manager": "john-b",
+        "player": "D'Onta Foreman",
+        "points_for_team": 129.1,
+        "position": "RB"
       }
     ],
     "2023": [
@@ -262,14 +262,6 @@
     ],
     "2024": [
       {
-        "acquired_week": 7,
-        "acquisition": "WAIVER",
-        "manager": "gabby",
-        "player": "Eagles D/ST",
-        "points_for_team": 359.7,
-        "position": "D/ST"
-      },
-      {
         "acquired_week": 5,
         "acquisition": "WAIVER",
         "manager": "jacob-stegman",
@@ -286,20 +278,28 @@
         "position": "RB"
       },
       {
-        "acquired_week": 4,
+        "acquired_week": 2,
         "acquisition": "FA",
-        "manager": "zach",
-        "player": "Texans D/ST",
-        "points_for_team": 280.2,
-        "position": "D/ST"
+        "manager": "aidan",
+        "player": "Geno Smith",
+        "points_for_team": 209.2,
+        "position": "QB"
       },
       {
-        "acquired_week": 4,
+        "acquired_week": 5,
+        "acquisition": "WAIVER",
+        "manager": "bob",
+        "player": "Kareem Hunt",
+        "points_for_team": 170.3,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 6,
         "acquisition": "FA",
-        "manager": "john-i",
-        "player": "Colts D/ST",
-        "points_for_team": 278.2,
-        "position": "D/ST"
+        "manager": "josh-s",
+        "player": "Tyrone Tracy Jr.",
+        "points_for_team": 161.8,
+        "position": "RB"
       }
     ],
     "2025": [
