@@ -18,17 +18,17 @@ Implementation starts after the requirements and design are reviewed. Data cover
 - [x] 4. Data library (`src/lib`)
   - [x] 4.1 Typed loaders in `data.ts`.
   - [x] 4.2 Selectors: career table, net profit, win %, H2H, trophy case, hall of shame, current-season high score. Unit tests. (R9)
-- [ ] 5. UI foundation
-  - [ ] 5.1 Layout, dark theme tokens, nav, MockBadge. (R10)
-  - [ ] 5.2 Shared components: SeasonSelect, SortableTable/cards, Badge, Card.
-- [ ] 6. Pages
-  - [ ] 6.1 Home / Trophy Room (high-score card, champion banner, trophy case, Hall of Shame). (R9.1)
-  - [ ] 6.2 Brackets and Draft Order with BracketTree supporting 8-team and dual 6/6 formats, and a "No bracket data" state. (R9.2, R4)
-  - [ ] 6.3 All-Time table and H2H comparator. (R9.3)
-  - [ ] 6.4 Draft and Waivers with season/all-time filter and lore. (R9.4)
-  - [ ] 6.5 Median Lab. (R9.5)
-  - [ ] 6.6 Record Book. (R9.6)
-  - [ ] 6.7 Mobile (360px) and keyboard/contrast pass. (R10)
+- [x] 5. UI foundation
+  - [x] 5.1 Layout, dark theme tokens, nav, MockBadge. (R10)
+  - [x] 5.2 Shared components: SeasonSelect, SortableTable/cards, Badge, Card.
+- [x] 6. Pages
+  - [x] 6.1 Home / Trophy Room (high-score card, champion banner, trophy case, Hall of Shame). (R9.1)
+  - [x] 6.2 Brackets and Draft Order with BracketTree supporting 8-team and dual 6/6 formats, and a "No bracket data" state. (R9.2, R4)
+  - [x] 6.3 All-Time table and H2H comparator. (R9.3)
+  - [x] 6.4 Draft and Waivers with season/all-time filter and lore. (R9.4)
+  - [x] 6.5 Median Lab. (R9.5)
+  - [x] 6.6 Record Book. (R9.6)
+  - [x] 6.7 Mobile (360px) and keyboard/contrast pass. (R10)
 - [ ] 7. Python ingestion
   - [ ] 7.1 `requirements.txt`, config loading from `.env`, CLI flags (`--year`, `--refresh`, `--dry-run`). (R1.1)
   - [ ] 7.2 Fetch layer: `seasons/{year}/segments/0` for 2018 and later, `leagueHistory?seasonId=` (array, element 0) for 2017 and earlier, cookie header, retries, cache without headers. Skip years ESPN reports 'Not Found' (2015) without failing. Optional hand-entered 2015 file only if trivial. (R1.2, R1.3)
