@@ -4,10 +4,19 @@ name: Refresh data
 # The commit triggers the normal Vercel deploy. See "Automatic updates" in README.md.
 on:
   schedule:
-    # 11:00 UTC (6:00 AM EST / 7:00 AM EDT) on Monday, Tuesday and Friday.
-    # Monday picks up Sunday's games. Tuesday picks up Monday night and the overnight stat corrections.
-    # Friday picks up Thursday night.
-    - cron: "0 11 * * 1,2,5"
+    # Cron is UTC and ignores daylight saving, so each local slot is scheduled at both possible UTC
+    # hours (CDT = UTC-5, CST = UTC-6). The "Check Central time" step lets only the one that lands
+    # within 45 minutes after the intended America/Chicago time continue; the other exits green.
+    # Months 9-12 and 1 (September to January) cover the fantasy season in UTC.
+    #   Sunday    3:30 PM Central = 20:30 UTC (CDT) / 21:30 UTC (CST)
+    - cron: "30 20,21 * 9-12,1 0"
+    #   Sunday    7:00 PM Central = 00:00 UTC Monday (CDT) / 01:00 UTC Monday (CST)
+    - cron: "0 0,1 * 9-12,1 1"
+    #   Sunday 11:00 PM, Monday 11:00 PM and Thursday 11:00 PM Central
+    #   = 04:00 UTC (CDT) / 05:00 UTC (CST) on Monday, Tuesday and Friday
+    - cron: "0 4,5 * 9-12,1 1,2,5"
+    #   Tuesday   7:00 AM Central = 12:00 UTC (CDT) / 13:00 UTC (CST); overnight stat corrections
+    - cron: "0 12,13 * 9-12,1 2"
   workflow_dispatch:
 
 permissions:
@@ -30,15 +39,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check Central time
+        # workflow_dispatch always runs. A scheduled run continues only inside a slot's window.
+        id: guard
+        run: python3 scripts/schedule_window.py >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.run == 'true'
         with:
           python-version: "3.9"
           cache: pip
           cache-dependency-path: scripts/requirements.txt
 
       - run: pip install -r scripts/requirements.txt
+        if: steps.guard.outputs.run == 'true'
 
       - name: Refresh current season
+        if: steps.guard.outputs.run == 'true'
         # The script exits 0 when the season is over, ESPN has no data yet, or nothing changed.
         # Anything else (ESPN down, 401, bad data) is retried, then fails the run.
         run: |
@@ -53,6 +69,7 @@ jobs:
           exit 1
 
       - name: Commit and push changed data
+        if: steps.guard.outputs.run == 'true'
         run: |
           git add src/data
           if git diff --cached --quiet; then
