@@ -40,6 +40,6 @@ Implementation starts after the requirements and design are reviewed. Data cover
   - [x] 7.8 Records and manager aggregates (earnings, H2H). (R9)
   - [x] 7.9 Deterministic JSON writer; `is_mock: false`; no secrets in output. (R1.5, R1.6)
   - [x] 7.10 pytest suite for the above.
-- [ ] 8. Finish
-  - [ ] 8.1 README: setup, running the script, replacing placeholder owner IDs, deploying to Vercel.
-  - [ ] 8.2 `next build`, `tsc`, lint, Vitest, and pytest all pass.
+- [x] 8. Finish
+  - [x] 8.1 README: setup, running the script, replacing placeholder owner IDs, deploying to Vercel.
+  - [x] 8.2 `next build`, `tsc`, lint, Vitest, and pytest all pass.
