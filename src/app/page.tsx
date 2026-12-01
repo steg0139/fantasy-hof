@@ -1,8 +1,9 @@
 import { Badge } from "@/components/Badge";
 import { Card, EmptyState, PageHeading } from "@/components/Card";
-import { displayName, getBracketsFile, getRecordsFile, getSeasons } from "@/lib/data";
+import { MatchupsCard } from "@/components/MatchupsCard";
+import { displayName, getBracketsFile, getRecordsFile, getScoreboardFile, getSeasons } from "@/lib/data";
 import { formatMoney, formatScore } from "@/lib/format";
-import { currentSeasonHigh, hallOfShame, reigningChampion, trophyCase } from "@/lib/selectors";
+import { currentSeasonHigh, hallOfShame, reigningChampion, trophyCase, visibleScoreboard } from "@/lib/selectors";
 
 const HIGH_SCORE_PRIZE = 40;
 
@@ -10,6 +11,7 @@ export default function HomePage() {
   const seasons = getSeasons();
   const currentYear = getRecordsFile().meta.current_year;
   const high = currentSeasonHigh(seasons, currentYear, HIGH_SCORE_PRIZE);
+  const board = visibleScoreboard(getScoreboardFile(), seasons, currentYear);
   const champ = reigningChampion(seasons);
   const trophies = trophyCase(seasons, getBracketsFile());
   const shame = hallOfShame(seasons);
@@ -29,6 +31,7 @@ export default function HomePage() {
         <EmptyState>No champion has been crowned yet.</EmptyState>
       )}
 
+      {board ? <MatchupsCard board={board} /> : null}
       <Card title={`${currentYear} weekly high-score prize`}>
         {high ? (
           <div className="flex flex-wrap items-center justify-between gap-3">

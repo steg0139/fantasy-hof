@@ -110,6 +110,25 @@ export interface SeasonsFile {
   seasons: Season[];
 }
 
+export interface ScoreboardSide {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  score: number;
+}
+export interface ScoreboardMatchup {
+  home: ScoreboardSide;
+  away: ScoreboardSide;
+  status: "final" | "in_progress" | "scheduled";
+  is_playoff: boolean;
+}
+export interface ScoreboardFile {
+  meta: Meta;
+  season: number | null;
+  week: number | null;
+  matchups: ScoreboardMatchup[];
+}
+
 export interface BracketSide {
   seed: number;
   team_id: number;

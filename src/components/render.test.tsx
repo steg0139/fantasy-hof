@@ -27,6 +27,12 @@ describe("pages", () => {
     expect(out).toContain("$40 prize");
     expect(out).toContain("Hall of Shame");
   });
+  it("renders this week's matchups with week number and Central timestamp", () => {
+    const out = html(<HomePage />);
+    expect(out).toContain("This week&#x27;s matchups");
+    expect(out).toMatch(/Week \d+ · as of/);
+    expect(out).toMatch(/CST|CDT/);
+  });
   it("renders all-time table including Elliut Fonseca and the H2H comparator", () => {
     const out = html(<AllTimePage />);
     expect(out).toContain("Elliut Fonseca");

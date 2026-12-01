@@ -7,10 +7,11 @@ import {
   netProfit,
   reigningChampion,
   trophyCase,
+  visibleScoreboard,
   winPct,
 } from "./selectors";
-import { formatMoney, formatPct, formatRecord, formatShift, ordinal } from "./format";
-import type { BracketsFile, OwnersMap, Season, TeamSeason } from "./types";
+import { formatCentral, formatMoney, formatPct, formatRecord, formatShift, ordinal } from "./format";
+import type { BracketsFile, OwnersMap, ScoreboardFile, Season, TeamSeason } from "./types";
 
 const owners: OwnersMap = {
   managers: {
@@ -191,5 +192,28 @@ describe("format", () => {
     expect([1, 2, 3, 4, 11, 12, 13, 21, 22].map(ordinal)).toEqual([
       "1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd",
     ]);
+  });
+});
+
+describe("scoreboard", () => {
+  const side = { team_id: 1, manager: "a", team_name: "A", score: 1 };
+  const board = (over: Partial<ScoreboardFile> = {}): ScoreboardFile => ({
+    meta: { generated_at: "2026-12-01T20:58:11Z", is_mock: false, current_year: 2026, source: "espn" },
+    season: 2026,
+    week: 13,
+    matchups: [{ home: side, away: { ...side, team_id: 2 }, status: "in_progress", is_playoff: false }],
+    ...over,
+  });
+  const season = (status: "final" | "in_progress") => ({ year: 2026, status }) as Season;
+  it("shows only an in-progress current season with matchups", () => {
+    expect(visibleScoreboard(board(), [season("in_progress")], 2026)).not.toBeNull();
+    expect(visibleScoreboard(board(), [season("final")], 2026)).toBeNull();
+    expect(visibleScoreboard(board({ week: null, matchups: [] }), [season("in_progress")], 2026)).toBeNull();
+    expect(visibleScoreboard(board({ season: 2025 }), [season("in_progress")], 2026)).toBeNull();
+    expect(visibleScoreboard(board(), [], 2026)).toBeNull();
+  });
+  it("formats timestamps in US Central for both CST and CDT", () => {
+    expect(formatCentral("2026-12-01T20:58:11Z")).toContain("2:58 PM CST");
+    expect(formatCentral("2026-09-14T01:00:00Z")).toContain("8:00 PM CDT");
   });
 });

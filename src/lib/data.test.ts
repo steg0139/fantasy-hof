@@ -23,6 +23,7 @@ const DATA_FILES = [
   "draft_awards",
   "waiver_gems",
   "median_standings",
+  "scoreboard",
   "brackets",
   "unmapped_owners",
 ];

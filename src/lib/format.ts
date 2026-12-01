@@ -29,3 +29,16 @@ export function ordinal(n: number): string {
   const suffix = ["th", "st", "nd", "rd"][n % 10] ?? "th";
   return `${n}${n % 10 > 3 ? "th" : suffix}`;
 }
+
+/** "Dec 1, 2026, 2:58 PM CST" for an ISO timestamp, always in US Central. */
+export function formatCentral(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date(iso));
+}

@@ -1,5 +1,5 @@
 // Pure selectors over the loaded data. Each takes its inputs explicitly so it can be unit tested.
-import type { BracketsFile, ManagerId, OwnersMap, Season } from "./types";
+import type { BracketsFile, ManagerId, OwnersMap, ScoreboardFile, Season } from "./types";
 
 export const FEE_START_YEAR = 2020;
 
@@ -246,6 +246,14 @@ export function seasonHighScore(season: Season, prize: number): WeeklyHigh | nul
 export function currentSeasonHigh(seasons: Season[], currentYear: number, prize: number): WeeklyHigh | null {
   const season = seasons.find((s) => s.year === currentYear);
   return season ? seasonHighScore(season, prize) : null;
+}
+
+/** The scoreboard to show, or null (card hidden) when the season is over or ESPN has no current week. */
+export function visibleScoreboard(file: ScoreboardFile, seasons: Season[], currentYear: number): ScoreboardFile | null {
+  const season = seasons.find((s) => s.year === currentYear);
+  if (!season || season.status !== "in_progress") return null;
+  if (file.season !== currentYear || file.week == null || file.matchups.length === 0) return null;
+  return file;
 }
 
 /** Key for a manager pair, "idA|idB" with idA < idB. */
