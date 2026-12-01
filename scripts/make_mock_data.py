@@ -199,6 +199,10 @@ def run_tree(prefix: str, kind: str, seeds: List[int], priority: Dict[int, int],
     }
 
 
+# The Losers Bracket only decided next-year draft order from the 2024 season on; earlier drafts were random.
+DRAFT_ORDER_FIRST_YEAR = 2024
+
+
 def draft_order(year: int, winners: Dict[str, Any], losers: Dict[str, Any],
                 override: Optional[List[Dict[str, Any]]]) -> List[Dict[str, Any]]:
     wp = [p["manager"] for p in winners["placements"]]
@@ -426,7 +430,7 @@ def build_all() -> Dict[str, Any]:
             "finances": {"buy_in": legacy["buy_in"], "pot": legacy["pot"], "payouts": payouts},
         })
         order = None
-        if s["fmt"] == "dual6" and len(s["losers"]["seeds"]) == 6:
+        if year >= DRAFT_ORDER_FIRST_YEAR and s["fmt"] == "dual6" and len(s["losers"]["seeds"]) == 6:
             order = draft_order(year, s["winners"], s["losers"], legacy.get("draft_order_next"))
         brackets_out[str(year)] = {"format": s["fmt"], "winners": s["winners"],
                                    "losers": s["losers"], "draft_order_next": order}
