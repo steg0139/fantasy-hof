@@ -11,7 +11,7 @@ Bust: snake round 1-3 or auction price >= 35. Expected finish is the pick's rank
   among drafted players at the same position (by pick number, auction by price).
   score = pos_finish - expected finish; positive scores only, largest first.
 K and D/ST replace those candidate rules with extreme-only ones (SPECIAL_* constants):
-  steal only if drafted in the last round of the draft and finished top SPECIAL_STEAL_TOP;
+  steal if among the last SPECIAL_LATE_RANK drafted at the position and finished top SPECIAL_STEAL_TOP;
   bust if among the first SPECIAL_EARLY_RANK drafted and finished in the bottom SPECIAL_BUST_BOTTOM.
   Position finishes themselves are unchanged.
 """
@@ -30,8 +30,8 @@ BUST_PRICE = 35
 SPECIAL_POSITIONS = ("K", "D/ST")
 SPECIAL_EARLY_RANK = 2   # bust: among the first 2 drafted at the position ("unusually early") ...
 SPECIAL_BUST_BOTTOM = 10  # ... and finished in the bottom 10 at the position
-SPECIAL_STEAL_TOP = 2    # steal: drafted in the LAST round of the draft and finished top 2 at the position
-#                          (auction: bought at the lowest price paid in that draft)
+SPECIAL_LATE_RANK = 2    # steal: among the last 2 drafted at the position ...
+SPECIAL_STEAL_TOP = 5    # ... and finished top 5 at the position
 
 
 def position_finishes(players: Dict[int, Dict[str, Any]]) -> Dict[int, int]:
@@ -88,8 +88,6 @@ def build_draft_awards(season: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     for p in players.values():
         if p.get("total") is not None:
             pos_counts[p["position"]] = pos_counts.get(p["position"], 0) + 1
-    last_round = max((p["round"] or 0) for p in picks)
-    min_price = min((p["price"] or 0) for p in picks)
     steals: List[Dict[str, Any]] = []
     busts: List[Dict[str, Any]] = []
     for pick in picks:
@@ -112,10 +110,7 @@ def build_draft_awards(season: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         steal_finish = STEAL_FINISH
         if pl["position"] in SPECIAL_POSITIONS:
             rank = expected.get(pick["player_id"], 0)
-            if auction:
-                is_steal_candidate = (pick["price"] or 0) <= min_price
-            else:
-                is_steal_candidate = pick["round"] == last_round
+            is_steal_candidate = rank > len(by_pos[pl["position"]]) - SPECIAL_LATE_RANK
             steal_finish = SPECIAL_STEAL_TOP
             is_bust_candidate = (rank <= SPECIAL_EARLY_RANK
                                  and fin > pos_counts.get(pl["position"], 0) - SPECIAL_BUST_BOTTOM)

@@ -62,7 +62,7 @@ Hand-edited inputs in `src/data/` (the script never rewrites them, except as not
 
 Owners that match nothing get a placeholder slug `unmapped-<id>` and a row in `src/data/unmapped_owners.json`. To fix one, add the ESPN id (from that file) to the right manager's `espn_owner_ids`, or add a new manager entry, then rerun the script. Replace any `{PLACEHOLDER-...}` id the same way. Josh S has no stored id on purpose: his ESPN member id is the SWID cookie value, so he matches by alias.
 
-Draft steals and busts exclude K and D/ST unless the case is extreme. The thresholds are named constants in `scripts/hof/draft_awards.py` (`SPECIAL_*`) and are described in `.kiro/specs/hall-of-fame/design.md`.
+Draft steals and busts exclude K and D/ST unless the case is extreme. The thresholds are named constants in `scripts/hof/draft_awards.py` (`SPECIAL_*`) and are described in `.kiro/specs/hall-of-fame/design.md`. Current values: a K or D/ST is a steal if it was among the last 2 drafted at its position (`SPECIAL_LATE_RANK = 2`) and finished top 5 (`SPECIAL_STEAL_TOP = 5`). It is a bust if it was among the first 2 drafted (`SPECIAL_EARLY_RANK = 2`) and finished in the bottom 10 (`SPECIAL_BUST_BOTTOM = 10`).
 
 ## Mock data vs real data
 

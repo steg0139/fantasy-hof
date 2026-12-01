@@ -35,20 +35,10 @@ def test_extreme_early_bottom10_dst_is_a_bust():
     assert [(b["player"], b["pos_finish"]) for b in out["busts"]] == [("D/ST32", 32)]
 
 
-def test_last_round_top2_kicker_is_a_steal():
-    # Last round of the draft is 13 (the RB pick); K2 went in round 13 and finished 2nd.
-    pl = pool("K")
-    pl[99] = player("RB", "RB", 10.0)
-    picks = [pick(90, 8, 1, 10), pick(100, 9, 2, 11), pick(150, 13, 2, 2), pick(151, 13, 1, 99)]
-    out = build_draft_awards(season(picks, pl))
-    assert [(s["player"], s["pos_finish"]) for s in out["steals"] if s["position"] == "K"] == [("K2", 2)]
-
-
-def test_k_dst_steal_needs_both_last_round_and_top2():
-    # K1 finished 1st but went in round 12, not the last round (13); K3 went in round 13 but finished 3rd.
-    picks = [pick(140, 12, 1, 1), pick(150, 13, 2, 3), pick(100, 9, 1, 10)]
+def test_late_top5_kicker_is_a_steal():
+    picks = [pick(90, 8, 1, 10), pick(100, 9, 2, 11), pick(110, 10, 1, 9), pick(150, 13, 2, 4)]
     out = build_draft_awards(season(picks, pool("K")))
-    assert out["steals"] == []
+    assert [(s["player"], s["pos_finish"]) for s in out["steals"]] == [("K4", 4)]
 
 
 def test_mid_range_k_dst_top5_or_bottom10_is_still_excluded():

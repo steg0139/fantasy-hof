@@ -89,6 +89,17 @@
           "score": 14.98
         },
         {
+          "manager": "andrew-hanson",
+          "pick": 159,
+          "player": "Justin Tucker",
+          "points": 173.0,
+          "pos_finish": 2,
+          "position": "K",
+          "price": null,
+          "round": 14,
+          "score": 13.98
+        },
+        {
           "manager": "jordan-hayes",
           "pick": 161,
           "player": "Jay Ajayi",
@@ -109,17 +120,6 @@
           "price": null,
           "round": 13,
           "score": 12.93
-        },
-        {
-          "manager": "danna-hayes",
-          "pick": 151,
-          "player": "Michael Thomas",
-          "points": 195.7,
-          "pos_finish": 8,
-          "position": "WR",
-          "price": null,
-          "round": 13,
-          "score": 12.92
         }
       ]
     },
@@ -195,6 +195,17 @@
           "score": 15.98
         },
         {
+          "manager": "megan-stegman",
+          "pick": 186,
+          "player": "Harrison Butker",
+          "points": 158.0,
+          "pos_finish": 5,
+          "position": "K",
+          "price": null,
+          "round": 16,
+          "score": 15.95
+        },
+        {
           "manager": "jon-stegman",
           "pick": 170,
           "player": "Alex Smith",
@@ -226,17 +237,6 @@
           "price": null,
           "round": 12,
           "score": 11.95
-        },
-        {
-          "manager": "anna-scherber",
-          "pick": 144,
-          "player": "Cameron Brate",
-          "points": 143.1,
-          "pos_finish": 10,
-          "position": "TE",
-          "price": null,
-          "round": 12,
-          "score": 11.9
         }
       ]
     },
@@ -312,6 +312,17 @@
           "score": 15.94
         },
         {
+          "manager": "cami-anderson",
+          "pick": 174,
+          "player": "Bears D/ST",
+          "points": 347.6,
+          "pos_finish": 1,
+          "position": "D/ST",
+          "price": null,
+          "round": 15,
+          "score": 14.99
+        },
+        {
           "manager": "kelli-bukwra",
           "pick": 159,
           "player": "Eric Ebron",
@@ -343,17 +354,6 @@
           "price": null,
           "round": 12,
           "score": 11.92
-        },
-        {
-          "manager": "alyssa-roder",
-          "pick": 142,
-          "player": "David Njoku",
-          "points": 143.9,
-          "pos_finish": 9,
-          "position": "TE",
-          "price": null,
-          "round": 12,
-          "score": 11.91
         }
       ]
     },
@@ -418,6 +418,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "john-b",
+          "pick": 182,
+          "player": "Matt Gay",
+          "points": 176.5,
+          "pos_finish": 4,
+          "position": "K",
+          "price": null,
+          "round": 16,
+          "score": 15.96
+        },
+        {
           "manager": "jacob-stegman",
           "pick": 181,
           "player": "Mark Andrews",
@@ -460,17 +471,6 @@
           "price": null,
           "round": 11,
           "score": 10.94
-        },
-        {
-          "manager": "jacob-stegman",
-          "pick": 132,
-          "player": "Delanie Walker",
-          "points": 57.6,
-          "pos_finish": 10,
-          "position": "TE",
-          "price": null,
-          "round": 11,
-          "score": 10.9
         }
       ]
     },
@@ -535,6 +535,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "zach",
+          "pick": 169,
+          "player": "Rams D/ST",
+          "points": 419.4,
+          "pos_finish": 5,
+          "position": "D/ST",
+          "price": null,
+          "round": 17,
+          "score": 16.95
+        },
+        {
           "manager": "bob",
           "pick": 159,
           "player": "T.J. Hockenson",
@@ -577,17 +588,6 @@
           "price": null,
           "round": 14,
           "score": 13.92
-        },
-        {
-          "manager": "nick-stegman",
-          "pick": 116,
-          "player": "Justin Jefferson",
-          "points": 304.8,
-          "pos_finish": 6,
-          "position": "WR",
-          "price": null,
-          "round": 12,
-          "score": 11.94
         }
       ]
     },
@@ -663,6 +663,17 @@
           "score": 16.89
         },
         {
+          "manager": "john-b",
+          "pick": 151,
+          "player": "Bills D/ST",
+          "points": 566.5,
+          "pos_finish": 1,
+          "position": "D/ST",
+          "price": null,
+          "round": 16,
+          "score": 15.99
+        },
+        {
           "manager": "nick-stegman",
           "pick": 159,
           "player": "Zach Ertz",
@@ -694,17 +705,6 @@
           "price": null,
           "round": 14,
           "score": 13.91
-        },
-        {
-          "manager": "john-i",
-          "pick": 103,
-          "player": "Joe Burrow",
-          "points": 473.4,
-          "pos_finish": 6,
-          "position": "QB",
-          "price": null,
-          "round": 11,
-          "score": 10.94
         }
       ]
     },
@@ -769,6 +769,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "john-i",
+          "pick": 167,
+          "player": "Eagles D/ST",
+          "points": 543.5,
+          "pos_finish": 5,
+          "position": "D/ST",
+          "price": null,
+          "round": 17,
+          "score": 16.95
+        },
+        {
           "manager": "nick-stegman",
           "pick": 159,
           "player": "Tyler Higbee",
@@ -811,17 +822,6 @@
           "price": null,
           "round": 13,
           "score": 12.94
-        },
-        {
-          "manager": "elliut-fonseca",
-          "pick": 109,
-          "player": "Tua Tagovailoa",
-          "points": 345.8,
-          "pos_finish": 12,
-          "position": "QB",
-          "price": null,
-          "round": 11,
-          "score": 10.88
         }
       ]
     },
@@ -908,37 +908,37 @@
           "score": 16.89
         },
         {
-          "manager": "bob",
-          "pick": 133,
-          "player": "Raheem Mostert",
-          "points": 363.8,
-          "pos_finish": 8,
-          "position": "RB",
+          "manager": "ryan-b",
+          "pick": 151,
+          "player": "Jake Elliott",
+          "points": 202.0,
+          "pos_finish": 2,
+          "position": "K",
           "price": null,
-          "round": 14,
-          "score": 13.92
+          "round": 16,
+          "score": 15.98
         },
         {
           "manager": "zach",
-          "pick": 127,
-          "player": "David Njoku",
-          "points": 254.5,
-          "pos_finish": 6,
-          "position": "TE",
+          "pick": 154,
+          "player": "Browns D/ST",
+          "points": 510.2,
+          "pos_finish": 2,
+          "position": "D/ST",
           "price": null,
-          "round": 13,
-          "score": 12.94
+          "round": 16,
+          "score": 15.98
         },
         {
           "manager": "aidan",
-          "pick": 116,
-          "player": "Evan Engram",
-          "points": 291.6,
-          "pos_finish": 2,
-          "position": "TE",
+          "pick": 145,
+          "player": "Harrison Butker",
+          "points": 198.0,
+          "pos_finish": 3,
+          "position": "K",
           "price": null,
-          "round": 12,
-          "score": 11.98
+          "round": 15,
+          "score": 14.97
         }
       ]
     },
@@ -1003,6 +1003,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "zach",
+          "pick": 167,
+          "player": "Cameron Dicker",
+          "points": 220.0,
+          "pos_finish": 3,
+          "position": "K",
+          "price": null,
+          "round": 14,
+          "score": 13.97
+        },
+        {
           "manager": "nicole",
           "pick": 158,
           "player": "Jerry Jeudy",
@@ -1045,17 +1056,6 @@
           "price": null,
           "round": 10,
           "score": 9.89
-        },
-        {
-          "manager": "nick-stegman",
-          "pick": 118,
-          "player": "Courtland Sutton",
-          "points": 322.1,
-          "pos_finish": 12,
-          "position": "WR",
-          "price": null,
-          "round": 10,
-          "score": 9.88
         }
       ]
     },
@@ -1270,6 +1270,17 @@
           "score": 12.92
         },
         {
+          "manager": "jacob-stegman",
+          "pick": 136,
+          "player": "Steelers D/ST",
+          "points": 210.0,
+          "pos_finish": 2,
+          "position": "D/ST",
+          "price": null,
+          "round": 12,
+          "score": 11.98
+        },
+        {
           "manager": "nicole",
           "pick": 135,
           "player": "Jared Goff",
@@ -1279,17 +1290,6 @@
           "price": null,
           "round": 12,
           "score": 11.93
-        },
-        {
-          "manager": "aidan",
-          "pick": 132,
-          "player": "Trevor Lawrence",
-          "points": 298.1,
-          "pos_finish": 8,
-          "position": "QB",
-          "price": null,
-          "round": 11,
-          "score": 10.92
         }
       ]
     }

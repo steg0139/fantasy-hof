@@ -157,7 +157,7 @@ Normalize the response to the same internal model as espn-api objects so downstr
 **Busts.** Candidates: round 1 to 3 or auction price >= 35. Expected finish = pick-slot rank within position (for round 1 to 3, the pick's overall rank within players drafted at that position). Bust score = `pos_finish - expected_pos_finish`, largest first. Keep top 5 per season. Auction uses price rank instead of pick order.
 
 **Kickers and defenses (K, D/ST).** Excluded from steals and busts unless extreme; the rules above do not apply to them. "Draft rank" is the pick's rank among players drafted at that position that season (auction: by price). Constants in `scripts/hof/draft_awards.py`:
-- Steal (strict, user rule): drafted in the last round of the draft and position finish <= `SPECIAL_STEAL_TOP = 2`. Auction drafts: bought at the lowest price paid in that draft.
+- Steal: draft rank among the last `SPECIAL_LATE_RANK = 2` at the position and position finish <= `SPECIAL_STEAL_TOP = 5`.
 - Bust: draft rank <= `SPECIAL_EARLY_RANK = 2` and position finish in the bottom `SPECIAL_BUST_BOTTOM = 10` (finish > players with a finish at the position - 10).
 Position finishes are unchanged. A player's season points are the ESPN `player.stats` row with `seasonId` = year, `statSourceId` 0 (actual) and `statSplitTypeId` 0 (season); `playerPoolEntry.appliedStatTotal` holds only the latest scoring period and must not be used. Finishes rank only players rostered at season end (about 13 to 20 K or D/ST), so "bottom 10" covers most of them. Waiver pickups are not affected.
 
