@@ -24,6 +24,11 @@
         "is_playoff": {"type": "boolean"}
       }
     },
+    "pct": {
+      "type": "object",
+      "required": ["pct", "season_avg"],
+      "properties": {"pct": {"type": "number"}, "season_avg": {"type": "number"}}
+    },
     "game": {
       "type": "object",
       "required": ["margin", "winner", "loser", "winner_score", "loser_score", "year", "week", "is_playoff"],
@@ -45,7 +50,7 @@
     "meta": {"$ref": "#/definitions/meta"},
     "records": {
       "type": "object",
-      "required": ["highest_week", "lowest_week", "biggest_blowout", "closest_game", "highest_season_pf", "current_season_high"],
+      "required": ["highest_week", "lowest_week", "biggest_blowout", "closest_game", "highest_season_pf", "current_season_high", "percent", "season_levels"],
       "properties": {
         "highest_week": {"type": "array", "items": {"$ref": "#/definitions/week"}},
         "lowest_week": {"type": "array", "items": {"$ref": "#/definitions/week"}},
@@ -57,6 +62,36 @@
             "type": "object",
             "required": ["pf", "manager", "year"],
             "properties": {"pf": {"type": "number"}, "manager": {"type": "string"}, "year": {"type": "integer"}}
+          }
+        },
+        "percent": {
+          "type": "object",
+          "required": ["highest_week", "lowest_week", "biggest_blowout", "highest_season_pf"],
+          "properties": {
+            "highest_week": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/week"}, {"$ref": "#/definitions/pct"}]}},
+            "lowest_week": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/week"}, {"$ref": "#/definitions/pct"}]}},
+            "biggest_blowout": {"type": "array", "items": {"allOf": [{"$ref": "#/definitions/game"}, {"$ref": "#/definitions/pct"}]}},
+            "highest_season_pf": {
+              "type": "array",
+              "items": {
+                "allOf": [
+                  {"$ref": "#/definitions/pct"},
+                  {
+                    "type": "object",
+                    "required": ["pf", "manager", "year"],
+                    "properties": {"pf": {"type": "number"}, "manager": {"type": "string"}, "year": {"type": "integer"}}
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "season_levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "avg_weekly_score"],
+            "properties": {"year": {"type": "integer"}, "avg_weekly_score": {"type": "number"}}
           }
         },
         "current_season_high": {

@@ -47,6 +47,16 @@ def _game_rows(season: Dict[str, Any]) -> List[Dict[str, Any]]:
     return rows
 
 
+def season_avg(season: Dict[str, Any]) -> float:
+    """League mean weekly team score: total team pf over total team games (0.0 with no games)."""
+    games = sum(t["wins"] + t["losses"] + t["ties"] for t in season["teams"])
+    return sum(t["pf"] for t in season["teams"]) / games if games else 0.0
+
+
+def _pct(value: float, avg: float) -> float:
+    return round(value / avg * 100, 1)
+
+
 def build_records(
     seasons: Dict[int, Dict[str, Any]], current_year: int, current_prize: int = DEFAULT_CURRENT_PRIZE
 ) -> Dict[str, Any]:
@@ -69,6 +79,27 @@ def build_records(
             best = sorted(rows, key=lambda r: (-r["score"], r["week"], r["manager"]))[0]
             current_high = dict(best)
             current_high["prize"] = current_prize
+    avgs = {y: season_avg(s) for y, s in seasons.items()}
+    levels = [y for y in sorted(avgs) if avgs[y] > 0]
+    pct_weeks = [dict(r, pct=_pct(r["score"], avgs[r["year"]]), season_avg=round(avgs[r["year"]], 2))
+                 for r in weeks if avgs.get(r["year"])]
+    pct_games = [dict(r, pct=_pct(r["margin"], avgs[r["year"]]), season_avg=round(avgs[r["year"]], 2))
+                 for r in games if avgs.get(r["year"])]
+    pct_pf = []
+    for y, s in sorted(seasons.items()):
+        if s["status"] != "final" or not avgs[y]:
+            continue
+        for t in s["teams"]:
+            played = t["wins"] + t["losses"] + t["ties"]
+            if played:
+                pct_pf.append({"pf": t["pf"], "manager": t["manager"], "year": y,
+                               "pct": _pct(t["pf"] / played, avgs[y]), "season_avg": round(avgs[y], 2)})
+    percent = {
+        "highest_week": sorted(pct_weeks, key=lambda r: (-r["pct"], r["year"], r["week"], r["manager"]))[:TOP_N],
+        "lowest_week": sorted(pct_weeks, key=lambda r: (r["pct"], r["year"], r["week"], r["manager"]))[:TOP_N],
+        "biggest_blowout": sorted(pct_games, key=lambda r: (-r["pct"], r["year"], r["week"], r["winner"]))[:TOP_N],
+        "highest_season_pf": sorted(pct_pf, key=lambda r: (-r["pct"], r["year"], r["manager"]))[:TOP_N],
+    }
     return {
         "highest_week": sorted(weeks, key=lambda r: (-r["score"], r["year"], r["week"], r["manager"]))[:TOP_N],
         "lowest_week": sorted(weeks, key=lambda r: (r["score"], r["year"], r["week"], r["manager"]))[:TOP_N],
@@ -76,6 +107,8 @@ def build_records(
         "closest_game": sorted(games, key=lambda r: (r["margin"], r["year"], r["week"], r["winner"]))[:TOP_N],
         "highest_season_pf": sorted(pf_rows, key=lambda r: (-r["pf"], r["year"], r["manager"]))[:TOP_N],
         "current_season_high": current_high,
+        "percent": percent,
+        "season_levels": [{"year": y, "avg_weekly_score": round(avgs[y], 2)} for y in levels],
     }
 
 

@@ -69,8 +69,10 @@ def test_multi_week_matchups_count_each_nfl_week_for_highest_week():
     top, winners = highest_week_winners(games)
     assert top == 180.0 and winners == [(1, 2)]
     season = {"year": 2022, "status": "final", "games": games,
-              "teams": [{"team_id": 1, "manager": "a", "team_name": "A", "pf": 0},
-                        {"team_id": 2, "manager": "b", "team_name": "B", "pf": 0}]}
+              "teams": [{"team_id": 1, "manager": "a", "team_name": "A", "pf": 0,
+               "wins": 1, "losses": 0, "ties": 0},
+                        {"team_id": 2, "manager": "b", "team_name": "B", "pf": 0,
+                         "wins": 0, "losses": 1, "ties": 0}]}
     rec = build_records({2022: season}, 2026)
     assert [(r["score"], r["week"]) for r in rec["highest_week"][:2]] == [(180.0, 2), (150.0, 3)]
 

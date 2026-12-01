@@ -6,6 +6,7 @@ Usage:
   .venv/bin/python scripts/fetch_espn_history.py --year 2025  # fetch one year, use cache for the rest
   .venv/bin/python scripts/fetch_espn_history.py --refresh    # ignore the cache and refetch everything
   .venv/bin/python scripts/fetch_espn_history.py --dry-run    # report what would change, write nothing
+  .venv/bin/python scripts/fetch_espn_history.py --from-cache  # rebuild from scripts/.cache, no network
   .venv/bin/python scripts/fetch_espn_history.py --current-only  # refresh CURRENT_YEAR only (used by CI)
 
 Credentials come from .env (LEAGUE_ID, ESPN_S2, SWID) and are never printed or stored.
@@ -34,6 +35,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--year", type=int, help="fetch only this year; other years come from the cache")
     p.add_argument("--refresh", action="store_true", help="ignore the cache and refetch")
     p.add_argument("--dry-run", action="store_true", help="report what would change; write nothing")
+    p.add_argument("--from-cache", action="store_true",
+                   help="rebuild every year from scripts/.cache; no network access")
     p.add_argument("--current-only", action="store_true",
                    help="refresh only CURRENT_YEAR from ESPN; other seasons come from the committed src/data")
     return p.parse_args(argv)
@@ -104,6 +107,9 @@ def run_current_only(args: argparse.Namespace, config: Any, log: Any) -> int:
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = parse_args(argv)
+    if args.from_cache and (args.year is not None or args.refresh or args.current_only):
+        print("error: --from-cache cannot be combined with --year, --refresh or --current-only", file=sys.stderr)
+        return 2
     try:
         config = load_config()
         config.require_league()
@@ -125,7 +131,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     failed: List[int] = []
 
     for year in config.years():
-        selected = args.year is None or args.year == year
+        selected = not args.from_cache and (args.year is None or args.year == year)
         try:
             if selected:
                 raw = fetch.get_season(year, config, refresh=args.refresh, write=not args.dry_run)

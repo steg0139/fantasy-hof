@@ -404,6 +404,12 @@ def resolve_payouts(s: Dict[str, Any], legacy: Dict[str, Any]) -> List[Dict[str,
     return out
 
 
+def mock_scoring(year: int) -> Dict[str, float]:
+    """Scoring settings by ESPN statId; reception and passing TD change over the years."""
+    return {"4": 4.0 if year == FIRST_YEAR else 5.0 if year < FIRST_YEAR + 3 else 6.0,
+            "24": 0.1, "25": 6.0, "53": 0.0 if year == FIRST_YEAR else 1.0}
+
+
 def build_all() -> Dict[str, Any]:
     owners = load("owners_map")["managers"]
     overrides = load("legacy_overrides")["seasons"]
@@ -428,6 +434,7 @@ def build_all() -> Dict[str, Any]:
             "teams": s["teams"], "weeks": s["weeks"], "champion": s["champion"],
             "last_place": s["last_place"],
             "finances": {"buy_in": legacy["buy_in"], "pot": legacy["pot"], "payouts": payouts},
+            "scoring": mock_scoring(year),
         })
         order = None
         if year >= DRAFT_ORDER_FIRST_YEAR and s["fmt"] == "dual6" and len(s["losers"]["seeds"]) == 6:
@@ -603,9 +610,28 @@ def build_records(built) -> Dict[str, Any]:
     cur = [w for w in weeks if w["year"] == CURRENT_YEAR]
     best = sorted(cur, key=lambda r: (-r["score"],) + tie(r))[0] if cur else None
     current = dict(best, prize=CURRENT_SEASON_PRIZE) if best else None
+    avgs = {}
+    for year, s in built.items():
+        games_played = sum(t["wins"] + t["losses"] + t["ties"] for t in s["teams"])
+        avgs[year] = sum(t["pf"] for t in s["teams"]) / games_played
+    with_pct = lambda rows, key: [dict(r, pct=r1(r[key] / avgs[r["year"]] * 100),  # noqa: E731
+                                       season_avg=round(avgs[r["year"]], 2)) for r in rows]
+    pf_pct = [{"pf": t["pf"], "manager": t["manager"], "year": y,
+               "pct": r1(t["pf"] / (t["wins"] + t["losses"] + t["ties"]) / avgs[y] * 100),
+               "season_avg": round(avgs[y], 2)}
+              for y, s in built.items() if not s["in_progress"] for t in s["teams"]]
+    ptie = lambda r: (r["year"], r["week"], r.get("manager", r.get("winner", "")))  # noqa: E731
+    percent = {
+        "highest_week": sorted(with_pct(weeks, "score"), key=lambda r: (-r["pct"],) + ptie(r))[:5],
+        "lowest_week": sorted(with_pct(weeks, "score"), key=lambda r: (r["pct"],) + ptie(r))[:5],
+        "biggest_blowout": sorted(with_pct(games, "margin"), key=lambda r: (-r["pct"],) + ptie(r))[:5],
+        "highest_season_pf": sorted(pf_pct, key=lambda r: (-r["pct"], r["year"], r["manager"]))[:5],
+    }
+    levels = [{"year": y, "avg_weekly_score": round(avgs[y], 2)} for y in sorted(avgs)]
     return {"meta": meta(), "records": {
         "highest_week": hi_w, "lowest_week": lo_w, "biggest_blowout": blow,
-        "closest_game": close, "highest_season_pf": pf5, "current_season_high": current}}
+        "closest_game": close, "highest_season_pf": pf5, "current_season_high": current,
+        "percent": percent, "season_levels": levels}}
 
 
 # ------------------------------------------------------------ draft/waivers

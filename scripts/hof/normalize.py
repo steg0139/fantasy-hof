@@ -17,6 +17,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from .config import REDACTED
+from .scoring import scoring_map
 
 POSITIONS = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "D/ST"}
 BENCH_SLOTS = (20, 21)  # bench and injured reserve; every other lineup slot is a starter
@@ -338,5 +339,6 @@ def normalize_season(
         "players": normalize_players(raw),
         "weekly": normalize_weekly(raw),
         "transactions": normalize_transactions(raw),
+        "scoring": scoring_map(raw),
     }
     return model, unmapped

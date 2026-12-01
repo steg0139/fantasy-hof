@@ -240,6 +240,267 @@
         "week": 6,
         "year": 2016
       }
+    ],
+    "percent": {
+      "biggest_blowout": [
+        {
+          "is_playoff": false,
+          "loser": "aidan",
+          "loser_score": 121.5,
+          "margin": 147.8,
+          "pct": 95.2,
+          "season_avg": 155.27,
+          "week": 1,
+          "winner": "john-b",
+          "winner_score": 269.3,
+          "year": 2026
+        },
+        {
+          "is_playoff": false,
+          "loser": "jon-stegman",
+          "loser_score": 57.9,
+          "margin": 89.45,
+          "pct": 89.5,
+          "season_avg": 99.92,
+          "week": 3,
+          "winner": "ben-flaig",
+          "winner_score": 147.35,
+          "year": 2016
+        },
+        {
+          "is_playoff": false,
+          "loser": "nicole",
+          "loser_score": 100.15,
+          "margin": 126.6,
+          "pct": 81.5,
+          "season_avg": 155.27,
+          "week": 5,
+          "winner": "zach",
+          "winner_score": 226.75,
+          "year": 2026
+        },
+        {
+          "is_playoff": false,
+          "loser": "andrew-hanson",
+          "loser_score": 53.25,
+          "margin": 80.5,
+          "pct": 80.6,
+          "season_avg": 99.92,
+          "week": 7,
+          "winner": "jordan-hayes",
+          "winner_score": 133.75,
+          "year": 2016
+        },
+        {
+          "is_playoff": false,
+          "loser": "gabby",
+          "loser_score": 102.8,
+          "margin": 104.75,
+          "pct": 76.7,
+          "season_avg": 136.56,
+          "week": 10,
+          "winner": "alyssa-roder",
+          "winner_score": 207.55,
+          "year": 2018
+        }
+      ],
+      "highest_season_pf": [
+        {
+          "manager": "nick-stegman",
+          "pct": 115.2,
+          "pf": 1496.4,
+          "season_avg": 99.92,
+          "year": 2016
+        },
+        {
+          "manager": "elliut-fonseca",
+          "pct": 113.5,
+          "pf": 2206.4,
+          "season_avg": 149.58,
+          "year": 2019
+        },
+        {
+          "manager": "jacob-stegman",
+          "pct": 113.0,
+          "pf": 2005.3,
+          "season_avg": 136.56,
+          "year": 2018
+        },
+        {
+          "manager": "jon-stegman",
+          "pct": 112.7,
+          "pf": 1748.0,
+          "season_avg": 119.36,
+          "year": 2017
+        },
+        {
+          "manager": "jacob-stegman",
+          "pct": 112.0,
+          "pf": 1455.0,
+          "season_avg": 99.92,
+          "year": 2016
+        }
+      ],
+      "highest_week": [
+        {
+          "is_playoff": false,
+          "manager": "john-b",
+          "opponent": "aidan",
+          "pct": 173.4,
+          "score": 269.3,
+          "season_avg": 155.27,
+          "team_name": "Boyle's Ballers",
+          "week": 1,
+          "year": 2026
+        },
+        {
+          "is_playoff": true,
+          "manager": "josh-s",
+          "opponent": "danna-hayes",
+          "pct": 169.5,
+          "score": 169.4,
+          "season_avg": 99.92,
+          "team_name": "Team Domination",
+          "week": 16,
+          "year": 2016
+        },
+        {
+          "is_playoff": false,
+          "manager": "john-i",
+          "opponent": "zach",
+          "pct": 168.4,
+          "score": 261.5,
+          "season_avg": 155.27,
+          "team_name": "Hydronym**",
+          "week": 12,
+          "year": 2026
+        },
+        {
+          "is_playoff": false,
+          "manager": "john-i",
+          "opponent": "jacob-stegman",
+          "pct": 160.9,
+          "score": 249.9,
+          "season_avg": 155.27,
+          "team_name": "Hydronym**",
+          "week": 5,
+          "year": 2026
+        },
+        {
+          "is_playoff": false,
+          "manager": "jon-stegman",
+          "opponent": "josh-s",
+          "pct": 157.7,
+          "score": 188.2,
+          "season_avg": 119.36,
+          "team_name": "Punishing Penguins",
+          "week": 11,
+          "year": 2017
+        }
+      ],
+      "lowest_week": [
+        {
+          "is_playoff": false,
+          "manager": "matthew-kruc",
+          "opponent": "thomas-george",
+          "pct": 41.6,
+          "score": 62.25,
+          "season_avg": 149.58,
+          "team_name": "2 Painz",
+          "week": 7,
+          "year": 2019
+        },
+        {
+          "is_playoff": true,
+          "manager": "anna-scherber",
+          "opponent": "gabby",
+          "pct": 45.8,
+          "score": 62.6,
+          "season_avg": 136.56,
+          "team_name": "TACO BUTT",
+          "week": 16,
+          "year": 2018
+        },
+        {
+          "is_playoff": true,
+          "manager": "aidan",
+          "opponent": "josh-s",
+          "pct": 45.8,
+          "score": 80.8,
+          "season_avg": 176.51,
+          "team_name": "Punishing Penguins",
+          "week": 17,
+          "year": 2022
+        },
+        {
+          "is_playoff": true,
+          "manager": "kenny-erickson",
+          "opponent": "jacob-stegman",
+          "pct": 46.9,
+          "score": 46.85,
+          "season_avg": 99.92,
+          "team_name": "Team Erickson",
+          "week": 14,
+          "year": 2016
+        },
+        {
+          "is_playoff": true,
+          "manager": "zach",
+          "opponent": "ryan-b",
+          "pct": 47.0,
+          "score": 77.45,
+          "season_avg": 164.94,
+          "team_name": "Essential Oils Are Dumb ",
+          "week": 15,
+          "year": 2025
+        }
+      ]
+    },
+    "season_levels": [
+      {
+        "avg_weekly_score": 99.92,
+        "year": 2016
+      },
+      {
+        "avg_weekly_score": 119.36,
+        "year": 2017
+      },
+      {
+        "avg_weekly_score": 136.56,
+        "year": 2018
+      },
+      {
+        "avg_weekly_score": 149.58,
+        "year": 2019
+      },
+      {
+        "avg_weekly_score": 172.16,
+        "year": 2020
+      },
+      {
+        "avg_weekly_score": 179.52,
+        "year": 2021
+      },
+      {
+        "avg_weekly_score": 176.51,
+        "year": 2022
+      },
+      {
+        "avg_weekly_score": 198.95,
+        "year": 2023
+      },
+      {
+        "avg_weekly_score": 181.09,
+        "year": 2024
+      },
+      {
+        "avg_weekly_score": 164.94,
+        "year": 2025
+      },
+      {
+        "avg_weekly_score": 155.27,
+        "year": 2026
+      }
     ]
   }
 }

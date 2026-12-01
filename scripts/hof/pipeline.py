@@ -73,6 +73,7 @@ def season_entry(model: Dict[str, Any]) -> Dict[str, Any]:
         "regular_season_weeks": model["regular_season_weeks"], "teams": teams,
         "weeks": [{"week": w, "games": weeks[w]} for w in sorted(weeks)],
         "champion": champion, "last_place": last, "finances": model["finances"],
+        "scoring": model["scoring"],
     }
 
 
@@ -106,7 +107,8 @@ def model_from_output(entry: Dict[str, Any], periods: Optional[List[Dict[str, An
                 "away_periods": {int(k): v for k, v in row["away_periods"].items()} if row else {},
             })
     return {"year": entry["year"], "status": entry["status"], "teams": [dict(t) for t in entry["teams"]],
-            "games": games, "finances": entry["finances"]}
+            "games": games, "finances": entry["finances"],
+            "scoring": entry.get("scoring", {})}
 
 
 def build_outputs(
