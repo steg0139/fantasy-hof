@@ -3,7 +3,8 @@ from fixtures import OWNERS_MAP, SENTINEL_S2, SENTINEL_SWID, make_raw
 
 from hof import fetch, pipeline
 from hof.config import REDACTED, Config
-from hof.normalize import OwnerMatcher, normalize_games, normalize_season
+from hof.draft_awards import position_finishes
+from hof.normalize import OwnerMatcher, normalize_games, normalize_players, normalize_season
 from hof.payouts import highest_week_winners
 from hof.records import build_records
 
@@ -103,6 +104,29 @@ def test_weekly_lineups_and_freeagent_transactions_feed_waiver_gems():
     gems = build_waiver_gems(model)
     assert [(g["player"], g["acquisition"], g["manager"]) for g in gems] == [("Waiver Guy", "FA", "alpha-a")]
     assert gems[0]["points_for_team"] == 40.0  # starter points in weeks 5 and 6, bench excluded
+
+
+def test_player_total_is_the_season_stat_not_applied_stat_total():
+    """Reported bug: a 2026 RB showed rank ~53 with 0.0 points (ESPN: ~17th).
+
+    mRoster's playerPoolEntry.appliedStatTotal is the latest scoring period only. The season total is
+    the player.stats row with seasonId == year, statSourceId 0 (actual), statSplitTypeId 0 (season).
+    """
+    def entry(pid, applied, season_pts):
+        stats = [
+            {"seasonId": 2026, "scoringPeriodId": 13, "statSourceId": 1, "statSplitTypeId": 1, "appliedTotal": 22.4},
+            {"seasonId": 2025, "scoringPeriodId": 0, "statSourceId": 0, "statSplitTypeId": 0, "appliedTotal": 999.0},
+            {"seasonId": 2026, "scoringPeriodId": 0, "statSourceId": 1, "statSplitTypeId": 0, "appliedTotal": 131.3},
+            {"seasonId": 2026, "scoringPeriodId": 0, "statSourceId": 0, "statSplitTypeId": 0,
+             "appliedTotal": season_pts},
+        ]
+        return {"playerId": pid, "playerPoolEntry": {"appliedStatTotal": applied, "player": {
+            "id": pid, "fullName": "RB %d" % pid, "defaultPositionId": 2, "stats": stats}}}
+    raw = {"seasonId": 2026, "teams": [{"roster": {"entries": [
+        entry(1, 0.0, 197.4), entry(2, 30.0, 150.0), entry(3, 0.0, 250.0)]}}]}
+    players = normalize_players(raw)
+    assert [players[i]["total"] for i in (1, 2, 3)] == [197.4, 150.0, 250.0]
+    assert position_finishes(players) == {3: 1, 1: 2, 2: 3}
 
 
 def test_carried_unmapped_rows_drop_for_rebuilt_years():

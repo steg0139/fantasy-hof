@@ -183,6 +183,16 @@ def _compute_records(teams: List[Dict[str, Any]], games: List[Dict[str, Any]], r
         t["regular_season_rank"] = i + 1
 
 
+def season_total(player: Dict[str, Any], year: Any) -> Optional[float]:
+    """Actual season points: the stats row with statSourceId 0 (actual), statSplitTypeId 0 (season).
+
+    playerPoolEntry.appliedStatTotal is NOT the season total; it holds the latest scoring period only.
+    """
+    for s in player.get("stats") or []:
+        if (s.get("statSourceId") == 0 and s.get("statSplitTypeId") == 0
+                and (year is None or s.get("seasonId") == year)):
+            return _num(s.get("appliedTotal"))
+    return None
 def normalize_players(raw: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
     players: Dict[int, Dict[str, Any]] = {}
     for team in raw.get("teams") or []:
@@ -192,10 +202,13 @@ def normalize_players(raw: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
             pid = entry.get("playerId", player.get("id"))
             if pid is None:
                 continue
+            total = season_total(player, raw.get("seasonId"))
+            if total is None and not player.get("stats") and pool.get("appliedStatTotal") is not None:
+                total = _num(pool.get("appliedStatTotal"))  # only when ESPN sends no stats at all
             players[int(pid)] = {
                 "name": player.get("fullName") or "Player %s" % pid,
                 "position": POSITIONS.get(player.get("defaultPositionId"), "?"),
-                "total": round(_num(pool.get("appliedStatTotal")), 1) if pool.get("appliedStatTotal") is not None else None,
+                "total": round(total, 1) if total is not None else None,
             }
     return players
 
