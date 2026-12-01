@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "category": {
+      "enum": ["first", "second", "third", "regular_season_first", "losers_bracket_winner", "first_losers_bracket", "highest_week"]
+    }
+  },
+  "type": "object",
+  "required": ["seasons"],
+  "properties": {
+    "seasons": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]{4}$": {
+          "type": "object",
+          "required": ["teams", "buy_in", "pot", "draft_order_next"],
+          "properties": {
+            "teams": {"type": "integer"},
+            "buy_in": {"type": "integer"},
+            "pot": {"type": "integer"},
+            "rules": {
+              "type": "object",
+              "propertyNames": {"$ref": "#/definitions/category"},
+              "additionalProperties": {"type": "integer"}
+            },
+            "payouts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["manager", "category", "amount"],
+                "properties": {
+                  "manager": {"type": "string"},
+                  "category": {"$ref": "#/definitions/category"},
+                  "amount": {"type": "integer"}
+                }
+              }
+            },
+            "highest_week": {
+              "type": "object",
+              "required": ["manager", "week", "score"],
+              "properties": {
+                "manager": {"type": "string"},
+                "week": {"type": ["integer", "null"]},
+                "score": {"type": "number"}
+              }
+            },
+            "draft_order_next": {
+              "type": ["array", "null"],
+              "items": {
+                "type": "object",
+                "required": ["choice", "manager", "note"],
+                "properties": {
+                  "choice": {"type": "integer"},
+                  "manager": {"type": ["string", "null"]},
+                  "note": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

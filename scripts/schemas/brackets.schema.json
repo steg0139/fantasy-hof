@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "side": {
+      "type": ["object", "null"],
+      "required": ["seed", "team_id", "score"],
+      "properties": {
+        "seed": {"type": "integer"},
+        "team_id": {"type": "integer"},
+        "score": {"type": ["number", "null"]}
+      }
+    },
+    "tree": {
+      "type": ["object", "null"],
+      "required": ["seeds", "rounds", "placements"],
+      "properties": {
+        "seeds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["seed", "team_id"],
+            "properties": {"seed": {"type": "integer"}, "team_id": {"type": "integer"}}
+          }
+        },
+        "rounds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["round", "name", "matchups"],
+            "properties": {
+              "round": {"type": "integer"},
+              "name": {"type": "string"},
+              "matchups": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "top", "bottom", "winner_team_id"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "top": {"$ref": "#/definitions/side"},
+                    "bottom": {"$ref": "#/definitions/side"},
+                    "winner_team_id": {"type": ["integer", "null"]}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["place", "team_id", "manager"],
+            "properties": {
+              "place": {"type": "integer"},
+              "team_id": {"type": "integer"},
+              "manager": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "brackets"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "brackets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["format", "winners", "losers", "draft_order_next"],
+        "properties": {
+          "format": {"enum": ["single8", "dual6", "none"]},
+          "winners": {"$ref": "#/definitions/tree"},
+          "losers": {"$ref": "#/definitions/tree"},
+          "draft_order_next": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "required": ["choice", "manager", "source", "confirmed"],
+              "properties": {
+                "choice": {"type": "integer"},
+                "manager": {"type": ["string", "null"]},
+                "source": {"type": "string"},
+                "confirmed": {"type": "boolean"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

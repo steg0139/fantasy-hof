@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["player", "position", "manager", "acquired_week", "acquisition", "points_for_team"],
+          "properties": {
+            "player": {"type": "string"},
+            "position": {"type": "string"},
+            "manager": {"type": "string"},
+            "acquired_week": {"type": "integer"},
+            "acquisition": {"enum": ["WAIVER", "FA"]},
+            "points_for_team": {"type": "number"}
+          }
+        }
+      }
+    }
+  }
+}

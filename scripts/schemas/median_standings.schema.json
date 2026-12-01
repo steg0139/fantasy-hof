@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["w", "l", "t", "rank"],
+      "properties": {
+        "w": {"type": "number"},
+        "l": {"type": "number"},
+        "t": {"type": "number"},
+        "rank": {"type": "integer"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons", "all_time"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["teams"],
+        "properties": {
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["team_id", "manager", "actual", "median", "rank_change", "playoff_shift"],
+              "properties": {
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "actual": {"$ref": "#/definitions/line"},
+                "median": {"$ref": "#/definitions/line"},
+                "rank_change": {"type": "integer"},
+                "playoff_shift": {"enum": ["gained", "lost", "none"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "all_time": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["manager", "median_wins", "median_losses", "median_win_pct", "actual_win_pct", "diff"],
+        "properties": {
+          "manager": {"type": "string"},
+          "median_wins": {"type": "number"},
+          "median_losses": {"type": "number"},
+          "median_win_pct": {"type": "number"},
+          "actual_win_pct": {"type": "number"},
+          "diff": {"type": "number"}
+        }
+      }
+    }
+  }
+}

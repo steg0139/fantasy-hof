@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "award": {
+      "type": "object",
+      "required": ["player", "position", "manager", "round", "pick", "price", "pos_finish", "points", "score"],
+      "properties": {
+        "player": {"type": "string"},
+        "position": {"type": "string"},
+        "manager": {"type": "string"},
+        "round": {"type": ["integer", "null"]},
+        "pick": {"type": ["integer", "null"]},
+        "price": {"type": ["integer", "null"]},
+        "pos_finish": {"type": "integer"},
+        "points": {"type": "number"},
+        "score": {"type": "number"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["draft_type", "steals", "busts"],
+        "properties": {
+          "draft_type": {"enum": ["snake", "auction"]},
+          "steals": {"type": "array", "items": {"$ref": "#/definitions/award"}},
+          "busts": {"type": "array", "items": {"$ref": "#/definitions/award"}}
+        }
+      }
+    }
+  }
+}

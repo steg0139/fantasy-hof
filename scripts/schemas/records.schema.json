@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "week": {
+      "type": "object",
+      "required": ["score", "manager", "team_name", "year", "week", "opponent", "is_playoff"],
+      "properties": {
+        "score": {"type": "number"},
+        "manager": {"type": "string"},
+        "team_name": {"type": "string"},
+        "year": {"type": "integer"},
+        "week": {"type": "integer"},
+        "opponent": {"type": "string"},
+        "is_playoff": {"type": "boolean"}
+      }
+    },
+    "game": {
+      "type": "object",
+      "required": ["margin", "winner", "loser", "winner_score", "loser_score", "year", "week", "is_playoff"],
+      "properties": {
+        "margin": {"type": "number"},
+        "winner": {"type": "string"},
+        "loser": {"type": "string"},
+        "winner_score": {"type": "number"},
+        "loser_score": {"type": "number"},
+        "year": {"type": "integer"},
+        "week": {"type": "integer"},
+        "is_playoff": {"type": "boolean"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "records"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "records": {
+      "type": "object",
+      "required": ["highest_week", "lowest_week", "biggest_blowout", "closest_game", "highest_season_pf", "current_season_high"],
+      "properties": {
+        "highest_week": {"type": "array", "items": {"$ref": "#/definitions/week"}},
+        "lowest_week": {"type": "array", "items": {"$ref": "#/definitions/week"}},
+        "biggest_blowout": {"type": "array", "items": {"$ref": "#/definitions/game"}},
+        "closest_game": {"type": "array", "items": {"$ref": "#/definitions/game"}},
+        "highest_season_pf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pf", "manager", "year"],
+            "properties": {"pf": {"type": "number"}, "manager": {"type": "string"}, "year": {"type": "integer"}}
+          }
+        },
+        "current_season_high": {
+          "anyOf": [
+            {"type": "null"},
+            {
+              "allOf": [
+                {"$ref": "#/definitions/week"},
+                {"type": "object", "required": ["prize"], "properties": {"prize": {"type": "integer"}}}
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

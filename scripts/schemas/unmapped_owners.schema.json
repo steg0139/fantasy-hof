@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "unmapped"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "unmapped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "owner_id", "display_name", "team_name"],
+        "properties": {
+          "year": {"type": "integer"},
+          "owner_id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "team_name": {"type": "string"}
+        }
+      }
+    }
+  }
+}

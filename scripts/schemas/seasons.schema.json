@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "status", "weeks_played", "regular_season_weeks", "teams", "weeks", "champion", "last_place", "finances"],
+        "properties": {
+          "year": {"type": "integer"},
+          "status": {"enum": ["final", "in_progress"]},
+          "weeks_played": {"type": "integer"},
+          "regular_season_weeks": {"type": "integer"},
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["team_id", "manager", "team_name", "wins", "losses", "ties", "pf", "pa", "regular_season_rank", "final_rank", "losers_bracket_rank", "made_winners_bracket"],
+              "properties": {
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "team_name": {"type": "string"},
+                "wins": {"type": "integer"},
+                "losses": {"type": "integer"},
+                "ties": {"type": "integer"},
+                "pf": {"type": "number"},
+                "pa": {"type": "number"},
+                "regular_season_rank": {"type": "integer"},
+                "final_rank": {"type": ["integer", "null"]},
+                "losers_bracket_rank": {"type": ["integer", "null"]},
+                "made_winners_bracket": {"type": "boolean"}
+              }
+            }
+          },
+          "weeks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["week", "games"],
+              "properties": {
+                "week": {"type": "integer"},
+                "games": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["home", "away", "home_score", "away_score", "is_playoff"],
+                    "properties": {
+                      "home": {"type": "integer"},
+                      "away": {"type": "integer"},
+                      "home_score": {"type": "number"},
+                      "away_score": {"type": "number"},
+                      "is_playoff": {"type": "boolean"}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "champion": {"type": ["string", "null"]},
+          "last_place": {"type": ["string", "null"]},
+          "finances": {
+            "type": "object",
+            "required": ["buy_in", "pot", "payouts"],
+            "properties": {
+              "buy_in": {"type": "integer"},
+              "pot": {"type": "integer"},
+              "payouts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["manager", "category", "amount", "computed", "needs_review"],
+                  "properties": {
+                    "manager": {"type": "string"},
+                    "category": {
+                      "enum": ["first", "second", "third", "regular_season_first", "losers_bracket_winner", "first_losers_bracket", "highest_week"]
+                    },
+                    "amount": {"type": "integer"},
+                    "computed": {"type": "boolean"},
+                    "needs_review": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

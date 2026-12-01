@@ -1,0 +1,96 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "h2h": {
+      "type": "object",
+      "required": ["wins", "losses", "ties", "pf", "pa", "games"],
+      "properties": {
+        "wins": {"type": "integer"},
+        "losses": {"type": "integer"},
+        "ties": {"type": "integer"},
+        "pf": {"type": "number"},
+        "pa": {"type": "number"},
+        "games": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["year", "week", "score", "opp_score", "playoff"],
+            "properties": {
+              "year": {"type": "integer"},
+              "week": {"type": "integer"},
+              "score": {"type": "number"},
+              "opp_score": {"type": "number"},
+              "playoff": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "managers"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "managers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "display_name", "seasons_played", "career", "by_season", "h2h"],
+        "properties": {
+          "id": {"type": "string"},
+          "display_name": {"type": "string"},
+          "seasons_played": {"type": "array", "items": {"type": "integer"}},
+          "career": {
+            "type": "object",
+            "required": ["wins", "losses", "ties", "win_pct", "pf", "pa", "rings", "losers_bracket_titles", "playoff_berths", "gross_earnings", "entry_fees_paid", "net_profit", "median_wins", "median_losses"],
+            "properties": {
+              "wins": {"type": "integer"},
+              "losses": {"type": "integer"},
+              "ties": {"type": "integer"},
+              "win_pct": {"type": "number"},
+              "pf": {"type": "number"},
+              "pa": {"type": "number"},
+              "rings": {"type": "integer"},
+              "losers_bracket_titles": {"type": "integer"},
+              "playoff_berths": {"type": "integer"},
+              "gross_earnings": {"type": "integer"},
+              "entry_fees_paid": {"type": "integer"},
+              "net_profit": {"type": "integer"},
+              "median_wins": {"type": "number"},
+              "median_losses": {"type": "number"}
+            }
+          },
+          "by_season": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["year", "team_name", "wins", "losses", "pf", "pa", "final_rank", "earnings", "fee"],
+              "properties": {
+                "year": {"type": "integer"},
+                "team_name": {"type": "string"},
+                "wins": {"type": "integer"},
+                "losses": {"type": "integer"},
+                "pf": {"type": "number"},
+                "pa": {"type": "number"},
+                "final_rank": {"type": ["integer", "null"]},
+                "earnings": {"type": "integer"},
+                "fee": {"type": "integer"}
+              }
+            }
+          },
+          "h2h": {"type": "object", "additionalProperties": {"$ref": "#/definitions/h2h"}}
+        }
+      }
+    }
+  }
+}
