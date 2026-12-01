@@ -2,22 +2,22 @@
 
 Implementation starts after the requirements and design are reviewed. Data covers 2016 to 2026 (ESPN has no 2015).
 
-- [ ] 1. Project scaffolding
-  - [ ] 1.1 Create Next.js (App Router, TypeScript, Tailwind) app, ESLint, Vitest. (R11)
-  - [ ] 1.2 Add `.gitignore` (`.env`, `scripts/.cache/`, `.venv/`), `.env.example`. (R1.1)
-  - [ ] 1.3 Define types in `src/lib/types.ts` and JSON Schemas in `scripts/schemas/`. (design §3)
-- [ ] 2. Hand-edited data
-  - [ ] 2.1 Create `owners_map.json` with 13 members and placeholder IDs. (R2)
-  - [ ] 2.2 Create `legacy_overrides.json` with 2016 to 2026 rules, payouts, and confirmed draft orders. (R3)
-  - [ ] 2.3 Create `lore.json` with a few sample notes.
-  - [ ] 2.4 Add a validation test: payouts sum to pot, categories valid, manager slugs exist. (R3.5)
-- [ ] 3. Mock data generator and files
-  - [ ] 3.1 Write a seeded generator (`scripts/make_mock_data.py`) that builds 2016 to 2026 seasons (8-team brackets for 2016 to 2022, dual 6/6 from 2023), weekly games, brackets, draft awards, waivers. (R8)
-  - [ ] 3.2 Generate all seven JSON files with `meta.is_mock: true`. Ensure the R3 payouts and Bob's 300.8 in 2023 hold.
-  - [ ] 3.3 Run schema validation on the output.
-- [ ] 4. Data library (`src/lib`)
-  - [ ] 4.1 Typed loaders in `data.ts`.
-  - [ ] 4.2 Selectors: career table, net profit, win %, H2H, trophy case, hall of shame, current-season high score. Unit tests. (R9)
+- [x] 1. Project scaffolding
+  - [x] 1.1 Create Next.js (App Router, TypeScript, Tailwind) app, ESLint, Vitest. (R11)
+  - [x] 1.2 Add `.gitignore` (`.env`, `scripts/.cache/`, `.venv/`), `.env.example`. (R1.1)
+  - [x] 1.3 Define types in `src/lib/types.ts` and JSON Schemas in `scripts/schemas/`. (design §3)
+- [x] 2. Hand-edited data
+  - [x] 2.1 Create `owners_map.json` with 13 members and placeholder IDs. (R2)
+  - [x] 2.2 Create `legacy_overrides.json` with 2016 to 2026 rules, payouts, and confirmed draft orders. (R3)
+  - [x] 2.3 Create `lore.json` with a few sample notes.
+  - [x] 2.4 Add a validation test: payouts sum to pot, categories valid, manager slugs exist. (R3.5)
+- [x] 3. Mock data generator and files
+  - [x] 3.1 Write a seeded generator (`scripts/make_mock_data.py`) that builds 2016 to 2026 seasons (8-team brackets for 2016 to 2022, dual 6/6 from 2023), weekly games, brackets, draft awards, waivers. (R8)
+  - [x] 3.2 Generate all seven JSON files with `meta.is_mock: true`. Ensure the R3 payouts and Bob's 300.8 in 2023 hold.
+  - [x] 3.3 Run schema validation on the output.
+- [x] 4. Data library (`src/lib`)
+  - [x] 4.1 Typed loaders in `data.ts`.
+  - [x] 4.2 Selectors: career table, net profit, win %, H2H, trophy case, hall of shame, current-season high score. Unit tests. (R9)
 - [ ] 5. UI foundation
   - [ ] 5.1 Layout, dark theme tokens, nav, MockBadge. (R10)
   - [ ] 5.2 Shared components: SeasonSelect, SortableTable/cards, Badge, Card.
