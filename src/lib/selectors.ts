@@ -247,3 +247,6 @@ export function currentSeasonHigh(seasons: Season[], currentYear: number, prize:
   const season = seasons.find((s) => s.year === currentYear);
   return season ? seasonHighScore(season, prize) : null;
 }
+
+/** Key for a manager pair, "idA|idB" with idA < idB. */
+export const pairKey = (a: ManagerId, b: ManagerId): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
