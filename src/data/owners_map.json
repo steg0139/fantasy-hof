@@ -1,0 +1,82 @@
+{
+  "managers": {
+    "aidan": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Aidan",
+      "espn_owner_ids": ["{PLACEHOLDER-AIDAN}"]
+    },
+    "bob": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Bob",
+      "espn_owner_ids": ["{PLACEHOLDER-BOB}"]
+    },
+    "elliut-fonseca": {
+      "active_years": [2020, 2021],
+      "aliases": [],
+      "display_name": "Elliut Fonseca",
+      "espn_owner_ids": ["{PLACEHOLDER-ELLIUT}"]
+    },
+    "gabby": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Gabby",
+      "espn_owner_ids": ["{PLACEHOLDER-GABBY}"]
+    },
+    "jacob-stegman": {
+      "active_years": null,
+      "aliases": ["Jacob"],
+      "display_name": "Jacob Stegman",
+      "espn_owner_ids": ["{PLACEHOLDER-JACOB-S}"]
+    },
+    "john-b": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "John B",
+      "espn_owner_ids": ["{PLACEHOLDER-JOHN-B}"]
+    },
+    "john-i": {
+      "active_years": null,
+      "aliases": ["Johnny", "Johnny Ilkka"],
+      "display_name": "John I",
+      "espn_owner_ids": ["{PLACEHOLDER-JOHN-I}"]
+    },
+    "josh-s": {
+      "active_years": null,
+      "aliases": ["Josh", "Josh Stegman"],
+      "display_name": "Josh S",
+      "espn_owner_ids": ["{PLACEHOLDER-JOSH-S}"]
+    },
+    "kathleen": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Kathleen",
+      "espn_owner_ids": ["{PLACEHOLDER-KATHLEEN}"]
+    },
+    "nick-stegman": {
+      "active_years": null,
+      "aliases": ["Nick"],
+      "display_name": "Nick Stegman",
+      "espn_owner_ids": ["{PLACEHOLDER-NICK-S}"]
+    },
+    "nicole": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Nicole",
+      "espn_owner_ids": ["{PLACEHOLDER-NICOLE}"]
+    },
+    "ryan-b": {
+      "active_years": null,
+      "aliases": ["Ryan"],
+      "display_name": "Ryan B",
+      "espn_owner_ids": ["{PLACEHOLDER-RYAN-B}"]
+    },
+    "zach": {
+      "active_years": null,
+      "aliases": [],
+      "display_name": "Zach",
+      "espn_owner_ids": ["{PLACEHOLDER-ZACH}"]
+    }
+  }
+}

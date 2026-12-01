@@ -1,0 +1,103 @@
+{
+  "seasons": {
+    "2016": {"teams": 12, "buy_in": 0, "pot": 0, "payouts": [], "draft_order_next": null},
+    "2017": {"teams": 12, "buy_in": 0, "pot": 0, "payouts": [], "draft_order_next": null},
+    "2018": {"teams": 12, "buy_in": 0, "pot": 0, "payouts": [], "draft_order_next": null},
+    "2019": {"teams": 12, "buy_in": 0, "pot": 0, "payouts": [], "draft_order_next": null},
+    "2020": {
+      "teams": 10,
+      "buy_in": 25,
+      "pot": 250,
+      "payouts": [
+        {"manager": "john-b", "category": "first", "amount": 100},
+        {"manager": "aidan", "category": "second", "amount": 50},
+        {"manager": "ryan-b", "category": "third", "amount": 25},
+        {"manager": "josh-s", "category": "regular_season_first", "amount": 25},
+        {"manager": "nick-stegman", "category": "first_losers_bracket", "amount": 25},
+        {"manager": "bob", "category": "highest_week", "amount": 25}
+      ],
+      "highest_week": {"manager": "bob", "week": null, "score": 229},
+      "draft_order_next": null
+    },
+    "2021": {
+      "teams": 10,
+      "buy_in": 25,
+      "pot": 250,
+      "rules": {"first": 100, "second": 60, "regular_season_first": 50, "third": 30, "losers_bracket_winner": 10},
+      "draft_order_next": null
+    },
+    "2022": {
+      "teams": 10,
+      "buy_in": 25,
+      "pot": 250,
+      "rules": {"first": 100, "second": 60, "regular_season_first": 50, "third": 30, "losers_bracket_winner": 10},
+      "draft_order_next": null
+    },
+    "2023": {
+      "teams": 10,
+      "buy_in": 30,
+      "pot": 300,
+      "rules": {"first": 120, "second": 60, "third": 30, "regular_season_first": 60, "highest_week": 30},
+      "payouts": [
+        {"manager": "john-i", "category": "first", "amount": 120},
+        {"manager": "jacob-stegman", "category": "second", "amount": 60},
+        {"manager": "zach", "category": "third", "amount": 30},
+        {"manager": "zach", "category": "regular_season_first", "amount": 60},
+        {"manager": "bob", "category": "highest_week", "amount": 30}
+      ],
+      "highest_week": {"manager": "bob", "week": null, "score": 300.8},
+      "draft_order_next": null
+    },
+    "2024": {
+      "teams": 12,
+      "buy_in": 30,
+      "pot": 360,
+      "payouts": [
+        {"manager": "nick-stegman", "category": "first", "amount": 135},
+        {"manager": "zach", "category": "second", "amount": 75},
+        {"manager": "zach", "category": "regular_season_first", "amount": 75},
+        {"manager": "zach", "category": "highest_week", "amount": 30},
+        {"manager": "kathleen", "category": "third", "amount": 45}
+      ],
+      "draft_order_next": [
+        {"choice": 1, "manager": "ryan-b", "note": "2025 draft, confirmed"},
+        {"choice": 2, "manager": "john-b", "note": "2025 draft, confirmed"},
+        {"choice": 3, "manager": "josh-s", "note": "2025 draft, confirmed"},
+        {"choice": 4, "manager": "jacob-stegman", "note": "2025 draft, confirmed"},
+        {"choice": 5, "manager": "nicole", "note": "2025 draft, confirmed"},
+        {"choice": 6, "manager": "aidan", "note": "2025 draft, confirmed"},
+        {"choice": 7, "manager": "john-i", "note": "2025 draft, confirmed"},
+        {"choice": 8, "manager": "gabby", "note": "2025 draft, confirmed"},
+        {"choice": 9, "manager": null, "note": "TBD"},
+        {"choice": 10, "manager": "kathleen", "note": "2025 draft, confirmed"},
+        {"choice": 11, "manager": "zach", "note": "2025 draft, confirmed"},
+        {"choice": 12, "manager": "nick-stegman", "note": "2025 draft, confirmed"}
+      ]
+    },
+    "2025": {
+      "teams": 12,
+      "buy_in": 30,
+      "pot": 360,
+      "payouts": [
+        {"manager": "aidan", "category": "first", "amount": 135},
+        {"manager": "nick-stegman", "category": "second", "amount": 75},
+        {"manager": "nick-stegman", "category": "regular_season_first", "amount": 75},
+        {"manager": "nicole", "category": "third", "amount": 45},
+        {"manager": "jacob-stegman", "category": "highest_week", "amount": 30}
+      ],
+      "draft_order_next": [
+        {"choice": 1, "manager": "john-i", "note": "Losers Bracket Champion"},
+        {"choice": 10, "manager": "nicole", "note": "2026 draft, partial"},
+        {"choice": 11, "manager": "nick-stegman", "note": "2026 draft, partial"},
+        {"choice": 12, "manager": "aidan", "note": "2026 draft, partial"}
+      ]
+    },
+    "2026": {
+      "teams": 12,
+      "buy_in": 40,
+      "pot": 480,
+      "rules": {"first": 175, "second": 125, "third": 60, "regular_season_first": 80, "highest_week": 40},
+      "draft_order_next": null
+    }
+  }
+}
