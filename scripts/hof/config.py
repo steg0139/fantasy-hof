@@ -6,6 +6,7 @@ an exception message goes through `redact`.
 from __future__ import annotations
 
 import os
+from datetime import date
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
@@ -45,6 +46,10 @@ def load_env(path: Optional[Path] = None) -> Dict[str, str]:
     return parse_env(env_path.read_text())
 
 
+def nfl_season(today: Optional[date] = None) -> int:
+    """The NFL season in progress or most recently played: this year from August, otherwise last year."""
+    today = today or date.today()
+    return today.year if today.month >= 8 else today.year - 1
 class Config:
     """Typed view of the .env values. `secrets()` lists the values to redact."""
 
@@ -53,8 +58,8 @@ class Config:
         self.espn_s2 = env.get("ESPN_S2", "").strip()
         self.swid = env.get("SWID", "").strip()
         self.start_year = _int(env, "START_YEAR", 2015)
-        self.end_year = _int(env, "END_YEAR", 2026)
-        self.current_year = _int(env, "CURRENT_YEAR", self.end_year)
+        self.end_year = _int(env, "END_YEAR", nfl_season())
+        self.current_year = _int(env, "CURRENT_YEAR", nfl_season())
 
     def secrets(self) -> List[str]:
         return [v for v in (self.espn_s2, self.swid) if v]

@@ -4,9 +4,10 @@ name: Refresh data
 # The commit triggers the normal Vercel deploy. See "Automatic updates" in README.md.
 on:
   schedule:
-    # Tuesday and Friday at 11:00 UTC (6:00 AM EST / 7:00 AM EDT).
-    # Tuesday picks up Sunday and Monday night games after stat corrections; Friday picks up Thursday night.
-    - cron: "0 11 * * 2,5"
+    # 11:00 UTC (6:00 AM EST / 7:00 AM EDT) on Monday, Tuesday and Friday.
+    # Monday picks up Sunday's games. Tuesday picks up Monday night and the overnight stat corrections.
+    # Friday picks up Thursday night.
+    - cron: "0 11 * * 1,2,5"
   workflow_dispatch:
 
 permissions:
@@ -22,8 +23,7 @@ jobs:
     timeout-minutes: 20
     env:
       LEAGUE_ID: "649410"
-      # Update this each August when a new season starts (also CURRENT_YEAR in .env locally).
-      CURRENT_YEAR: "2026"
+      # The current season comes from the date (August or later: this year, otherwise last year).
       # Optional. Empty unless the repository secrets exist; the script works without them.
       ESPN_S2: ${{ secrets.ESPN_S2 }}
       SWID: ${{ secrets.SWID }}
@@ -61,6 +61,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(data): refresh ${CURRENT_YEAR} season data"
+          git commit -m "chore(data): refresh current season data"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
