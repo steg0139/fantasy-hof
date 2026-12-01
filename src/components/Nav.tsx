@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 export const NAV_ITEMS = [
   { href: "/", label: "Trophy Room" },
   { href: "/brackets", label: "Brackets" },
+  { href: "/standings", label: "Standings" },
   { href: "/all-time", label: "All-Time" },
   { href: "/draft-waivers", label: "Draft & Waivers" },
   { href: "/median", label: "Median Lab" },

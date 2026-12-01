@@ -1,8 +1,10 @@
 // Server-side helpers that shape loaded data into small, serializable props for pages and client views.
 import type { BracketSeasonView } from "@/components/BracketsView";
+import type { StandingsSeasonView } from "@/components/StandingsView";
 import type { PayoutLine } from "@/components/PayoutCard";
 import type { TeamLabel } from "@/components/BracketTree";
 import { displayName, getBracketsFile, getSeasons } from "./data";
+import { formatPct, formatRecord, ordinal } from "./format";
 import type { PayoutCategory, Season } from "./types";
 
 export const PAYOUT_LABELS: Record<PayoutCategory, string> = {
@@ -51,6 +53,41 @@ export function bracketSeasonViews(): BracketSeasonView[] {
       labels: teamLabels(s),
       pot: s.finances.pot,
       payouts: payoutLines(s),
+    };
+  });
+}
+
+function playoffResult(t: Season["teams"][number]): string {
+  if (t.final_rank === 1) return "Champion";
+  if (t.final_rank === 2) return "Runner-up";
+  if (t.final_rank === 3) return "Third place";
+  return t.made_winners_bracket ? "Made playoffs" : "Missed playoffs";
+}
+
+export function standingsSeasonViews(): StandingsSeasonView[] {
+  return getSeasons().map((s) => {
+    const made = s.teams.filter((t) => t.made_winners_bracket).length;
+    return {
+      year: s.year,
+      status: s.status,
+      cutoff: made > 0 ? made : null,
+      rows: [...s.teams]
+        .sort((a, b) => a.regular_season_rank - b.regular_season_rank)
+        .map((t) => {
+          const games = t.wins + t.losses + t.ties;
+          return {
+            team_id: t.team_id,
+            rank: t.regular_season_rank,
+            manager: displayName(t.manager),
+            team_name: t.team_name,
+            record: formatRecord(t.wins, t.losses, t.ties),
+            win_pct: formatPct(games ? (t.wins + 0.5 * t.ties) / games : 0),
+            pf: t.pf,
+            pa: t.pa,
+            playoff_result: playoffResult(t),
+            finish: t.final_rank == null ? "\u2013" : ordinal(t.final_rank),
+          };
+        }),
     };
   });
 }

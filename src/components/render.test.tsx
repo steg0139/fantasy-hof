@@ -1,14 +1,23 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import AllTimePage from "@/app/all-time/page";
 import HomePage from "@/app/page";
+import BracketsPage from "@/app/brackets/page";
 import RecordsPage from "@/app/records/page";
+import StandingsPage from "@/app/standings/page";
 import { ShiftBadge } from "./Badge";
 import { BracketTree } from "./BracketTree";
 import { DraftOrderCard, SeasonBracket } from "./BracketsView";
+import { NAV_ITEMS } from "./Nav";
+import { RecordBook } from "./RecordBook";
 import { SortableTable } from "./SortableTable";
 import { bracketSeasonViews } from "@/lib/views";
 
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+  usePathname: () => "/standings",
+  useRouter: () => ({ replace: () => {} }),
+}));
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
 
 describe("pages", () => {
@@ -23,8 +32,31 @@ describe("pages", () => {
     expect(out).toContain("Elliut Fonseca");
     expect(out).toContain("Head-to-head");
   });
-  it("renders the record book", () => {
-    expect(html(<RecordsPage />)).toContain("Highest single week");
+  it("renders the record book in percent view with the scoring eras panel", () => {
+    const out = html(<RecordsPage />);
+    expect(out).toContain("Highest single week");
+    expect(out).toContain("%");
+    expect(out).toContain("Scoring eras");
+    expect(out).toContain("Points per reception");
+    expect(out).toContain('aria-pressed="true"');
+  });
+  it("lists the highest week first in the raw view", () => {
+    const item = (value: string) => ({ key: value, value, who: "x", detail: "d" });
+    const data = { highest_week: [item("300.8"), item("290.1")], lowest_week: [], biggest_blowout: [], highest_season_pf: [] };
+    const pct = { ...data, highest_week: [item("173.4")] };
+    const out = html(<RecordBook percent={pct} raw={data} closest={[]} initialMode="raw" />);
+    expect(out.indexOf("300.8")).toBeGreaterThan(-1);
+    expect(out.indexOf("300.8")).toBeLessThan(out.indexOf("290.1"));
+    expect(out).not.toContain("173.4");
+  });
+  it("renders standings with the playoff cutoff note", () => {
+    const out = html(<StandingsPage />);
+    expect(out).toContain("Standings");
+    expect(out).toContain("Playoff cutoff");
+  });
+  it("links Standings from the nav and the brackets page", () => {
+    expect(NAV_ITEMS.some((n) => n.href === "/standings" && n.label === "Standings")).toBe(true);
+    expect(html(<BracketsPage />)).toContain('href="/standings"');
   });
 });
 
