@@ -29,17 +29,17 @@ Implementation starts after the requirements and design are reviewed. Data cover
   - [x] 6.5 Median Lab. (R9.5)
   - [x] 6.6 Record Book. (R9.6)
   - [x] 6.7 Mobile (360px) and keyboard/contrast pass. (R10)
-- [ ] 7. Python ingestion
-  - [ ] 7.1 `requirements.txt`, config loading from `.env`, CLI flags (`--year`, `--refresh`, `--dry-run`). (R1.1)
-  - [ ] 7.2 Fetch layer: `seasons/{year}/segments/0` for 2018 and later, `leagueHistory?seasonId=` (array, element 0) for 2017 and earlier, cookie header, retries, cache without headers. Skip years ESPN reports 'Not Found' (2015) without failing. Optional hand-entered 2015 file only if trivial. (R1.2, R1.3)
-  - [ ] 7.3 Normalization and owner mapping, `unmapped_owners.json`. (R2)
-  - [ ] 7.4 Detect bracket format per season from ESPN data (`single8`, `dual6`, `none`); reconstruct the real bracket in that format; Losers Bracket and draft order only for dual-format seasons (earlier Losers Brackets only if ESPN data supports it); overrides win. (R4)
-  - [ ] 7.5 Payout resolution and validation. (R3)
-  - [ ] 7.6 Steals/busts and waiver engines. (R5, R6)
-  - [ ] 7.7 Median simulator, using each season's regular-season week count and playoff team count from ESPN. (R7)
-  - [ ] 7.8 Records and manager aggregates (earnings, H2H). (R9)
-  - [ ] 7.9 Deterministic JSON writer; `is_mock: false`; no secrets in output. (R1.5, R1.6)
-  - [ ] 7.10 pytest suite for the above.
+- [x] 7. Python ingestion
+  - [x] 7.1 `requirements.txt`, config loading from `.env`, CLI flags (`--year`, `--refresh`, `--dry-run`). (R1.1)
+  - [x] 7.2 Fetch layer: `seasons/{year}/segments/0` for 2018 and later, `leagueHistory?seasonId=` (array, element 0) for 2017 and earlier, cookie header, retries, cache without headers. Skip years ESPN reports 'Not Found' (2015) without failing. Optional hand-entered 2015 file only if trivial. (R1.2, R1.3)
+  - [x] 7.3 Normalization and owner mapping, `unmapped_owners.json`. (R2)
+  - [x] 7.4 Detect bracket format per season from ESPN data (`single8`, `dual6`, `none`); reconstruct the real bracket in that format; Losers Bracket and draft order only for dual-format seasons (earlier Losers Brackets only if ESPN data supports it); overrides win. (R4)
+  - [x] 7.5 Payout resolution and validation. (R3)
+  - [x] 7.6 Steals/busts and waiver engines. (R5, R6)
+  - [x] 7.7 Median simulator, using each season's regular-season week count and playoff team count from ESPN. (R7)
+  - [x] 7.8 Records and manager aggregates (earnings, H2H). (R9)
+  - [x] 7.9 Deterministic JSON writer; `is_mock: false`; no secrets in output. (R1.5, R1.6)
+  - [x] 7.10 pytest suite for the above.
 - [ ] 8. Finish
   - [ ] 8.1 README: setup, running the script, replacing placeholder owner IDs, deploying to Vercel.
   - [ ] 8.2 `next build`, `tsc`, lint, Vitest, and pytest all pass.
