@@ -1,6 +1,6 @@
 # Fantasy Football League Hall of Fame
 
-A static Next.js site for ESPN league 649410: Trophy Room (`/`), Brackets, All-Time, Draft & Waivers, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON; a scheduled GitHub Actions workflow runs it for the current season. The site itself needs no ESPN access and no environment variables.
+A static Next.js site for ESPN league 649410: Trophy Room (`/`), Brackets, All-Time, Draft & Waivers, Standings, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON; a scheduled GitHub Actions workflow runs it for the current season. The site itself needs no ESPN access and no environment variables. Once a year there are a few manual steps: see [NEXT_SEASON.md](NEXT_SEASON.md).
 
 ## Setup
 
@@ -20,8 +20,8 @@ To run the ESPN script, copy `.env.example` to `.env` and fill it in. `.env` is 
 | `ESPN_S2` | `espn_s2` cookie from a logged-in browser session on fantasy.espn.com |
 | `SWID` | `SWID` cookie from the same session, including the braces |
 | `START_YEAR` | First season to fetch (2015; ESPN has nothing for 2015, so it is skipped) |
-| `END_YEAR` | Last season to fetch |
-| `CURRENT_YEAR` | The season in progress; it is always refetched |
+| `END_YEAR` | Optional. Last season to fetch. Defaults to the current NFL season from the date |
+| `CURRENT_YEAR` | Optional. The season in progress; it is always refetched. Defaults to the current NFL season from the date (August or later: this year, otherwise last year) |
 
 ESPN only serves past seasons with the two cookies, even for a public league. They expire after a while; if the script reports HTTP 401, copy fresh values from the browser.
 
@@ -37,6 +37,7 @@ The script loads `.env` itself. Options:
 - `--year 2026` fetches one season; the other seasons are rebuilt from the cache.
 - `--refresh` ignores the cache and refetches everything.
 - `--dry-run` prints unmapped owners and discrepancies and writes nothing.
+- `--from-cache` rebuilds every file from `scripts/.cache` with no network calls. Do not combine it with `--year`, `--refresh` or `--current-only`.
 - `--current-only` refetches only `CURRENT_YEAR` and takes the other seasons from the committed JSON. This is what the weekly workflow runs (see Automatic updates). Do not combine it with `--year` or `--refresh`.
 
 Responses are cached in `scripts/.cache/` (gitignored): `{year}.json` holds the season and `{year}_weekly.json` holds the per-week lineups and transactions used for waiver pickups (one request per NFL week). Past seasons never change, so normal reruns only refetch `CURRENT_YEAR`. Cookie values are redacted from responses before caching; ESPN returns the SWID as the cookie owner's member id.
@@ -57,13 +58,13 @@ Payout sums that do not match the pot, ties, unresolved payout categories and un
 
 `.github/workflows/refresh-data.yml` refreshes the current season for you. It runs `scripts/fetch_espn_history.py --current-only`, and if `src/data/` changed it commits the files to `main` as `github-actions[bot]`. That push triggers the normal Vercel deploy. You do not need to run the script by hand during the season.
 
-**Schedule:** Tuesday and Friday at 11:00 UTC (6:00 AM EST, 7:00 AM EDT). Tuesday picks up Sunday and Monday night results and the stat corrections that land overnight. Friday picks up Thursday night. GitHub may start scheduled runs a few minutes late. To change the days, edit the `cron` line in the workflow (cron times are always UTC).
+**Schedule:** Monday, Tuesday and Friday at 11:00 UTC (6:00 AM EST, 7:00 AM EDT). Monday picks up Sunday's games. Tuesday picks up Monday night and the stat corrections that land overnight. Friday picks up Thursday night. GitHub may start scheduled runs a few minutes late. To change the days, edit the `cron` line in the workflow (cron times are always UTC).
 
 **What `--current-only` does:** it refetches only `CURRENT_YEAR` (the season plus its per-week lineups and transactions) and takes every other season from the committed `src/data/*.json`. It then rebuilds all generated files, so the all-time files (managers, records, median all-time, draft awards, waiver gems) include the refreshed season. Past seasons stay byte-identical. `src/data/period_scores.json` holds the per-week points of two-week playoff games, so single-week records come out the same as in a full run; do not delete it. The mode never touches `owners_map.json` or the discrepancy report.
 
 **Cookies are not needed.** ESPN serves the current season of this public league without `ESPN_S2` or `SWID`, so the workflow works without secrets. The cookies are only for past seasons, which the workflow never fetches.
 
-**Each August,** change `CURRENT_YEAR` in the workflow's `env` block to the new season, and run the full script once locally for the new year. Until ESPN has data for the new year, runs skip cleanly.
+**Each August** the current season comes from the date, so there is nothing to change in the workflow. The first run after August 1 that finds data on ESPN adds the new season; until then runs skip cleanly. The yearly manual steps are in [NEXT_SEASON.md](NEXT_SEASON.md).
 
 **The run does nothing (exit 0, green) when** the current season is already final in `src/data`, ESPN has no data for it yet, or ESPN returns nothing new (no file changes, no commit).
 
@@ -94,6 +95,44 @@ A red run means ESPN could not be read after 3 attempts (each with its own retri
 - `schema error` or `could not normalize`: ESPN's response changed shape. Run `.venv/bin/python scripts/fetch_espn_history.py --dry-run` locally and fix the script.
 - `period_scores.json is missing`: run the full script locally once and commit the file.
 - The push or rebase step failed: someone changed `main` during the run. Rerun the workflow.
+
+## Standings, percent records and scoring eras
+**Standings** (`/standings`) shows the final regular season standings for every season, with a season selector (`?season=`), the playoff cutoff, each team's playoff result and its final finish.
+
+**Percent records.** The league changed its scoring several times, so a 200-point week in 2016 is not the same as one in 2023. On `/records`, the **Percent** view (the default) expresses each score as a percent of that season's average weekly team score. A week of 173.4 in a season that averaged 100 is 173.4%. Blowout margins use the same base. Season PF is the team's average points per played week divided by the season average. The **Raw** view shows the original numbers, and Bob's 300.8 (2023, week 3) stays the top raw week. Closest game is a raw margin in both views. Every season is kept; none are dropped. The in-progress season counts in the week and blowout lists but not in season PF, which uses final seasons only.
+
+**Scoring eras.** The Scoring eras panel on `/records` lists each stat whose points changed, with the span of years for each value, plus the average weekly score per season. `seasons.json` stores each season's non-zero scoring values (`scoring`), read from ESPN's league settings, so new changes appear without any edits. The current-season weekly-high payout card and its $40 prize stay raw.
+
+Average weekly team score by season: 2016 99.9, 2017 119.4, 2018 136.6, 2019 149.6, 2020 172.2, 2021 179.5, 2022 176.5, 2023 199.0, 2024 181.1, 2025 164.9, 2026 155.3 (in progress).
+
+Scoring differences between seasons (points per stat, ESPN stat ids; only stats that changed):
+
+| Stat (id) | Change |
+| --- | --- |
+| Passing TD (4) | 4 in 2016, 5 in 2017 to 2018, 6 from 2019 |
+| Reception (53) | 0 in 2016, 1 from 2017 |
+| Bonus stats (15, 16, 35, 36, 45, 46, 23, 58) | added in 2019 |
+| 18 | 3 from 2017 |
+| 37, 56 | 2, then 3 from 2023 |
+| 38, 57 | 3 in 2017 to 2022, 5 from 2023 |
+| 63 | 6 in 2016 to 2018, 0 after |
+| 74 | 5 in 2016 to 2018, 7 in 2019, 0 from 2020 |
+| 77 | 4 through 2018, 5 in 2019 to 2025, 0 in 2026 |
+| 80 | 3 through 2018, 4 in 2019 to 2025, 0 in 2026 |
+| 79 | -1 in 2016, -0.5 in 2017 to 2025, -1 in 2026 |
+| 82 | -2 in 2016, -1 in 2017 to 2025, -2 in 2026 |
+| 88 | -1 from 2017 |
+| 93, 103, 104 | 6 through 2024, 0 in 2025 and 2026 |
+| 114, 115 | 0.1 from 2019, 0.05 in 2026 |
+| 198 | 7 (2020 to 2023), 6 (2024 to 2025), 1 (2026) |
+| 199 | 1 (2019 to 2023), 0.5 (2024 to 2026) |
+| 201 | 10 (2020 to 2023), 8 (2024 to 2025), 2 (2026) |
+| 202 | 2 (2020 to 2021), 1 (2022 to 2026) |
+| 206, 209 | 2 and 1 through 2024, 0 in 2025 and 2026 |
+| 212, 213 | 1 in 2023 to 2025, 0.5 in 2026 |
+| 214 | 0.1 in 2026 only |
+
+One-year differences (stats 54, 76, 117, 118) are shown in the panel too. The panel uses readable stat names; this table uses ESPN ids.
 
 ## Owners and hand-edited files
 

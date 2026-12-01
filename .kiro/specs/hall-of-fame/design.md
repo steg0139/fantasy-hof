@@ -22,7 +22,7 @@ scripts/
   hof/ fetch.py normalize.py brackets.py payouts.py draft_awards.py waivers.py median.py records.py
   requirements.txt  tests/
 src/
-  app/ layout.tsx page.tsx brackets/ all-time/ draft-waivers/ median/ records/
+  app/ layout.tsx page.tsx brackets/ standings/ all-time/ draft-waivers/ median/ records/
   components/ (BracketTree, StandingsTable, PayoutCard, Badge, SeasonSelect, ...)
   data/ *.json
   lib/ data.ts types.ts selectors.ts format.ts
@@ -69,9 +69,11 @@ Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-
      "made_winners_bracket": true } ],
   "weeks": [ { "week": 1, "games": [ { "home": 3, "away": 7, "home_score": 120.1, "away_score": 98.3 } ] } ],
   "champion": "nick-stegman", "last_place": "gabby",
-  "finances": { "buy_in": 30, "pot": 360, "payouts": [ {"manager","category","amount","computed": false} ] }
+  "finances": { "buy_in": 30, "pot": 360, "payouts": [ {"manager","category","amount","computed": false} ] },
+  "scoring": { "4": 6, "53": 1 }
 } ] }
 ```
+`scoring` maps each ESPN stat id to its points for that season (non-zero values only, sorted by id), read from the league settings. The Scoring eras panel diffs it across seasons.
 `final_rank` is 1 to N across the whole league (dual6: Winners 1 to 6, Losers placements map to 7 to 12 in reverse order only for Hall of Shame: last place is the Losers Bracket 6th place, i.e. worst finisher). Last place is the Losers Bracket 6th-place finisher.
 
 ### brackets.json
@@ -108,6 +110,13 @@ Win % = (W + 0.5 T) / games. Net profit = gross earnings minus `buy_in` for each
   "closest_game": {...}, "highest_season_pf": { "pf","manager","year" },
   "current_season_high": { "year":2026,"score","manager","team_name","week","opponent","prize":40 } } }
 ```
+```json
+{ "percent": { "highest_week": [ { "...raw fields": "", "pct": 173.4, "season_avg": 155.27 } ],
+               "lowest_week": [], "biggest_blowout": [], "highest_season_pf": [] },
+  "season_levels": [ { "year": 2016, "avg_weekly_score": 99.92 } ] }
+```
+`percent` holds top-5 lists of the raw rows plus `pct` (1 decimal) and `season_avg` (2 decimals). `pct` = value / the season's average weekly team score x 100. Week and blowout (margin) rows include the in-progress season and playoffs, like the raw lists. Season PF uses final seasons only and divides PF per played week by the season average. `season_levels` has the average for every season. The raw lists are unchanged, so Bob's 300.8 stays `highest_week[0]`. The `/records` page toggles Percent (default) and Raw; closest game is raw in both.
+
 Each record also keeps a top-5 list. Highest week and all single-game records include playoff weeks. Each record carries an `is_playoff` flag.
 
 ### draft_awards.json
@@ -168,6 +177,7 @@ Position finishes are unchanged. A player's season points are the ESPN `player.s
 **Net profit and earnings.** Gross earnings = sum of payouts. Entry fees from `buy_in` per season played (all 0 before 2020; data starts at 2016).
 
 ## 5. Frontend design
+- **Standings page** (`/standings`): one regular season table per season (rank, manager, team, record, win %, PF, PA, playoff result, finish) with the season selector and the playoff cutoff note. Built by `standingsSeasonViews()` in `src/lib/views.ts` from `seasons.json`. The table sits in an `overflow-x-auto` wrapper, so a narrow screen scrolls the table, not the page.
 
 - Server Components read JSON via `src/lib/data.ts` (typed imports, validated at build time). Client Components only for interactivity: season selector, sortable table, H2H selector, bracket hover/focus highlighting.
 - Season state lives in the URL query string (`?season=2024`) so views are linkable. Pages use `useSearchParams` in a Suspense boundary, and remain statically exportable.
@@ -176,6 +186,8 @@ Position finishes are unchanged. A player's season points are the ESPN `player.s
 - **Badges**: emerald up arrow `▲ +2`, rose down arrow `▼ -3`, neutral dash. Gold for champions and dollar amounts.
 - Theme: Tailwind with `slate-950` background, `amber-400/500` accent, `emerald-400`, `rose-400`. Display font for headings, tabular numbers for scores.
 - `MockBadge` appears in the layout when any loaded file has `meta.is_mock`.
+
+**Season and schedule defaults.** `nfl_season(today)` in `scripts/hof/config.py` returns the year when the month is August or later, otherwise the previous year. `END_YEAR` and `CURRENT_YEAR` default to it when unset; values from `.env` or the CI environment win. The workflow no longer sets `CURRENT_YEAR`, and its cron is `0 11 * * 1,2,5` (Monday for Sunday games, Tuesday for corrections, Friday for Thursday night). A season with no `legacy_overrides.json` entry builds with `buy_in` 0 and no payouts. Yearly steps are in `NEXT_SEASON.md`.
 
 ## 6. Testing
 - Python: pytest with fixtures for owner matching, median math, bracket reconstruction, payout sum validation, steal/bust selection.

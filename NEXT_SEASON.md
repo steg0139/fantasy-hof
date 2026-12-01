@@ -1,0 +1,29 @@
+# Next season checklist
+
+Do this once per year, before or soon after the NFL season starts. The weekly refresh runs without you; this list covers the parts that need a person.
+
+## Automatic
+
+- [x] The current season comes from the date: August or later is this year, January to July is last year. Nothing to edit in the workflow or `.env`.
+- [x] The first scheduled run after August 1 that finds data on ESPN creates the new season and commits it. Until ESPN has data, runs skip cleanly and stay green.
+- [x] Scoring changes show up in the **Scoring eras** panel on `/records` by themselves. The percent records use each season's own average, so no setup is needed for them.
+- [x] The schedule is Monday (Sunday's games), Tuesday (Monday night and stat corrections) and Friday (Thursday night), all at 11:00 UTC.
+
+## Each year, by hand
+
+- [ ] Add the new season to `src/data/legacy_overrides.json`: `teams`, `buy_in`, `pot`, `rules` (the payout rules) and `draft_order_next`. Without an entry the season still builds, with a buy-in of 0 and no payouts, so the money pages will be wrong until you add it.
+- [ ] Confirm the draft choice order for next year in `draft_order_next`. It is shown only for 2024 and later.
+- [ ] Add any new managers to `src/data/owners_map.json`, then open `src/data/unmapped_owners.json` and fix every entry (see "Owners and hand-edited files" in the README).
+- [ ] Run the full script once locally and commit what changed in `src/data` and `owners_map.json`:
+  `.venv/bin/python scripts/fetch_espn_history.py`
+- [ ] Before committing, run: `.venv/bin/python -m pytest scripts/tests`, `npx vitest run`, `npx tsc --noEmit`, `npm run lint` and `env -i npm run build`.
+- [ ] Refresh the ESPN cookies if the script reports HTTP 401: copy new `espn_s2` and `SWID` values from a logged-in browser into `.env`. If you use the optional GitHub secrets `ESPN_S2` and `SWID`, update them too (Settings, Secrets and variables, Actions). Never paste the values into a file that is committed.
+- [ ] Check the Vercel deploy. The bot commit from the workflow triggers it. Open the Deployments tab and confirm it succeeded, then look at the live pages (Trophy Room, Standings, Records, Draft & Waivers).
+
+## `.env` overrides
+
+`CURRENT_YEAR` and `END_YEAR` in `.env` are optional. Set them only to force a different season; an explicit value wins over the date.
+
+## When the scheduled run is red
+
+Nothing is committed and the site keeps the last good data. See "When the run is red" in the [README](README.md#when-the-run-is-red).
