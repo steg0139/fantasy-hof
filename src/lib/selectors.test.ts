@@ -50,6 +50,7 @@ const s2019: Season = {
   champion: "a",
   last_place: "b",
   finances: { buy_in: 0, pot: 0, payouts: [] },
+  scoring: {},
 };
 
 const s2020: Season = {
@@ -72,6 +73,7 @@ const s2020: Season = {
     pot: 50,
     payouts: [{ manager: "b", category: "first", amount: 50, computed: false, needs_review: false }],
   },
+  scoring: {},
 };
 
 const s2026: Season = {

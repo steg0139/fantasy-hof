@@ -103,6 +103,7 @@ export interface Season {
   champion: ManagerId | null;
   last_place: ManagerId | null;
   finances: { buy_in: number; pot: number; payouts: SeasonPayout[] };
+  scoring: Record<string, number>;
 }
 export interface SeasonsFile {
   meta: Meta;
@@ -231,9 +232,32 @@ export interface RecordSeasonPf {
   manager: ManagerId;
   year: number;
 }
+export interface PctRecordWeek extends RecordWeek {
+  pct: number;
+  season_avg: number;
+}
+export interface PctRecordGame extends RecordGame {
+  pct: number;
+  season_avg: number;
+}
+export interface PctRecordSeasonPf extends RecordSeasonPf {
+  pct: number;
+  season_avg: number;
+}
+export interface SeasonLevel {
+  year: number;
+  avg_weekly_score: number;
+}
 export interface RecordsFile {
   meta: Meta;
   records: {
+    percent: {
+      highest_week: PctRecordWeek[];
+      lowest_week: PctRecordWeek[];
+      biggest_blowout: PctRecordGame[];
+      highest_season_pf: PctRecordSeasonPf[];
+    };
+    season_levels: SeasonLevel[];
     highest_week: RecordWeek[];
     lowest_week: RecordWeek[];
     biggest_blowout: RecordGame[];

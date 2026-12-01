@@ -130,4 +130,11 @@ describe("records", () => {
     );
     expect(max).toBe(300.8);
   });
+  it("has percent lists, season levels and per-season scoring", () => {
+    const r = getRecordsFile().records;
+    expect(r.percent.highest_week.length).toBeGreaterThan(1);
+    expect(r.percent.highest_week[0].pct).toBeGreaterThanOrEqual(r.percent.highest_week[1].pct);
+    expect(r.season_levels.length).toBe(getSeasons().length);
+    for (const s of getSeasons()) expect(Object.keys(s.scoring).length, String(s.year)).toBeGreaterThan(0);
+  });
 });
