@@ -1,0 +1,108 @@
+{
+  "matchups": [
+    {
+      "away": {
+        "manager": "john-i",
+        "score": 0.0,
+        "team_id": 4,
+        "team_name": "Hydronym**"
+      },
+      "home": {
+        "manager": "josh-s",
+        "score": 0.0,
+        "team_id": 1,
+        "team_name": "Boring Dad"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "zach",
+        "score": 0.0,
+        "team_id": 15,
+        "team_name": "Essential Oils Are Dumb "
+      },
+      "home": {
+        "manager": "nick-stegman",
+        "score": 0.0,
+        "team_id": 3,
+        "team_name": "MN Killers"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "nicole",
+        "score": 0.0,
+        "team_id": 14,
+        "team_name": "No Punt Intended"
+      },
+      "home": {
+        "manager": "john-b",
+        "score": 0.0,
+        "team_id": 6,
+        "team_name": "Boyle's Ballers"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "ryan-b",
+        "score": 0.0,
+        "team_id": 11,
+        "team_name": "The Female's Dude"
+      },
+      "home": {
+        "manager": "bob",
+        "score": 0.0,
+        "team_id": 13,
+        "team_name": "Minnesota Ugly Babies"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "jacob-stegman",
+        "score": 0.0,
+        "team_id": 7,
+        "team_name": "Life Support"
+      },
+      "home": {
+        "manager": "gabby",
+        "score": 0.0,
+        "team_id": 16,
+        "team_name": "Gill"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "aidan",
+        "score": 0.0,
+        "team_id": 2,
+        "team_name": "Punishing Penguins"
+      },
+      "home": {
+        "manager": "kathleen",
+        "score": 0.0,
+        "team_id": 17,
+        "team_name": "Injury Report "
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    }
+  ],
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
+  },
+  "season": 2026,
+  "week": 13
+}

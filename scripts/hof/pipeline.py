@@ -8,6 +8,7 @@ from .draft_awards import build_draft_awards
 from .median import all_time_from, median_seasons_out
 from .normalize import decided, game_periods
 from .payouts import resolve_finances
+from .scoreboard import build_scoreboard, empty as empty_scoreboard
 from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
 from .waivers import build_waiver_gems
 
@@ -165,6 +166,10 @@ def build_outputs(
     unmapped_rows = list(unmapped) + [u for u in carried.get("unmapped", []) if u["year"] not in models]
     unmapped_rows = sorted({(u["year"], u["owner_id"], u["display_name"], u["team_name"])
                             for u in unmapped_rows})
+    if current_year in models:
+        board = build_scoreboard(models[current_year], current_year)
+    else:  # the current season was not fetched this run: keep the last scoreboard
+        board = carried.get("scoreboard") or empty_scoreboard(current_year)
     m = meta(generated_at, current_year)
     outputs = {
         "seasons": {"meta": m, "seasons": [entries[y] for y in sorted(entries)]},
@@ -176,6 +181,7 @@ def build_outputs(
         "brackets": {"meta": m, "brackets": brackets},
         "period_scores": {"meta": m, "games": sorted(
             period_games, key=lambda r: (r["year"], r["week"], r["home"], r["away"]))},
+        "scoreboard": {"meta": m, **board},
         "unmapped_owners": {"meta": m, "unmapped": [
             {"year": y, "owner_id": o, "display_name": d, "team_name": t} for (y, o, d, t) in unmapped_rows]},
     }

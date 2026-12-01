@@ -21,6 +21,7 @@ DATA_FILES = [
     "median_standings",
     "brackets",
     "unmapped_owners",
+    "scoreboard",
 ]
 
 

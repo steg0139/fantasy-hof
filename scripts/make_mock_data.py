@@ -459,9 +459,24 @@ def build_all() -> Dict[str, Any]:
         "draft_awards": build_draft(built, lore),
         "waiver_gems": build_waivers(built, lore),
         "unmapped_owners": {"meta": meta(), "unmapped": []},
+        "scoreboard": build_scoreboard(seasons_out[-1]),
     }
 
 
+def build_scoreboard(season: Dict[str, Any]) -> Dict[str, Any]:
+    """Mock current week: the last played week's pairings with deterministic part-way scores."""
+    body: Dict[str, Any] = {"season": CURRENT_YEAR, "week": None, "matchups": []}
+    if season["status"] == "in_progress" and season["weeks"]:
+        last = season["weeks"][-1]
+        by_id = {t["team_id"]: t for t in season["teams"]}
+
+        def side(team_id: int, score: float) -> Dict[str, Any]:
+            return {"team_id": team_id, "manager": by_id[team_id]["manager"],
+                    "team_name": by_id[team_id]["team_name"], "score": r1(score * 0.6)}
+        body["week"] = last["week"] + 1
+        body["matchups"] = [{"home": side(g["home"], g["home_score"]), "away": side(g["away"], g["away_score"]),
+                             "status": "in_progress", "is_playoff": False} for g in last["games"]]
+    return {"meta": meta(), **body}
 # ------------------------------------------------------------------ medians
 
 def build_median(built: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
@@ -721,7 +736,7 @@ def write_json(name: str, obj: Any) -> None:
 def main() -> int:
     out = build_all()
     for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems",
-                 "median_standings", "brackets", "unmapped_owners"):
+                 "median_standings", "brackets", "unmapped_owners", "scoreboard"):
         write_json(name, out[name])
     try:
         import jsonschema  # noqa: F401

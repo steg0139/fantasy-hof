@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "side": {
+      "type": "object",
+      "required": ["team_id", "manager", "team_name", "score"],
+      "properties": {
+        "team_id": {"type": "integer"},
+        "manager": {"type": "string"},
+        "team_name": {"type": "string"},
+        "score": {"type": "number"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "season", "week", "matchups"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "season": {"type": ["integer", "null"]},
+    "week": {"type": ["integer", "null"]},
+    "matchups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["home", "away", "status", "is_playoff"],
+        "properties": {
+          "home": {"$ref": "#/definitions/side"},
+          "away": {"$ref": "#/definitions/side"},
+          "status": {"enum": ["final", "in_progress", "scheduled"]},
+          "is_playoff": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

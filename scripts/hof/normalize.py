@@ -341,5 +341,6 @@ def normalize_season(
         "weekly": normalize_weekly(raw),
         "transactions": normalize_transactions(raw),
         "scoring": scoring_map(raw),
+        "current_week": int((raw.get("status") or {}).get("currentMatchupPeriod") or 0) or None,
     }
     return model, unmapped
