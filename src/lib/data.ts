@@ -1,0 +1,68 @@
+// Typed build-time loaders for the JSON files in src/data.
+import brackets from "@/data/brackets.json";
+import draftAwards from "@/data/draft_awards.json";
+import legacyOverrides from "@/data/legacy_overrides.json";
+import lore from "@/data/lore.json";
+import managers from "@/data/managers.json";
+import medianStandings from "@/data/median_standings.json";
+import ownersMap from "@/data/owners_map.json";
+import records from "@/data/records.json";
+import seasons from "@/data/seasons.json";
+import unmappedOwners from "@/data/unmapped_owners.json";
+import waiverGems from "@/data/waiver_gems.json";
+import type {
+  BracketsFile,
+  DraftAwardsFile,
+  LegacyOverrides,
+  Lore,
+  ManagersFile,
+  MedianStandingsFile,
+  Meta,
+  OwnersMap,
+  RecordsFile,
+  Season,
+  SeasonsFile,
+  UnmappedOwnersFile,
+  WaiverGemsFile,
+} from "./types";
+
+// JSON imports widen literal unions (e.g. "final" to string), so cast once here.
+export const getSeasonsFile = (): SeasonsFile => seasons as unknown as SeasonsFile;
+export const getBracketsFile = (): BracketsFile => brackets as unknown as BracketsFile;
+export const getManagersFile = (): ManagersFile => managers as unknown as ManagersFile;
+export const getRecordsFile = (): RecordsFile => records as unknown as RecordsFile;
+export const getDraftAwardsFile = (): DraftAwardsFile => draftAwards as unknown as DraftAwardsFile;
+export const getWaiverGemsFile = (): WaiverGemsFile => waiverGems as unknown as WaiverGemsFile;
+export const getMedianStandingsFile = (): MedianStandingsFile =>
+  medianStandings as unknown as MedianStandingsFile;
+export const getUnmappedOwnersFile = (): UnmappedOwnersFile =>
+  unmappedOwners as unknown as UnmappedOwnersFile;
+export const getOwnersMap = (): OwnersMap => ownersMap as unknown as OwnersMap;
+export const getLegacyOverrides = (): LegacyOverrides =>
+  legacyOverrides as unknown as LegacyOverrides;
+export const getLore = (): Lore => lore as Lore;
+
+export const getSeasons = (): Season[] => getSeasonsFile().seasons;
+export const getSeason = (year: number): Season | undefined =>
+  getSeasons().find((s) => s.year === year);
+export const getSeasonYears = (): number[] => getSeasons().map((s) => s.year);
+
+export function getAllMeta(): Meta[] {
+  return [
+    getSeasonsFile().meta,
+    getBracketsFile().meta,
+    getManagersFile().meta,
+    getRecordsFile().meta,
+    getDraftAwardsFile().meta,
+    getWaiverGemsFile().meta,
+    getMedianStandingsFile().meta,
+    getUnmappedOwnersFile().meta,
+  ];
+}
+
+export const isMockData = (): boolean => getAllMeta().some((m) => m.is_mock);
+
+export function displayName(id: string | null | undefined): string {
+  if (!id) return "TBD";
+  return getOwnersMap().managers[id]?.display_name ?? id;
+}
