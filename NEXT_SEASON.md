@@ -2,12 +2,14 @@
 
 Do this once per year, before or soon after the NFL season starts. The weekly refresh runs without you; this list covers the parts that need a person.
 
+## First, every August
+- [ ] Open the repository's **Actions** tab and check that **Refresh data** is not disabled. GitHub disables scheduled workflows after 60 days without repository activity; if there is a "disabled" banner, click **Enable workflow**. Pushing a commit does not re-enable it. (The monthly `keepalive` workflow tries to prevent this but is best effort.)
 ## Automatic
 
 - [x] The current season comes from the date: August or later is this year, January to July is last year. Nothing to edit in the workflow or `.env`.
 - [x] The first scheduled run after August 1 that finds data on ESPN creates the new season and commits it. Until ESPN has data, runs skip cleanly and stay green.
 - [x] Scoring changes show up in the **Scoring eras** panel on `/records` by themselves. The percent records use each season's own average, so no setup is needed for them.
-- [x] The schedule is Monday (Sunday's games), Tuesday (Monday night and stat corrections) and Friday (Thursday night), all at 11:00 UTC.
+- [x] The schedule is Sunday 3:30 PM, 7:00 PM and 11:00 PM, Monday 11:00 PM, Thursday 11:00 PM and Tuesday 7:00 AM (stat corrections), all US Central, September to January. Daylight saving is handled by a time check in the workflow.
 
 ## Each year, by hand
 
@@ -24,6 +26,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 
 `CURRENT_YEAR` and `END_YEAR` in `.env` are optional. Set them only to force a different season; an explicit value wins over the date.
 
-## When the scheduled run is red
+## When the scheduled run is red or nothing is updating
+Check first that **Refresh data** is not disabled on the Actions tab (click **Enable workflow** if it is).
 
 Nothing is committed and the site keeps the last good data. See "When the run is red" in the [README](README.md#when-the-run-is-red).

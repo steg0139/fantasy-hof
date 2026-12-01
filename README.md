@@ -58,23 +58,39 @@ Payout sums that do not match the pot, ties, unresolved payout categories and un
 
 `.github/workflows/refresh-data.yml` refreshes the current season for you. It runs `scripts/fetch_espn_history.py --current-only`, and if `src/data/` changed it commits the files to `main` as `github-actions[bot]`. That push triggers the normal Vercel deploy. You do not need to run the script by hand during the season.
 
-**Schedule:** Monday, Tuesday and Friday at 11:00 UTC (6:00 AM EST, 7:00 AM EDT). Monday picks up Sunday's games. Tuesday picks up Monday night and the stat corrections that land overnight. Friday picks up Thursday night. GitHub may start scheduled runs a few minutes late. To change the days, edit the `cron` line in the workflow (cron times are always UTC).
+**Schedule (US Central, September to January):**
+
+| Local time | What it picks up | Cron (UTC) |
+| --- | --- | --- |
+| Sunday 3:30 PM | Early games | `30 20,21 * 9-12,1 0` |
+| Sunday 7:00 PM | Afternoon games | `0 0,1 * 9-12,1 1` |
+| Sunday 11:00 PM | Sunday night game | `0 4,5 * 9-12,1 1,2,5` |
+| Monday 11:00 PM | Monday night game | (same line) |
+| Thursday 11:00 PM | Thursday night game | (same line) |
+| Tuesday 7:00 AM | Overnight stat corrections | `0 12,13 * 9-12,1 2` |
+
+Cron is UTC and ignores daylight saving, so every slot is scheduled at both possible UTC hours (CDT is UTC-5, CST is UTC-6). The first step, **Check Central time** (`scripts/schedule_window.py`), reads the current America/Chicago time and lets the run continue only if it is 0 to 45 minutes after one of the six slots. The other hour exits green with the remaining steps skipped, so two cron entries never refresh twice (the `refresh-data` concurrency group is a second guard). A run that GitHub starts more than 45 minutes late is skipped; the next slot catches up. **Run workflow** (`workflow_dispatch`) always runs. Months 9-12 and 1 are UTC months, so scheduled runs happen only from September through January; outside that, run it by hand if you need an update. To change a time, edit both the cron lines and `SLOTS` in `scripts/schedule_window.py` (a test checks they agree for CDT and CST). GitHub may start scheduled runs a few minutes late.
+
 
 **What `--current-only` does:** it refetches only `CURRENT_YEAR` (the season plus its per-week lineups and transactions) and takes every other season from the committed `src/data/*.json`. It then rebuilds all generated files, so the all-time files (managers, records, median all-time, draft awards, waiver gems) include the refreshed season. Past seasons stay byte-identical. `src/data/period_scores.json` holds the per-week points of two-week playoff games, so single-week records come out the same as in a full run; do not delete it. The mode never touches `owners_map.json` or the discrepancy report.
+
+**This week's matchups.** Every run (and the full script) also writes `src/data/scoreboard.json`: the current matchup week with both teams' scores and a status of final, in progress or not started. The Trophy Room card "This week's matchups" shows it with an "as of" time in US Central taken from the file's `generated_at`. The file is empty (and the card hidden) when the season is final or ESPN reports no current week. Scores change during games, so a run on game days commits a new file; with unchanged ESPN data there is no diff. The weekly high-score card reads the same run's `seasons.json`.
 
 **Cookies are not needed.** ESPN serves the current season of this public league without `ESPN_S2` or `SWID`, so the workflow works without secrets. The cookies are only for past seasons, which the workflow never fetches.
 
 **Each August** the current season comes from the date, so there is nothing to change in the workflow. The first run after August 1 that finds data on ESPN adds the new season; until then runs skip cleanly. The yearly manual steps are in [NEXT_SEASON.md](NEXT_SEASON.md).
 
+**Keep the schedule enabled.** GitHub disables scheduled workflows in a public repository after 60 days without repository activity, and the refresh is silent from February to August. Before each season check the Actions tab: if **Refresh data** shows "This scheduled workflow is disabled", open it and click **Enable workflow**. Pushing a commit does not re-enable a disabled workflow. As a best-effort guard, `.github/workflows/keepalive.yml` runs monthly all year and commits a one-line `.github/keepalive` heartbeat (message `chore: monthly keepalive heartbeat [skip ci]`). GitHub does not guarantee what counts as activity, so treat this as a help, not a promise; it is also a scheduled workflow itself.
+
 **The run does nothing (exit 0, green) when** the current season is already final in `src/data`, ESPN has no data for it yet, or ESPN returns nothing new (no file changes, no commit).
 
-### Run it manually
+### Run it manually (and the first live test)
 
 1. Open the repository on GitHub and go to the **Actions** tab.
 2. Choose **Refresh data** in the left list.
 3. Click **Run workflow**, pick `main`, and click **Run workflow** again.
 
-A commit appears on `main` only if the data changed. Locally the same thing is `.venv/bin/python scripts/fetch_espn_history.py --current-only` (add `--dry-run` to write nothing).
+A commit appears on `main` only if the data changed. Manual runs skip the time check. After pushing this setup, run it once this way and open the run: **Check Central time** should print `event=workflow_dispatch ... run=true`, and **Refresh current season** should end green (it may report no changes). Locally the same thing is `.venv/bin/python scripts/fetch_espn_history.py --current-only` (add `--dry-run` to write nothing).
 
 ### Optional secrets
 
@@ -85,7 +101,10 @@ Add these only if a run fails with `HTTP 401` (ESPN started requiring a login fo
 
 The workflow passes them as environment variables, which are empty when the secrets do not exist. The script redacts them from logs and cached responses. They expire after a while; when 401 returns, replace them with fresh values from the browser.
 
-### When the run is red
+### When the run is red or nothing is updating
+
+First check the Actions tab: if **Refresh data** is disabled (a banner says the scheduled workflow was disabled), click **Enable workflow**. Scheduled runs also happen only from September to January, and a run GitHub starts more than 45 minutes late is skipped.
+
 
 A red run means ESPN could not be read after 3 attempts (each with its own retries), or the data failed a check. Nothing is committed in that case and the site keeps the last good data. Open the failed run on the **Actions** tab and read the **Refresh current season** step:
 
