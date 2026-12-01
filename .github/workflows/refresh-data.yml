@@ -1,0 +1,66 @@
+name: Refresh data
+
+# Pulls the current season from ESPN and commits changed src/data/*.json to main.
+# The commit triggers the normal Vercel deploy. See "Automatic updates" in README.md.
+on:
+  schedule:
+    # Tuesday and Friday at 11:00 UTC (6:00 AM EST / 7:00 AM EDT).
+    # Tuesday picks up Sunday and Monday night games after stat corrections; Friday picks up Thursday night.
+    - cron: "0 11 * * 2,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LEAGUE_ID: "649410"
+      # Update this each August when a new season starts (also CURRENT_YEAR in .env locally).
+      CURRENT_YEAR: "2026"
+      # Optional. Empty unless the repository secrets exist; the script works without them.
+      ESPN_S2: ${{ secrets.ESPN_S2 }}
+      SWID: ${{ secrets.SWID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - run: pip install -r scripts/requirements.txt
+
+      - name: Refresh current season
+        # The script exits 0 when the season is over, ESPN has no data yet, or nothing changed.
+        # Anything else (ESPN down, 401, bad data) is retried, then fails the run.
+        run: |
+          for attempt in 1 2 3; do
+            if python scripts/fetch_espn_history.py --current-only; then
+              exit 0
+            fi
+            echo "attempt $attempt failed"
+            [ "$attempt" -lt 3 ] && sleep 120
+          done
+          echo "::error::ESPN refresh failed after 3 attempts. See README, 'When the run is red'."
+          exit 1
+
+      - name: Commit and push changed data
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then
+            echo "No data changes; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): refresh ${CURRENT_YEAR} season data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

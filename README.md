@@ -1,6 +1,6 @@
 # Fantasy Football League Hall of Fame
 
-A static Next.js site for ESPN league 649410: Trophy Room (`/`), Brackets, All-Time, Draft & Waivers, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON. The site itself needs no ESPN access and no environment variables.
+A static Next.js site for ESPN league 649410: Trophy Room (`/`), Brackets, All-Time, Draft & Waivers, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON; a scheduled GitHub Actions workflow runs it for the current season. The site itself needs no ESPN access and no environment variables.
 
 ## Setup
 
@@ -37,10 +37,11 @@ The script loads `.env` itself. Options:
 - `--year 2026` fetches one season; the other seasons are rebuilt from the cache.
 - `--refresh` ignores the cache and refetches everything.
 - `--dry-run` prints unmapped owners and discrepancies and writes nothing.
+- `--current-only` refetches only `CURRENT_YEAR` and takes the other seasons from the committed JSON. This is what the weekly workflow runs (see Automatic updates). Do not combine it with `--year` or `--refresh`.
 
 Responses are cached in `scripts/.cache/` (gitignored): `{year}.json` holds the season and `{year}_weekly.json` holds the per-week lineups and transactions used for waiver pickups (one request per NFL week). Past seasons never change, so normal reruns only refetch `CURRENT_YEAR`. Cookie values are redacted from responses before caching; ESPN returns the SWID as the cookie owner's member id.
 
-Re-run the script during the season to update the current year, then commit the changed `src/data/*.json` files. Files whose content did not change keep their `generated_at` timestamp, so a rerun with no new data leaves no git diff.
+During the season the GitHub workflow does this for you (see Automatic updates). To do it by hand, rerun the script and commit the changed `src/data/*.json` files. Files whose content did not change keep their `generated_at` timestamp, so a rerun with no new data leaves no git diff.
 
 To check that no cookie value has leaked into the repository (prints file names only):
 
@@ -51,6 +52,48 @@ To check that no cookie value has leaked into the repository (prints file names 
 ### Discrepancies
 
 Payout sums that do not match the pot, ties, unresolved payout categories and unrecognized bracket shapes are printed and written to `.agents/tasks/hall-of-fame/discrepancies.md`. The script overwrites that file only if it still starts with its generated header; delete the file to let the script regenerate it.
+
+## Automatic updates (GitHub Actions)
+
+`.github/workflows/refresh-data.yml` refreshes the current season for you. It runs `scripts/fetch_espn_history.py --current-only`, and if `src/data/` changed it commits the files to `main` as `github-actions[bot]`. That push triggers the normal Vercel deploy. You do not need to run the script by hand during the season.
+
+**Schedule:** Tuesday and Friday at 11:00 UTC (6:00 AM EST, 7:00 AM EDT). Tuesday picks up Sunday and Monday night results and the stat corrections that land overnight. Friday picks up Thursday night. GitHub may start scheduled runs a few minutes late. To change the days, edit the `cron` line in the workflow (cron times are always UTC).
+
+**What `--current-only` does:** it refetches only `CURRENT_YEAR` (the season plus its per-week lineups and transactions) and takes every other season from the committed `src/data/*.json`. It then rebuilds all generated files, so the all-time files (managers, records, median all-time, draft awards, waiver gems) include the refreshed season. Past seasons stay byte-identical. `src/data/period_scores.json` holds the per-week points of two-week playoff games, so single-week records come out the same as in a full run; do not delete it. The mode never touches `owners_map.json` or the discrepancy report.
+
+**Cookies are not needed.** ESPN serves the current season of this public league without `ESPN_S2` or `SWID`, so the workflow works without secrets. The cookies are only for past seasons, which the workflow never fetches.
+
+**Each August,** change `CURRENT_YEAR` in the workflow's `env` block to the new season, and run the full script once locally for the new year. Until ESPN has data for the new year, runs skip cleanly.
+
+**The run does nothing (exit 0, green) when** the current season is already final in `src/data`, ESPN has no data for it yet, or ESPN returns nothing new (no file changes, no commit).
+
+### Run it manually
+
+1. Open the repository on GitHub and go to the **Actions** tab.
+2. Choose **Refresh data** in the left list.
+3. Click **Run workflow**, pick `main`, and click **Run workflow** again.
+
+A commit appears on `main` only if the data changed. Locally the same thing is `.venv/bin/python scripts/fetch_espn_history.py --current-only` (add `--dry-run` to write nothing).
+
+### Optional secrets
+
+Add these only if a run fails with `HTTP 401` (ESPN started requiring a login for the current season). In the repository go to **Settings, Secrets and variables, Actions, New repository secret** and create two secrets with exactly these names:
+
+- `ESPN_S2`: the `espn_s2` cookie value
+- `SWID`: the `SWID` cookie value, including the braces
+
+The workflow passes them as environment variables, which are empty when the secrets do not exist. The script redacts them from logs and cached responses. They expire after a while; when 401 returns, replace them with fresh values from the browser.
+
+### When the run is red
+
+A red run means ESPN could not be read after 3 attempts (each with its own retries), or the data failed a check. Nothing is committed in that case and the site keeps the last good data. Open the failed run on the **Actions** tab and read the **Refresh current season** step:
+
+- `HTTP 401`: add the optional secrets above, then rerun.
+- `HTTP 5xx`, timeouts or `giving up after 4 attempts`: ESPN is having trouble. Use **Re-run failed jobs** later; the next scheduled run retries as well.
+- `could not fetch weekly lineups or transactions`: same as above. The run fails on purpose rather than dropping the season's waiver pickups.
+- `schema error` or `could not normalize`: ESPN's response changed shape. Run `.venv/bin/python scripts/fetch_espn_history.py --dry-run` locally and fix the script.
+- `period_scores.json is missing`: run the full script locally once and commit the file.
+- The push or rebase step failed: someone changed `main` during the run. Rerun the workflow.
 
 ## Owners and hand-edited files
 
@@ -84,4 +127,4 @@ npx tsc --noEmit && npm run lint && npx vitest run && npm run build
 
 ## Deploying to Vercel
 
-Import the repository in Vercel with the Next.js preset. No environment variables are needed, because the build reads only the committed `src/data/*.json`. Do not add the ESPN cookies to Vercel. To publish new results, rerun the script locally, commit `src/data`, and push.
+Import the repository in Vercel with the Next.js preset. No environment variables are needed, because the build reads only the committed `src/data/*.json`. Do not add the ESPN cookies to Vercel. New results publish when `src/data` changes on `main`: the weekly workflow commits it, or you rerun the script locally, commit and push.
