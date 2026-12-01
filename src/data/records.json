@@ -1,149 +1,149 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-11-10T12:00:00Z",
-    "is_mock": true,
-    "source": "mock"
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
   },
   "records": {
     "biggest_blowout": [
       {
-        "is_playoff": false,
-        "loser": "john-i",
-        "loser_score": 107.0,
-        "margin": 193.8,
-        "week": 1,
-        "winner": "bob",
-        "winner_score": 300.8,
+        "is_playoff": true,
+        "loser": "john-b",
+        "loser_score": 307.7,
+        "margin": 149.7,
+        "week": 12,
+        "winner": "jacob-stegman",
+        "winner_score": 457.4,
         "year": 2023
       },
       {
         "is_playoff": false,
-        "loser": "kathleen",
-        "loser_score": 100.2,
-        "margin": 112.4,
-        "week": 10,
-        "winner": "jacob-stegman",
-        "winner_score": 212.6,
-        "year": 2025
-      },
-      {
-        "is_playoff": false,
-        "loser": "jacob-stegman",
-        "loser_score": 104.4,
-        "margin": 85.6,
-        "week": 5,
-        "winner": "josh-s",
-        "winner_score": 190.0,
-        "year": 2020
-      },
-      {
-        "is_playoff": false,
-        "loser": "ryan-b",
-        "loser_score": 145.4,
-        "margin": 83.6,
-        "week": 6,
-        "winner": "bob",
-        "winner_score": 229.0,
-        "year": 2020
+        "loser": "aidan",
+        "loser_score": 121.5,
+        "margin": 147.8,
+        "week": 1,
+        "winner": "john-b",
+        "winner_score": 269.3,
+        "year": 2026
       },
       {
         "is_playoff": true,
-        "loser": "john-b",
-        "loser_score": 70.3,
-        "margin": 81.3,
-        "week": 16,
-        "winner": "aidan",
-        "winner_score": 151.6,
-        "year": 2025
+        "loser": "nicole",
+        "loser_score": 353.35,
+        "margin": 137.15,
+        "week": 14,
+        "winner": "john-b",
+        "winner_score": 490.5,
+        "year": 2023
+      },
+      {
+        "is_playoff": true,
+        "loser": "aidan",
+        "loser_score": 303.65,
+        "margin": 135.85,
+        "week": 13,
+        "winner": "nick-stegman",
+        "winner_score": 439.5,
+        "year": 2021
+      },
+      {
+        "is_playoff": false,
+        "loser": "nick-stegman",
+        "loser_score": 169.3,
+        "margin": 131.5,
+        "week": 3,
+        "winner": "bob",
+        "winner_score": 300.8,
+        "year": 2023
       }
     ],
     "closest_game": [
       {
         "is_playoff": false,
-        "loser": "nicole",
-        "loser_score": 118.3,
+        "loser": "jacob-stegman",
+        "loser_score": 113.7,
         "margin": 0.1,
-        "week": 2,
-        "winner": "ryan-b",
-        "winner_score": 118.4,
+        "week": 4,
+        "winner": "danna-hayes",
+        "winner_score": 113.8,
         "year": 2016
       },
       {
         "is_playoff": true,
-        "loser": "ryan-b",
-        "loser_score": 103.6,
+        "loser": "josh-s",
+        "loser_score": 195.25,
         "margin": 0.1,
-        "week": 14,
-        "winner": "nick-stegman",
-        "winner_score": 103.7,
-        "year": 2022
-      },
-      {
-        "is_playoff": false,
-        "loser": "bob",
-        "loser_score": 123.7,
-        "margin": 0.1,
-        "week": 9,
-        "winner": "john-b",
-        "winner_score": 123.8,
-        "year": 2025
-      },
-      {
-        "is_playoff": false,
-        "loser": "john-i",
-        "loser_score": 124.8,
-        "margin": 0.1,
-        "week": 10,
-        "winner": "nick-stegman",
-        "winner_score": 124.9,
-        "year": 2026
-      },
-      {
-        "is_playoff": true,
-        "loser": "kathleen",
-        "loser_score": 135.0,
-        "margin": 0.2,
         "week": 15,
-        "winner": "aidan",
-        "winner_score": 135.2,
+        "winner": "zach",
+        "winner_score": 195.35,
+        "year": 2020
+      },
+      {
+        "is_playoff": false,
+        "loser": "zach",
+        "loser_score": 159.3,
+        "margin": 0.1,
+        "week": 3,
+        "winner": "ryan-b",
+        "winner_score": 159.4,
+        "year": 2021
+      },
+      {
+        "is_playoff": false,
+        "loser": "jacob-stegman",
+        "loser_score": 120.45,
+        "margin": 0.6,
+        "week": 12,
+        "winner": "anna-scherber",
+        "winner_score": 121.05,
         "year": 2017
+      },
+      {
+        "is_playoff": false,
+        "loser": "john-b",
+        "loser_score": 188.6,
+        "margin": 0.65,
+        "week": 7,
+        "winner": "bob",
+        "winner_score": 189.25,
+        "year": 2022
       }
     ],
     "current_season_high": {
       "is_playoff": false,
-      "manager": "jacob-stegman",
-      "opponent": "john-b",
+      "manager": "john-b",
+      "opponent": "aidan",
       "prize": 40,
-      "score": 158.3,
-      "team_name": "Iron Rascals",
-      "week": 9,
+      "score": 269.3,
+      "team_name": "Boyle's Ballers",
+      "week": 1,
       "year": 2026
     },
     "highest_season_pf": [
       {
-        "manager": "josh-s",
-        "pf": 1919.3,
-        "year": 2020
-      },
-      {
-        "manager": "nick-stegman",
-        "pf": 1847.4,
-        "year": 2025
-      },
-      {
-        "manager": "nick-stegman",
-        "pf": 1831.0,
-        "year": 2024
-      },
-      {
         "manager": "zach",
-        "pf": 1804.6,
+        "pf": 2741.3,
         "year": 2024
       },
       {
-        "manager": "kathleen",
-        "pf": 1801.9,
+        "manager": "bob",
+        "pf": 2727.8,
+        "year": 2024
+      },
+      {
+        "manager": "gabby",
+        "pf": 2705.2,
+        "year": 2024
+      },
+      {
+        "manager": "john-b",
+        "pf": 2627.9,
+        "year": 2024
+      },
+      {
+        "manager": "jacob-stegman",
+        "pf": 2583.8,
         "year": 2024
       }
     ],
@@ -151,94 +151,94 @@
       {
         "is_playoff": false,
         "manager": "bob",
-        "opponent": "john-i",
+        "opponent": "nick-stegman",
         "score": 300.8,
-        "team_name": "Reckless Mustangs",
-        "week": 1,
+        "team_name": "Minnesota Ugly Babies",
+        "week": 3,
         "year": 2023
       },
       {
         "is_playoff": false,
-        "manager": "bob",
-        "opponent": "ryan-b",
-        "score": 229.0,
-        "team_name": "Golden Pigeons",
-        "week": 6,
-        "year": 2020
+        "manager": "nick-stegman",
+        "opponent": "john-b",
+        "score": 275.8,
+        "team_name": "MN Killers",
+        "week": 4,
+        "year": 2023
       },
       {
         "is_playoff": false,
         "manager": "zach",
+        "opponent": "ryan-b",
+        "score": 274.55,
+        "team_name": "Essential Oils Are Dumb ",
+        "week": 3,
+        "year": 2023
+      },
+      {
+        "is_playoff": true,
+        "manager": "john-b",
+        "opponent": "nicole",
+        "score": 272.4,
+        "team_name": "Boyle's Ballers",
+        "week": 16,
+        "year": 2023
+      },
+      {
+        "is_playoff": false,
+        "manager": "john-b",
         "opponent": "aidan",
-        "score": 218.4,
-        "team_name": "Sunday Titans",
-        "week": 8,
-        "year": 2024
-      },
-      {
-        "is_playoff": false,
-        "manager": "jacob-stegman",
-        "opponent": "kathleen",
-        "score": 212.6,
-        "team_name": "Sunday Rascals",
-        "week": 10,
-        "year": 2025
-      },
-      {
-        "is_playoff": false,
-        "manager": "josh-s",
-        "opponent": "jacob-stegman",
-        "score": 190.0,
-        "team_name": "Sunday Tacklers",
-        "week": 5,
-        "year": 2020
+        "score": 269.3,
+        "team_name": "Boyle's Ballers",
+        "week": 1,
+        "year": 2026
       }
     ],
     "lowest_week": [
       {
-        "is_playoff": false,
-        "manager": "ryan-b",
+        "is_playoff": true,
+        "manager": "kenny-erickson",
         "opponent": "jacob-stegman",
-        "score": 55.0,
-        "team_name": "Sunday Outlaws",
+        "score": 46.85,
+        "team_name": "Team Erickson",
+        "week": 14,
+        "year": 2016
+      },
+      {
+        "is_playoff": false,
+        "manager": "danna-hayes",
+        "opponent": "kenny-erickson",
+        "score": 52.6,
+        "team_name": "Team Hayes",
+        "week": 10,
+        "year": 2016
+      },
+      {
+        "is_playoff": false,
+        "manager": "andrew-hanson",
+        "opponent": "jordan-hayes",
+        "score": 53.25,
+        "team_name": "Team Hanson",
         "week": 7,
-        "year": 2017
+        "year": 2016
       },
       {
         "is_playoff": false,
-        "manager": "bob",
-        "opponent": "zach",
-        "score": 55.0,
-        "team_name": "Mighty Titans",
-        "week": 3,
-        "year": 2019
-      },
-      {
-        "is_playoff": false,
-        "manager": "nicole",
-        "opponent": "josh-s",
-        "score": 55.0,
-        "team_name": "Blitzing Cobras",
+        "manager": "danna-hayes",
+        "opponent": "billy-connell",
+        "score": 53.9,
+        "team_name": "Team Hayes",
         "week": 7,
-        "year": 2024
+        "year": 2016
       },
       {
         "is_playoff": false,
-        "manager": "gabby",
-        "opponent": "zach",
-        "score": 55.0,
-        "team_name": "Sunday Bandits",
-        "week": 12,
-        "year": 2024
-      },
-      {
-        "is_playoff": false,
-        "manager": "john-i",
-        "opponent": "jacob-stegman",
-        "score": 55.0,
-        "team_name": "Electric Tacklers",
-        "week": 8,
-        "year": 2025
+        "manager": "danna-hayes",
+        "opponent": "nick-stegman",
+        "score": 53.95,
+        "team_name": "Team Hayes",
+        "week": 6,
+        "year": 2016
       }
     ]
   }

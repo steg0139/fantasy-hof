@@ -1,9 +1,9 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-11-10T12:00:00Z",
-    "is_mock": true,
-    "source": "mock"
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
   },
   "unmapped": []
 }

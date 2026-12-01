@@ -3,48 +3,27 @@
     "2016": {
       "draft_order_next": null,
       "format": "single8",
-      "losers": null,
-      "winners": {
+      "losers": {
         "placements": [
           {
-            "manager": "zach",
-            "place": 1,
-            "team_id": 3
-          },
-          {
-            "manager": "kathleen",
-            "place": 2,
-            "team_id": 11
-          },
-          {
             "manager": "josh-s",
-            "place": 3,
+            "place": 1,
             "team_id": 1
           },
           {
-            "manager": "bob",
-            "place": 4,
+            "manager": "danna-hayes",
+            "place": 2,
             "team_id": 9
           },
           {
-            "manager": "nick-stegman",
-            "place": 5,
-            "team_id": 10
-          },
-          {
-            "manager": "aidan",
-            "place": 6,
-            "team_id": 2
-          },
-          {
             "manager": "ryan-b",
-            "place": 7,
-            "team_id": 4
+            "place": 3,
+            "team_id": 11
           },
           {
-            "manager": "john-i",
-            "place": 8,
-            "team_id": 5
+            "manager": "jon-stegman",
+            "place": 4,
+            "team_id": 2
           }
         ],
         "rounds": [
@@ -52,59 +31,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 105.2,
-                  "seed": 8,
-                  "team_id": 5
-                },
-                "id": "W-R1-M1",
-                "top": {
-                  "score": 132.4,
-                  "seed": 1,
-                  "team_id": 11
-                },
-                "winner_team_id": 11
-              },
-              {
-                "bottom": {
-                  "score": 138.4,
-                  "seed": 5,
-                  "team_id": 9
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 124.6,
-                  "seed": 4,
-                  "team_id": 4
-                },
-                "winner_team_id": 9
-              },
-              {
-                "bottom": {
-                  "score": 126.6,
-                  "seed": 6,
-                  "team_id": 3
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 101.6,
-                  "seed": 3,
-                  "team_id": 2
-                },
-                "winner_team_id": 3
-              },
-              {
-                "bottom": {
-                  "score": 107.0,
-                  "seed": 7,
+                  "score": 85.6,
+                  "seed": 2,
                   "team_id": 1
                 },
-                "id": "W-R1-M4",
+                "id": "L-R1-M1",
                 "top": {
-                  "score": 96.4,
-                  "seed": 2,
-                  "team_id": 10
+                  "score": 104.3,
+                  "seed": 1,
+                  "team_id": 2
                 },
-                "winner_team_id": 1
+                "winner_team_id": 2
+              },
+              {
+                "bottom": {
+                  "score": 75.1,
+                  "seed": 4,
+                  "team_id": 9
+                },
+                "id": "L-R1-M2",
+                "top": {
+                  "score": 73.8,
+                  "seed": 3,
+                  "team_id": 11
+                },
+                "winner_team_id": 9
               }
             ],
             "name": "Quarterfinal",
@@ -114,31 +65,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 80.9,
-                  "seed": 5,
+                  "score": 81.1,
+                  "seed": 4,
                   "team_id": 9
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 138.7,
+                  "score": 80.3,
                   "seed": 1,
-                  "team_id": 11
+                  "team_id": 2
                 },
-                "winner_team_id": 11
+                "winner_team_id": 9
               },
               {
                 "bottom": {
-                  "score": 120.7,
-                  "seed": 7,
+                  "score": 75.25,
+                  "seed": 3,
+                  "team_id": 11
+                },
+                "id": "L-R2-M2",
+                "top": {
+                  "score": 107.55,
+                  "seed": 2,
                   "team_id": 1
                 },
-                "id": "W-R2-M2",
-                "top": {
-                  "score": 123.9,
-                  "seed": 6,
-                  "team_id": 3
-                },
-                "winner_team_id": 3
+                "winner_team_id": 1
               }
             ],
             "name": "Semifinal",
@@ -148,29 +99,15 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 84.0,
-                  "seed": 6,
-                  "team_id": 3
-                },
-                "id": "W-R3-M1",
-                "top": {
-                  "score": 74.7,
-                  "seed": 1,
-                  "team_id": 11
-                },
-                "winner_team_id": 3
-              },
-              {
-                "bottom": {
-                  "score": 127.0,
-                  "seed": 7,
-                  "team_id": 1
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 95.2,
-                  "seed": 5,
+                  "score": 98.95,
+                  "seed": 4,
                   "team_id": 9
+                },
+                "id": "L-R3-M1",
+                "top": {
+                  "score": 169.4,
+                  "seed": 2,
+                  "team_id": 1
                 },
                 "winner_team_id": 1
               }
@@ -182,35 +119,215 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 11
-          },
-          {
-            "seed": 2,
-            "team_id": 10
-          },
-          {
-            "seed": 3,
             "team_id": 2
           },
           {
-            "seed": 4,
-            "team_id": 4
-          },
-          {
-            "seed": 5,
-            "team_id": 9
-          },
-          {
-            "seed": 6,
-            "team_id": 3
-          },
-          {
-            "seed": 7,
+            "seed": 2,
             "team_id": 1
           },
           {
-            "seed": 8,
+            "seed": 3,
+            "team_id": 11
+          },
+          {
+            "seed": 4,
+            "team_id": 9
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "jacob-stegman",
+            "place": 1,
+            "team_id": 7
+          },
+          {
+            "manager": "kelli-bukwra",
+            "place": 2,
+            "team_id": 12
+          },
+          {
+            "manager": "andrew-hanson",
+            "place": 3,
+            "team_id": 8
+          },
+          {
+            "manager": "ben-flaig",
+            "place": 4,
+            "team_id": 6
+          },
+          {
+            "manager": "jordan-hayes",
+            "place": 5,
             "team_id": 5
+          },
+          {
+            "manager": "nick-stegman",
+            "place": 6,
+            "team_id": 3
+          },
+          {
+            "manager": "billy-connell",
+            "place": 7,
+            "team_id": 4
+          },
+          {
+            "manager": "kenny-erickson",
+            "place": 8,
+            "team_id": 10
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 69.1,
+                  "seed": 7,
+                  "team_id": 4
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 98.45,
+                  "seed": 2,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 97.25,
+                  "seed": 6,
+                  "team_id": 12
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 92.6,
+                  "seed": 3,
+                  "team_id": 3
+                },
+                "winner_team_id": 12
+              },
+              {
+                "bottom": {
+                  "score": 117.05,
+                  "seed": 8,
+                  "team_id": 8
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 114.4,
+                  "seed": 1,
+                  "team_id": 5
+                },
+                "winner_team_id": 8
+              },
+              {
+                "bottom": {
+                  "score": 46.85,
+                  "seed": 5,
+                  "team_id": 10
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 107.5,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 132.05,
+                  "seed": 6,
+                  "team_id": 12
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 76.45,
+                  "seed": 2,
+                  "team_id": 6
+                },
+                "winner_team_id": 12
+              },
+              {
+                "bottom": {
+                  "score": 114.3,
+                  "seed": 8,
+                  "team_id": 8
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 129.6,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 104.85,
+                  "seed": 6,
+                  "team_id": 12
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 141.05,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 5
+          },
+          {
+            "seed": 2,
+            "team_id": 6
+          },
+          {
+            "seed": 3,
+            "team_id": 3
+          },
+          {
+            "seed": 4,
+            "team_id": 7
+          },
+          {
+            "seed": 5,
+            "team_id": 10
+          },
+          {
+            "seed": 6,
+            "team_id": 12
+          },
+          {
+            "seed": 7,
+            "team_id": 4
+          },
+          {
+            "seed": 8,
+            "team_id": 8
           }
         ]
       }
@@ -218,47 +335,26 @@
     "2017": {
       "draft_order_next": null,
       "format": "single8",
-      "losers": null,
-      "winners": {
+      "losers": {
         "placements": [
           {
-            "manager": "nick-stegman",
+            "manager": "alyssa-roder",
             "place": 1,
-            "team_id": 1
+            "team_id": 4
           },
           {
-            "manager": "aidan",
+            "manager": "anna-scherber",
             "place": 2,
-            "team_id": 2
+            "team_id": 6
           },
           {
-            "manager": "bob",
+            "manager": "kelli-bukwra",
             "place": 3,
-            "team_id": 7
-          },
-          {
-            "manager": "kathleen",
-            "place": 4,
-            "team_id": 12
-          },
-          {
-            "manager": "john-i",
-            "place": 5,
-            "team_id": 10
-          },
-          {
-            "manager": "john-b",
-            "place": 6,
-            "team_id": 8
-          },
-          {
-            "manager": "nicole",
-            "place": 7,
             "team_id": 9
           },
           {
-            "manager": "josh-s",
-            "place": 8,
+            "manager": "gabby",
+            "place": 4,
             "team_id": 5
           }
         ],
@@ -267,59 +363,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 110.1,
-                  "seed": 8,
+                  "score": 156.55,
+                  "seed": 2,
+                  "team_id": 6
+                },
+                "id": "L-R1-M1",
+                "top": {
+                  "score": 130.1,
+                  "seed": 1,
+                  "team_id": 4
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 82.75,
+                  "seed": 4,
                   "team_id": 5
                 },
-                "id": "W-R1-M1",
+                "id": "L-R1-M2",
                 "top": {
-                  "score": 115.3,
-                  "seed": 1,
-                  "team_id": 1
-                },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 94.3,
-                  "seed": 5,
-                  "team_id": 8
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 110.0,
-                  "seed": 4,
-                  "team_id": 7
-                },
-                "winner_team_id": 7
-              },
-              {
-                "bottom": {
-                  "score": 91.1,
-                  "seed": 6,
-                  "team_id": 12
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 78.4,
+                  "score": 162.15,
                   "seed": 3,
-                  "team_id": 10
-                },
-                "winner_team_id": 12
-              },
-              {
-                "bottom": {
-                  "score": 119.6,
-                  "seed": 7,
                   "team_id": 9
                 },
-                "id": "W-R1-M4",
-                "top": {
-                  "score": 120.4,
-                  "seed": 2,
-                  "team_id": 2
-                },
-                "winner_team_id": 2
+                "winner_team_id": 9
               }
             ],
             "name": "Quarterfinal",
@@ -329,31 +397,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 64.4,
+                  "score": 108.5,
                   "seed": 4,
-                  "team_id": 7
+                  "team_id": 5
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 80.8,
+                  "score": 131.05,
                   "seed": 1,
-                  "team_id": 1
+                  "team_id": 4
                 },
-                "winner_team_id": 1
+                "winner_team_id": 4
               },
               {
                 "bottom": {
-                  "score": 135.0,
-                  "seed": 6,
-                  "team_id": 12
+                  "score": 96.65,
+                  "seed": 3,
+                  "team_id": 9
                 },
-                "id": "W-R2-M2",
+                "id": "L-R2-M2",
                 "top": {
-                  "score": 135.2,
+                  "score": 108.3,
                   "seed": 2,
-                  "team_id": 2
+                  "team_id": 6
                 },
-                "winner_team_id": 2
+                "winner_team_id": 6
               }
             ],
             "name": "Semifinal",
@@ -363,31 +431,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 84.3,
+                  "score": 89.2,
                   "seed": 2,
-                  "team_id": 2
+                  "team_id": 6
                 },
-                "id": "W-R3-M1",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 88.9,
+                  "score": 113.1,
                   "seed": 1,
-                  "team_id": 1
+                  "team_id": 4
                 },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 108.7,
-                  "seed": 6,
-                  "team_id": 12
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 109.0,
-                  "seed": 4,
-                  "team_id": 7
-                },
-                "winner_team_id": 7
+                "winner_team_id": 4
               }
             ],
             "name": "Final",
@@ -397,15 +451,195 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 1
+            "team_id": 4
           },
           {
             "seed": 2,
-            "team_id": 2
+            "team_id": 6
           },
           {
             "seed": 3,
-            "team_id": 10
+            "team_id": 9
+          },
+          {
+            "seed": 4,
+            "team_id": 5
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "nick-stegman",
+            "place": 1,
+            "team_id": 3
+          },
+          {
+            "manager": "thomas-george",
+            "place": 2,
+            "team_id": 8
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 3,
+            "team_id": 7
+          },
+          {
+            "manager": "josh-s",
+            "place": 4,
+            "team_id": 1
+          },
+          {
+            "manager": "megan-stegman",
+            "place": 5,
+            "team_id": 12
+          },
+          {
+            "manager": "ryan-b",
+            "place": 6,
+            "team_id": 11
+          },
+          {
+            "manager": "austin-ahner",
+            "place": 7,
+            "team_id": 13
+          },
+          {
+            "manager": "jon-stegman",
+            "place": 8,
+            "team_id": 2
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 93.7,
+                  "seed": 8,
+                  "team_id": 13
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 146.95,
+                  "seed": 1,
+                  "team_id": 3
+                },
+                "winner_team_id": 3
+              },
+              {
+                "bottom": {
+                  "score": 98.05,
+                  "seed": 5,
+                  "team_id": 2
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 111.05,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
+              },
+              {
+                "bottom": {
+                  "score": 159.85,
+                  "seed": 7,
+                  "team_id": 8
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 137.45,
+                  "seed": 2,
+                  "team_id": 11
+                },
+                "winner_team_id": 8
+              },
+              {
+                "bottom": {
+                  "score": 128.3,
+                  "seed": 6,
+                  "team_id": 1
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 119.75,
+                  "seed": 3,
+                  "team_id": 12
+                },
+                "winner_team_id": 1
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 106.6,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 134.65,
+                  "seed": 1,
+                  "team_id": 3
+                },
+                "winner_team_id": 3
+              },
+              {
+                "bottom": {
+                  "score": 142.8,
+                  "seed": 7,
+                  "team_id": 8
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 132.75,
+                  "seed": 6,
+                  "team_id": 1
+                },
+                "winner_team_id": 8
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 128.6,
+                  "seed": 7,
+                  "team_id": 8
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 132.95,
+                  "seed": 1,
+                  "team_id": 3
+                },
+                "winner_team_id": 3
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 3
+          },
+          {
+            "seed": 2,
+            "team_id": 11
+          },
+          {
+            "seed": 3,
+            "team_id": 12
           },
           {
             "seed": 4,
@@ -413,19 +647,19 @@
           },
           {
             "seed": 5,
-            "team_id": 8
+            "team_id": 2
           },
           {
             "seed": 6,
-            "team_id": 12
+            "team_id": 1
           },
           {
             "seed": 7,
-            "team_id": 9
+            "team_id": 8
           },
           {
             "seed": 8,
-            "team_id": 5
+            "team_id": 13
           }
         ]
       }
@@ -433,48 +667,27 @@
     "2018": {
       "draft_order_next": null,
       "format": "single8",
-      "losers": null,
-      "winners": {
+      "losers": {
         "placements": [
           {
-            "manager": "zach",
-            "place": 1,
-            "team_id": 12
-          },
-          {
-            "manager": "john-b",
-            "place": 2,
-            "team_id": 1
-          },
-          {
-            "manager": "kathleen",
-            "place": 3,
-            "team_id": 11
-          },
-          {
-            "manager": "nick-stegman",
-            "place": 4,
-            "team_id": 4
-          },
-          {
             "manager": "gabby",
-            "place": 5,
-            "team_id": 7
-          },
-          {
-            "manager": "ryan-b",
-            "place": 6,
-            "team_id": 2
-          },
-          {
-            "manager": "bob",
-            "place": 7,
+            "place": 1,
             "team_id": 5
           },
           {
-            "manager": "jacob-stegman",
-            "place": 8,
+            "manager": "anna-scherber",
+            "place": 2,
             "team_id": 6
+          },
+          {
+            "manager": "kelli-bukwra",
+            "place": 3,
+            "team_id": 9
+          },
+          {
+            "manager": "ryan-b",
+            "place": 4,
+            "team_id": 11
           }
         ],
         "rounds": [
@@ -482,59 +695,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 70.7,
-                  "seed": 8,
-                  "team_id": 6
-                },
-                "id": "W-R1-M1",
-                "top": {
-                  "score": 127.0,
-                  "seed": 1,
-                  "team_id": 12
-                },
-                "winner_team_id": 12
-              },
-              {
-                "bottom": {
-                  "score": 105.6,
-                  "seed": 5,
-                  "team_id": 11
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 94.7,
+                  "score": 118.6,
                   "seed": 4,
-                  "team_id": 2
-                },
-                "winner_team_id": 11
-              },
-              {
-                "bottom": {
-                  "score": 103.8,
-                  "seed": 6,
-                  "team_id": 1
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 97.2,
-                  "seed": 3,
-                  "team_id": 7
-                },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 91.5,
-                  "seed": 7,
                   "team_id": 5
                 },
-                "id": "W-R1-M4",
+                "id": "L-R1-M1",
                 "top": {
-                  "score": 103.6,
-                  "seed": 2,
-                  "team_id": 4
+                  "score": 105.45,
+                  "seed": 1,
+                  "team_id": 6
                 },
-                "winner_team_id": 4
+                "winner_team_id": 5
+              },
+              {
+                "bottom": {
+                  "score": 163.85,
+                  "seed": 3,
+                  "team_id": 9
+                },
+                "id": "L-R1-M2",
+                "top": {
+                  "score": 148.5,
+                  "seed": 2,
+                  "team_id": 11
+                },
+                "winner_team_id": 9
               }
             ],
             "name": "Quarterfinal",
@@ -544,31 +729,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 128.0,
-                  "seed": 5,
+                  "score": 95.85,
+                  "seed": 2,
                   "team_id": 11
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 143.1,
+                  "score": 115.9,
                   "seed": 1,
-                  "team_id": 12
+                  "team_id": 6
                 },
-                "winner_team_id": 12
+                "winner_team_id": 6
               },
               {
                 "bottom": {
-                  "score": 140.3,
-                  "seed": 6,
-                  "team_id": 1
+                  "score": 152.55,
+                  "seed": 4,
+                  "team_id": 5
                 },
-                "id": "W-R2-M2",
+                "id": "L-R2-M2",
                 "top": {
-                  "score": 135.6,
-                  "seed": 2,
-                  "team_id": 4
+                  "score": 102.8,
+                  "seed": 3,
+                  "team_id": 9
                 },
-                "winner_team_id": 1
+                "winner_team_id": 5
               }
             ],
             "name": "Semifinal",
@@ -578,31 +763,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 99.8,
-                  "seed": 6,
-                  "team_id": 1
+                  "score": 113.55,
+                  "seed": 4,
+                  "team_id": 5
                 },
-                "id": "W-R3-M1",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 126.0,
+                  "score": 62.6,
                   "seed": 1,
-                  "team_id": 12
+                  "team_id": 6
                 },
-                "winner_team_id": 12
-              },
-              {
-                "bottom": {
-                  "score": 83.0,
-                  "seed": 5,
-                  "team_id": 11
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 80.9,
-                  "seed": 2,
-                  "team_id": 4
-                },
-                "winner_team_id": 11
+                "winner_team_id": 5
               }
             ],
             "name": "Final",
@@ -612,35 +783,215 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 12
+            "team_id": 6
           },
           {
             "seed": 2,
-            "team_id": 4
-          },
-          {
-            "seed": 3,
-            "team_id": 7
-          },
-          {
-            "seed": 4,
-            "team_id": 2
-          },
-          {
-            "seed": 5,
             "team_id": 11
           },
           {
-            "seed": 6,
+            "seed": 3,
+            "team_id": 9
+          },
+          {
+            "seed": 4,
+            "team_id": 5
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "jon-stegman",
+            "place": 1,
+            "team_id": 2
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 2,
+            "team_id": 7
+          },
+          {
+            "manager": "bob",
+            "place": 3,
+            "team_id": 13
+          },
+          {
+            "manager": "cami-anderson",
+            "place": 4,
+            "team_id": 12
+          },
+          {
+            "manager": "alyssa-roder",
+            "place": 5,
+            "team_id": 4
+          },
+          {
+            "manager": "josh-s",
+            "place": 6,
             "team_id": 1
           },
           {
+            "manager": "nick-stegman",
+            "place": 7,
+            "team_id": 3
+          },
+          {
+            "manager": "thomas-george",
+            "place": 8,
+            "team_id": 8
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 105.8,
+                  "seed": 8,
+                  "team_id": 8
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 132.8,
+                  "seed": 1,
+                  "team_id": 13
+                },
+                "winner_team_id": 13
+              },
+              {
+                "bottom": {
+                  "score": 125.5,
+                  "seed": 5,
+                  "team_id": 1
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 146.95,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
+              },
+              {
+                "bottom": {
+                  "score": 88.9,
+                  "seed": 7,
+                  "team_id": 3
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 141.95,
+                  "seed": 2,
+                  "team_id": 2
+                },
+                "winner_team_id": 2
+              },
+              {
+                "bottom": {
+                  "score": 127.0,
+                  "seed": 6,
+                  "team_id": 4
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 156.8,
+                  "seed": 3,
+                  "team_id": 12
+                },
+                "winner_team_id": 12
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 111.25,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 95.15,
+                  "seed": 1,
+                  "team_id": 13
+                },
+                "winner_team_id": 7
+              },
+              {
+                "bottom": {
+                  "score": 104.3,
+                  "seed": 3,
+                  "team_id": 12
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 106.2,
+                  "seed": 2,
+                  "team_id": 2
+                },
+                "winner_team_id": 2
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 145.5,
+                  "seed": 4,
+                  "team_id": 7
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 170.85,
+                  "seed": 2,
+                  "team_id": 2
+                },
+                "winner_team_id": 2
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 13
+          },
+          {
+            "seed": 2,
+            "team_id": 2
+          },
+          {
+            "seed": 3,
+            "team_id": 12
+          },
+          {
+            "seed": 4,
+            "team_id": 7
+          },
+          {
+            "seed": 5,
+            "team_id": 1
+          },
+          {
+            "seed": 6,
+            "team_id": 4
+          },
+          {
             "seed": 7,
-            "team_id": 5
+            "team_id": 3
           },
           {
             "seed": 8,
-            "team_id": 6
+            "team_id": 8
           }
         ]
       }
@@ -648,48 +999,27 @@
     "2019": {
       "draft_order_next": null,
       "format": "single8",
-      "losers": null,
-      "winners": {
+      "losers": {
         "placements": [
           {
             "manager": "nick-stegman",
             "place": 1,
-            "team_id": 5
+            "team_id": 3
           },
           {
-            "manager": "aidan",
+            "manager": "thomas-george",
             "place": 2,
-            "team_id": 9
-          },
-          {
-            "manager": "kathleen",
-            "place": 3,
             "team_id": 8
           },
           {
-            "manager": "bob",
-            "place": 4,
-            "team_id": 4
-          },
-          {
-            "manager": "zach",
-            "place": 5,
-            "team_id": 7
-          },
-          {
-            "manager": "john-b",
-            "place": 6,
+            "manager": "jon-stegman",
+            "place": 3,
             "team_id": 2
           },
           {
-            "manager": "john-i",
-            "place": 7,
-            "team_id": 6
-          },
-          {
-            "manager": "josh-s",
-            "place": 8,
-            "team_id": 11
+            "manager": "matthew-kruc",
+            "place": 4,
+            "team_id": 5
           }
         ],
         "rounds": [
@@ -697,59 +1027,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 59.3,
-                  "seed": 8,
-                  "team_id": 11
-                },
-                "id": "W-R1-M1",
-                "top": {
-                  "score": 116.4,
-                  "seed": 1,
-                  "team_id": 5
-                },
-                "winner_team_id": 5
-              },
-              {
-                "bottom": {
-                  "score": 107.1,
-                  "seed": 5,
-                  "team_id": 2
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 113.5,
-                  "seed": 4,
-                  "team_id": 4
-                },
-                "winner_team_id": 4
-              },
-              {
-                "bottom": {
-                  "score": 75.2,
-                  "seed": 6,
-                  "team_id": 6
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 121.3,
-                  "seed": 3,
+                  "score": 132.25,
+                  "seed": 2,
                   "team_id": 8
                 },
-                "winner_team_id": 8
+                "id": "L-R1-M1",
+                "top": {
+                  "score": 139.9,
+                  "seed": 1,
+                  "team_id": 2
+                },
+                "winner_team_id": 2
               },
               {
                 "bottom": {
-                  "score": 126.8,
-                  "seed": 7,
-                  "team_id": 9
+                  "score": 162.8,
+                  "seed": 4,
+                  "team_id": 3
                 },
-                "id": "W-R1-M4",
+                "id": "L-R1-M2",
                 "top": {
-                  "score": 110.2,
-                  "seed": 2,
-                  "team_id": 7
+                  "score": 104.7,
+                  "seed": 3,
+                  "team_id": 5
                 },
-                "winner_team_id": 9
+                "winner_team_id": 3
               }
             ],
             "name": "Quarterfinal",
@@ -759,31 +1061,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 99.8,
+                  "score": 184.55,
                   "seed": 4,
-                  "team_id": 4
+                  "team_id": 3
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 127.5,
+                  "score": 143.75,
                   "seed": 1,
-                  "team_id": 5
+                  "team_id": 2
                 },
-                "winner_team_id": 5
+                "winner_team_id": 3
               },
               {
                 "bottom": {
-                  "score": 105.8,
-                  "seed": 7,
-                  "team_id": 9
-                },
-                "id": "W-R2-M2",
-                "top": {
-                  "score": 102.8,
+                  "score": 76.95,
                   "seed": 3,
+                  "team_id": 5
+                },
+                "id": "L-R2-M2",
+                "top": {
+                  "score": 148.35,
+                  "seed": 2,
                   "team_id": 8
                 },
-                "winner_team_id": 9
+                "winner_team_id": 8
               }
             ],
             "name": "Semifinal",
@@ -793,31 +1095,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 129.5,
-                  "seed": 7,
-                  "team_id": 9
-                },
-                "id": "W-R3-M1",
-                "top": {
-                  "score": 137.2,
-                  "seed": 1,
-                  "team_id": 5
-                },
-                "winner_team_id": 5
-              },
-              {
-                "bottom": {
-                  "score": 87.4,
+                  "score": 178.1,
                   "seed": 4,
-                  "team_id": 4
+                  "team_id": 3
                 },
-                "id": "W-R3-3RD",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 93.5,
-                  "seed": 3,
+                  "score": 142.05,
+                  "seed": 2,
                   "team_id": 8
                 },
-                "winner_team_id": 8
+                "winner_team_id": 3
               }
             ],
             "name": "Final",
@@ -827,35 +1115,215 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 5
-          },
-          {
-            "seed": 2,
-            "team_id": 7
-          },
-          {
-            "seed": 3,
-            "team_id": 8
-          },
-          {
-            "seed": 4,
-            "team_id": 4
-          },
-          {
-            "seed": 5,
             "team_id": 2
           },
           {
-            "seed": 6,
+            "seed": 2,
+            "team_id": 8
+          },
+          {
+            "seed": 3,
+            "team_id": 5
+          },
+          {
+            "seed": 4,
+            "team_id": 3
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "john-i",
+            "place": 1,
+            "team_id": 4
+          },
+          {
+            "manager": "elliut-fonseca",
+            "place": 2,
+            "team_id": 14
+          },
+          {
+            "manager": "josh-s",
+            "place": 3,
+            "team_id": 1
+          },
+          {
+            "manager": "bob",
+            "place": 4,
+            "team_id": 13
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 5,
+            "team_id": 7
+          },
+          {
+            "manager": "zach",
+            "place": 6,
+            "team_id": 15
+          },
+          {
+            "manager": "john-b",
+            "place": 7,
             "team_id": 6
           },
           {
+            "manager": "ryan-b",
+            "place": 8,
+            "team_id": 11
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 143.75,
+                  "seed": 8,
+                  "team_id": 6
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 152.45,
+                  "seed": 1,
+                  "team_id": 14
+                },
+                "winner_team_id": 14
+              },
+              {
+                "bottom": {
+                  "score": 156.95,
+                  "seed": 5,
+                  "team_id": 15
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 174.7,
+                  "seed": 4,
+                  "team_id": 13
+                },
+                "winner_team_id": 13
+              },
+              {
+                "bottom": {
+                  "score": 133.35,
+                  "seed": 7,
+                  "team_id": 11
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 201.65,
+                  "seed": 2,
+                  "team_id": 1
+                },
+                "winner_team_id": 1
+              },
+              {
+                "bottom": {
+                  "score": 113.8,
+                  "seed": 6,
+                  "team_id": 7
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 166.0,
+                  "seed": 3,
+                  "team_id": 4
+                },
+                "winner_team_id": 4
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 155.0,
+                  "seed": 4,
+                  "team_id": 13
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 201.5,
+                  "seed": 1,
+                  "team_id": 14
+                },
+                "winner_team_id": 14
+              },
+              {
+                "bottom": {
+                  "score": 199.0,
+                  "seed": 3,
+                  "team_id": 4
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 182.2,
+                  "seed": 2,
+                  "team_id": 1
+                },
+                "winner_team_id": 4
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 185.6,
+                  "seed": 3,
+                  "team_id": 4
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 147.8,
+                  "seed": 1,
+                  "team_id": 14
+                },
+                "winner_team_id": 4
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 14
+          },
+          {
+            "seed": 2,
+            "team_id": 1
+          },
+          {
+            "seed": 3,
+            "team_id": 4
+          },
+          {
+            "seed": 4,
+            "team_id": 13
+          },
+          {
+            "seed": 5,
+            "team_id": 15
+          },
+          {
+            "seed": 6,
+            "team_id": 7
+          },
+          {
             "seed": 7,
-            "team_id": 9
+            "team_id": 11
           },
           {
             "seed": 8,
-            "team_id": 11
+            "team_id": 6
           }
         ]
       }
@@ -868,87 +1336,11 @@
           {
             "manager": "nick-stegman",
             "place": 1,
-            "team_id": 4
-          },
-          {
-            "manager": "bob",
-            "place": 2,
-            "team_id": 5
-          }
-        ],
-        "rounds": [
-          {
-            "matchups": [
-              {
-                "bottom": {
-                  "score": 64.8,
-                  "seed": 2,
-                  "team_id": 5
-                },
-                "id": "L-R1-M1",
-                "top": {
-                  "score": 126.7,
-                  "seed": 1,
-                  "team_id": 4
-                },
-                "winner_team_id": 4
-              }
-            ],
-            "name": "Consolation",
-            "round": 1
-          }
-        ],
-        "seeds": [
-          {
-            "seed": 1,
-            "team_id": 4
-          },
-          {
-            "seed": 2,
-            "team_id": 5
-          }
-        ]
-      },
-      "winners": {
-        "placements": [
-          {
-            "manager": "john-b",
-            "place": 1,
-            "team_id": 10
-          },
-          {
-            "manager": "aidan",
-            "place": 2,
-            "team_id": 2
-          },
-          {
-            "manager": "ryan-b",
-            "place": 3,
-            "team_id": 9
-          },
-          {
-            "manager": "josh-s",
-            "place": 4,
             "team_id": 3
           },
           {
-            "manager": "elliut-fonseca",
-            "place": 5,
-            "team_id": 1
-          },
-          {
-            "manager": "kathleen",
-            "place": 6,
-            "team_id": 6
-          },
-          {
-            "manager": "zach",
-            "place": 7,
-            "team_id": 8
-          },
-          {
             "manager": "jacob-stegman",
-            "place": 8,
+            "place": 2,
             "team_id": 7
           }
         ],
@@ -957,59 +1349,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 108.6,
-                  "seed": 8,
+                  "score": 126.45,
+                  "seed": 2,
                   "team_id": 7
                 },
-                "id": "W-R1-M1",
+                "id": "L-R1-M1",
                 "top": {
-                  "score": 143.8,
+                  "score": 148.0,
                   "seed": 1,
                   "team_id": 3
                 },
                 "winner_team_id": 3
-              },
-              {
-                "bottom": {
-                  "score": 100.9,
-                  "seed": 5,
-                  "team_id": 2
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 94.5,
-                  "seed": 4,
-                  "team_id": 1
-                },
-                "winner_team_id": 2
-              },
-              {
-                "bottom": {
-                  "score": 114.6,
-                  "seed": 6,
-                  "team_id": 6
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 122.4,
-                  "seed": 3,
-                  "team_id": 9
-                },
-                "winner_team_id": 9
-              },
-              {
-                "bottom": {
-                  "score": 91.0,
-                  "seed": 7,
-                  "team_id": 8
-                },
-                "id": "W-R1-M4",
-                "top": {
-                  "score": 117.3,
-                  "seed": 2,
-                  "team_id": 10
-                },
-                "winner_team_id": 10
               }
             ],
             "name": "Quarterfinal",
@@ -1019,31 +1369,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 156.9,
-                  "seed": 5,
-                  "team_id": 2
+                  "score": 130.95,
+                  "seed": 2,
+                  "team_id": 7
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 105.8,
+                  "score": 153.9,
                   "seed": 1,
                   "team_id": 3
                 },
-                "winner_team_id": 2
-              },
-              {
-                "bottom": {
-                  "score": 117.7,
-                  "seed": 3,
-                  "team_id": 9
-                },
-                "id": "W-R2-M2",
-                "top": {
-                  "score": 135.7,
-                  "seed": 2,
-                  "team_id": 10
-                },
-                "winner_team_id": 10
+                "winner_team_id": 3
               }
             ],
             "name": "Semifinal",
@@ -1053,31 +1389,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 115.6,
-                  "seed": 5,
-                  "team_id": 2
-                },
-                "id": "W-R3-M1",
-                "top": {
-                  "score": 125.7,
+                  "score": 109.75,
                   "seed": 2,
-                  "team_id": 10
+                  "team_id": 7
                 },
-                "winner_team_id": 10
-              },
-              {
-                "bottom": {
-                  "score": 136.9,
-                  "seed": 3,
-                  "team_id": 9
-                },
-                "id": "W-R3-3RD",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 88.3,
+                  "score": 129.65,
                   "seed": 1,
                   "team_id": 3
                 },
-                "winner_team_id": 9
+                "winner_team_id": 3
               }
             ],
             "name": "Final",
@@ -1091,31 +1413,203 @@
           },
           {
             "seed": 2,
-            "team_id": 10
-          },
+            "team_id": 7
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
           {
-            "seed": 3,
-            "team_id": 9
-          },
-          {
-            "seed": 4,
-            "team_id": 1
-          },
-          {
-            "seed": 5,
-            "team_id": 2
-          },
-          {
-            "seed": 6,
+            "manager": "john-b",
+            "place": 1,
             "team_id": 6
           },
           {
+            "manager": "aidan",
+            "place": 2,
+            "team_id": 2
+          },
+          {
+            "manager": "ryan-b",
+            "place": 3,
+            "team_id": 11
+          },
+          {
+            "manager": "bob",
+            "place": 4,
+            "team_id": 13
+          },
+          {
+            "manager": "zach",
+            "place": 5,
+            "team_id": 15
+          },
+          {
+            "manager": "josh-s",
+            "place": 6,
+            "team_id": 1
+          },
+          {
+            "manager": "elliut-fonseca",
+            "place": 7,
+            "team_id": 14
+          },
+          {
+            "manager": "john-i",
+            "place": 8,
+            "team_id": 4
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 208.35,
+                  "seed": 7,
+                  "team_id": 11
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 189.6,
+                  "seed": 2,
+                  "team_id": 15
+                },
+                "winner_team_id": 11
+              },
+              {
+                "bottom": {
+                  "score": 134.95,
+                  "seed": 6,
+                  "team_id": 4
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 154.55,
+                  "seed": 3,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 159.15,
+                  "seed": 8,
+                  "team_id": 2
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 148.95,
+                  "seed": 1,
+                  "team_id": 1
+                },
+                "winner_team_id": 2
+              },
+              {
+                "bottom": {
+                  "score": 148.3,
+                  "seed": 5,
+                  "team_id": 14
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 205.35,
+                  "seed": 4,
+                  "team_id": 13
+                },
+                "winner_team_id": 13
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 195.0,
+                  "seed": 7,
+                  "team_id": 11
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 196.35,
+                  "seed": 3,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 173.7,
+                  "seed": 8,
+                  "team_id": 2
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 138.45,
+                  "seed": 4,
+                  "team_id": 13
+                },
+                "winner_team_id": 2
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 154.6,
+                  "seed": 8,
+                  "team_id": 2
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 200.4,
+                  "seed": 3,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 1
+          },
+          {
+            "seed": 2,
+            "team_id": 15
+          },
+          {
+            "seed": 3,
+            "team_id": 6
+          },
+          {
+            "seed": 4,
+            "team_id": 13
+          },
+          {
+            "seed": 5,
+            "team_id": 14
+          },
+          {
+            "seed": 6,
+            "team_id": 4
+          },
+          {
             "seed": 7,
-            "team_id": 8
+            "team_id": 11
           },
           {
             "seed": 8,
-            "team_id": 7
+            "team_id": 2
           }
         ]
       }
@@ -1126,90 +1620,14 @@
       "losers": {
         "placements": [
           {
-            "manager": "nick-stegman",
-            "place": 1,
-            "team_id": 4
-          },
-          {
-            "manager": "ryan-b",
-            "place": 2,
-            "team_id": 5
-          }
-        ],
-        "rounds": [
-          {
-            "matchups": [
-              {
-                "bottom": {
-                  "score": 99.3,
-                  "seed": 2,
-                  "team_id": 5
-                },
-                "id": "L-R1-M1",
-                "top": {
-                  "score": 118.4,
-                  "seed": 1,
-                  "team_id": 4
-                },
-                "winner_team_id": 4
-              }
-            ],
-            "name": "Consolation",
-            "round": 1
-          }
-        ],
-        "seeds": [
-          {
-            "seed": 1,
-            "team_id": 4
-          },
-          {
-            "seed": 2,
-            "team_id": 5
-          }
-        ]
-      },
-      "winners": {
-        "placements": [
-          {
             "manager": "john-i",
             "place": 1,
-            "team_id": 9
-          },
-          {
-            "manager": "jacob-stegman",
-            "place": 2,
-            "team_id": 10
-          },
-          {
-            "manager": "aidan",
-            "place": 3,
-            "team_id": 7
+            "team_id": 4
           },
           {
             "manager": "zach",
-            "place": 4,
-            "team_id": 2
-          },
-          {
-            "manager": "josh-s",
-            "place": 5,
-            "team_id": 8
-          },
-          {
-            "manager": "elliut-fonseca",
-            "place": 6,
-            "team_id": 6
-          },
-          {
-            "manager": "bob",
-            "place": 7,
-            "team_id": 3
-          },
-          {
-            "manager": "john-b",
-            "place": 8,
-            "team_id": 1
+            "place": 2,
+            "team_id": 15
           }
         ],
         "rounds": [
@@ -1217,59 +1635,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 99.1,
-                  "seed": 8,
-                  "team_id": 1
-                },
-                "id": "W-R1-M1",
-                "top": {
-                  "score": 105.8,
-                  "seed": 1,
-                  "team_id": 7
-                },
-                "winner_team_id": 7
-              },
-              {
-                "bottom": {
-                  "score": 129.5,
-                  "seed": 5,
-                  "team_id": 10
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 110.3,
-                  "seed": 4,
-                  "team_id": 6
-                },
-                "winner_team_id": 10
-              },
-              {
-                "bottom": {
-                  "score": 119.4,
-                  "seed": 6,
-                  "team_id": 2
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 100.4,
-                  "seed": 3,
-                  "team_id": 8
-                },
-                "winner_team_id": 2
-              },
-              {
-                "bottom": {
-                  "score": 101.6,
-                  "seed": 7,
-                  "team_id": 3
-                },
-                "id": "W-R1-M4",
-                "top": {
-                  "score": 131.9,
+                  "score": 285.4,
                   "seed": 2,
-                  "team_id": 9
+                  "team_id": 4
                 },
-                "winner_team_id": 9
+                "id": "L-R1-M1",
+                "top": {
+                  "score": 312.2,
+                  "seed": 1,
+                  "team_id": 15
+                },
+                "winner_team_id": 15
               }
             ],
             "name": "Quarterfinal",
@@ -1279,31 +1655,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 119.7,
-                  "seed": 5,
-                  "team_id": 10
-                },
-                "id": "W-R2-M1",
-                "top": {
-                  "score": 116.1,
-                  "seed": 1,
-                  "team_id": 7
-                },
-                "winner_team_id": 10
-              },
-              {
-                "bottom": {
-                  "score": 84.2,
-                  "seed": 6,
-                  "team_id": 2
-                },
-                "id": "W-R2-M2",
-                "top": {
-                  "score": 86.4,
+                  "score": 304.55,
                   "seed": 2,
-                  "team_id": 9
+                  "team_id": 4
                 },
-                "winner_team_id": 9
+                "id": "L-R2-M1",
+                "top": {
+                  "score": 321.35,
+                  "seed": 1,
+                  "team_id": 15
+                },
+                "winner_team_id": 15
               }
             ],
             "name": "Semifinal",
@@ -1313,31 +1675,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 130.1,
-                  "seed": 5,
-                  "team_id": 10
-                },
-                "id": "W-R3-M1",
-                "top": {
-                  "score": 149.4,
+                  "score": 380.75,
                   "seed": 2,
-                  "team_id": 9
+                  "team_id": 4
                 },
-                "winner_team_id": 9
-              },
-              {
-                "bottom": {
-                  "score": 95.4,
-                  "seed": 6,
-                  "team_id": 2
-                },
-                "id": "W-R3-3RD",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 113.8,
+                  "score": 346.15,
                   "seed": 1,
-                  "team_id": 7
+                  "team_id": 15
                 },
-                "winner_team_id": 7
+                "winner_team_id": 4
               }
             ],
             "name": "Final",
@@ -1347,35 +1695,207 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 7
+            "team_id": 15
           },
           {
             "seed": 2,
-            "team_id": 9
+            "team_id": 4
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "bob",
+            "place": 1,
+            "team_id": 13
           },
           {
-            "seed": 3,
-            "team_id": 8
-          },
-          {
-            "seed": 4,
+            "manager": "john-b",
+            "place": 2,
             "team_id": 6
           },
           {
-            "seed": 5,
-            "team_id": 10
+            "manager": "josh-s",
+            "place": 3,
+            "team_id": 1
           },
           {
-            "seed": 6,
-            "team_id": 2
+            "manager": "ryan-b",
+            "place": 4,
+            "team_id": 11
           },
           {
-            "seed": 7,
+            "manager": "nick-stegman",
+            "place": 5,
             "team_id": 3
           },
           {
-            "seed": 8,
+            "manager": "aidan",
+            "place": 6,
+            "team_id": 2
+          },
+          {
+            "manager": "elliut-fonseca",
+            "place": 7,
+            "team_id": 14
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 8,
+            "team_id": 7
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 261.05,
+                  "seed": 8,
+                  "team_id": 7
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 364.8,
+                  "seed": 1,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 347.0,
+                  "seed": 5,
+                  "team_id": 2
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 406.8,
+                  "seed": 4,
+                  "team_id": 11
+                },
+                "winner_team_id": 11
+              },
+              {
+                "bottom": {
+                  "score": 370.95,
+                  "seed": 7,
+                  "team_id": 14
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 401.5,
+                  "seed": 2,
+                  "team_id": 1
+                },
+                "winner_team_id": 1
+              },
+              {
+                "bottom": {
+                  "score": 352.25,
+                  "seed": 6,
+                  "team_id": 13
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 342.5,
+                  "seed": 3,
+                  "team_id": 3
+                },
+                "winner_team_id": 13
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 324.3,
+                  "seed": 4,
+                  "team_id": 11
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 379.35,
+                  "seed": 1,
+                  "team_id": 6
+                },
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 401.7,
+                  "seed": 6,
+                  "team_id": 13
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 282.9,
+                  "seed": 2,
+                  "team_id": 1
+                },
+                "winner_team_id": 13
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 399.55,
+                  "seed": 6,
+                  "team_id": 13
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 373.25,
+                  "seed": 1,
+                  "team_id": 6
+                },
+                "winner_team_id": 13
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 6
+          },
+          {
+            "seed": 2,
             "team_id": 1
+          },
+          {
+            "seed": 3,
+            "team_id": 3
+          },
+          {
+            "seed": 4,
+            "team_id": 11
+          },
+          {
+            "seed": 5,
+            "team_id": 2
+          },
+          {
+            "seed": 6,
+            "team_id": 13
+          },
+          {
+            "seed": 7,
+            "team_id": 14
+          },
+          {
+            "seed": 8,
+            "team_id": 7
           }
         ]
       }
@@ -1386,90 +1906,14 @@
       "losers": {
         "placements": [
           {
-            "manager": "gabby",
+            "manager": "elliut-fonseca",
             "place": 1,
-            "team_id": 2
-          },
-          {
-            "manager": "jacob-stegman",
-            "place": 2,
-            "team_id": 9
-          }
-        ],
-        "rounds": [
-          {
-            "matchups": [
-              {
-                "bottom": {
-                  "score": 91.1,
-                  "seed": 2,
-                  "team_id": 9
-                },
-                "id": "L-R1-M1",
-                "top": {
-                  "score": 126.3,
-                  "seed": 1,
-                  "team_id": 2
-                },
-                "winner_team_id": 2
-              }
-            ],
-            "name": "Consolation",
-            "round": 1
-          }
-        ],
-        "seeds": [
-          {
-            "seed": 1,
-            "team_id": 2
-          },
-          {
-            "seed": 2,
-            "team_id": 9
-          }
-        ]
-      },
-      "winners": {
-        "placements": [
-          {
-            "manager": "nick-stegman",
-            "place": 1,
-            "team_id": 7
-          },
-          {
-            "manager": "ryan-b",
-            "place": 2,
-            "team_id": 1
-          },
-          {
-            "manager": "aidan",
-            "place": 3,
-            "team_id": 4
-          },
-          {
-            "manager": "zach",
-            "place": 4,
-            "team_id": 6
-          },
-          {
-            "manager": "bob",
-            "place": 5,
-            "team_id": 3
-          },
-          {
-            "manager": "john-i",
-            "place": 6,
-            "team_id": 10
+            "team_id": 14
           },
           {
             "manager": "john-b",
-            "place": 7,
-            "team_id": 5
-          },
-          {
-            "manager": "josh-s",
-            "place": 8,
-            "team_id": 8
+            "place": 2,
+            "team_id": 6
           }
         ],
         "rounds": [
@@ -1477,59 +1921,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 117.2,
-                  "seed": 8,
-                  "team_id": 1
+                  "score": 268.7,
+                  "seed": 2,
+                  "team_id": 14
                 },
-                "id": "W-R1-M1",
+                "id": "L-R1-M1",
                 "top": {
-                  "score": 91.6,
+                  "score": 354.15,
                   "seed": 1,
-                  "team_id": 3
-                },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 121.9,
-                  "seed": 5,
                   "team_id": 6
                 },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 80.0,
-                  "seed": 4,
-                  "team_id": 5
-                },
                 "winner_team_id": 6
-              },
-              {
-                "bottom": {
-                  "score": 113.2,
-                  "seed": 6,
-                  "team_id": 7
-                },
-                "id": "W-R1-M3",
-                "top": {
-                  "score": 84.6,
-                  "seed": 3,
-                  "team_id": 10
-                },
-                "winner_team_id": 7
-              },
-              {
-                "bottom": {
-                  "score": 106.2,
-                  "seed": 7,
-                  "team_id": 8
-                },
-                "id": "W-R1-M4",
-                "top": {
-                  "score": 108.3,
-                  "seed": 2,
-                  "team_id": 4
-                },
-                "winner_team_id": 4
               }
             ],
             "name": "Quarterfinal",
@@ -1539,31 +1941,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 97.9,
-                  "seed": 8,
-                  "team_id": 1
+                  "score": 292.25,
+                  "seed": 2,
+                  "team_id": 14
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 95.5,
-                  "seed": 5,
+                  "score": 280.5,
+                  "seed": 1,
                   "team_id": 6
                 },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 140.2,
-                  "seed": 6,
-                  "team_id": 7
-                },
-                "id": "W-R2-M2",
-                "top": {
-                  "score": 100.3,
-                  "seed": 2,
-                  "team_id": 4
-                },
-                "winner_team_id": 7
+                "winner_team_id": 14
               }
             ],
             "name": "Semifinal",
@@ -1573,31 +1961,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 103.6,
-                  "seed": 8,
-                  "team_id": 1
+                  "score": 354.6,
+                  "seed": 2,
+                  "team_id": 14
                 },
-                "id": "W-R3-M1",
+                "id": "L-R3-M1",
                 "top": {
-                  "score": 103.7,
-                  "seed": 6,
-                  "team_id": 7
-                },
-                "winner_team_id": 7
-              },
-              {
-                "bottom": {
-                  "score": 84.2,
-                  "seed": 5,
+                  "score": 236.8,
+                  "seed": 1,
                   "team_id": 6
                 },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 110.5,
-                  "seed": 2,
-                  "team_id": 4
-                },
-                "winner_team_id": 4
+                "winner_team_id": 14
               }
             ],
             "name": "Final",
@@ -1607,35 +1981,207 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 3
-          },
-          {
-            "seed": 2,
-            "team_id": 4
-          },
-          {
-            "seed": 3,
-            "team_id": 10
-          },
-          {
-            "seed": 4,
-            "team_id": 5
-          },
-          {
-            "seed": 5,
             "team_id": 6
           },
           {
-            "seed": 6,
+            "seed": 2,
+            "team_id": 14
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "ryan-b",
+            "place": 1,
+            "team_id": 11
+          },
+          {
+            "manager": "nick-stegman",
+            "place": 2,
+            "team_id": 3
+          },
+          {
+            "manager": "bob",
+            "place": 3,
+            "team_id": 13
+          },
+          {
+            "manager": "zach",
+            "place": 4,
+            "team_id": 15
+          },
+          {
+            "manager": "josh-s",
+            "place": 5,
+            "team_id": 1
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 6,
             "team_id": 7
           },
           {
+            "manager": "aidan",
+            "place": 7,
+            "team_id": 2
+          },
+          {
+            "manager": "john-i",
+            "place": 8,
+            "team_id": 4
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 352.65,
+                  "seed": 7,
+                  "team_id": 4
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 458.75,
+                  "seed": 2,
+                  "team_id": 13
+                },
+                "winner_team_id": 13
+              },
+              {
+                "bottom": {
+                  "score": 368.45,
+                  "seed": 6,
+                  "team_id": 11
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 362.0,
+                  "seed": 3,
+                  "team_id": 1
+                },
+                "winner_team_id": 11
+              },
+              {
+                "bottom": {
+                  "score": 417.9,
+                  "seed": 8,
+                  "team_id": 3
+                },
+                "id": "W-R1-M3",
+                "top": {
+                  "score": 366.3,
+                  "seed": 1,
+                  "team_id": 7
+                },
+                "winner_team_id": 3
+              },
+              {
+                "bottom": {
+                  "score": 406.85,
+                  "seed": 5,
+                  "team_id": 15
+                },
+                "id": "W-R1-M4",
+                "top": {
+                  "score": 349.65,
+                  "seed": 4,
+                  "team_id": 2
+                },
+                "winner_team_id": 15
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 409.3,
+                  "seed": 6,
+                  "team_id": 11
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 400.8,
+                  "seed": 2,
+                  "team_id": 13
+                },
+                "winner_team_id": 11
+              },
+              {
+                "bottom": {
+                  "score": 413.6,
+                  "seed": 8,
+                  "team_id": 3
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 284.1,
+                  "seed": 5,
+                  "team_id": 15
+                },
+                "winner_team_id": 3
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 275.35,
+                  "seed": 8,
+                  "team_id": 3
+                },
+                "id": "W-R3-M1",
+                "top": {
+                  "score": 355.0,
+                  "seed": 6,
+                  "team_id": 11
+                },
+                "winner_team_id": 11
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 7
+          },
+          {
+            "seed": 2,
+            "team_id": 13
+          },
+          {
+            "seed": 3,
+            "team_id": 1
+          },
+          {
+            "seed": 4,
+            "team_id": 2
+          },
+          {
+            "seed": 5,
+            "team_id": 15
+          },
+          {
+            "seed": 6,
+            "team_id": 11
+          },
+          {
             "seed": 7,
-            "team_id": 8
+            "team_id": 4
           },
           {
             "seed": 8,
-            "team_id": 1
+            "team_id": 3
           }
         ]
       }
@@ -1648,22 +2194,22 @@
           {
             "manager": "josh-s",
             "place": 1,
-            "team_id": 9
-          },
-          {
-            "manager": "john-b",
-            "place": 2,
-            "team_id": 3
-          },
-          {
-            "manager": "nicole",
-            "place": 3,
             "team_id": 1
+          },
+          {
+            "manager": "aidan",
+            "place": 2,
+            "team_id": 2
+          },
+          {
+            "manager": "nick-stegman",
+            "place": 3,
+            "team_id": 3
           },
           {
             "manager": "ryan-b",
             "place": 4,
-            "team_id": 6
+            "team_id": 11
           }
         ],
         "rounds": [
@@ -1671,153 +2217,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 85.0,
-                  "seed": 4,
-                  "team_id": 1
+                  "score": 393.05,
+                  "seed": 2,
+                  "team_id": 2
                 },
                 "id": "L-R1-M1",
                 "top": {
-                  "score": 90.5,
+                  "score": 457.0,
                   "seed": 1,
-                  "team_id": 3
+                  "team_id": 11
                 },
-                "winner_team_id": 3
+                "winner_team_id": 11
               },
               {
                 "bottom": {
-                  "score": 90.5,
-                  "seed": 3,
-                  "team_id": 6
+                  "score": 408.85,
+                  "seed": 4,
+                  "team_id": 3
                 },
                 "id": "L-R1-M2",
                 "top": {
-                  "score": 112.2,
-                  "seed": 2,
-                  "team_id": 9
-                },
-                "winner_team_id": 9
-              }
-            ],
-            "name": "Semifinal",
-            "round": 1
-          },
-          {
-            "matchups": [
-              {
-                "bottom": {
-                  "score": 136.3,
-                  "seed": 2,
-                  "team_id": 9
-                },
-                "id": "L-R2-M1",
-                "top": {
-                  "score": 123.1,
-                  "seed": 1,
-                  "team_id": 3
-                },
-                "winner_team_id": 9
-              },
-              {
-                "bottom": {
-                  "score": 116.7,
-                  "seed": 4,
+                  "score": 420.6,
+                  "seed": 3,
                   "team_id": 1
                 },
-                "id": "L-R2-3RD",
-                "top": {
-                  "score": 92.3,
-                  "seed": 3,
-                  "team_id": 6
-                },
                 "winner_team_id": 1
-              }
-            ],
-            "name": "Final",
-            "round": 2
-          }
-        ],
-        "seeds": [
-          {
-            "seed": 1,
-            "team_id": 3
-          },
-          {
-            "seed": 2,
-            "team_id": 9
-          },
-          {
-            "seed": 3,
-            "team_id": 6
-          },
-          {
-            "seed": 4,
-            "team_id": 1
-          }
-        ]
-      },
-      "winners": {
-        "placements": [
-          {
-            "manager": "john-i",
-            "place": 1,
-            "team_id": 2
-          },
-          {
-            "manager": "jacob-stegman",
-            "place": 2,
-            "team_id": 7
-          },
-          {
-            "manager": "zach",
-            "place": 3,
-            "team_id": 4
-          },
-          {
-            "manager": "nick-stegman",
-            "place": 4,
-            "team_id": 10
-          },
-          {
-            "manager": "aidan",
-            "place": 5,
-            "team_id": 8
-          },
-          {
-            "manager": "bob",
-            "place": 6,
-            "team_id": 5
-          }
-        ],
-        "rounds": [
-          {
-            "matchups": [
-              {
-                "bottom": {
-                  "score": 80.5,
-                  "seed": 6,
-                  "team_id": 5
-                },
-                "id": "W-R1-M1",
-                "top": {
-                  "score": 104.6,
-                  "seed": 3,
-                  "team_id": 2
-                },
-                "winner_team_id": 2
-              },
-              {
-                "bottom": {
-                  "score": 88.6,
-                  "seed": 5,
-                  "team_id": 8
-                },
-                "id": "W-R1-M2",
-                "top": {
-                  "score": 117.0,
-                  "seed": 4,
-                  "team_id": 7
-                },
-                "winner_team_id": 7
               }
             ],
             "name": "Quarterfinal",
@@ -1827,29 +2251,29 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 135.4,
-                  "seed": 4,
-                  "team_id": 7
+                  "score": 407.05,
+                  "seed": 3,
+                  "team_id": 1
                 },
-                "id": "W-R2-M1",
+                "id": "L-R2-M1",
                 "top": {
-                  "score": 114.2,
+                  "score": 363.95,
                   "seed": 1,
-                  "team_id": 4
+                  "team_id": 11
                 },
-                "winner_team_id": 7
+                "winner_team_id": 1
               },
               {
                 "bottom": {
-                  "score": 106.3,
-                  "seed": 3,
-                  "team_id": 2
+                  "score": 336.35,
+                  "seed": 4,
+                  "team_id": 3
                 },
-                "id": "W-R2-M2",
+                "id": "L-R2-M2",
                 "top": {
-                  "score": 104.3,
+                  "score": 345.05,
                   "seed": 2,
-                  "team_id": 10
+                  "team_id": 2
                 },
                 "winner_team_id": 2
               }
@@ -1861,28 +2285,156 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 124.1,
+                  "score": 430.05,
+                  "seed": 3,
+                  "team_id": 1
+                },
+                "id": "L-R3-M1",
+                "top": {
+                  "score": 332.6,
+                  "seed": 2,
+                  "team_id": 2
+                },
+                "winner_team_id": 1
+              }
+            ],
+            "name": "Final",
+            "round": 3
+          }
+        ],
+        "seeds": [
+          {
+            "seed": 1,
+            "team_id": 11
+          },
+          {
+            "seed": 2,
+            "team_id": 2
+          },
+          {
+            "seed": 3,
+            "team_id": 1
+          },
+          {
+            "seed": 4,
+            "team_id": 3
+          }
+        ]
+      },
+      "winners": {
+        "placements": [
+          {
+            "manager": "john-i",
+            "place": 1,
+            "team_id": 4
+          },
+          {
+            "manager": "jacob-stegman",
+            "place": 2,
+            "team_id": 7
+          },
+          {
+            "manager": "zach",
+            "place": 3,
+            "team_id": 15
+          },
+          {
+            "manager": "bob",
+            "place": 4,
+            "team_id": 13
+          },
+          {
+            "manager": "nicole",
+            "place": 5,
+            "team_id": 14
+          },
+          {
+            "manager": "john-b",
+            "place": 6,
+            "team_id": 6
+          }
+        ],
+        "rounds": [
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 457.4,
+                  "seed": 5,
+                  "team_id": 7
+                },
+                "id": "W-R1-M1",
+                "top": {
+                  "score": 307.7,
                   "seed": 4,
+                  "team_id": 6
+                },
+                "winner_team_id": 7
+              },
+              {
+                "bottom": {
+                  "score": 429.0,
+                  "seed": 6,
+                  "team_id": 14
+                },
+                "id": "W-R1-M2",
+                "top": {
+                  "score": 474.55,
+                  "seed": 3,
+                  "team_id": 4
+                },
+                "winner_team_id": 4
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 435.15,
+                  "seed": 5,
+                  "team_id": 7
+                },
+                "id": "W-R2-M1",
+                "top": {
+                  "score": 350.4,
+                  "seed": 1,
+                  "team_id": 15
+                },
+                "winner_team_id": 7
+              },
+              {
+                "bottom": {
+                  "score": 439.3,
+                  "seed": 3,
+                  "team_id": 4
+                },
+                "id": "W-R2-M2",
+                "top": {
+                  "score": 416.3,
+                  "seed": 2,
+                  "team_id": 13
+                },
+                "winner_team_id": 4
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": {
+                  "score": 410.3,
+                  "seed": 5,
                   "team_id": 7
                 },
                 "id": "W-R3-M1",
                 "top": {
-                  "score": 130.5,
+                  "score": 426.0,
                   "seed": 3,
-                  "team_id": 2
-                },
-                "winner_team_id": 2
-              },
-              {
-                "bottom": {
-                  "score": 96.7,
-                  "seed": 2,
-                  "team_id": 10
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 119.5,
-                  "seed": 1,
                   "team_id": 4
                 },
                 "winner_team_id": 4
@@ -1895,27 +2447,27 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 4
+            "team_id": 15
           },
           {
             "seed": 2,
-            "team_id": 10
+            "team_id": 13
           },
           {
             "seed": 3,
-            "team_id": 2
+            "team_id": 4
           },
           {
             "seed": 4,
-            "team_id": 7
+            "team_id": 6
           },
           {
             "seed": 5,
-            "team_id": 8
+            "team_id": 7
           },
           {
             "seed": 6,
-            "team_id": 5
+            "team_id": 14
           }
         ]
       }
@@ -1973,8 +2525,8 @@
         {
           "choice": 9,
           "confirmed": false,
-          "manager": null,
-          "source": "override"
+          "manager": "bob",
+          "source": "winners_4th"
         },
         {
           "choice": 10,
@@ -1999,34 +2551,34 @@
       "losers": {
         "placements": [
           {
-            "manager": "nicole",
+            "manager": "ryan-b",
             "place": 1,
-            "team_id": 10
-          },
-          {
-            "manager": "aidan",
-            "place": 2,
-            "team_id": 9
-          },
-          {
-            "manager": "bob",
-            "place": 3,
             "team_id": 11
           },
           {
-            "manager": "john-i",
-            "place": 4,
+            "manager": "john-b",
+            "place": 2,
+            "team_id": 6
+          },
+          {
+            "manager": "josh-s",
+            "place": 3,
             "team_id": 1
           },
           {
-            "manager": "ryan-b",
-            "place": 5,
-            "team_id": 5
+            "manager": "jacob-stegman",
+            "place": 4,
+            "team_id": 7
           },
           {
-            "manager": "john-b",
+            "manager": "nicole",
+            "place": 5,
+            "team_id": 14
+          },
+          {
+            "manager": "aidan",
             "place": 6,
-            "team_id": 8
+            "team_id": 2
           }
         ],
         "rounds": [
@@ -2034,31 +2586,45 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 102.3,
-                  "seed": 6,
-                  "team_id": 1
+                  "score": 205.2,
+                  "seed": 5,
+                  "team_id": 11
                 },
                 "id": "L-R1-M1",
                 "top": {
-                  "score": 101.7,
-                  "seed": 3,
-                  "team_id": 5
+                  "score": 186.15,
+                  "seed": 4,
+                  "team_id": 14
                 },
-                "winner_team_id": 1
+                "winner_team_id": 11
               },
               {
                 "bottom": {
-                  "score": 96.4,
-                  "seed": 5,
-                  "team_id": 8
+                  "score": 247.9,
+                  "seed": 2,
+                  "team_id": 6
                 },
                 "id": "L-R1-M2",
                 "top": {
-                  "score": 97.6,
-                  "seed": 4,
-                  "team_id": 11
+                  "score": 216.8,
+                  "seed": 1,
+                  "team_id": 1
                 },
-                "winner_team_id": 11
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 151.7,
+                  "seed": 6,
+                  "team_id": 2
+                },
+                "id": "L-R1-M3",
+                "top": {
+                  "score": 186.8,
+                  "seed": 3,
+                  "team_id": 7
+                },
+                "winner_team_id": 7
               }
             ],
             "name": "Quarterfinal",
@@ -2068,31 +2634,45 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 106.0,
-                  "seed": 6,
-                  "team_id": 1
+                  "score": 198.75,
+                  "seed": 5,
+                  "team_id": 11
                 },
                 "id": "L-R2-M1",
                 "top": {
-                  "score": 137.5,
+                  "score": 197.3,
                   "seed": 1,
-                  "team_id": 10
+                  "team_id": 1
                 },
-                "winner_team_id": 10
+                "winner_team_id": 11
               },
               {
                 "bottom": {
-                  "score": 102.3,
-                  "seed": 4,
-                  "team_id": 11
+                  "score": 177.45,
+                  "seed": 3,
+                  "team_id": 7
                 },
                 "id": "L-R2-M2",
                 "top": {
-                  "score": 139.0,
+                  "score": 218.7,
                   "seed": 2,
-                  "team_id": 9
+                  "team_id": 6
                 },
-                "winner_team_id": 9
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 131.05,
+                  "seed": 6,
+                  "team_id": 2
+                },
+                "id": "L-R2-M3",
+                "top": {
+                  "score": 162.1,
+                  "seed": 4,
+                  "team_id": 14
+                },
+                "winner_team_id": 14
               }
             ],
             "name": "Semifinal",
@@ -2102,29 +2682,15 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 71.7,
-                  "seed": 2,
-                  "team_id": 9
+                  "score": 224.8,
+                  "seed": 5,
+                  "team_id": 11
                 },
                 "id": "L-R3-M1",
                 "top": {
-                  "score": 131.3,
-                  "seed": 1,
-                  "team_id": 10
-                },
-                "winner_team_id": 10
-              },
-              {
-                "bottom": {
-                  "score": 86.2,
-                  "seed": 6,
-                  "team_id": 1
-                },
-                "id": "L-R3-3RD",
-                "top": {
-                  "score": 95.2,
-                  "seed": 4,
-                  "team_id": 11
+                  "score": 182.3,
+                  "seed": 2,
+                  "team_id": 6
                 },
                 "winner_team_id": 11
               }
@@ -2136,27 +2702,27 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 10
+            "team_id": 1
           },
           {
             "seed": 2,
-            "team_id": 9
+            "team_id": 6
           },
           {
             "seed": 3,
-            "team_id": 5
+            "team_id": 7
           },
           {
             "seed": 4,
-            "team_id": 11
+            "team_id": 14
           },
           {
             "seed": 5,
-            "team_id": 8
+            "team_id": 11
           },
           {
             "seed": 6,
-            "team_id": 1
+            "team_id": 2
           }
         ]
       },
@@ -2165,32 +2731,32 @@
           {
             "manager": "nick-stegman",
             "place": 1,
-            "team_id": 12
+            "team_id": 3
           },
           {
             "manager": "zach",
             "place": 2,
-            "team_id": 7
+            "team_id": 15
           },
           {
             "manager": "kathleen",
             "place": 3,
-            "team_id": 6
+            "team_id": 17
+          },
+          {
+            "manager": "bob",
+            "place": 4,
+            "team_id": 13
           },
           {
             "manager": "gabby",
-            "place": 4,
-            "team_id": 3
-          },
-          {
-            "manager": "jacob-stegman",
             "place": 5,
-            "team_id": 4
+            "team_id": 16
           },
           {
-            "manager": "josh-s",
+            "manager": "john-i",
             "place": 6,
-            "team_id": 2
+            "team_id": 4
           }
         ],
         "rounds": [
@@ -2198,31 +2764,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 106.5,
+                  "score": 188.0,
                   "seed": 6,
-                  "team_id": 3
+                  "team_id": 17
                 },
                 "id": "W-R1-M1",
                 "top": {
-                  "score": 96.5,
+                  "score": 174.7,
                   "seed": 3,
                   "team_id": 4
                 },
-                "winner_team_id": 3
+                "winner_team_id": 17
               },
               {
                 "bottom": {
-                  "score": 127.1,
+                  "score": 186.35,
                   "seed": 5,
-                  "team_id": 2
+                  "team_id": 16
                 },
                 "id": "W-R1-M2",
                 "top": {
-                  "score": 151.4,
+                  "score": 198.15,
                   "seed": 4,
-                  "team_id": 12
+                  "team_id": 3
                 },
-                "winner_team_id": 12
+                "winner_team_id": 3
               }
             ],
             "name": "Quarterfinal",
@@ -2232,31 +2798,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 93.8,
+                  "score": 145.85,
                   "seed": 6,
-                  "team_id": 3
+                  "team_id": 17
                 },
                 "id": "W-R2-M1",
                 "top": {
-                  "score": 113.5,
+                  "score": 194.75,
                   "seed": 1,
-                  "team_id": 7
+                  "team_id": 15
                 },
-                "winner_team_id": 7
+                "winner_team_id": 15
               },
               {
                 "bottom": {
-                  "score": 130.6,
+                  "score": 252.55,
                   "seed": 4,
-                  "team_id": 12
+                  "team_id": 3
                 },
                 "id": "W-R2-M2",
                 "top": {
-                  "score": 116.0,
+                  "score": 222.0,
                   "seed": 2,
-                  "team_id": 6
+                  "team_id": 13
                 },
-                "winner_team_id": 12
+                "winner_team_id": 3
               }
             ],
             "name": "Semifinal",
@@ -2266,31 +2832,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 113.9,
+                  "score": 198.45,
                   "seed": 4,
-                  "team_id": 12
+                  "team_id": 3
                 },
                 "id": "W-R3-M1",
                 "top": {
-                  "score": 85.9,
+                  "score": 188.25,
                   "seed": 1,
-                  "team_id": 7
+                  "team_id": 15
                 },
-                "winner_team_id": 12
-              },
-              {
-                "bottom": {
-                  "score": 131.8,
-                  "seed": 6,
-                  "team_id": 3
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 148.0,
-                  "seed": 2,
-                  "team_id": 6
-                },
-                "winner_team_id": 6
+                "winner_team_id": 3
               }
             ],
             "name": "Final",
@@ -2300,11 +2852,11 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 7
+            "team_id": 15
           },
           {
             "seed": 2,
-            "team_id": 6
+            "team_id": 13
           },
           {
             "seed": 3,
@@ -2312,15 +2864,15 @@
           },
           {
             "seed": 4,
-            "team_id": 12
+            "team_id": 3
           },
           {
             "seed": 5,
-            "team_id": 2
+            "team_id": 16
           },
           {
             "seed": 6,
-            "team_id": 3
+            "team_id": 17
           }
         ]
       }
@@ -2336,7 +2888,7 @@
         {
           "choice": 2,
           "confirmed": false,
-          "manager": "kathleen",
+          "manager": "john-b",
           "source": "losers_2nd"
         },
         {
@@ -2348,19 +2900,19 @@
         {
           "choice": 4,
           "confirmed": false,
-          "manager": "zach",
+          "manager": "bob",
           "source": "losers_4th"
         },
         {
           "choice": 5,
           "confirmed": false,
-          "manager": "gabby",
+          "manager": "kathleen",
           "source": "losers_5th"
         },
         {
           "choice": 6,
           "confirmed": false,
-          "manager": "bob",
+          "manager": "zach",
           "source": "losers_6th"
         },
         {
@@ -2372,13 +2924,13 @@
         {
           "choice": 8,
           "confirmed": false,
-          "manager": "jacob-stegman",
+          "manager": "gabby",
           "source": "winners_5th"
         },
         {
           "choice": 9,
           "confirmed": false,
-          "manager": "john-b",
+          "manager": "jacob-stegman",
           "source": "winners_4th"
         },
         {
@@ -2406,32 +2958,32 @@
           {
             "manager": "john-i",
             "place": 1,
-            "team_id": 8
+            "team_id": 4
           },
           {
-            "manager": "kathleen",
+            "manager": "john-b",
             "place": 2,
-            "team_id": 11
+            "team_id": 6
           },
           {
             "manager": "ryan-b",
             "place": 3,
-            "team_id": 5
-          },
-          {
-            "manager": "zach",
-            "place": 4,
-            "team_id": 9
-          },
-          {
-            "manager": "gabby",
-            "place": 5,
-            "team_id": 10
+            "team_id": 11
           },
           {
             "manager": "bob",
+            "place": 4,
+            "team_id": 13
+          },
+          {
+            "manager": "kathleen",
+            "place": 5,
+            "team_id": 17
+          },
+          {
+            "manager": "zach",
             "place": 6,
-            "team_id": 6
+            "team_id": 15
           }
         ],
         "rounds": [
@@ -2439,29 +2991,43 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 100.5,
-                  "seed": 6,
-                  "team_id": 8
+                  "score": 144.9,
+                  "seed": 2,
+                  "team_id": 6
                 },
                 "id": "L-R1-M1",
                 "top": {
-                  "score": 99.1,
-                  "seed": 3,
-                  "team_id": 10
+                  "score": 224.3,
+                  "seed": 1,
+                  "team_id": 13
                 },
-                "winner_team_id": 8
+                "winner_team_id": 13
               },
               {
                 "bottom": {
-                  "score": 104.2,
-                  "seed": 5,
-                  "team_id": 11
+                  "score": 222.25,
+                  "seed": 6,
+                  "team_id": 4
                 },
                 "id": "L-R1-M2",
                 "top": {
-                  "score": 84.8,
+                  "score": 143.25,
+                  "seed": 3,
+                  "team_id": 17
+                },
+                "winner_team_id": 4
+              },
+              {
+                "bottom": {
+                  "score": 77.45,
+                  "seed": 5,
+                  "team_id": 15
+                },
+                "id": "L-R1-M3",
+                "top": {
+                  "score": 195.45,
                   "seed": 4,
-                  "team_id": 6
+                  "team_id": 11
                 },
                 "winner_team_id": 11
               }
@@ -2473,31 +3039,45 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 99.4,
+                  "score": 221.85,
                   "seed": 6,
-                  "team_id": 8
+                  "team_id": 4
                 },
                 "id": "L-R2-M1",
                 "top": {
-                  "score": 84.3,
+                  "score": 180.5,
                   "seed": 1,
-                  "team_id": 9
+                  "team_id": 13
                 },
-                "winner_team_id": 8
+                "winner_team_id": 4
               },
               {
                 "bottom": {
-                  "score": 142.8,
-                  "seed": 5,
+                  "score": 146.5,
+                  "seed": 4,
                   "team_id": 11
                 },
                 "id": "L-R2-M2",
                 "top": {
-                  "score": 101.7,
+                  "score": 164.7,
                   "seed": 2,
-                  "team_id": 5
+                  "team_id": 6
                 },
-                "winner_team_id": 11
+                "winner_team_id": 6
+              },
+              {
+                "bottom": {
+                  "score": 159.15,
+                  "seed": 5,
+                  "team_id": 15
+                },
+                "id": "L-R2-M3",
+                "top": {
+                  "score": 223.4,
+                  "seed": 3,
+                  "team_id": 17
+                },
+                "winner_team_id": 17
               }
             ],
             "name": "Semifinal",
@@ -2507,31 +3087,17 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 139.4,
+                  "score": 221.85,
                   "seed": 6,
-                  "team_id": 8
+                  "team_id": 4
                 },
                 "id": "L-R3-M1",
                 "top": {
-                  "score": 69.0,
-                  "seed": 5,
-                  "team_id": 11
-                },
-                "winner_team_id": 8
-              },
-              {
-                "bottom": {
-                  "score": 154.8,
+                  "score": 144.7,
                   "seed": 2,
-                  "team_id": 5
+                  "team_id": 6
                 },
-                "id": "L-R3-3RD",
-                "top": {
-                  "score": 122.9,
-                  "seed": 1,
-                  "team_id": 9
-                },
-                "winner_team_id": 5
+                "winner_team_id": 4
               }
             ],
             "name": "Final",
@@ -2541,27 +3107,27 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 9
+            "team_id": 13
           },
           {
             "seed": 2,
-            "team_id": 5
-          },
-          {
-            "seed": 3,
-            "team_id": 10
-          },
-          {
-            "seed": 4,
             "team_id": 6
           },
           {
-            "seed": 5,
+            "seed": 3,
+            "team_id": 17
+          },
+          {
+            "seed": 4,
             "team_id": 11
           },
           {
+            "seed": 5,
+            "team_id": 15
+          },
+          {
             "seed": 6,
-            "team_id": 8
+            "team_id": 4
           }
         ]
       },
@@ -2570,32 +3136,32 @@
           {
             "manager": "aidan",
             "place": 1,
-            "team_id": 1
+            "team_id": 2
           },
           {
             "manager": "nick-stegman",
             "place": 2,
-            "team_id": 12
+            "team_id": 3
           },
           {
             "manager": "nicole",
             "place": 3,
-            "team_id": 2
-          },
-          {
-            "manager": "john-b",
-            "place": 4,
-            "team_id": 4
+            "team_id": 14
           },
           {
             "manager": "jacob-stegman",
+            "place": 4,
+            "team_id": 7
+          },
+          {
+            "manager": "gabby",
             "place": 5,
-            "team_id": 3
+            "team_id": 16
           },
           {
             "manager": "josh-s",
             "place": 6,
-            "team_id": 7
+            "team_id": 1
           }
         ],
         "rounds": [
@@ -2603,31 +3169,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 132.5,
+                  "score": 152.55,
                   "seed": 6,
-                  "team_id": 2
+                  "team_id": 14
                 },
                 "id": "W-R1-M1",
                 "top": {
-                  "score": 96.1,
+                  "score": 151.4,
                   "seed": 3,
-                  "team_id": 3
+                  "team_id": 1
                 },
-                "winner_team_id": 2
+                "winner_team_id": 14
               },
               {
                 "bottom": {
-                  "score": 145.6,
+                  "score": 215.4,
                   "seed": 5,
-                  "team_id": 4
+                  "team_id": 7
                 },
                 "id": "W-R1-M2",
                 "top": {
-                  "score": 98.1,
+                  "score": 122.55,
                   "seed": 4,
-                  "team_id": 7
+                  "team_id": 16
                 },
-                "winner_team_id": 4
+                "winner_team_id": 7
               }
             ],
             "name": "Quarterfinal",
@@ -2637,31 +3203,31 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 107.3,
+                  "score": 130.8,
                   "seed": 6,
-                  "team_id": 2
+                  "team_id": 14
                 },
                 "id": "W-R2-M1",
                 "top": {
-                  "score": 122.7,
+                  "score": 148.95,
                   "seed": 1,
-                  "team_id": 12
+                  "team_id": 3
                 },
-                "winner_team_id": 12
+                "winner_team_id": 3
               },
               {
                 "bottom": {
-                  "score": 70.3,
+                  "score": 124.6,
                   "seed": 5,
-                  "team_id": 4
+                  "team_id": 7
                 },
                 "id": "W-R2-M2",
                 "top": {
-                  "score": 151.6,
+                  "score": 209.7,
                   "seed": 2,
-                  "team_id": 1
+                  "team_id": 2
                 },
-                "winner_team_id": 1
+                "winner_team_id": 2
               }
             ],
             "name": "Semifinal",
@@ -2671,29 +3237,15 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 146.3,
+                  "score": 243.4,
                   "seed": 2,
-                  "team_id": 1
+                  "team_id": 2
                 },
                 "id": "W-R3-M1",
                 "top": {
-                  "score": 90.1,
+                  "score": 199.25,
                   "seed": 1,
-                  "team_id": 12
-                },
-                "winner_team_id": 1
-              },
-              {
-                "bottom": {
-                  "score": 92.5,
-                  "seed": 6,
-                  "team_id": 2
-                },
-                "id": "W-R3-3RD",
-                "top": {
-                  "score": 79.1,
-                  "seed": 5,
-                  "team_id": 4
+                  "team_id": 3
                 },
                 "winner_team_id": 2
               }
@@ -2705,27 +3257,27 @@
         "seeds": [
           {
             "seed": 1,
-            "team_id": 12
-          },
-          {
-            "seed": 2,
-            "team_id": 1
-          },
-          {
-            "seed": 3,
             "team_id": 3
           },
           {
+            "seed": 2,
+            "team_id": 2
+          },
+          {
+            "seed": 3,
+            "team_id": 1
+          },
+          {
             "seed": 4,
-            "team_id": 7
+            "team_id": 16
           },
           {
             "seed": 5,
-            "team_id": 4
+            "team_id": 7
           },
           {
             "seed": 6,
-            "team_id": 2
+            "team_id": 14
           }
         ]
       }
@@ -2739,8 +3291,8 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-11-10T12:00:00Z",
-    "is_mock": true,
-    "source": "mock"
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
   }
 }

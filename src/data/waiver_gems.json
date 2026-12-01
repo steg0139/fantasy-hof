@@ -1,470 +1,388 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-11-10T12:00:00Z",
-    "is_mock": true,
-    "source": "mock"
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
   },
   "seasons": {
-    "2016": [
-      {
-        "acquired_week": 9,
-        "acquisition": "FA",
-        "manager": "john-b",
-        "player": "Jamal Delgado",
-        "points_for_team": 204.7,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "WAIVER",
-        "manager": "zach",
-        "player": "Jalen Holloway",
-        "points_for_team": 191.1,
-        "position": "RB"
-      },
+    "2016": [],
+    "2017": [],
+    "2018": [
       {
         "acquired_week": 2,
         "acquisition": "WAIVER",
         "manager": "ryan-b",
-        "player": "Darius Maddox",
-        "points_for_team": 148.9,
-        "position": "RB"
-      },
-      {
-        "acquired_week": 6,
-        "acquisition": "FA",
-        "manager": "kathleen",
-        "player": "Orlando Delgado",
-        "points_for_team": 122.7,
+        "player": "George Kittle",
+        "points_for_team": 221.8,
         "position": "TE"
-      },
-      {
-        "acquired_week": 10,
-        "acquisition": "FA",
-        "manager": "aidan",
-        "player": "Dexter Castillo",
-        "points_for_team": 101.9,
-        "position": "RB"
-      }
-    ],
-    "2017": [
-      {
-        "acquired_week": 1,
-        "acquisition": "FA",
-        "manager": "aidan",
-        "player": "Dexter Webb",
-        "points_for_team": 165.8,
-        "position": "RB"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "FA",
-        "manager": "jacob-stegman",
-        "player": "Orlando Vance",
-        "points_for_team": 151.3,
-        "position": "WR"
       },
       {
         "acquired_week": 4,
         "acquisition": "FA",
-        "manager": "bob",
-        "player": "Orlando Quinn",
-        "points_for_team": 123.7,
-        "position": "RB"
-      },
-      {
-        "acquired_week": 10,
-        "acquisition": "WAIVER",
-        "manager": "nicole",
-        "player": "Jamal Gaines",
-        "points_for_team": 116.7,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "WAIVER",
-        "manager": "ryan-b",
-        "player": "Nolan Hargrove",
-        "points_for_team": 97.9,
+        "manager": "cami-anderson",
+        "player": "Baker Mayfield",
+        "points_for_team": 194.1,
         "position": "QB"
-      }
-    ],
-    "2018": [
-      {
-        "acquired_week": 10,
-        "acquisition": "FA",
-        "manager": "bob",
-        "player": "Andre Quinn",
-        "points_for_team": 182.0,
-        "position": "WR"
       },
       {
-        "acquired_week": 4,
-        "acquisition": "FA",
-        "manager": "gabby",
-        "player": "Dexter Whitfield",
-        "points_for_team": 180.5,
-        "position": "WR"
+        "acquired_week": 2,
+        "acquisition": "WAIVER",
+        "manager": "josh-s",
+        "player": "Phillip Lindsay",
+        "points_for_team": 173.9,
+        "position": "RB"
       },
       {
         "acquired_week": 7,
+        "acquisition": "FA",
+        "manager": "jon-stegman",
+        "player": "Nick Chubb",
+        "points_for_team": 167.2,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 3,
         "acquisition": "WAIVER",
         "manager": "josh-s",
-        "player": "Felix Brandt",
-        "points_for_team": 173.1,
+        "player": "Tyler Boyd",
+        "points_for_team": 164.5,
         "position": "WR"
-      },
-      {
-        "acquired_week": 1,
-        "acquisition": "WAIVER",
-        "manager": "aidan",
-        "player": "Dexter Holloway",
-        "points_for_team": 139.0,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 10,
-        "acquisition": "FA",
-        "manager": "aidan",
-        "player": "Orlando Kessler",
-        "points_for_team": 125.9,
-        "position": "TE"
       }
     ],
     "2019": [
       {
-        "acquired_week": 5,
-        "acquisition": "FA",
-        "manager": "nick-stegman",
-        "player": "Jamal Gaines",
-        "points_for_team": 178.1,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 5,
+        "acquired_week": 3,
         "acquisition": "WAIVER",
-        "manager": "jacob-stegman",
-        "player": "Landon Sterling",
-        "points_for_team": 171.2,
-        "position": "QB"
+        "manager": "thomas-george",
+        "player": "49ers D/ST",
+        "points_for_team": 298.1,
+        "position": "D/ST"
       },
       {
         "acquired_week": 2,
         "acquisition": "WAIVER",
-        "manager": "nick-stegman",
-        "player": "Nolan Sterling",
-        "points_for_team": 157.5,
+        "manager": "bob",
+        "player": "Darren Waller",
+        "points_for_team": 208.4,
         "position": "TE"
       },
       {
-        "acquired_week": 2,
-        "acquisition": "WAIVER",
-        "manager": "gabby",
-        "player": "Marcus Whitfield",
-        "points_for_team": 137.5,
-        "position": "QB"
+        "acquired_week": 11,
+        "acquisition": "FA",
+        "manager": "nick-stegman",
+        "player": "Jets D/ST",
+        "points_for_team": 160.5,
+        "position": "D/ST"
       },
       {
-        "acquired_week": 7,
+        "acquired_week": 1,
+        "acquisition": "FA",
+        "manager": "nick-stegman",
+        "player": "Dan Bailey",
+        "points_for_team": 143.0,
+        "position": "K"
+      },
+      {
+        "acquired_week": 10,
         "acquisition": "WAIVER",
-        "manager": "gabby",
-        "player": "Felix Gaines",
-        "points_for_team": 117.9,
-        "position": "WR"
+        "manager": "josh-s",
+        "player": "Ryan Tannehill",
+        "points_for_team": 132.7,
+        "position": "QB"
       }
     ],
     "2020": [
       {
-        "acquired_week": 4,
-        "acquisition": "FA",
-        "manager": "ryan-b",
-        "player": "Mason Delgado",
-        "points_for_team": 195.7,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 7,
-        "acquisition": "FA",
-        "manager": "kathleen",
-        "player": "Terrell Vance",
-        "points_for_team": 191.7,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 7,
-        "acquisition": "WAIVER",
-        "manager": "aidan",
-        "player": "Landon Pruitt",
-        "points_for_team": 162.3,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "WAIVER",
-        "manager": "elliut-fonseca",
-        "player": "Calvin Ingram",
-        "points_for_team": 112.4,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 7,
-        "acquisition": "WAIVER",
-        "manager": "elliut-fonseca",
-        "player": "Marcus Ramsey",
-        "points_for_team": 102.8,
-        "position": "RB"
-      }
-    ],
-    "2021": [
-      {
-        "acquired_week": 5,
-        "acquisition": "FA",
-        "manager": "john-i",
-        "player": "Jalen Vance",
-        "points_for_team": 154.0,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 5,
-        "acquisition": "FA",
-        "manager": "jacob-stegman",
-        "player": "Terrell Webb",
-        "points_for_team": 144.5,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 5,
-        "acquisition": "WAIVER",
-        "manager": "zach",
-        "player": "Landon Delgado",
-        "points_for_team": 143.7,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "WAIVER",
-        "manager": "bob",
-        "player": "Gideon Gaines",
-        "points_for_team": 140.4,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 2,
-        "acquisition": "FA",
-        "manager": "john-i",
-        "player": "Isaiah Whitfield",
-        "points_for_team": 103.2,
-        "position": "TE"
-      }
-    ],
-    "2022": [
-      {
-        "acquired_week": 7,
-        "acquisition": "FA",
-        "manager": "john-b",
-        "player": "Orlando Gaines",
-        "points_for_team": 185.3,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 2,
-        "acquisition": "FA",
-        "manager": "nick-stegman",
-        "player": "Mason Ingram",
-        "points_for_team": 172.7,
-        "position": "WR"
-      },
-      {
         "acquired_week": 3,
         "acquisition": "WAIVER",
-        "manager": "bob",
-        "player": "Darius Delgado",
-        "points_for_team": 167.5,
-        "position": "RB"
-      },
-      {
-        "acquired_week": 6,
-        "acquisition": "FA",
-        "manager": "gabby",
-        "player": "Landon Fairchild",
-        "points_for_team": 162.8,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "FA",
-        "manager": "nick-stegman",
-        "player": "Kendrick Webb",
-        "points_for_team": 91.5,
-        "position": "RB"
-      }
-    ],
-    "2023": [
-      {
-        "acquired_week": 4,
-        "acquisition": "WAIVER",
-        "manager": "john-i",
-        "player": "Isaiah Brandt",
-        "points_for_team": 161.2,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 7,
-        "acquisition": "WAIVER",
-        "manager": "nick-stegman",
-        "player": "Darius Webb",
-        "points_for_team": 136.9,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 2,
-        "acquisition": "WAIVER",
-        "manager": "jacob-stegman",
-        "player": "Trevor Webb",
-        "points_for_team": 104.4,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 7,
-        "acquisition": "WAIVER",
-        "manager": "bob",
-        "player": "Elijah Hargrove",
-        "points_for_team": 103.9,
+        "manager": "ryan-b",
+        "player": "Mike Davis",
+        "points_for_team": 204.2,
         "position": "RB"
       },
       {
         "acquired_week": 1,
-        "acquisition": "WAIVER",
+        "acquisition": "FA",
         "manager": "ryan-b",
-        "player": "Felix Fairchild",
-        "points_for_team": 94.9,
+        "player": "Younghoe Koo",
+        "points_for_team": 185.5,
+        "position": "K"
+      },
+      {
+        "acquired_week": 1,
+        "acquisition": "FA",
+        "manager": "ryan-b",
+        "player": "James Robinson",
+        "points_for_team": 182.6,
         "position": "RB"
+      },
+      {
+        "acquired_week": 6,
+        "acquisition": "WAIVER",
+        "manager": "zach",
+        "player": "Justin Herbert",
+        "points_for_team": 177.9,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 4,
+        "acquisition": "FA",
+        "manager": "nick-stegman",
+        "player": "Cole Beasley",
+        "points_for_team": 148.9,
+        "position": "WR"
       }
     ],
-    "2024": [
+    "2021": [
       {
         "acquired_week": 3,
         "acquisition": "WAIVER",
-        "manager": "nicole",
-        "player": "Cole Whitfield",
-        "points_for_team": 196.3,
-        "position": "TE"
+        "manager": "josh-s",
+        "player": "Cordarrelle Patterson",
+        "points_for_team": 262.4,
+        "position": "RB"
       },
       {
-        "acquired_week": 8,
+        "acquired_week": 3,
         "acquisition": "FA",
-        "manager": "kathleen",
-        "player": "Marcus Ramsey",
-        "points_for_team": 190.0,
+        "manager": "nick-stegman",
+        "player": "Hunter Renfrow",
+        "points_for_team": 219.2,
         "position": "WR"
+      },
+      {
+        "acquired_week": 7,
+        "acquisition": "WAIVER",
+        "manager": "john-b",
+        "player": "Cardinals D/ST",
+        "points_for_team": 188.0,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 6,
+        "acquisition": "WAIVER",
+        "manager": "josh-s",
+        "player": "Nick Folk",
+        "points_for_team": 134.0,
+        "position": "K"
       },
       {
         "acquired_week": 10,
         "acquisition": "FA",
-        "manager": "josh-s",
-        "player": "Mason Whitfield",
-        "points_for_team": 180.4,
-        "position": "RB"
-      },
+        "manager": "zach",
+        "player": "Eagles D/ST",
+        "points_for_team": 126.4,
+        "position": "D/ST"
+      }
+    ],
+    "2022": [
       {
         "acquired_week": 8,
-        "acquisition": "FA",
+        "acquisition": "WAIVER",
         "manager": "john-i",
-        "player": "Jamal Holloway",
-        "points_for_team": 156.9,
-        "position": "WR"
+        "player": "Geno Smith",
+        "points_for_team": 233.6,
+        "position": "QB"
       },
       {
         "acquired_week": 6,
+        "acquisition": "WAIVER",
+        "manager": "josh-s",
+        "player": "Patriots D/ST",
+        "points_for_team": 232.6,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 10,
         "acquisition": "FA",
-        "manager": "nicole",
-        "player": "Felix Gaines",
-        "points_for_team": 143.8,
-        "position": "TE"
+        "manager": "john-b",
+        "player": "Jared Goff",
+        "points_for_team": 188.9,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 10,
+        "acquisition": "FA",
+        "manager": "elliut-fonseca",
+        "player": "Rams D/ST",
+        "points_for_team": 186.7,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 5,
+        "acquisition": "FA",
+        "manager": "zach",
+        "player": "Dolphins D/ST",
+        "points_for_team": 163.2,
+        "position": "D/ST"
+      }
+    ],
+    "2023": [
+      {
+        "acquired_week": 2,
+        "acquisition": "WAIVER",
+        "manager": "john-i",
+        "player": "Kyren Williams",
+        "points_for_team": 350.9,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 5,
+        "acquisition": "FA",
+        "manager": "ryan-b",
+        "player": "C.J. Stroud",
+        "points_for_team": 226.4,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 2,
+        "acquisition": "WAIVER",
+        "manager": "nick-stegman",
+        "player": "Brock Purdy",
+        "points_for_team": 172.2,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 12,
+        "acquisition": "FA",
+        "manager": "aidan",
+        "player": "Baker Mayfield",
+        "points_for_team": 165.2,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 3,
+        "acquisition": "WAIVER",
+        "manager": "john-b",
+        "player": "Tank Dell",
+        "points_for_team": 165.1,
+        "position": "WR"
+      }
+    ],
+    "2024": [
+      {
+        "acquired_week": 7,
+        "acquisition": "WAIVER",
+        "manager": "gabby",
+        "player": "Eagles D/ST",
+        "points_for_team": 359.7,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 5,
+        "acquisition": "WAIVER",
+        "manager": "jacob-stegman",
+        "player": "Broncos D/ST",
+        "points_for_team": 357.6,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 1,
+        "acquisition": "WAIVER",
+        "manager": "john-b",
+        "player": "Chuba Hubbard",
+        "points_for_team": 292.4,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 4,
+        "acquisition": "FA",
+        "manager": "zach",
+        "player": "Texans D/ST",
+        "points_for_team": 280.2,
+        "position": "D/ST"
+      },
+      {
+        "acquired_week": 4,
+        "acquisition": "FA",
+        "manager": "john-i",
+        "player": "Colts D/ST",
+        "points_for_team": 278.2,
+        "position": "D/ST"
       }
     ],
     "2025": [
       {
         "acquired_week": 4,
-        "acquisition": "WAIVER",
-        "manager": "nicole",
-        "player": "Trevor Okafor",
-        "points_for_team": 194.7,
+        "acquisition": "FA",
+        "manager": "jacob-stegman",
+        "player": "Kenneth Gainwell",
+        "points_for_team": 283.2,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 6,
+        "acquisition": "FA",
+        "manager": "john-i",
+        "player": "Trevor Lawrence",
+        "points_for_team": 277.8,
         "position": "QB"
+      },
+      {
+        "acquired_week": 3,
+        "acquisition": "FA",
+        "manager": "zach",
+        "player": "Quinshon Judkins",
+        "points_for_team": 219.5,
+        "position": "RB"
+      },
+      {
+        "acquired_week": 3,
+        "acquisition": "WAIVER",
+        "manager": "zach",
+        "player": "Jared Goff",
+        "points_for_team": 210.2,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 8,
+        "acquisition": "WAIVER",
+        "manager": "bob",
+        "player": "Chimere Dike",
+        "points_for_team": 171.9,
+        "position": "WR"
+      }
+    ],
+    "2026": [
+      {
+        "acquired_week": 3,
+        "acquisition": "FA",
+        "manager": "john-i",
+        "player": "C.J. Stroud",
+        "points_for_team": 288.6,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 4,
+        "acquisition": "WAIVER",
+        "manager": "aidan",
+        "player": "Braelon Allen",
+        "points_for_team": 151.3,
+        "position": "RB"
       },
       {
         "acquired_week": 6,
         "acquisition": "FA",
         "manager": "gabby",
-        "player": "Terrell Quinn",
-        "points_for_team": 169.0,
+        "player": "Kirk Cousins",
+        "points_for_team": 130.5,
         "position": "QB"
       },
       {
-        "acquired_week": 3,
-        "acquisition": "FA",
-        "manager": "ryan-b",
-        "player": "Hunter Vance",
-        "points_for_team": 156.7,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 5,
-        "acquisition": "FA",
-        "manager": "john-b",
-        "player": "Cole Ingram",
-        "points_for_team": 138.7,
-        "position": "WR"
-      },
-      {
-        "acquired_week": 8,
-        "acquisition": "FA",
-        "manager": "zach",
-        "player": "Dexter Holloway",
-        "points_for_team": 116.4,
-        "position": "RB"
-      }
-    ],
-    "2026": [
-      {
-        "acquired_week": 1,
-        "acquisition": "FA",
-        "manager": "john-b",
-        "player": "Felix Webb",
-        "points_for_team": 181.2,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 9,
+        "acquired_week": 10,
         "acquisition": "FA",
         "manager": "josh-s",
-        "player": "Terrell Holloway",
-        "points_for_team": 129.3,
+        "player": "Emmett Johnson",
+        "points_for_team": 104.2,
         "position": "RB"
       },
       {
-        "acquired_week": 3,
-        "acquisition": "WAIVER",
+        "acquired_week": 4,
+        "acquisition": "FA",
         "manager": "ryan-b",
-        "player": "Jamal Lombardi",
-        "points_for_team": 118.3,
-        "position": "TE"
-      },
-      {
-        "acquired_week": 3,
-        "acquisition": "WAIVER",
-        "manager": "john-b",
-        "player": "Marcus Okafor",
-        "points_for_team": 112.4,
-        "position": "QB"
-      },
-      {
-        "acquired_week": 3,
-        "acquisition": "WAIVER",
-        "manager": "josh-s",
-        "player": "Felix Holloway",
-        "points_for_team": 91.8,
+        "player": "Ollie Gordon II",
+        "points_for_team": 102.3,
         "position": "RB"
       }
     ]

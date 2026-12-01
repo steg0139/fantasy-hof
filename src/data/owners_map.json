@@ -2,81 +2,171 @@
   "managers": {
     "aidan": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Aidan Kunath"],
       "display_name": "Aidan",
-      "espn_owner_ids": ["{PLACEHOLDER-AIDAN}"]
+      "espn_owner_ids": ["{A152FD05-57A1-431E-8C22-A5067D920206}"]
+    },
+    "alyssa-roder": {
+      "active_years": [2017, 2018],
+      "aliases": [],
+      "display_name": "Alyssa Roder",
+      "espn_owner_ids": ["{4E5D54E2-AC84-43BE-AE83-90B0DC4A54B5}"]
+    },
+    "andrew-hanson": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Andrew Hanson",
+      "espn_owner_ids": ["{D8B2BF5C-B53A-4CC2-868B-D0A6D8E3562A}"]
+    },
+    "anna-scherber": {
+      "active_years": [2017, 2018],
+      "aliases": [],
+      "display_name": "Anna Scherber",
+      "espn_owner_ids": ["{14EE7935-B3B4-4E35-AE79-35B3B46E35FF}"]
+    },
+    "austin-ahner": {
+      "active_years": [2017],
+      "aliases": [],
+      "display_name": "Austin Ahner",
+      "espn_owner_ids": ["{F66600AF-5327-430B-AA7D-F2CCFD5CCE28}"]
+    },
+    "ben-flaig": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Ben Flaig",
+      "espn_owner_ids": ["{F488AE82-A662-4C7D-88AE-82A662FC7D92}"]
+    },
+    "billy-connell": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Billy Connell",
+      "espn_owner_ids": ["{EDBCF6CC-DB04-4AE8-A43B-58C7E40119E4}"]
     },
     "bob": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Robert Swift"],
       "display_name": "Bob",
-      "espn_owner_ids": ["{PLACEHOLDER-BOB}"]
+      "espn_owner_ids": ["{FF73F6B5-3A18-4296-A2BF-4292771722F7}"]
+    },
+    "cami-anderson": {
+      "active_years": [2018],
+      "aliases": [],
+      "display_name": "Cami Anderson",
+      "espn_owner_ids": ["{97406BC3-22E7-4194-BB86-56FF194E6E8D}"]
+    },
+    "danna-hayes": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Danna Hayes",
+      "espn_owner_ids": ["{184B0124-4A08-4449-8B01-244A0884496D}"]
     },
     "elliut-fonseca": {
-      "active_years": [2020, 2021],
+      "active_years": [2019, 2020, 2021, 2022],
       "aliases": [],
       "display_name": "Elliut Fonseca",
-      "espn_owner_ids": ["{PLACEHOLDER-ELLIUT}"]
+      "espn_owner_ids": ["{6A746188-63BE-4A8E-A3C9-334294A8E9E0}"]
     },
     "gabby": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Gabby Swift", "swiftg6783473", "gbswiz"],
       "display_name": "Gabby",
-      "espn_owner_ids": ["{PLACEHOLDER-GABBY}"]
+      "espn_owner_ids": ["{E9FC13C1-7147-4D87-A9E8-C4CA4C79AA34}"]
     },
     "jacob-stegman": {
       "active_years": null,
       "aliases": ["Jacob"],
       "display_name": "Jacob Stegman",
-      "espn_owner_ids": ["{PLACEHOLDER-JACOB-S}"]
+      "espn_owner_ids": ["{BF58C8FC-C86F-4BFE-8386-3F771DCF9BFD}"]
     },
     "john-b": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["John Boyle", "JRBoyle"],
       "display_name": "John B",
-      "espn_owner_ids": ["{PLACEHOLDER-JOHN-B}"]
+      "espn_owner_ids": ["{34A6BCD5-E704-4AEB-A40E-8709D82F8D2F}"]
     },
     "john-i": {
       "active_years": null,
-      "aliases": ["Johnny", "Johnny Ilkka"],
+      "aliases": ["Johnny", "Johnny Ilkka", "John Ilkka"],
       "display_name": "John I",
-      "espn_owner_ids": ["{PLACEHOLDER-JOHN-I}"]
+      "espn_owner_ids": ["{5C8E8909-B89A-46AA-B9EC-ED627B646A77}"]
+    },
+    "jon-stegman": {
+      "active_years": [2016, 2017, 2018, 2019],
+      "aliases": [],
+      "display_name": "Jon Stegman",
+      "espn_owner_ids": ["{A2CD1974-1E08-4BEC-AF99-EB71CCE3CAAC}"]
+    },
+    "jordan-hayes": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Jordan Hayes",
+      "espn_owner_ids": ["{1748C864-E8E8-4357-88C8-64E8E843572E}"]
     },
     "josh-s": {
       "active_years": null,
-      "aliases": ["Josh", "Josh Stegman"],
+      "aliases": ["Josh", "Josh Stegman", "stegman21"],
       "display_name": "Josh S",
-      "espn_owner_ids": ["{PLACEHOLDER-JOSH-S}"]
+      "espn_owner_ids": []
     },
     "kathleen": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Kathleen Connolly", "Kathleen George", "katconnolly"],
       "display_name": "Kathleen",
-      "espn_owner_ids": ["{PLACEHOLDER-KATHLEEN}"]
+      "espn_owner_ids": ["{2B0ACEE7-CFEB-4117-B203-6DA580C15C2E}"]
+    },
+    "kelli-bukwra": {
+      "active_years": [2016, 2017, 2018],
+      "aliases": [],
+      "display_name": "Kelli Bukwra",
+      "espn_owner_ids": ["{E715FDD7-0218-4FE7-8BCE-E386350AB693}"]
+    },
+    "kenny-erickson": {
+      "active_years": [2016],
+      "aliases": [],
+      "display_name": "Kenny Erickson",
+      "espn_owner_ids": ["{2C44A1B3-D7E9-4976-93F3-84A2AEC71699}"]
+    },
+    "matthew-kruc": {
+      "active_years": [2019],
+      "aliases": [],
+      "display_name": "Matthew Kruc",
+      "espn_owner_ids": ["{C351B7F2-300C-440F-91B7-F2300C340FBC}"]
+    },
+    "megan-stegman": {
+      "active_years": [2017],
+      "aliases": [],
+      "display_name": "Megan Stegman",
+      "espn_owner_ids": ["{AA45C6DA-B511-43CD-B92B-085AEB6967D7}"]
     },
     "nick-stegman": {
       "active_years": null,
       "aliases": ["Nick"],
       "display_name": "Nick Stegman",
-      "espn_owner_ids": ["{PLACEHOLDER-NICK-S}"]
+      "espn_owner_ids": ["{3981A04F-7DDF-4716-8818-A391857BED27}"]
     },
     "nicole": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Nicole Miller", "Nicole Morgen"],
       "display_name": "Nicole",
-      "espn_owner_ids": ["{PLACEHOLDER-NICOLE}"]
+      "espn_owner_ids": ["{F6C6FEF5-0A0E-45A2-8C7C-25ABF00FDF1A}"]
     },
     "ryan-b": {
       "active_years": null,
-      "aliases": ["Ryan"],
+      "aliases": ["Ryan", "Ryan Berthiaume"],
       "display_name": "Ryan B",
-      "espn_owner_ids": ["{PLACEHOLDER-RYAN-B}"]
+      "espn_owner_ids": ["{205633FA-7CA3-4782-8DF4-8B85EEBDF85F}"]
+    },
+    "thomas-george": {
+      "active_years": [2017, 2018, 2019],
+      "aliases": [],
+      "display_name": "Thomas George",
+      "espn_owner_ids": ["{74550066-943B-4F11-9500-66943B6F1191}"]
     },
     "zach": {
       "active_years": null,
-      "aliases": [],
+      "aliases": ["Zach Zaldivar"],
       "display_name": "Zach",
-      "espn_owner_ids": ["{PLACEHOLDER-ZACH}"]
+      "espn_owner_ids": ["{154310AF-1A44-426F-BD16-0C5285D4FC7C}"]
     }
   }
 }

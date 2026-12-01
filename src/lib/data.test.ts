@@ -122,7 +122,11 @@ describe("records", () => {
     const top = getRecordsFile().records.highest_week[0];
     expect(top).toMatchObject({ manager: "bob", year: 2023, score: 300.8 });
     const max = Math.max(
-      ...getSeasons().flatMap((s) => s.weeks.flatMap((w) => w.games.flatMap((g) => [g.home_score, g.away_score]))),
+      // Regular-season games only: real 2021-2023 playoff matchups span two NFL weeks, so their
+      // stored scores are two-week totals; records.json splits them per week.
+      ...getSeasons().flatMap((s) =>
+        s.weeks.flatMap((w) => w.games.filter((g) => !g.is_playoff).flatMap((g) => [g.home_score, g.away_score])),
+      ),
     );
     expect(max).toBe(300.8);
   });
