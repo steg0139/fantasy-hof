@@ -5,6 +5,7 @@ an exception message goes through `redact`.
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
@@ -95,5 +96,11 @@ def redact(text: str, secrets: Iterable[str]) -> str:
     return out
 
 
+ENV_KEYS = ("LEAGUE_ID", "ESPN_S2", "SWID", "START_YEAR", "END_YEAR", "CURRENT_YEAR")
+
+
 def load_config(path: Optional[Path] = None) -> Config:
-    return Config(load_env(path))
+    """Values from .env win; process environment variables (CI) fill the keys .env lacks."""
+    env = {k: os.environ[k] for k in ENV_KEYS if os.environ.get(k)}
+    env.update(load_env(path))
+    return Config(env)

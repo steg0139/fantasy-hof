@@ -6,7 +6,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from .brackets import build_bracket
 from .draft_awards import build_draft_awards
 from .median import all_time_from, median_seasons_out
-from .normalize import decided
+from .normalize import decided, game_periods
 from .payouts import resolve_finances
 from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
 from .waivers import build_waiver_gems
@@ -76,16 +76,34 @@ def season_entry(model: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-def model_from_output(entry: Dict[str, Any]) -> Dict[str, Any]:
+def period_rows(model: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """Games played over several scoring periods (multi-week playoff matchups) with per-period points.
+    seasons.json only has matchup totals, and the single-week records need the per-period split."""
+    rows = []
+    for g in model["games"]:
+        if decided(g) and g["away"] is not None and len(game_periods(g)) > 1:
+            rows.append({
+                "year": model["year"], "week": g["week"], "home": g["home"], "away": g["away"],
+                "home_periods": {str(p): v for p, v in sorted(g["home_periods"].items())},
+                "away_periods": {str(p): v for p, v in sorted(g["away_periods"].items())},
+            })
+    return rows
+
+
+def model_from_output(entry: Dict[str, Any], periods: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """Rebuild the fields records and managers need from an existing seasons.json entry."""
+    by_game = {(r["week"], r["home"], r["away"]): r for r in periods or [] if r["year"] == entry["year"]}
     games = []
     for w in entry["weeks"]:
         for g in w["games"]:
             hs, as_ = g["home_score"], g["away_score"]
+            row = by_game.get((w["week"], g["home"], g["away"]))
             games.append({
                 "week": w["week"], "home": g["home"], "away": g["away"], "home_score": hs,
                 "away_score": as_, "winner": "HOME" if hs > as_ else "AWAY" if as_ > hs else "TIE",
                 "tier": "NONE", "is_playoff": g["is_playoff"],
+                "home_periods": {int(k): v for k, v in row["home_periods"].items()} if row else {},
+                "away_periods": {int(k): v for k, v in row["away_periods"].items()} if row else {},
             })
     return {"year": entry["year"], "status": entry["status"], "teams": [dict(t) for t in entry["teams"]],
             "games": games, "finances": entry["finances"]}
@@ -107,6 +125,7 @@ def build_outputs(
     brackets: Dict[str, Any] = {}
     draft: Dict[str, Any] = {}
     waivers: Dict[str, Any] = {}
+    period_games: List[Dict[str, Any]] = []
     for year, model in sorted(models.items()):
         override = overrides.get("seasons", {}).get(str(year))
         info = build_bracket(model, (override or {}).get("draft_order_next"))
@@ -116,6 +135,7 @@ def build_outputs(
         model["finances"] = finances
         problems += issues
         entries[year] = season_entry(model)
+        period_games += period_rows(model)
         brackets[str(year)] = info["bracket"]
         awards = build_draft_awards(model)
         if awards is not None:
@@ -130,7 +150,8 @@ def build_outputs(
         if year in models:
             continue
         entries[year] = entry
-        all_models[year] = model_from_output(entry)
+        all_models[year] = model_from_output(entry, carried.get("period_scores"))
+        period_games += [r for r in carried.get("period_scores", []) if r["year"] == year]
         for key, target in (("brackets", brackets), ("draft_awards", draft), ("waiver_gems", waivers),
                             ("median", median_seasons)):
             if year_s in carried.get(key, {}):
@@ -151,6 +172,8 @@ def build_outputs(
         "waiver_gems": {"meta": m, "seasons": waivers},
         "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
         "brackets": {"meta": m, "brackets": brackets},
+        "period_scores": {"meta": m, "games": sorted(
+            period_games, key=lambda r: (r["year"], r["week"], r["home"], r["away"]))},
         "unmapped_owners": {"meta": m, "unmapped": [
             {"year": y, "owner_id": o, "display_name": d, "team_name": t} for (y, o, d, t) in unmapped_rows]},
     }

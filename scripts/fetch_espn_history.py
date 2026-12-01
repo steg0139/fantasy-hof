@@ -6,6 +6,7 @@ Usage:
   .venv/bin/python scripts/fetch_espn_history.py --year 2025  # fetch one year, use cache for the rest
   .venv/bin/python scripts/fetch_espn_history.py --refresh    # ignore the cache and refetch everything
   .venv/bin/python scripts/fetch_espn_history.py --dry-run    # report what would change, write nothing
+  .venv/bin/python scripts/fetch_espn_history.py --current-only  # refresh CURRENT_YEAR only (used by CI)
 
 Credentials come from .env (LEAGUE_ID, ESPN_S2, SWID) and are never printed or stored.
 """
@@ -33,7 +34,72 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--year", type=int, help="fetch only this year; other years come from the cache")
     p.add_argument("--refresh", action="store_true", help="ignore the cache and refetch")
     p.add_argument("--dry-run", action="store_true", help="report what would change; write nothing")
+    p.add_argument("--current-only", action="store_true",
+                   help="refresh only CURRENT_YEAR from ESPN; other seasons come from the committed src/data")
     return p.parse_args(argv)
+
+
+def run_current_only(args: argparse.Namespace, config: Any, log: Any) -> int:
+    """Refresh CURRENT_YEAR and rebuild every file; past seasons are carried over from src/data.
+    Exit codes: 0 done or nothing to do, 1 ESPN or data failure, 2 bad usage.
+    """
+    if args.year is not None or args.refresh:
+        log("error: --current-only cannot be combined with --year or --refresh")
+        return 2
+    year = config.current_year
+    carried = writer.load_carried()
+    if not [y for y in carried["seasons"] if y != str(year)]:
+        log("error: no committed real seasons in src/data to carry over; run the full script locally")
+        return 1
+    if not (writer.DATA_DIR / "period_scores.json").exists():
+        log("error: src/data/period_scores.json is missing; run the full script once locally and commit it")
+        return 1
+    existing = carried["seasons"].get(str(year))
+    if existing and existing.get("status") == "final":
+        log("skip: season %d is final in src/data; nothing to refresh" % year)
+        return 0
+    owners_map = writer.read_json(writer.DATA_DIR / "owners_map.json") or {"managers": {}}
+    overrides = writer.read_json(writer.DATA_DIR / "legacy_overrides.json") or {"seasons": {}}
+    try:
+        raw = fetch.get_season(year, config, write=not args.dry_run)
+    except fetch.NotFoundError:
+        log("skip: ESPN has no data for %d yet; nothing to refresh" % year)
+        return 0
+    except Exception as exc:
+        log("error: %d: could not fetch (%s)" % (year, exc))
+        return 1
+    try:
+        weekly = fetch.get_weekly(year, config, raw, write=not args.dry_run)
+    except Exception as exc:
+        # Without weekly data the season's waiver gems would silently disappear.
+        log("error: %d: could not fetch weekly lineups or transactions (%s)" % (year, exc))
+        return 1
+    try:
+        model, unmapped = normalize_season(
+            fetch.merge_weekly(raw, weekly), year, OwnerMatcher(owners_map), config.current_year)
+    except Exception as exc:
+        log("error: %d: could not normalize (%s: %s)" % (year, type(exc).__name__, exc))
+        return 1
+    log("ok: %d: %d teams, %d games" % (year, len(model["teams"]), len(model["games"])))
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    outputs, problems = pipeline.build_outputs(
+        {year: model}, owners_map, overrides, config.current_year, generated_at, unmapped, carried=carried)
+    errors = writer.validate_outputs(outputs)
+    if errors:
+        for e in errors[:50]:
+            log("schema error: " + e)
+        log("error: output failed schema validation; nothing written")
+        return 1
+    for p in sorted(set(problems)):
+        log("discrepancy: " + p)
+    if args.dry_run:
+        log("dry run: would write %s" % ", ".join(n + ".json" for n in writer.GENERATED))
+        return 0
+    # owners_map.json and the discrepancy report are left alone. Without the SWID cookie the
+    # owner's own member id would be learned as an alias match and committed.
+    written = writer.write_outputs(outputs)
+    log("wrote: %s" % (", ".join(n + ".json" for n in written) or "no changes"))
+    return 0
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -49,6 +115,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     def log(msg: str) -> None:
         print(redact(msg, secrets), file=sys.stderr)
 
+    if args.current_only:
+        return run_current_only(args, config, log)
     owners_map = writer.read_json(writer.DATA_DIR / "owners_map.json") or {"managers": {}}
     overrides = writer.read_json(writer.DATA_DIR / "legacy_overrides.json") or {"seasons": {}}
     matcher = OwnerMatcher(owners_map)

@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "periods": {"type": "object", "additionalProperties": {"type": "number"}}
+  },
+  "type": "object",
+  "required": ["meta", "games"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "games": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["year", "week", "home", "away", "home_periods", "away_periods"],
+        "properties": {
+          "year": {"type": "integer"},
+          "week": {"type": "integer"},
+          "home": {"type": "integer"},
+          "away": {"type": "integer"},
+          "home_periods": {"$ref": "#/definitions/periods"},
+          "away_periods": {"$ref": "#/definitions/periods"}
+        }
+      }
+    }
+  }
+}

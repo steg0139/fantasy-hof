@@ -11,7 +11,7 @@ from .config import ROOT
 DATA_DIR = ROOT / "src" / "data"
 SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
-             "median_standings", "brackets", "unmapped_owners"]
+             "median_standings", "brackets", "unmapped_owners", "period_scores"]
 
 
 def dumps(obj: Any) -> str:
@@ -77,7 +77,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
         return None
 
     out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {},
-                           "median": {}, "unmapped": []}
+                           "median": {}, "unmapped": [], "period_scores": []}
     seasons = real("seasons")
     if seasons:
         out["seasons"] = {str(s["year"]): s for s in seasons["seasons"]}
@@ -87,6 +87,9 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
         data = real(name)
         if data:
             out[key] = data[field]
+    scores = real("period_scores")
+    if scores:
+        out["period_scores"] = scores["games"]
     unmapped = real("unmapped_owners")
     if unmapped:
         out["unmapped"] = unmapped["unmapped"]
