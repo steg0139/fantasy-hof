@@ -16,6 +16,8 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
+from .config import REDACTED
+
 POSITIONS = {1: "QB", 2: "RB", 3: "WR", 4: "TE", 5: "K", 16: "D/ST"}
 BENCH_SLOTS = (20, 21)  # bench and injured reserve; every other lineup slot is a starter
 UNMAPPED_PREFIX = "unmapped-"
@@ -68,6 +70,8 @@ class OwnerMatcher:
         return None, "none"
 
     def _learn(self, slug: str, owner_id: str) -> None:
+        if REDACTED in str(owner_id):
+            return  # the id was a secret (the SWID); keep matching by alias, never store it
         nid = normalize_id(owner_id)
         known = {normalize_id(i) for i in self.managers[slug].get("espn_owner_ids", [])}
         pending = {normalize_id(i) for i in self.new_ids.get(slug, [])}
@@ -110,6 +114,17 @@ def playoff_team_count(raw: Dict[str, Any]) -> int:
     return int(sched.get("playoffTeamCount") or 0)
 
 
+def _side_periods(side: Optional[Dict[str, Any]]) -> Dict[int, float]:
+    """Points per scoring period; multi-week playoff matchups have one entry per NFL week."""
+    pbp = (side or {}).get("pointsByScoringPeriod") or {}
+    return {int(k): round(_num(v), 2) for k, v in pbp.items()}
+def game_periods(game: Dict[str, Any]) -> List[Tuple[int, float, float]]:
+    """(scoring period, home points, away points) for a game; falls back to the matchup totals."""
+    hp, ap = game.get("home_periods") or {}, game.get("away_periods") or {}
+    periods = sorted(set(hp) | set(ap))
+    if not periods:
+        return [(game["week"], game["home_score"], game["away_score"])]
+    return [(p, hp.get(p, 0.0), ap.get(p, 0.0)) for p in periods]
 def normalize_games(raw: Dict[str, Any], reg_weeks: int) -> List[Dict[str, Any]]:
     games = []
     for item in raw.get("schedule") or []:
@@ -126,6 +141,8 @@ def normalize_games(raw: Dict[str, Any], reg_weeks: int) -> List[Dict[str, Any]]
             "away_score": _side_score(away) if away else 0.0,
             "winner": str(item.get("winner") or "UNDECIDED").upper(),
             "tier": str(item.get("playoffTierType") or "NONE").upper(),
+            "home_periods": _side_periods(home),
+            "away_periods": _side_periods(away),
             "is_playoff": week > reg_weeks,
         })
     games.sort(key=lambda g: (g["week"], g["home"], g["away"] if g["away"] is not None else -1))
@@ -186,6 +203,12 @@ def normalize_players(raw: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
 def normalize_weekly(raw: Dict[str, Any]) -> Dict[int, Dict[int, List[Dict[str, Any]]]]:
     """Weekly lineups, present only when ESPN includes rosterForMatchupPeriod entries."""
     weekly: Dict[int, Dict[int, List[Dict[str, Any]]]] = {}
+    if raw.get("hofWeekly"):  # per-scoring-period lineups from fetch.get_weekly, keyed by NFL week
+        for sp, teams in raw["hofWeekly"].items():
+            for tid, rows in teams.items():
+                weekly.setdefault(int(tid), {})[int(sp)] = [
+                    {"player_id": r["playerId"], "slot": r["lineupSlotId"], "points": r["points"]} for r in rows]
+        return weekly
     for item in raw.get("schedule") or []:
         week = int(item.get("matchupPeriodId") or 0)
         for key in ("home", "away"):
@@ -233,6 +256,7 @@ def normalize_transactions(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
         if str(tx.get("status", "EXECUTED")).upper() not in ("EXECUTED", ""):
             continue
         ttype = str(tx.get("type", "")).upper()
+        ttype = "FREE_AGENT" if ttype == "FREEAGENT" else ttype  # ESPN spells it FREEAGENT
         for item in tx.get("items") or []:
             if str(item.get("type", "")).upper() != "ADD":
                 continue

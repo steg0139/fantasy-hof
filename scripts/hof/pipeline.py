@@ -138,7 +138,8 @@ def build_outputs(
     all_time, totals = all_time_from(median_seasons)
     prize = overrides.get("seasons", {}).get(str(current_year), {}).get("rules", {}).get(
         "highest_week", DEFAULT_CURRENT_PRIZE)
-    unmapped_rows = list(unmapped) + list(carried.get("unmapped", []))
+    # Rows for rebuilt years come from this run only, so fixed mappings drop out.
+    unmapped_rows = list(unmapped) + [u for u in carried.get("unmapped", []) if u["year"] not in models]
     unmapped_rows = sorted({(u["year"], u["owner_id"], u["display_name"], u["team_name"])
                             for u in unmapped_rows})
     m = meta(generated_at, current_year)

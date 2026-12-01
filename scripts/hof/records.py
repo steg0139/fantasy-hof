@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional
 
-from .normalize import UNMAPPED_PREFIX, decided
+from .normalize import UNMAPPED_PREFIX, decided, game_periods
 
 TOP_N = 5
 FEE_START_YEAR = 2020  # entry fees count toward net profit from this year on
@@ -20,12 +20,13 @@ def _week_rows(season: Dict[str, Any]) -> List[Dict[str, Any]]:
     for g in season["games"]:
         if not decided(g):
             continue
-        for me, opp, score in ((g["home"], g["away"], g["home_score"]), (g["away"], g["home"], g["away_score"])):
-            rows.append({
-                "score": score, "manager": team[me]["manager"], "team_name": team[me]["team_name"],
-                "year": season["year"], "week": g["week"], "opponent": team[opp]["manager"],
-                "is_playoff": g["is_playoff"],
-            })
+        for period, hs, as_ in game_periods(g):
+            for me, opp, score in ((g["home"], g["away"], hs), (g["away"], g["home"], as_)):
+                rows.append({
+                    "score": score, "manager": team[me]["manager"], "team_name": team[me]["team_name"],
+                    "year": season["year"], "week": period, "opponent": team[opp]["manager"],
+                    "is_playoff": g["is_playoff"],
+                })
     return rows
 
 

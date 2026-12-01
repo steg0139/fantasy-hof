@@ -61,11 +61,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         try:
             if selected:
                 raw = fetch.get_season(year, config, refresh=args.refresh, write=not args.dry_run)
+                try:
+                    weekly = fetch.get_weekly(year, config, raw, refresh=args.refresh, write=not args.dry_run)
+                except Exception as exc:
+                    log("warning: %d: no weekly lineups or transactions (%s); waiver gems unavailable"
+                        % (year, redact(str(exc), config.secrets())))
+                    weekly = fetch.read_weekly_cache(year)
+                raw = fetch.merge_weekly(raw, weekly)
             else:
                 cached = fetch.read_cache(year)
                 if cached is None:
                     continue
-                raw = fetch.unwrap(cached)
+                raw = fetch.merge_weekly(fetch.unwrap(cached), fetch.read_weekly_cache(year))
         except fetch.NotFoundError:
             log("notice: %d: ESPN has no data for this season; skipped" % year)
             continue

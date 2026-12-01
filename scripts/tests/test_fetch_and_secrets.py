@@ -184,6 +184,7 @@ def test_main_dry_run_skips_not_found_and_writes_nothing(monkeypatch, capsys):
 
     monkeypatch.setattr(fetch_espn_history, "load_config", lambda: config())
     monkeypatch.setattr(fetch, "get_season", fake_get_season)
+    monkeypatch.setattr(fetch, "get_weekly", lambda year, cfg, raw, **kw: None)
     monkeypatch.setattr(fetch, "read_cache", lambda y, d=None: None)
     before = {p.name: p.read_text() for p in writer.DATA_DIR.glob("*.json")}
     monkeypatch.setattr(sys, "argv", ["fetch_espn_history.py"])

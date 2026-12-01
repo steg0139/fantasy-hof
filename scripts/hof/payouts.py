@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
 
-from .normalize import decided
+from .normalize import decided, game_periods
 
 RANK_CATEGORIES = {"first": "final_rank", "second": "final_rank", "third": "final_rank"}
 RANK_VALUES = {"first": 1, "second": 2, "third": 3}
@@ -46,8 +46,9 @@ def week_scores(games: List[Dict[str, Any]]) -> List[Tuple[float, int, int]]:
     for g in games:
         if not decided(g):
             continue
-        rows.append((g["home_score"], g["home"], g["week"]))
-        rows.append((g["away_score"], g["away"], g["week"]))
+        for period, hs, as_ in game_periods(g):
+            rows.append((hs, g["home"], period))
+            rows.append((as_, g["away"], period))
     return rows
 
 
@@ -131,5 +132,6 @@ def resolve_finances(
         problems.append("%d: payouts sum to %d but the pot is %d" % (year, total, pot))
         for p in payouts:
             p["needs_review"] = True
-    payouts.sort(key=lambda p: (p["category"], p["manager"]))
+    if explicit is None:
+        payouts.sort(key=lambda p: (p["category"], p["manager"]))  # explicit payouts keep their order
     return {"buy_in": buy_in, "pot": pot, "payouts": payouts}, problems
