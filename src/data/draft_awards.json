@@ -1,0 +1,1297 @@
+{
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-11-10T12:00:00Z",
+    "is_mock": true,
+    "source": "mock"
+  },
+  "seasons": {
+    "2016": {
+      "busts": [
+        {
+          "manager": "ryan-b",
+          "pick": 16,
+          "player": "Jamal Webb",
+          "points": 93.3,
+          "pos_finish": 62,
+          "position": "QB",
+          "price": null,
+          "round": 2,
+          "score": 60.0
+        },
+        {
+          "manager": "nicole",
+          "pick": 1,
+          "player": "Gideon Okafor",
+          "points": 94.7,
+          "pos_finish": 60,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 58.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 25,
+          "player": "Landon Whitfield",
+          "points": 97.4,
+          "pos_finish": 54,
+          "position": "TE",
+          "price": null,
+          "round": 3,
+          "score": 52.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 6,
+          "player": "Elijah Brandt",
+          "points": 98.3,
+          "pos_finish": 55,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 51.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 32,
+          "player": "Kendrick Whitfield",
+          "points": 122.3,
+          "pos_finish": 33,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 30.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "nick-stegman",
+          "pick": 192,
+          "player": "Cole Whitfield",
+          "points": 220.2,
+          "pos_finish": 5,
+          "position": "TE",
+          "price": null,
+          "round": 16,
+          "score": 65.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 176,
+          "player": "Marcus Maddox",
+          "points": 197.0,
+          "pos_finish": 8,
+          "position": "TE",
+          "price": null,
+          "round": 15,
+          "score": 62.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 192,
+          "player": "Marcus Ramsey",
+          "points": 167.0,
+          "pos_finish": 12,
+          "position": "WR",
+          "price": null,
+          "round": 16,
+          "score": 58.0
+        },
+        {
+          "manager": "kathleen",
+          "pick": 137,
+          "player": "Calvin Sterling",
+          "points": 190.5,
+          "pos_finish": 9,
+          "position": "WR",
+          "price": null,
+          "round": 12,
+          "score": 51.0
+        },
+        {
+          "manager": "zach",
+          "pick": 115,
+          "player": "Isaiah Maddox",
+          "points": 200.3,
+          "pos_finish": 8,
+          "position": "WR",
+          "price": null,
+          "round": 10,
+          "score": 44.0
+        }
+      ]
+    },
+    "2017": {
+      "busts": [
+        {
+          "manager": "aidan",
+          "pick": 29,
+          "player": "Jalen Ingram",
+          "points": 88.3,
+          "pos_finish": 67,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 59.0
+        },
+        {
+          "manager": "kathleen",
+          "pick": 8,
+          "player": "Calvin Fairchild",
+          "points": 104.5,
+          "pos_finish": 51,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 44.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 36,
+          "player": "Felix Whitfield",
+          "points": 104.4,
+          "pos_finish": 46,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 40.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": 35,
+          "player": "Felix Okafor",
+          "points": 113.8,
+          "pos_finish": 39,
+          "position": "QB",
+          "price": null,
+          "round": 3,
+          "score": 38.0
+        },
+        {
+          "manager": "gabby",
+          "pick": 35,
+          "player": "Andre Pruitt",
+          "points": 124.6,
+          "pos_finish": 29,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 24.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "bob",
+          "pick": 165,
+          "player": "Felix Castillo",
+          "points": 215.2,
+          "pos_finish": 6,
+          "position": "QB",
+          "price": null,
+          "round": 14,
+          "score": 62.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 185,
+          "player": "Trevor Hargrove",
+          "points": 190.0,
+          "pos_finish": 9,
+          "position": "TE",
+          "price": null,
+          "round": 16,
+          "score": 61.0
+        },
+        {
+          "manager": "gabby",
+          "pick": 152,
+          "player": "Gideon Hargrove",
+          "points": 232.4,
+          "pos_finish": 4,
+          "position": "RB",
+          "price": null,
+          "round": 13,
+          "score": 60.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 177,
+          "player": "Jalen Okafor",
+          "points": 182.5,
+          "pos_finish": 10,
+          "position": "QB",
+          "price": null,
+          "round": 15,
+          "score": 60.0
+        },
+        {
+          "manager": "aidan",
+          "pick": 97,
+          "player": "Elijah Jericho",
+          "points": 216.0,
+          "pos_finish": 6,
+          "position": "RB",
+          "price": null,
+          "round": 9,
+          "score": 42.0
+        }
+      ]
+    },
+    "2018": {
+      "busts": [
+        {
+          "manager": "john-i",
+          "pick": 10,
+          "player": "Trevor Maddox",
+          "points": 91.7,
+          "pos_finish": 63,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 62.0
+        },
+        {
+          "manager": "nick-stegman",
+          "pick": 10,
+          "player": "Felix Jericho",
+          "points": 95.1,
+          "pos_finish": 55,
+          "position": "WR",
+          "price": null,
+          "round": 1,
+          "score": 54.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": 5,
+          "player": "Andre Sterling",
+          "points": 102.8,
+          "pos_finish": 50,
+          "position": "QB",
+          "price": null,
+          "round": 1,
+          "score": 47.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 6,
+          "player": "Andre Jericho",
+          "points": 117.9,
+          "pos_finish": 38,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 30.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 28,
+          "player": "Marcus Gaines",
+          "points": 115.1,
+          "pos_finish": 36,
+          "position": "QB",
+          "price": null,
+          "round": 3,
+          "score": 29.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "zach",
+          "pick": 174,
+          "player": "Trevor Delgado",
+          "points": 248.1,
+          "pos_finish": 2,
+          "position": "QB",
+          "price": null,
+          "round": 15,
+          "score": 68.0
+        },
+        {
+          "manager": "bob",
+          "pick": 142,
+          "player": "Calvin Maddox",
+          "points": 205.5,
+          "pos_finish": 7,
+          "position": "RB",
+          "price": null,
+          "round": 12,
+          "score": 53.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": 143,
+          "player": "Mason Fairchild",
+          "points": 172.4,
+          "pos_finish": 11,
+          "position": "TE",
+          "price": null,
+          "round": 12,
+          "score": 49.0
+        },
+        {
+          "manager": "gabby",
+          "pick": 102,
+          "player": "Jalen Castillo",
+          "points": 225.9,
+          "pos_finish": 5,
+          "position": "WR",
+          "price": null,
+          "round": 9,
+          "score": 43.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 104,
+          "player": "Jamal Kessler",
+          "points": 221.2,
+          "pos_finish": 5,
+          "position": "QB",
+          "price": null,
+          "round": 9,
+          "score": 43.0
+        }
+      ]
+    },
+    "2019": {
+      "busts": [
+        {
+          "manager": "nicole",
+          "pick": null,
+          "player": "Felix Webb",
+          "points": 85.8,
+          "pos_finish": 68,
+          "position": "TE",
+          "price": 37,
+          "round": null,
+          "score": 67.0
+        },
+        {
+          "manager": "nicole",
+          "pick": null,
+          "player": "Andre Webb",
+          "points": 84.9,
+          "pos_finish": 66,
+          "position": "WR",
+          "price": 45,
+          "round": null,
+          "score": 58.0
+        },
+        {
+          "manager": "nicole",
+          "pick": null,
+          "player": "Landon Delgado",
+          "points": 111.2,
+          "pos_finish": 44,
+          "position": "QB",
+          "price": 60,
+          "round": null,
+          "score": 37.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": null,
+          "player": "Terrell Sterling",
+          "points": 114.6,
+          "pos_finish": 39,
+          "position": "RB",
+          "price": 50,
+          "round": null,
+          "score": 36.0
+        },
+        {
+          "manager": "bob",
+          "pick": null,
+          "player": "Landon Gaines",
+          "points": 114.1,
+          "pos_finish": 37,
+          "position": "RB",
+          "price": 42,
+          "round": null,
+          "score": 32.0
+        }
+      ],
+      "draft_type": "auction",
+      "steals": [
+        {
+          "manager": "aidan",
+          "pick": null,
+          "player": "Gideon Ramsey",
+          "points": 246.9,
+          "pos_finish": 2,
+          "position": "TE",
+          "price": 3,
+          "round": null,
+          "score": 34.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": null,
+          "player": "Cole Vance",
+          "points": 191.4,
+          "pos_finish": 9,
+          "position": "TE",
+          "price": 1,
+          "round": null,
+          "score": 33.0
+        },
+        {
+          "manager": "john-i",
+          "pick": null,
+          "player": "Orlando Jericho",
+          "points": 188.1,
+          "pos_finish": 9,
+          "position": "TE",
+          "price": 3,
+          "round": null,
+          "score": 27.0
+        },
+        {
+          "manager": "nicole",
+          "pick": null,
+          "player": "Jalen Castillo",
+          "points": 208.2,
+          "pos_finish": 7,
+          "position": "TE",
+          "price": 4,
+          "round": null,
+          "score": 26.0
+        },
+        {
+          "manager": "nick-stegman",
+          "pick": null,
+          "player": "Landon Sterling",
+          "points": 183.5,
+          "pos_finish": 10,
+          "position": "QB",
+          "price": 3,
+          "round": null,
+          "score": 26.0
+        }
+      ]
+    },
+    "2020": {
+      "busts": [
+        {
+          "manager": "ryan-b",
+          "pick": 29,
+          "player": "Marcus Kessler",
+          "points": 98.5,
+          "pos_finish": 53,
+          "position": "TE",
+          "price": null,
+          "round": 3,
+          "score": 49.0
+        },
+        {
+          "manager": "bob",
+          "pick": 26,
+          "player": "Jalen Fairchild",
+          "points": 99.3,
+          "pos_finish": 55,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 47.0
+        },
+        {
+          "manager": "aidan",
+          "pick": 14,
+          "player": "Gideon Vance",
+          "points": 107.8,
+          "pos_finish": 46,
+          "position": "WR",
+          "price": null,
+          "round": 2,
+          "score": 43.0
+        },
+        {
+          "manager": "zach",
+          "pick": 22,
+          "player": "Marcus Okafor",
+          "points": 112.6,
+          "pos_finish": 41,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 39.0
+        },
+        {
+          "manager": "elliut-fonseca",
+          "pick": 29,
+          "player": "Jamal Holloway",
+          "points": 118.7,
+          "pos_finish": 32,
+          "position": "QB",
+          "price": null,
+          "round": 3,
+          "score": 25.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "bob",
+          "pick": 155,
+          "player": "Gideon Jericho",
+          "points": 213.6,
+          "pos_finish": 6,
+          "position": "WR",
+          "price": null,
+          "round": 16,
+          "score": 64.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 157,
+          "player": "Trevor Kessler",
+          "points": 213.1,
+          "pos_finish": 6,
+          "position": "WR",
+          "price": null,
+          "round": 16,
+          "score": 64.0
+        },
+        {
+          "manager": "zach",
+          "pick": 129,
+          "player": "Cole Pruitt",
+          "points": 199.5,
+          "pos_finish": 8,
+          "position": "RB",
+          "price": null,
+          "round": 13,
+          "score": 56.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": 112,
+          "player": "Kendrick Gaines",
+          "points": 204.9,
+          "pos_finish": 7,
+          "position": "TE",
+          "price": null,
+          "round": 12,
+          "score": 53.0
+        },
+        {
+          "manager": "zach",
+          "pick": 78,
+          "player": "Nolan Webb",
+          "points": 177.5,
+          "pos_finish": 11,
+          "position": "TE",
+          "price": null,
+          "round": 8,
+          "score": 33.0
+        }
+      ]
+    },
+    "2021": {
+      "busts": [
+        {
+          "manager": "john-b",
+          "pick": 21,
+          "player": "Dexter Delgado",
+          "points": 98.0,
+          "pos_finish": 56,
+          "position": "QB",
+          "price": null,
+          "round": 3,
+          "score": 54.0
+        },
+        {
+          "manager": "aidan",
+          "pick": 22,
+          "player": "Elijah Fairchild",
+          "points": 96.3,
+          "pos_finish": 54,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 49.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": 6,
+          "player": "Nolan Maddox",
+          "points": 118.5,
+          "pos_finish": 34,
+          "position": "QB",
+          "price": null,
+          "round": 1,
+          "score": 31.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": 20,
+          "player": "Isaiah Delgado",
+          "points": 120.9,
+          "pos_finish": 30,
+          "position": "QB",
+          "price": null,
+          "round": 2,
+          "score": 23.0
+        },
+        {
+          "manager": "nick-stegman",
+          "pick": 8,
+          "player": "Trevor Brandt",
+          "points": 123.5,
+          "pos_finish": 28,
+          "position": "QB",
+          "price": null,
+          "round": 1,
+          "score": 20.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "john-b",
+          "pick": 149,
+          "player": "Nolan Holloway",
+          "points": 230.8,
+          "pos_finish": 4,
+          "position": "QB",
+          "price": null,
+          "round": 15,
+          "score": 66.0
+        },
+        {
+          "manager": "aidan",
+          "pick": 134,
+          "player": "Landon Jericho",
+          "points": 229.5,
+          "pos_finish": 4,
+          "position": "TE",
+          "price": null,
+          "round": 14,
+          "score": 64.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": 146,
+          "player": "Hunter Quinn",
+          "points": 209.9,
+          "pos_finish": 7,
+          "position": "WR",
+          "price": null,
+          "round": 15,
+          "score": 63.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 136,
+          "player": "Trevor Fairchild",
+          "points": 197.0,
+          "pos_finish": 8,
+          "position": "QB",
+          "price": null,
+          "round": 14,
+          "score": 60.0
+        },
+        {
+          "manager": "aidan",
+          "pick": 114,
+          "player": "Terrell Whitfield",
+          "points": 196.4,
+          "pos_finish": 8,
+          "position": "RB",
+          "price": null,
+          "round": 12,
+          "score": 52.0
+        }
+      ]
+    },
+    "2022": {
+      "busts": [
+        {
+          "manager": "nick-stegman",
+          "pick": null,
+          "player": "Landon Jericho",
+          "points": 85.7,
+          "pos_finish": 66,
+          "position": "QB",
+          "price": 57,
+          "round": null,
+          "score": 63.0
+        },
+        {
+          "manager": "aidan",
+          "pick": null,
+          "player": "Trevor Hargrove",
+          "points": 105.5,
+          "pos_finish": 50,
+          "position": "WR",
+          "price": 44,
+          "round": null,
+          "score": 46.0
+        },
+        {
+          "manager": "aidan",
+          "pick": null,
+          "player": "Terrell Delgado",
+          "points": 108.3,
+          "pos_finish": 42,
+          "position": "RB",
+          "price": 44,
+          "round": null,
+          "score": 41.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": null,
+          "player": "Trevor Delgado",
+          "points": 114.4,
+          "pos_finish": 39,
+          "position": "RB",
+          "price": 59,
+          "round": null,
+          "score": 31.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": null,
+          "player": "Hunter Hargrove",
+          "points": 121.0,
+          "pos_finish": 33,
+          "position": "WR",
+          "price": 38,
+          "round": null,
+          "score": 26.0
+        }
+      ],
+      "draft_type": "auction",
+      "steals": [
+        {
+          "manager": "jacob-stegman",
+          "pick": null,
+          "player": "Hunter Fairchild",
+          "points": 215.6,
+          "pos_finish": 6,
+          "position": "RB",
+          "price": 2,
+          "round": null,
+          "score": 33.0
+        },
+        {
+          "manager": "nick-stegman",
+          "pick": null,
+          "player": "Hunter Webb",
+          "points": 240.2,
+          "pos_finish": 3,
+          "position": "WR",
+          "price": 3,
+          "round": null,
+          "score": 33.0
+        },
+        {
+          "manager": "bob",
+          "pick": null,
+          "player": "Dexter Okafor",
+          "points": 204.6,
+          "pos_finish": 7,
+          "position": "QB",
+          "price": 3,
+          "round": null,
+          "score": 29.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": null,
+          "player": "Dexter Lombardi",
+          "points": 225.1,
+          "pos_finish": 5,
+          "position": "RB",
+          "price": 4,
+          "round": null,
+          "score": 28.0
+        },
+        {
+          "manager": "bob",
+          "pick": null,
+          "player": "Mason Whitfield",
+          "points": 176.6,
+          "pos_finish": 11,
+          "position": "WR",
+          "price": 3,
+          "round": null,
+          "score": 25.0
+        }
+      ]
+    },
+    "2023": {
+      "busts": [
+        {
+          "manager": "aidan",
+          "pick": 29,
+          "player": "Marcus Vance",
+          "points": 90.9,
+          "pos_finish": 65,
+          "position": "TE",
+          "price": null,
+          "round": 3,
+          "score": 62.0
+        },
+        {
+          "manager": "zach",
+          "pick": 29,
+          "player": "Hunter Okafor",
+          "points": 90.4,
+          "pos_finish": 61,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 60.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 7,
+          "player": "Mason Whitfield",
+          "points": 104.7,
+          "pos_finish": 50,
+          "position": "WR",
+          "price": null,
+          "round": 1,
+          "score": 46.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 11,
+          "player": "Cole Maddox",
+          "points": 121.6,
+          "pos_finish": 32,
+          "position": "WR",
+          "price": null,
+          "round": 2,
+          "score": 29.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 22,
+          "player": "Calvin Whitfield",
+          "points": 122.4,
+          "pos_finish": 31,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 25.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "john-i",
+          "pick": 160,
+          "player": "Elijah Kessler",
+          "points": 209.2,
+          "pos_finish": 7,
+          "position": "WR",
+          "price": null,
+          "round": 16,
+          "score": 63.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 125,
+          "player": "Orlando Ramsey",
+          "points": 177.0,
+          "pos_finish": 11,
+          "position": "QB",
+          "price": null,
+          "round": 13,
+          "score": 53.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 114,
+          "player": "Jalen Maddox",
+          "points": 193.2,
+          "pos_finish": 9,
+          "position": "QB",
+          "price": null,
+          "round": 12,
+          "score": 51.0
+        },
+        {
+          "manager": "nicole",
+          "pick": 114,
+          "player": "Cole Delgado",
+          "points": 185.5,
+          "pos_finish": 10,
+          "position": "QB",
+          "price": null,
+          "round": 12,
+          "score": 50.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": 72,
+          "player": "Felix Okafor",
+          "points": 238.2,
+          "pos_finish": 3,
+          "position": "RB",
+          "price": null,
+          "round": 8,
+          "score": 41.0
+        }
+      ]
+    },
+    "2024": {
+      "busts": [
+        {
+          "manager": "ryan-b",
+          "pick": 21,
+          "player": "Landon Kessler",
+          "points": 96.8,
+          "pos_finish": 58,
+          "position": "QB",
+          "price": null,
+          "round": 2,
+          "score": 55.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": 23,
+          "player": "Andre Pruitt",
+          "points": 96.6,
+          "pos_finish": 54,
+          "position": "WR",
+          "price": null,
+          "round": 2,
+          "score": 47.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 31,
+          "player": "Elijah Ingram",
+          "points": 112.2,
+          "pos_finish": 38,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 33.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 2,
+          "player": "Mason Whitfield",
+          "points": 126.0,
+          "pos_finish": 27,
+          "position": "RB",
+          "price": null,
+          "round": 1,
+          "score": 26.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 11,
+          "player": "Isaiah Webb",
+          "points": 121.1,
+          "pos_finish": 33,
+          "position": "QB",
+          "price": null,
+          "round": 1,
+          "score": 25.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "aidan",
+          "pick": 113,
+          "player": "Cole Fairchild",
+          "points": 257.1,
+          "pos_finish": 1,
+          "position": "RB",
+          "price": null,
+          "round": 10,
+          "score": 51.0
+        },
+        {
+          "manager": "bob",
+          "pick": 114,
+          "player": "Dexter Holloway",
+          "points": 246.9,
+          "pos_finish": 2,
+          "position": "TE",
+          "price": null,
+          "round": 10,
+          "score": 50.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": 114,
+          "player": "Orlando Whitfield",
+          "points": 228.7,
+          "pos_finish": 4,
+          "position": "QB",
+          "price": null,
+          "round": 10,
+          "score": 48.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 110,
+          "player": "Dexter Hargrove",
+          "points": 177.0,
+          "pos_finish": 11,
+          "position": "WR",
+          "price": null,
+          "round": 10,
+          "score": 41.0
+        },
+        {
+          "manager": "zach",
+          "pick": 93,
+          "player": "Felix Lombardi",
+          "points": 175.7,
+          "pos_finish": 11,
+          "position": "QB",
+          "price": null,
+          "round": 8,
+          "score": 33.0
+        }
+      ]
+    },
+    "2025": {
+      "busts": [
+        {
+          "manager": "john-i",
+          "pick": null,
+          "player": "Dexter Okafor",
+          "points": 83.7,
+          "pos_finish": 70,
+          "position": "TE",
+          "price": 42,
+          "round": null,
+          "score": 66.0
+        },
+        {
+          "manager": "john-b",
+          "pick": null,
+          "player": "Kendrick Lombardi",
+          "points": 90.2,
+          "pos_finish": 61,
+          "position": "WR",
+          "price": 60,
+          "round": null,
+          "score": 58.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": null,
+          "player": "Elijah Sterling",
+          "points": 95.9,
+          "pos_finish": 55,
+          "position": "TE",
+          "price": 52,
+          "round": null,
+          "score": 53.0
+        },
+        {
+          "manager": "josh-s",
+          "pick": null,
+          "player": "Isaiah Kessler",
+          "points": 96.5,
+          "pos_finish": 54,
+          "position": "TE",
+          "price": 44,
+          "round": null,
+          "score": 53.0
+        },
+        {
+          "manager": "john-b",
+          "pick": null,
+          "player": "Gideon Pruitt",
+          "points": 104.2,
+          "pos_finish": 48,
+          "position": "TE",
+          "price": 45,
+          "round": null,
+          "score": 40.0
+        }
+      ],
+      "draft_type": "auction",
+      "steals": [
+        {
+          "manager": "kathleen",
+          "pick": null,
+          "player": "Nolan Delgado",
+          "points": 239.7,
+          "pos_finish": 3,
+          "position": "RB",
+          "price": 1,
+          "round": null,
+          "score": 39.0
+        },
+        {
+          "manager": "ryan-b",
+          "pick": null,
+          "player": "Marcus Whitfield",
+          "points": 255.9,
+          "pos_finish": 1,
+          "position": "TE",
+          "price": 3,
+          "round": null,
+          "score": 35.0
+        },
+        {
+          "manager": "aidan",
+          "pick": null,
+          "player": "Elijah Brandt",
+          "points": 233.5,
+          "pos_finish": 4,
+          "position": "TE",
+          "price": 3,
+          "round": null,
+          "score": 32.0
+        },
+        {
+          "manager": "nicole",
+          "pick": null,
+          "player": "Dexter Delgado",
+          "points": 169.2,
+          "pos_finish": 12,
+          "position": "WR",
+          "price": 1,
+          "round": null,
+          "score": 30.0
+        },
+        {
+          "manager": "zach",
+          "pick": null,
+          "player": "Terrell Okafor",
+          "points": 217.6,
+          "pos_finish": 6,
+          "position": "QB",
+          "price": 5,
+          "round": null,
+          "score": 24.0
+        }
+      ]
+    },
+    "2026": {
+      "busts": [
+        {
+          "manager": "zach",
+          "pick": 8,
+          "player": "Andre Ramsey",
+          "points": 85.2,
+          "pos_finish": 70,
+          "position": "TE",
+          "price": null,
+          "round": 1,
+          "score": 64.0
+        },
+        {
+          "manager": "john-b",
+          "pick": 27,
+          "player": "Isaiah Maddox",
+          "points": 89.9,
+          "pos_finish": 65,
+          "position": "WR",
+          "price": null,
+          "round": 3,
+          "score": 61.0
+        },
+        {
+          "manager": "jacob-stegman",
+          "pick": 35,
+          "player": "Kendrick Ramsey",
+          "points": 108.9,
+          "pos_finish": 44,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 42.0
+        },
+        {
+          "manager": "kathleen",
+          "pick": 6,
+          "player": "Nolan Lombardi",
+          "points": 123.4,
+          "pos_finish": 31,
+          "position": "WR",
+          "price": null,
+          "round": 1,
+          "score": 24.0
+        },
+        {
+          "manager": "gabby",
+          "pick": 12,
+          "player": "Dexter Jericho",
+          "points": 125.2,
+          "pos_finish": 26,
+          "position": "RB",
+          "price": null,
+          "round": 1,
+          "score": 20.0
+        }
+      ],
+      "draft_type": "snake",
+      "steals": [
+        {
+          "manager": "bob",
+          "pick": 160,
+          "player": "Kendrick Maddox",
+          "points": 198.6,
+          "pos_finish": 8,
+          "position": "QB",
+          "price": null,
+          "round": 14,
+          "score": 60.0
+        },
+        {
+          "manager": "bob",
+          "pick": 132,
+          "player": "Jalen Okafor",
+          "points": 252.4,
+          "pos_finish": 1,
+          "position": "RB",
+          "price": null,
+          "round": 11,
+          "score": 55.0
+        },
+        {
+          "manager": "zach",
+          "pick": 128,
+          "player": "Elijah Gaines",
+          "points": 249.2,
+          "pos_finish": 2,
+          "position": "WR",
+          "price": null,
+          "round": 11,
+          "score": 54.0
+        },
+        {
+          "manager": "john-i",
+          "pick": 96,
+          "player": "Hunter Castillo",
+          "points": 225.3,
+          "pos_finish": 5,
+          "position": "QB",
+          "price": null,
+          "round": 8,
+          "score": 39.0
+        },
+        {
+          "manager": "zach",
+          "pick": 96,
+          "player": "Cole Sterling",
+          "points": 167.5,
+          "pos_finish": 12,
+          "position": "QB",
+          "price": null,
+          "round": 8,
+          "score": 32.0
+        }
+      ]
+    }
+  }
+}

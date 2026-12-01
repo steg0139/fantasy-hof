@@ -1,0 +1,2392 @@
+{
+  "all_time": [
+    {
+      "actual_win_pct": 0.6103,
+      "diff": 0.0,
+      "manager": "zach",
+      "median_losses": 106.0,
+      "median_win_pct": 0.6103,
+      "median_wins": 166.0
+    },
+    {
+      "actual_win_pct": 0.5833,
+      "diff": 0.0,
+      "manager": "elliut-fonseca",
+      "median_losses": 20.0,
+      "median_win_pct": 0.5833,
+      "median_wins": 28.0
+    },
+    {
+      "actual_win_pct": 0.6103,
+      "diff": -0.0294,
+      "manager": "nick-stegman",
+      "median_losses": 114.0,
+      "median_win_pct": 0.5809,
+      "median_wins": 158.0
+    },
+    {
+      "actual_win_pct": 0.5388,
+      "diff": 0.0267,
+      "manager": "kathleen",
+      "median_losses": 89.0,
+      "median_win_pct": 0.5655,
+      "median_wins": 116.0
+    },
+    {
+      "actual_win_pct": 0.5662,
+      "diff": -0.0239,
+      "manager": "aidan",
+      "median_losses": 124.5,
+      "median_win_pct": 0.5423,
+      "median_wins": 147.5
+    },
+    {
+      "actual_win_pct": 0.5147,
+      "diff": 0.011,
+      "manager": "josh-s",
+      "median_losses": 129.0,
+      "median_win_pct": 0.5257,
+      "median_wins": 143.0
+    },
+    {
+      "actual_win_pct": 0.4706,
+      "diff": 0.0294,
+      "manager": "john-b",
+      "median_losses": 136.0,
+      "median_win_pct": 0.5,
+      "median_wins": 136.0
+    },
+    {
+      "actual_win_pct": 0.4632,
+      "diff": 0.0037,
+      "manager": "jacob-stegman",
+      "median_losses": 145.0,
+      "median_win_pct": 0.4669,
+      "median_wins": 127.0
+    },
+    {
+      "actual_win_pct": 0.4412,
+      "diff": 0.0239,
+      "manager": "bob",
+      "median_losses": 145.5,
+      "median_win_pct": 0.4651,
+      "median_wins": 126.5
+    },
+    {
+      "actual_win_pct": 0.4559,
+      "diff": -0.0074,
+      "manager": "ryan-b",
+      "median_losses": 150.0,
+      "median_win_pct": 0.4485,
+      "median_wins": 122.0
+    },
+    {
+      "actual_win_pct": 0.4715,
+      "diff": -0.0325,
+      "manager": "john-i",
+      "median_losses": 138.0,
+      "median_win_pct": 0.439,
+      "median_wins": 108.0
+    },
+    {
+      "actual_win_pct": 0.4307,
+      "diff": -0.0124,
+      "manager": "gabby",
+      "median_losses": 117.0,
+      "median_win_pct": 0.4183,
+      "median_wins": 84.0
+    },
+    {
+      "actual_win_pct": 0.3663,
+      "diff": 0.0149,
+      "manager": "nicole",
+      "median_losses": 125.0,
+      "median_win_pct": 0.3812,
+      "median_wins": 77.0
+    }
+  ],
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-11-10T12:00:00Z",
+    "is_mock": true,
+    "source": "mock"
+  },
+  "seasons": {
+    "2016": {
+      "teams": [
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 14.0,
+            "rank": 9,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -2,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 3,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 9.0,
+            "rank": 2,
+            "t": 0,
+            "w": 17.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "zach",
+          "median": {
+            "l": 11.0,
+            "rank": 5,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 4,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 11.0,
+            "rank": 4,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 14.0,
+            "rank": 10,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -2,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 11,
+            "rank": 12,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 23.0,
+            "rank": 12,
+            "t": 0,
+            "w": 3.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 10,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 14.0,
+            "rank": 8,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 2,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 11,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 19.0,
+            "rank": 11,
+            "t": 0,
+            "w": 7.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 5,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "bob",
+          "median": {
+            "l": 12.0,
+            "rank": 6,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 2,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 10.0,
+            "rank": 3,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 1,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 6.0,
+            "rank": 1,
+            "t": 0,
+            "w": 20.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 9,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 13.0,
+            "rank": 7,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 2,
+          "team_id": 12
+        }
+      ]
+    },
+    "2017": {
+      "teams": [
+        {
+          "actual": {
+            "l": 4,
+            "rank": 1,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 12.0,
+            "rank": 5,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -4,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 2,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 13.0,
+            "rank": 7,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -5,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 12,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "zach",
+          "median": {
+            "l": 13.0,
+            "rank": 6,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 6,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 11,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 17.0,
+            "rank": 12,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 16.0,
+            "rank": 11,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -3,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 10,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 16.0,
+            "rank": 10,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 4,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "bob",
+          "median": {
+            "l": 11.0,
+            "rank": 4,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 5,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 9.0,
+            "rank": 1,
+            "t": 0,
+            "w": 17.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 4,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 13.0,
+            "rank": 8,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 3,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 11.0,
+            "rank": 3,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 9,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 15.0,
+            "rank": 9,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 6,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 10.0,
+            "rank": 2,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 4,
+          "team_id": 12
+        }
+      ]
+    },
+    "2018": {
+      "teams": [
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 11.0,
+            "rank": 5,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 4,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 10.0,
+            "rank": 4,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 9,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 17.0,
+            "rank": 9,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 2,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 8.0,
+            "rank": 2,
+            "t": 0,
+            "w": 18.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "bob",
+          "median": {
+            "l": 14.0,
+            "rank": 7,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 8,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 16.0,
+            "rank": 8,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 3,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 9.0,
+            "rank": 3,
+            "t": 0,
+            "w": 17.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 10,
+            "rank": 12,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 18.0,
+            "rank": 11,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 10,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 17.0,
+            "rank": 10,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 11,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 18.0,
+            "rank": 12,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 5,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 12.0,
+            "rank": 6,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 1,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "zach",
+          "median": {
+            "l": 6.0,
+            "rank": 1,
+            "t": 0,
+            "w": 20.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 12
+        }
+      ]
+    },
+    "2019": {
+      "teams": [
+        {
+          "actual": {
+            "l": 8,
+            "rank": 9,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 13.0,
+            "rank": 8,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 1,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 5,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 13.0,
+            "rank": 7,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -2,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 10,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 18.0,
+            "rank": 11,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 4,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "bob",
+          "median": {
+            "l": 11.0,
+            "rank": 4,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 1,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 8.0,
+            "rank": 3,
+            "t": 0,
+            "w": 18.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -2,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 12.0,
+            "rank": 6,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 2,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "zach",
+          "median": {
+            "l": 7.0,
+            "rank": 1,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 3,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 8.0,
+            "rank": 2,
+            "t": 0,
+            "w": 18.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 12.0,
+            "rank": 5,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 2,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 11,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 17.0,
+            "rank": 10,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 15.0,
+            "rank": 9,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -1,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 11,
+            "rank": 12,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 22.0,
+            "rank": 12,
+            "t": 0,
+            "w": 4.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 12
+        }
+      ]
+    },
+    "2020": {
+      "teams": [
+        {
+          "actual": {
+            "l": 6,
+            "rank": 4,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "elliut-fonseca",
+          "median": {
+            "l": 12.0,
+            "rank": 4,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 5,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 13.0,
+            "rank": 5,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 1,
+            "rank": 1,
+            "t": 0,
+            "w": 12
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 2.0,
+            "rank": 1,
+            "t": 0,
+            "w": 24.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 9,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 18.0,
+            "rank": 9,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 11,
+            "rank": 10,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "bob",
+          "median": {
+            "l": 21.0,
+            "rank": 10,
+            "t": 0,
+            "w": 5.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 6,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 13.0,
+            "rank": 6,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 8,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 16.0,
+            "rank": 7,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "zach",
+          "median": {
+            "l": 16.0,
+            "rank": 8,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 3,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 12.0,
+            "rank": 3,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 2,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 7.0,
+            "rank": 2,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 10
+        }
+      ]
+    },
+    "2021": {
+      "teams": [
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 13.0,
+            "rank": 8,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "zach",
+          "median": {
+            "l": 12.0,
+            "rank": 6,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "bob",
+          "median": {
+            "l": 13.0,
+            "rank": 7,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 9,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 16.0,
+            "rank": 9,
+            "t": 0,
+            "w": 6.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 10,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 17.0,
+            "rank": 10,
+            "t": 0,
+            "w": 5.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 4,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "elliut-fonseca",
+          "median": {
+            "l": 8.0,
+            "rank": 3,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 2,
+            "rank": 1,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 5.0,
+            "rank": 1,
+            "t": 0,
+            "w": 17.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 3,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 9.0,
+            "rank": 4,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 2,
+            "rank": 2,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 6.0,
+            "rank": 2,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 5,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 11.0,
+            "rank": 5,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 10
+        }
+      ]
+    },
+    "2022": {
+      "teams": [
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 14.0,
+            "rank": 8,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 9,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 16.0,
+            "rank": 9,
+            "t": 0,
+            "w": 6.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 1,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "bob",
+          "median": {
+            "l": 8.0,
+            "rank": 4,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -3,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 2,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 7.0,
+            "rank": 2,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 4,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 6.0,
+            "rank": 1,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 3,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 5,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "zach",
+          "median": {
+            "l": 7.0,
+            "rank": 3,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 2,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 6,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 10.0,
+            "rank": 5,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 11.0,
+            "rank": 6,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 11,
+            "rank": 10,
+            "t": 0,
+            "w": 0
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 20.0,
+            "rank": 10,
+            "t": 0,
+            "w": 2.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 3,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 11.0,
+            "rank": 7,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -4,
+          "team_id": 10
+        }
+      ]
+    },
+    "2023": {
+      "teams": [
+        {
+          "actual": {
+            "l": 9,
+            "rank": 10,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 18.0,
+            "rank": 10,
+            "t": 0,
+            "w": 4.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 3,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 11.0,
+            "rank": 5,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -2,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 13.0,
+            "rank": 7,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 1,
+            "rank": 1,
+            "t": 0,
+            "w": 10
+          },
+          "manager": "zach",
+          "median": {
+            "l": 2.0,
+            "rank": 1,
+            "t": 0,
+            "w": 20.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "bob",
+          "median": {
+            "l": 8.5,
+            "rank": 3,
+            "t": 0,
+            "w": 13.5
+          },
+          "playoff_shift": "none",
+          "rank_change": 3,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 9,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 15.0,
+            "rank": 9,
+            "t": 0,
+            "w": 7.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 4,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 10.0,
+            "rank": 4,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 5,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 11.5,
+            "rank": 6,
+            "t": 0,
+            "w": 10.5
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 8,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 14.0,
+            "rank": 8,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 2,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 7.0,
+            "rank": 2,
+            "t": 0,
+            "w": 15.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 10
+        }
+      ]
+    },
+    "2024": {
+      "teams": [
+        {
+          "actual": {
+            "l": 10,
+            "rank": 12,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 18.0,
+            "rank": 11,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 5,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 12.0,
+            "rank": 5,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 6,
+            "t": 1,
+            "w": 7
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 11.0,
+            "rank": 4,
+            "t": 1,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 2,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 3,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 15.0,
+            "rank": 6,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -3,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 9,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 16.0,
+            "rank": 7,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 2,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 2,
+            "t": 1,
+            "w": 9
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 9.0,
+            "rank": 3,
+            "t": 1,
+            "w": 18.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 1,
+            "t": 0,
+            "w": 11
+          },
+          "manager": "zach",
+          "median": {
+            "l": 8.0,
+            "rank": 1,
+            "t": 0,
+            "w": 20.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 10,
+            "rank": 11,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 19.0,
+            "rank": 12,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 8,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 17.0,
+            "rank": 9,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 16.0,
+            "rank": 8,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 9,
+            "rank": 10,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "bob",
+          "median": {
+            "l": 17.0,
+            "rank": 10,
+            "t": 0,
+            "w": 11.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 4,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 9.0,
+            "rank": 2,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 2,
+          "team_id": 12
+        }
+      ]
+    },
+    "2025": {
+      "teams": [
+        {
+          "actual": {
+            "l": 3,
+            "rank": 2,
+            "t": 0,
+            "w": 11
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 9.0,
+            "rank": 4,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -2,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 6,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 15.0,
+            "rank": 7,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -1,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 3,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 9.0,
+            "rank": 2,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 5,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 11.0,
+            "rank": 5,
+            "t": 0,
+            "w": 17.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 8,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 14.0,
+            "rank": 6,
+            "t": 0,
+            "w": 14.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 2,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 10,
+            "rank": 10,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "bob",
+          "median": {
+            "l": 18.0,
+            "rank": 9,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 4,
+            "t": 0,
+            "w": 9
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 9.0,
+            "rank": 3,
+            "t": 0,
+            "w": 19.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 12,
+            "rank": 12,
+            "t": 0,
+            "w": 2
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 25.0,
+            "rank": 12,
+            "t": 0,
+            "w": 3.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 7,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "zach",
+          "median": {
+            "l": 16.0,
+            "rank": 8,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 8,
+            "rank": 9,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 18.0,
+            "rank": 10,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -1,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 11,
+            "rank": 11,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 20.0,
+            "rank": 11,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 2,
+            "rank": 1,
+            "t": 0,
+            "w": 12
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 4.0,
+            "rank": 1,
+            "t": 0,
+            "w": 24.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 12
+        }
+      ]
+    },
+    "2026": {
+      "teams": [
+        {
+          "actual": {
+            "l": 7,
+            "rank": 12,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "john-b",
+          "median": {
+            "l": 15.0,
+            "rank": 12,
+            "t": 0,
+            "w": 5.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 1
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 8,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "nicole",
+          "median": {
+            "l": 10.0,
+            "rank": 7,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 2
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 3,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "ryan-b",
+          "median": {
+            "l": 8.0,
+            "rank": 3,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 3
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 5,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "kathleen",
+          "median": {
+            "l": 11.0,
+            "rank": 8,
+            "t": 0,
+            "w": 9.0
+          },
+          "playoff_shift": "lost",
+          "rank_change": -3,
+          "team_id": 4
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 6,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "aidan",
+          "median": {
+            "l": 10.0,
+            "rank": 6,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 5
+        },
+        {
+          "actual": {
+            "l": 2,
+            "rank": 1,
+            "t": 0,
+            "w": 8
+          },
+          "manager": "jacob-stegman",
+          "median": {
+            "l": 4.0,
+            "rank": 1,
+            "t": 0,
+            "w": 16.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 6
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 10,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "bob",
+          "median": {
+            "l": 12.0,
+            "rank": 9,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 1,
+          "team_id": 7
+        },
+        {
+          "actual": {
+            "l": 6,
+            "rank": 9,
+            "t": 0,
+            "w": 4
+          },
+          "manager": "josh-s",
+          "median": {
+            "l": 10.0,
+            "rank": 5,
+            "t": 0,
+            "w": 10.0
+          },
+          "playoff_shift": "gained",
+          "rank_change": 4,
+          "team_id": 8
+        },
+        {
+          "actual": {
+            "l": 7,
+            "rank": 11,
+            "t": 0,
+            "w": 3
+          },
+          "manager": "john-i",
+          "median": {
+            "l": 13.0,
+            "rank": 11,
+            "t": 0,
+            "w": 7.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 9
+        },
+        {
+          "actual": {
+            "l": 4,
+            "rank": 4,
+            "t": 0,
+            "w": 6
+          },
+          "manager": "zach",
+          "median": {
+            "l": 8.0,
+            "rank": 4,
+            "t": 0,
+            "w": 12.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 10
+        },
+        {
+          "actual": {
+            "l": 3,
+            "rank": 2,
+            "t": 0,
+            "w": 7
+          },
+          "manager": "gabby",
+          "median": {
+            "l": 7.0,
+            "rank": 2,
+            "t": 0,
+            "w": 13.0
+          },
+          "playoff_shift": "none",
+          "rank_change": 0,
+          "team_id": 11
+        },
+        {
+          "actual": {
+            "l": 5,
+            "rank": 7,
+            "t": 0,
+            "w": 5
+          },
+          "manager": "nick-stegman",
+          "median": {
+            "l": 12.0,
+            "rank": 10,
+            "t": 0,
+            "w": 8.0
+          },
+          "playoff_shift": "none",
+          "rank_change": -3,
+          "team_id": 12
+        }
+      ]
+    }
+  }
+}
