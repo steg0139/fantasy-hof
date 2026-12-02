@@ -54,6 +54,13 @@ To check that no cookie value has leaked into the repository (prints file names 
 
 Payout sums that do not match the pot, ties, unresolved payout categories and unrecognized bracket shapes are printed and written to `.agents/tasks/hall-of-fame/discrepancies.md`. The script overwrites that file only if it still starts with its generated header; delete the file to let the script regenerate it.
 
+### Brackets from 2024 on
+From the 2024 season the Brackets page follows the league's rules, not ESPN's ladder (`scripts/hof/brackets.py`). Earlier seasons are unchanged.
+- Winners Bracket (seeds 1-6, seeds 1 and 2 on a bye): ESPN's bracket plus the 5th place game between the two round 1 losers (5th and 6th overall).
+- Losers Bracket (seeds 7-12 by regular-season rank) is a 6-team single-elimination bracket. Seeds 7 and 8 have a bye. Round 1: 9 v 12 and 10 v 11. Round 2: seed 7 plays the lowest remaining seed (highest seed number), seed 8 plays the other winner. Round 3: the final (Losers 1st and 2nd, 7th and 8th overall), the 3rd place game between the round 2 losers (9th and 10th overall) and the 5th place game between the round 1 losers (11th and 12th overall).
+- Every game is read from the real ESPN matchup between those two teams in that round's week (round 1 is the first playoff week). If ESPN has no such matchup, the game is marked `no_espn_game`, shows "No matching ESPN game", is listed in the discrepancies output, and no score is invented. The pair is then ordered by ESPN's own final rank.
+- Draft order is unchanged: Losers 1st-6th get choices 1-6, Winners 6th-1st get 7-12, with confirmed overrides in `legacy_overrides.json` winning.
+
 ## Automatic updates (GitHub Actions)
 
 `.github/workflows/refresh-data.yml` refreshes the current season for you. It runs `scripts/fetch_espn_history.py --current-only`, and if `src/data/` changed it commits the files to `main` as `github-actions[bot]`. That push triggers the normal Vercel deploy. You do not need to run the script by hand during the season.

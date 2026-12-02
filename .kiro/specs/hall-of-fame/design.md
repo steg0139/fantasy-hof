@@ -88,6 +88,8 @@ Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-
   "losers": { same shape },
   "draft_order_next": [ {"choice":1,"manager":"..","source":"losers_1st|override|...","confirmed":true} ] } } }
 ```
+From 2024 on, `dual6` trees (see README "Brackets from 2024 on") add optional fields: `seeds[].bye`; matchups with `bye: true` (only `top`), `week`, `no_espn_game`; `placement_games[]` (matchups with `label` such as "5th place game" and `overall_places`); `placements[].overall_place` (Losers 1st is 7th overall); and `notes[]` for games ESPN never played. Losers seeds are 7 to 12. Earlier seasons omit these fields. The BracketTree draws bye cards in round 1, placement games below the tree, and a muted note when a game has no ESPN match.
+
 In the `dual6` format, seeds 1 and 2 are byes (they appear only from round 2). `single8` seasons (2016 to 2022) have one `winners` bracket of 8 seeds, no `losers` bracket (unless ESPN data supports reconstructing one), and no computed `draft_order_next`. `none` means no bracket data and the UI shows "No bracket data". Round 2: 1 vs lowest remaining seed, 2 vs the other. The bracket is reseeded or fixed per ESPN's setting. `format` is detected from ESPN data (playoff team count in settings, playoff matchup periods, byes), not by year. The script records matchups as ESPN returns them and does not assume.
 Placements 3rd to 6th use ESPN's consolation or placement games where they exist, otherwise round of elimination then seed.
 
