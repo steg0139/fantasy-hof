@@ -4,6 +4,15 @@ The format is detected from the data, never by year:
   single8: 8 teams in the winners bracket, no byes.
   dual6:   6 teams in the winners bracket, seeds 1 and 2 on a first-round bye.
   none:    no playoff games, or a shape this module does not recognize.
+
+From RULES_FIRST_YEAR on, dual6 seasons are shown by the league's own rules instead of ESPN's ladder:
+  Winners (seeds 1-6): ESPN's winners bracket, plus the 5th place game between the two round 1 losers.
+  Losers (seeds 7-12 by regular-season rank): a 6-team single-elimination bracket. Seeds 7 and 8 get a
+  bye. Round 1 is 9 v 12 and 10 v 11. Round 2 is seed 7 v the lowest remaining seed and seed 8 v the
+  other winner. Round 3 is the final (Losers 1st/2nd = 7th/8th overall), the 3rd place game between the
+  round 2 losers (9th/10th overall) and the 5th place game between the round 1 losers (11th/12th overall).
+Every game is looked up in the real ESPN matchups for that round's week. A pairing ESPN never played is
+marked no_espn_game and reported; no score is invented.
 """
 from __future__ import annotations
 
@@ -12,6 +21,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from .normalize import decided
 
 DRAFT_ORDER_FIRST_YEAR = 2024  # next-year draft order is built only for dual6 seasons >= 2024
+RULES_FIRST_YEAR = 2024  # the league-rules display: 5th place game and the rule-based Losers Bracket
 WINNERS_TIER = "WINNERS_BRACKET"
 LOSERS_TIER = "LOSERS_CONSOLATION_LADDER"
 PLACEMENT_TIER = "WINNERS_CONSOLATION_LADDER"
@@ -159,6 +169,152 @@ def _build_tree(
     }
 
 
+class _Rules:
+    """Lookups for the rule-based bracket: real ESPN games by week and pair, seeds, season progress."""
+
+    def __init__(self, season: Dict[str, Any], seed_of: Dict[int, int]) -> None:
+        self.games = [g for g in season["games"] if g["is_playoff"] and g["away"] is not None]
+        self.seed_of = seed_of
+        self.weeks_played = season.get("weeks_played", 0)
+        self.rank = {t["team_id"]: t.get("espn_final_rank") or 99 for t in season["teams"]}
+        self.notes: List[str] = []
+
+    def side(self, team: Optional[int], score: Optional[float] = None) -> Optional[Dict[str, Any]]:
+        if team is None:
+            return None
+        return {"seed": self.seed_of[team], "team_id": team, "score": score}
+
+    def bye(self, mid: str, team: int) -> Dict[str, Any]:
+        return {"id": mid, "top": self.side(team), "bottom": None, "winner_team_id": None,
+                "bye": True, "week": None, "no_espn_game": False}
+
+    def game(self, mid: str, a: Optional[int], b: Optional[int], week: int, label: str = "",
+             places: Optional[List[int]] = None) -> Dict[str, Any]:
+        """One rule game. Sides stay empty until both teams are known; the ESPN game must be in `week`."""
+        m: Dict[str, Any] = {"id": mid, "top": None, "bottom": None, "winner_team_id": None,
+                             "week": week, "no_espn_game": False}
+        if label:
+            m["label"] = label
+            m["overall_places"] = places
+        if a is None or b is None:  # waiting on an earlier round: show the known team against TBD
+            m["top"] = self.side(a if a is not None else b)
+            return m
+        if self.seed_of[a] > self.seed_of[b]:
+            a, b = b, a
+        found = next((g for g in self.games if g["week"] == week and {g["home"], g["away"]} == {a, b}), None)
+        m["top"], m["bottom"] = self.side(a), self.side(b)
+        if found is None:
+            m["no_espn_game"] = week <= self.weeks_played
+            return m
+        if decided(found):
+            scores = {found["home"]: found["home_score"], found["away"]: found["away_score"]}
+            m["top"]["score"], m["bottom"]["score"] = scores[a], scores[b]
+            wl = _winner_loser(found)
+            m["winner_team_id"] = wl[0] if wl else None
+        return m
+
+    @staticmethod
+    def outcome(m: Dict[str, Any]) -> Optional[Tuple[int, int]]:
+        if m["winner_team_id"] is None or not m["top"] or not m["bottom"]:
+            return None
+        win = m["winner_team_id"]
+        lose = m["bottom"]["team_id"] if m["top"]["team_id"] == win else m["top"]["team_id"]
+        return win, lose
+
+    @staticmethod
+    def describe(m: Dict[str, Any], what: str) -> str:
+        return "%s (seed %d v seed %d, week %d)" % (what, m["top"]["seed"], m["bottom"]["seed"], m["week"])
+
+    def places(self, m: Dict[str, Any], first: int, what: str) -> List[Tuple[int, int]]:
+        """(team, place) pairs for a finished game. With no usable ESPN result the pair is ordered by
+        ESPN's own final rank, then seed, and the game is reported."""
+        if not m["top"] or not m["bottom"]:
+            return []
+        out = self.outcome(m)
+        if out:
+            return [(out[0], first), (out[1], first + 1)]
+        if m["week"] > self.weeks_played:
+            return []
+        pair = sorted((m["top"]["team_id"], m["bottom"]["team_id"]),
+                      key=lambda t: (self.rank.get(t, 99), self.seed_of[t]))
+        return [(pair[0], first), (pair[1], first + 1)]
+
+    def report_missing(self, games: List[Tuple[Dict[str, Any], str]]) -> None:
+        for m, what in games:
+            if m["no_espn_game"]:
+                self.notes.append("no matching ESPN game: " + self.describe(m, what))
+
+
+def _place_rows(pairs: List[Tuple[int, int]], mgr_of: Dict[int, str], offset: int) -> List[Dict[str, Any]]:
+    return [{"place": p, "team_id": t, "manager": mgr_of.get(t, ""), "overall_place": p + offset}
+            for t, p in sorted(pairs, key=lambda tp: (tp[1], tp[0]))]
+
+
+def add_winners_rules(tree: Dict[str, Any], season: Dict[str, Any], winner_games: List[Dict[str, Any]],
+                      seeds: Dict[int, int]) -> List[str]:
+    """Mark byes, add the 5th place game between the round 1 losers, number placements overall."""
+    ctx = _Rules(season, seeds)
+    first_week = min(g["week"] for g in winner_games)
+    first_round = _participants([g for g in winner_games if g["week"] == first_week and g["away"] is not None])
+    for s in tree["seeds"]:
+        s["bye"] = s["team_id"] not in first_round
+    losers: List[Optional[int]] = []
+    for m in tree["rounds"][0]["matchups"]:
+        out = ctx.outcome(m)
+        losers.append(out[1] if out else None)
+    a, b = (losers + [None, None])[:2]
+    game = ctx.game("W-PLACE-5", a, b, first_week + 2, "5th place game", [5, 6])
+    tree["placement_games"] = [game]
+    tree["placements"] = [dict(p, overall_place=p["place"]) for p in tree["placements"]]
+    ctx.report_missing([(game, "Winners Bracket 5th place game")])
+    tree["notes"] = ctx.notes
+    return ctx.notes
+
+
+def build_losers_rules(season: Dict[str, Any], teams: List[int], first_week: int,
+                       mgr_of: Dict[int, str]) -> Dict[str, Any]:
+    """The league's 6-team single-elimination Losers Bracket. `teams` are seeds 7-12 in order."""
+    seed_of = {t: 7 + i for i, t in enumerate(teams)}
+    ctx = _Rules(season, seed_of)
+    t7, t8, t9, t10, t11, t12 = teams
+    w1, w2, w3 = first_week, first_week + 1, first_week + 2
+    g912 = ctx.game("L-R1-9v12", t9, t12, w1)
+    g1011 = ctx.game("L-R1-10v11", t10, t11, w1)
+    o912, o1011 = ctx.outcome(g912), ctx.outcome(g1011)
+    feeders = [g912, g1011]
+    opp7: Optional[int] = None
+    opp8: Optional[int] = None
+    if o912 and o1011:
+        # The lowest remaining seed (highest seed number) meets seed 7, the other winner meets seed 8.
+        opp7, opp8 = sorted((o912[0], o1011[0]), key=lambda t: seed_of[t], reverse=True)
+        feeders = [g912, g1011] if opp7 == o912[0] else [g1011, g912]
+    r2a = ctx.game("L-R2-M1", t7, opp7, w2)
+    r2b = ctx.game("L-R2-M2", t8, opp8, w2)
+    oa, ob = ctx.outcome(r2a), ctx.outcome(r2b)
+    final = ctx.game("L-R3-M1", oa[0] if oa else None, ob[0] if ob else None, w3)
+    third = ctx.game("L-PLACE-3", oa[1] if oa else None, ob[1] if ob else None, w3, "3rd place game", [9, 10])
+    fifth = ctx.game("L-PLACE-5", o912[1] if o912 else None, o1011[1] if o1011 else None, w3,
+                     "5th place game", [11, 12])
+    pairs = (ctx.places(final, 1, "final") + ctx.places(third, 3, "3rd place game")
+             + ctx.places(fifth, 5, "5th place game"))
+    ctx.report_missing([(g912, "Losers Bracket round 1"), (g1011, "Losers Bracket round 1"),
+                        (r2a, "Losers Bracket round 2"), (r2b, "Losers Bracket round 2"),
+                        (final, "Losers Bracket final"), (third, "Losers Bracket 3rd place game"),
+                        (fifth, "Losers Bracket 5th place game")])
+    return {
+        "seeds": [{"seed": seed_of[t], "team_id": t, "bye": t in (t7, t8)} for t in teams],
+        "rounds": [
+            {"round": 1, "name": "Round 1",
+             "matchups": [ctx.bye("L-R1-BYE7", t7), feeders[0], feeders[1], ctx.bye("L-R1-BYE8", t8)]},
+            {"round": 2, "name": "Semifinal", "matchups": [r2a, r2b]},
+            {"round": 3, "name": "Final", "matchups": [final]},
+        ],
+        "placement_games": [third, fifth],
+        "placements": _place_rows(pairs, mgr_of, 6),
+        "notes": ctx.notes,
+    }
+
+
 def detect_format(winner_games: List[Dict[str, Any]]) -> str:
     real = [g for g in winner_games if g["away"] is not None]
     if not real:
@@ -225,11 +381,23 @@ def build_bracket(
     winners = losers = None
     if fmt != "none":
         w_seeds = {tid: (teams[tid]["playoff_seed"] or reg_rank[tid]) for tid in _participants(winner_games)}
-        winners = _build_tree(winner_games, "W", w_seeds, mgr_of,
-                              [g for g in playoff if g["tier"] == PLACEMENT_TIER])
+        placement_games = [g for g in playoff if g["tier"] == PLACEMENT_TIER]
+        rules = fmt == "dual6" and season["year"] >= RULES_FIRST_YEAR
+        if rules:
+            # ESPN also schedules the placement pair a week early; the last week decides (it matches
+            # ESPN's own final rank).
+            last_week = max(g["week"] for g in winner_games)
+            placement_games = [g for g in placement_games if g["week"] == last_week]
+        winners = _build_tree(winner_games, "W", w_seeds, mgr_of, placement_games)
         l_parts = sorted(_participants(loser_games), key=lambda t: (reg_rank[t], t))
         l_seeds = {t: i + 1 for i, t in enumerate(l_parts)}
         losers = _build_tree(loser_games, "L", l_seeds, mgr_of)
+        if rules and winners:
+            notes += ["%d: %s" % (season["year"], n) for n in add_winners_rules(winners, season, winner_games, w_seeds)]
+            rest = sorted((t for t in teams if t not in w_seeds), key=lambda t: (reg_rank[t], t))
+            if len(rest) == 6:
+                losers = build_losers_rules(season, rest, min(g["week"] for g in winner_games), mgr_of)
+                notes += ["%d: %s" % (season["year"], n) for n in losers["notes"]]
     complete = bool(winners and winners["placements"])
     draft = None
     if fmt != "none" and complete:

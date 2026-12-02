@@ -131,8 +131,11 @@ def play_game(rng, a: int, b: int, priority: Dict[int, int], strength: Dict[int,
 def run_tree(prefix: str, kind: str, seeds: List[int], priority: Dict[int, int],
              strength: Dict[int, float], reg_weeks: int, rng, games: Dict[int, List[Dict[str, Any]]],
              mgr_of: Dict[int, str]) -> Dict[str, Any]:
-    seed_of = {t: i + 1 for i, t in enumerate(seeds)}
+    # The dual6 Losers Bracket is seeds 7-12 (league rules, see hof/brackets.py).
+    seed_base = 6 if prefix == "L" and kind == "dual6" else 0
+    seed_of = {t: i + 1 + seed_base for i, t in enumerate(seeds)}
     rounds: List[Dict[str, Any]] = []
+    placement_games: List[Dict[str, Any]] = []
 
     def side(t: int, sc: Optional[float]) -> Dict[str, Any]:
         return {"seed": seed_of[t], "team_id": t, "score": sc}
@@ -173,7 +176,14 @@ def run_tree(prefix: str, kind: str, seeds: List[int], priority: Dict[int, int],
             r1_ms.append(m)
             r1_w.append(w)
             r1_l.append(l)
-        rounds.append({"round": 1, "name": "Quarterfinal", "matchups": r1_ms})
+        if seed_base:
+            # Seeds 7 and 8 have byes; the game feeding seed 7 (the lowest remaining seed) comes first.
+            low_idx = 0 if seed_of[r1_w[0]] > seed_of[r1_w[1]] else 1
+            r1_ms = ([{"id": prefix + "-R1-BYE7", "top": side(seeds[0], None), "bottom": None,
+                       "winner_team_id": None, "bye": True}, r1_ms[low_idx], r1_ms[1 - low_idx],
+                      {"id": prefix + "-R1-BYE8", "top": side(seeds[1], None), "bottom": None,
+                       "winner_team_id": None, "bye": True}])
+        rounds.append({"round": 1, "name": "Round 1" if seed_base else "Quarterfinal", "matchups": r1_ms})
         if kind == "single8":
             r2_pairs = [(r1_w[0], r1_w[1]), (r1_w[2], r1_w[3])]
         else:
@@ -189,14 +199,32 @@ def run_tree(prefix: str, kind: str, seeds: List[int], priority: Dict[int, int],
         rounds.append({"round": 2, "name": "Semifinal", "matchups": r2_ms})
         fw, fl, fm = play(prefix + "-R3-M1", r2_w[0], r2_w[1], reg_weeks + 3)
         tw, tl, tm = play(prefix + "-R3-3RD", r2_l[0], r2_l[1], reg_weeks + 3)
-        rounds.append({"round": 3, "name": "Final", "matchups": [fm, tm]})
-        placements = [fw, fl, tw, tl] + sorted(r1_l, key=lambda t: seed_of[t])
-    return {
-        "seeds": [{"seed": i + 1, "team_id": t} for i, t in enumerate(seeds)],
+        fifth: List[int] = []
+        if kind == "dual6":
+            fw5, fl5, m5 = play(prefix + "-PLACE-5", r1_l[0], r1_l[1], reg_weeks + 3)
+            m5.update({"label": "5th place game", "overall_places": [5 + seed_base, 6 + seed_base]})
+            placement_games.append(m5)
+            fifth = [fw5, fl5]
+        if seed_base:  # Losers Bracket: the 3rd place game sits outside the tree
+            tm["id"] = prefix + "-PLACE-3"
+            tm.update({"label": "3rd place game", "overall_places": [9, 10]})
+            placement_games.insert(0, tm)
+            rounds.append({"round": 3, "name": "Final", "matchups": [fm]})
+        else:
+            rounds.append({"round": 3, "name": "Final", "matchups": [fm, tm]})
+        placements = [fw, fl, tw, tl] + (fifth if kind == "dual6" else sorted(r1_l, key=lambda t: seed_of[t]))
+    out: Dict[str, Any] = {
+        "seeds": [{"seed": i + 1 + seed_base, "team_id": t, **({"bye": i < 2} if kind == "dual6" else {})}
+                  for i, t in enumerate(seeds)],
         "rounds": rounds,
-        "placements": [{"place": i + 1, "team_id": t, "manager": mgr_of[t]}
+        "placements": [{"place": i + 1, "team_id": t, "manager": mgr_of[t],
+                        **({"overall_place": i + 1 + seed_base} if kind == "dual6" else {})}
                        for i, t in enumerate(placements)],
     }
+    if kind == "dual6":
+        out["placement_games"] = placement_games
+        out["notes"] = []
+    return out
 
 
 # The Losers Bracket only decided next-year draft order from the 2024 season on; earlier drafts were random.
