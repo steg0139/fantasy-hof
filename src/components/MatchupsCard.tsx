@@ -9,7 +9,7 @@ const STATUS_LABEL = { final: "Final", in_progress: "In progress", scheduled: "N
 function Side({ side, state }: { side: ScoreboardSide; state: "leading" | "won" | "tied" | "none" }) {
   const note = state === "leading" ? "Leading" : state === "won" ? "Won" : state === "tied" ? "Tied" : "";
   return (
-    <div className="flex items-center justify-between gap-3 py-1">
+    <div className="flex items-center justify-between gap-3 py-2">
       <div className="min-w-0">
         <p className={`break-words ${state === "leading" || state === "won" ? "font-semibold text-slate-50" : "text-slate-200"}`}>
           {displayName(side.manager)}
@@ -45,11 +45,13 @@ export function MatchupsCard({ board }: { board: ScoreboardFile }) {
               <h3 className="sr-only">
                 {displayName(m.home.manager)} vs {displayName(m.away.manager)}
               </h3>
-              <div className="mb-1">
+              <div className="mb-2">
                 <Badge tone={m.status === "final" ? "gold" : "info"}>{STATUS_LABEL[m.status]}</Badge>
               </div>
-              <Side side={m.home} state={homeState} />
-              <Side side={m.away} state={awayState} />
+              <div className="divide-y divide-slate-800 rounded-lg bg-slate-950/50 px-3 py-1">
+                <Side side={m.home} state={homeState} />
+                <Side side={m.away} state={awayState} />
+              </div>
             </li>
           );
         })}

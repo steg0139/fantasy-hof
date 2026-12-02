@@ -33,7 +33,7 @@ export function SeasonSelect({
         id="season-select"
         value={value}
         onChange={(e) => router.replace(`${pathname}?season=${e.target.value}`, { scroll: false })}
-        className="min-h-10 rounded-md border border-slate-600 bg-slate-900 px-3 py-1.5 text-slate-100"
+        className="min-h-11 rounded-md border border-slate-600 bg-slate-900 px-3 py-1.5 text-slate-100"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

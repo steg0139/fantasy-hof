@@ -43,14 +43,15 @@ export function StandingsView({ seasons }: { seasons: StandingsSeasonView[] }) {
             {cutoffNote}
             {season.status === "in_progress" ? " Season in progress." : ""}
           </p>
+          <p className="mb-2 text-xs text-slate-400 md:hidden">Swipe the table sideways for PF, PA and playoff results.</p>
           <div className="overflow-x-auto">
             <table className="w-full whitespace-nowrap text-sm">
               <caption className="sr-only">{title}</caption>
               <thead className="text-left text-slate-300">
                 <tr>
-                  <th scope="col" className="py-1 pr-2">#</th>
+                  <th scope="col" className="w-8 py-1 pr-2">#</th>
                   <th scope="col" className="py-1 pr-3">Manager</th>
-                  <th scope="col" className="py-1 pr-3">Team</th>
+                  <th scope="col" className="hidden py-1 pr-3 sm:table-cell">Team</th>
                   <th scope="col" className="py-1 pr-3 text-right">Record</th>
                   <th scope="col" className="py-1 pr-3 text-right">Win %</th>
                   <th scope="col" className="py-1 pr-3 text-right">PF</th>
@@ -70,8 +71,11 @@ export function StandingsView({ seasons }: { seasons: StandingsSeasonView[] }) {
                     }
                   >
                     <td className="py-1.5 pr-2 tabular-nums text-slate-300">{r.rank}</td>
-                    <th scope="row" className="py-1.5 pr-3 text-left font-medium text-slate-100">{r.manager}</th>
-                    <td className="py-1.5 pr-3 text-slate-300">{r.team_name}</td>
+                    <th scope="row" className="py-1.5 pr-3 text-left font-medium text-slate-100">
+                      {r.manager}
+                      <span className="block text-xs font-normal text-slate-300 sm:hidden">{r.team_name}</span>
+                    </th>
+                    <td className="hidden py-1.5 pr-3 text-slate-300 sm:table-cell">{r.team_name}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{r.record}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{r.win_pct}</td>
                     <td className="py-1.5 pr-3 text-right tabular-nums">{formatScore(r.pf)}</td>

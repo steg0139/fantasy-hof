@@ -58,7 +58,7 @@ export function RecordBook({
       type="button"
       aria-pressed={mode === m}
       onClick={() => setMode(m)}
-      className={`min-h-10 rounded-md px-4 text-sm font-medium ${
+      className={`min-h-11 rounded-md px-4 text-sm font-medium ${
         mode === m ? "bg-amber-400 text-slate-950" : "text-slate-300 hover:bg-slate-800 hover:text-slate-100"
       }`}
     >

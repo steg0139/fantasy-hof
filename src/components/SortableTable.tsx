@@ -154,7 +154,7 @@ export function SortableTable({
           <select
             value={sort?.key ?? firstKey}
             onChange={(e) => setSort({ key: e.target.value, dir: e.target.value === firstKey ? "asc" : "desc" })}
-            className="min-h-10 rounded-md border border-slate-600 bg-slate-900 px-2 py-1.5 text-slate-100"
+            className="min-h-11 rounded-md border border-slate-600 bg-slate-900 px-2 py-1.5 text-slate-100"
           >
             {columns.map((c) => (
               <option key={c.key} value={c.key}>
@@ -167,10 +167,10 @@ export function SortableTable({
           {sorted.map((row) => (
             <li key={String(row[rowKey])} className="rounded-lg border border-slate-800 bg-slate-900 p-3">
               <p className="mb-2 font-semibold text-slate-100">{formatCell(row[firstKey], columns[0].format)}</p>
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
                 {columns.slice(1).map((c) => (
-                  <div key={c.key} className="flex justify-between gap-2">
-                    <dt className="text-slate-400">{c.label}</dt>
+                  <div key={c.key}>
+                    <dt className="text-xs text-slate-400">{c.label}</dt>
                     <dd className={`tabular-nums ${toneClass(row[c.key], c.format)}`}>
                       {formatCell(row[c.key], c.format)}
                     </dd>

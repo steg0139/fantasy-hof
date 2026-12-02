@@ -57,23 +57,29 @@ export default function HomePage() {
       </Card>
 
       <Card title="Trophy case">
-        <ul className="divide-y divide-slate-800">
+        <ul className="space-y-3">
           {inProgress.map((s) => (
-            <li key={s.year} className="flex items-center justify-between gap-3 py-2">
-              <span className="w-14 font-semibold tabular-nums text-amber-300">{s.year}</span>
-              <span className="flex-1 text-slate-300">Season in progress</span>
-              <Badge tone="info">Week {s.weeks_played}</Badge>
+            <li key={s.year} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3 sm:grid sm:grid-cols-[4rem_1fr_auto] sm:items-center sm:gap-x-4">
+              <h3 className="text-lg font-bold tabular-nums text-amber-300">{s.year}</h3>
+              <p className="mt-1 text-slate-300 sm:mt-0">Season in progress</p>
+              <div className="mt-1 sm:mt-0">
+                <Badge tone="info">Week {s.weeks_played}</Badge>
+              </div>
             </li>
           ))}
           {trophies.map((t) => (
-            <li key={t.year} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-              <span className="w-14 font-semibold tabular-nums text-amber-300">{t.year}</span>
-              <span className="flex-1 font-medium text-slate-100">
-                🏆 {displayName(t.champion)}
-                {t.team_name ? <span className="font-normal text-slate-300"> · {t.team_name}</span> : null}
-              </span>
+            <li key={t.year} className="rounded-lg border border-slate-800 bg-slate-950/50 p-3 sm:grid sm:grid-cols-[4rem_1fr_auto] sm:items-baseline sm:gap-x-4">
+              <h3 className="text-lg font-bold tabular-nums text-amber-300">{t.year}</h3>
+              <p className="mt-1 sm:mt-0">
+                <span className="sr-only">Champion: </span>
+                <span className="font-semibold text-slate-100">🏆 {displayName(t.champion)}</span>
+                {t.team_name ? <span className="block text-sm text-slate-300">{t.team_name}</span> : null}
+              </p>
               {t.losers_champion ? (
-                <span className="text-sm text-slate-300">Losers Bracket champ: {displayName(t.losers_champion)}</span>
+                <p className="mt-2 flex items-baseline justify-between gap-3 border-t border-slate-800 pt-2 text-sm sm:mt-0 sm:block sm:border-0 sm:pt-0 sm:text-right">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-slate-400 sm:block">Losers Bracket champ</span>
+                  <span className="text-slate-200">{displayName(t.losers_champion)}</span>
+                </p>
               ) : null}
             </li>
           ))}
@@ -87,13 +93,13 @@ export default function HomePage() {
         ) : (
           <ul className="divide-y divide-slate-800">
             {shame.map((s) => (
-              <li key={s.year} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-                <span className="w-14 font-semibold tabular-nums text-rose-300">{s.year}</span>
-                <span className="flex-1 font-medium text-slate-100">
-                  {displayName(s.manager)}
-                  <span className="font-normal text-slate-300"> · {s.team_name}</span>
+              <li key={s.year} className="flex items-start gap-3 py-2.5">
+                <span className="w-12 shrink-0 font-semibold tabular-nums text-rose-300">{s.year}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="font-medium text-slate-100">{displayName(s.manager)}</span>
+                  <span className="block text-sm text-slate-300">{s.team_name}</span>
                 </span>
-                <span className="text-sm tabular-nums text-slate-300">
+                <span className="shrink-0 text-sm tabular-nums text-slate-300">
                   {s.wins}-{s.losses}
                 </span>
               </li>

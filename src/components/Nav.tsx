@@ -25,7 +25,7 @@ export function Nav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`block rounded-md px-3 py-2 text-sm font-medium ${
+                className={`flex min-h-11 items-center rounded-md px-3 text-sm font-medium ${
                   active
                     ? "bg-amber-400 text-slate-950"
                     : "text-slate-300 hover:bg-slate-800 hover:text-slate-100"

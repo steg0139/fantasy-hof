@@ -27,6 +27,14 @@ describe("pages", () => {
     expect(out).toContain("$40 prize");
     expect(out).toContain("Hall of Shame");
   });
+  it("lists each trophy case season under its own heading with a labeled Losers Bracket champ", () => {
+    const out = html(<HomePage />);
+    const caseHtml = out.slice(out.indexOf("Trophy case"), out.indexOf(">Hall of Shame</h2>"));
+    expect(caseHtml).toMatch(/<h3[^>]*>2025<\/h3>/);
+    expect(caseHtml).toContain("Champion: ");
+    expect(caseHtml).toContain("Losers Bracket champ");
+    expect(caseHtml.match(/<li /g)?.length).toBe(caseHtml.match(/<h3/g)?.length);
+  });
   it("renders this week's matchups with week number and Central timestamp", () => {
     const out = html(<HomePage />);
     expect(out).toContain("This week&#x27;s matchups");

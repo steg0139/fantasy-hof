@@ -29,7 +29,7 @@ function Standings({ title, rows, kind }: { title: string; rows: MedianRow[]; ki
           <caption className="sr-only">{title}</caption>
           <thead className="text-left text-slate-300">
             <tr>
-              <th scope="col" className="py-1 pr-2">#</th>
+              <th scope="col" className="w-8 py-1 pr-2">#</th>
               <th scope="col" className="py-1 pr-2">Manager</th>
               <th scope="col" className="py-1 text-right">Record</th>
               {kind === "median" ? <th scope="col" className="py-1 pl-2 text-right">Shift</th> : null}
