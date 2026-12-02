@@ -139,6 +139,16 @@ export interface BracketMatchup {
   top: BracketSide | null;
   bottom: BracketSide | null;
   winner_team_id: number | null;
+  /** Rule-based brackets (2024 on): a bye card has only `top`. */
+  bye?: boolean;
+  /** ESPN scoring week the game is read from. */
+  week?: number | null;
+  /** Both teams are known and finished the week, but ESPN has no matchup between them that week. */
+  no_espn_game?: boolean;
+  /** Placement games only, e.g. "5th place game". */
+  label?: string;
+  /** Overall league places the game decides, e.g. [11, 12]. */
+  overall_places?: number[];
 }
 export interface BracketRound {
   round: number;
@@ -149,10 +159,16 @@ export interface BracketPlacement {
   place: number;
   team_id: number;
   manager: ManagerId;
+  /** League-wide place; the Losers Bracket 1st is 7th overall. Rule-based brackets only. */
+  overall_place?: number;
 }
 export interface BracketTree {
-  seeds: { seed: number; team_id: number }[];
+  seeds: { seed: number; team_id: number; bye?: boolean }[];
   rounds: BracketRound[];
+  /** Rule-based brackets: games outside the tree (3rd and 5th place). */
+  placement_games?: BracketMatchup[];
+  /** Rule-based brackets: one line per game ESPN has no matching matchup for. */
+  notes?: string[];
   placements: BracketPlacement[];
 }
 export interface DraftOrderNext {

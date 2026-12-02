@@ -73,11 +73,46 @@ function Matchup({
   const inn = stubIn
     ? "before:absolute before:-left-3 before:top-1/2 before:w-3 before:border-t before:border-slate-500"
     : "";
+  if (m.bye) {
+    const who = m.top ? (labels[m.top.team_id]?.manager ?? `Team ${m.top.team_id}`) : "Team";
+    return (
+      <div
+        role="group"
+        aria-label={`Seed ${m.top?.seed}, ${who}, bye to the next round`}
+        className={`relative divide-y divide-dashed divide-slate-700 rounded-md border border-dashed border-slate-600 bg-slate-900/60 ${out} ${inn}`}
+      >
+        <Side side={m.top} winnerId={null} labels={labels} bye={false} />
+        <div className="flex min-h-12 items-center px-2 text-xs uppercase tracking-wide text-slate-400">
+          Bye · advances to round 2
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`relative divide-y divide-slate-700 rounded-md border border-slate-700 bg-slate-900 ${out} ${inn}`}>
       <Side side={m.top} winnerId={m.winner_team_id} labels={labels} bye={!!m.top && byes.has(m.top.team_id)} />
       <Side side={m.bottom} winnerId={m.winner_team_id} labels={labels} bye={!!m.bottom && byes.has(m.bottom.team_id)} />
+      {m.no_espn_game ? <p className="px-2 py-1 text-xs italic text-amber-300/80">No matching ESPN game</p> : null}
     </div>
+  );
+}
+/** Games outside the tree (3rd and 5th place), each labeled with the overall places it decides. */
+function PlacementGames({ games, labels }: { games: BracketMatchup[]; labels: Record<number, TeamLabel> }) {
+  const none = new Set<number>();
+  return (
+    <section aria-label="Placement games" className="mt-4 grid gap-4 sm:grid-cols-2">
+      {games.map((m) => (
+        <div key={m.id} className="max-w-72">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-300">{m.label}</h3>
+          {m.overall_places?.length === 2 ? (
+            <p className="mb-2 text-xs text-slate-400">
+              Decides {ordinal(m.overall_places[0])} and {ordinal(m.overall_places[1])} overall
+            </p>
+          ) : null}
+          <Matchup m={m} labels={labels} byes={none} stubIn={false} stubOut={false} />
+        </div>
+      ))}
+    </section>
   );
 }
 
@@ -162,14 +197,27 @@ export function BracketTree({
         </div>
       ) : null}
 
+      {tree.placement_games?.length ? <PlacementGames games={tree.placement_games} labels={labels} /> : null}
+      {tree.notes?.length ? (
+        <ul className="mt-3 space-y-1 text-xs text-slate-400">
+          {tree.notes.map((n) => (
+            <li key={n} className="first-letter:uppercase">
+              {n}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {tree.placements.length > 0 ? (
         <ol className="mt-4 grid gap-1 text-sm sm:grid-cols-2">
           {[...tree.placements]
             .sort((a, b) => a.place - b.place)
             .map((p) => (
               <li key={p.place} className="flex gap-2">
-                <span className="w-10 text-slate-400">{ordinal(p.place)}</span>
+                <span className="w-10 shrink-0 text-slate-400">{ordinal(p.place)}</span>
                 <span className="font-medium text-slate-100">{labels[p.team_id]?.manager ?? p.manager}</span>
+                {p.overall_place && p.overall_place !== p.place ? (
+                  <span className="text-slate-400">({ordinal(p.overall_place)} overall)</span>
+                ) : null}
               </li>
             ))}
         </ol>

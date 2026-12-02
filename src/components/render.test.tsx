@@ -87,6 +87,62 @@ describe("brackets", () => {
     expect(dualOut).toContain("BYE");
     expect(dualOut).toContain("Losers Bracket");
   });
+  it("shows the Winners 5th place game and the rule-based Losers Bracket for 2024 and 2025", () => {
+    for (const year of [2024, 2025]) {
+      const season = views.find((v) => v.year === year)!;
+      const out = html(<SeasonBracket season={season} />);
+      expect(out).toContain("5th place game");
+      expect(out).toContain("Decides 5th and 6th overall");
+      expect(out).toContain("Decides 11th and 12th overall");
+      expect(out).toContain("3rd place game");
+      expect(out).toContain("Decides 9th and 10th overall");
+      expect(out).toContain("Bye · advances to round 2");
+      expect(out).toContain("(7th overall)");
+      expect(out).not.toContain("No matching ESPN game");
+    }
+  });
+  it("labels bye cards, placement games and missing ESPN games", () => {
+    const side = (seed: number, id: number, score: number | null) => ({ seed, team_id: id, score });
+    const tree = {
+      seeds: [
+        { seed: 7, team_id: 1, bye: true },
+        { seed: 9, team_id: 2 },
+        { seed: 12, team_id: 3 },
+      ],
+      rounds: [
+        {
+          round: 1,
+          name: "Round 1",
+          matchups: [
+            { id: "L-R1-BYE7", top: side(7, 1, null), bottom: null, winner_team_id: null, bye: true },
+            { id: "L-R1-9v12", top: side(9, 2, 100), bottom: side(12, 3, 90), winner_team_id: 2 },
+          ],
+        },
+      ],
+      placement_games: [
+        {
+          id: "L-PLACE-5",
+          top: side(9, 2, null),
+          bottom: side(12, 3, null),
+          winner_team_id: null,
+          label: "5th place game",
+          overall_places: [11, 12],
+          no_espn_game: true,
+        },
+      ],
+      notes: ["no matching ESPN game: Losers Bracket 5th place game (seed 9 v seed 12, week 17)"],
+      placements: [{ place: 1, team_id: 1, manager: "alpha", overall_place: 7 }],
+    };
+    const labels = { 1: { name: "A", manager: "Alpha" }, 2: { name: "B", manager: "Bravo" }, 3: { name: "C", manager: "Cy" } };
+    const out = html(<BracketTree tree={tree} labels={labels} title="t" />);
+    expect(out).toContain("Bye · advances to round 2");
+    expect(out).toContain('aria-label="Seed 7, Alpha, bye to the next round"');
+    expect(out).toContain("5th place game");
+    expect(out).toContain("Decides 11th and 12th overall");
+    expect(out).toContain("No matching ESPN game");
+    expect(out).toContain("no matching ESPN game: Losers Bracket 5th place game");
+    expect(out).toContain("(7th overall)");
+  });
   it("handles a season with no bracket", () => {
     const none = views.find((v) => v.format === "none");
     if (none) expect(html(<SeasonBracket season={none} />)).toContain("No bracket data");
