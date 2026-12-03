@@ -58,6 +58,22 @@ def test_dual6_draft_order_computed_from_brackets():
     assert not any(c["confirmed"] for c in order)
 
 
+def test_winners_5th_6th_game_winner_picks_7th_from_2025():
+    m = _model(2025, 12, 11, 6, "dual6")
+    order = build_bracket(m)["bracket"]["draft_order_next"]
+    assert [c["manager"] for c in order[:6]] == ["team-7", "team-8", "team-9", "team-10", "team-11", "team-12"]
+    # the game winner (Winners 5th, team-5) picks 7th, the loser (team-6) 8th
+    assert [order[6]["manager"], order[7]["manager"]] == ["team-5", "team-6"]
+    assert order[6]["source"] == "winners_5th_6th_game_winner"
+
+
+def test_2024_and_losers_5th_6th_keep_normal_order():
+    o24 = build_bracket(_model(2024, 12, 11, 6, "dual6"))["bracket"]["draft_order_next"]
+    assert [o24[6]["manager"], o24[7]["manager"]] == ["team-6", "team-5"]  # 2024: Winners 6th then 5th
+    o25 = build_bracket(_model(2025, 12, 11, 6, "dual6"))["bracket"]["draft_order_next"]
+    assert [o25[4]["manager"], o25[5]["manager"]] == ["team-11", "team-12"]  # Losers 5th, 6th unchanged
+
+
 def test_draft_order_not_computed_before_2024():
     m = _model(2023, 12, 11, 6, "dual6")
     assert build_bracket(m)["bracket"]["draft_order_next"] is None

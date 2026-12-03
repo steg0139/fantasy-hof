@@ -21,6 +21,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from .normalize import decided
 
 DRAFT_ORDER_FIRST_YEAR = 2024  # next-year draft order is built only for dual6 seasons >= 2024
+WINNERS_5TH_PICK_FIRST_YEAR = 2025  # Winners 5th/6th game is not for money: its winner picks 7th
 RULES_FIRST_YEAR = 2024  # the league-rules display: 5th place game and the rule-based Losers Bracket
 WINNERS_TIER = "WINNERS_BRACKET"
 LOSERS_TIER = "LOSERS_CONSOLATION_LADDER"
@@ -333,15 +334,23 @@ def detect_format(winner_games: List[Dict[str, Any]]) -> str:
 def compute_draft_order(
     fmt: str, year: int, winners: Optional[Dict[str, Any]], losers: Optional[Dict[str, Any]]
 ) -> Optional[List[Dict[str, Any]]]:
-    """Choices 1-6 Losers 1st-6th, 7 Winners 6th ... 12 Champion. Dual6 seasons >= 2024 only."""
+    """Choices 1-6 Losers 1st-6th, 7 Winners 6th ... 12 Champion. Dual6 seasons >= 2024 only.
+
+    From 2025 the Winners 5th/6th place game winner takes choice 7 and the loser choice 8
+    (the placements keep the game result). 2024 keeps the normal order (its picks are overrides).
+    """
     if fmt != "dual6" or year < DRAFT_ORDER_FIRST_YEAR or not winners or not winners["placements"]:
         return None
     w = {p["place"]: p["manager"] for p in winners["placements"]}
     lo = {p["place"]: p["manager"] for p in (losers["placements"] if losers else [])}
     managers: List[Optional[str]] = [lo.get(i) for i in range(1, 7)]
     managers += [w.get(6), w.get(5), w.get(4), w.get(3), w.get(2), w.get(1)]
+    sources = list(DRAFT_SOURCES)
+    if year >= WINNERS_5TH_PICK_FIRST_YEAR:
+        managers[6], managers[7] = w.get(5), w.get(6)
+        sources[6], sources[7] = "winners_5th_6th_game_winner", "winners_5th_6th_game_loser"
     return [
-        {"choice": i + 1, "manager": m or None, "source": DRAFT_SOURCES[i], "confirmed": False}
+        {"choice": i + 1, "manager": m or None, "source": sources[i], "confirmed": False}
         for i, m in enumerate(managers)
     ]
 
