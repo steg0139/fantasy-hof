@@ -8,7 +8,8 @@ Internal season model (plain dicts):
         away is None for a bye. winner is HOME, AWAY, TIE or UNDECIDED.
   draft: {type, picks: [{overall, round, round_pick, team_id, player_id, price}]}
   players: {player_id: {name, position, total}}
-  weekly: {team_id: {week: [{player_id, slot, points}]}}   (only when ESPN provides it)
+  weekly: {team_id: {week: [{player_id, slot, points, name?, position?}]}}   (only when ESPN provides it)
+  lineup_slots: {lineup slot id: seats} from settings.rosterSettings.lineupSlotCounts (non-zero only)
   transactions: [{week, team_id, type, player_id}]   (executed ADD items only)
   tx_coverage: {periods: [scoring periods fetched], record_periods: [periods with any transaction record]}
 """
@@ -230,7 +231,8 @@ def normalize_weekly(raw: Dict[str, Any]) -> Dict[int, Dict[int, List[Dict[str, 
         for sp, teams in raw["hofWeekly"].items():
             for tid, rows in teams.items():
                 weekly.setdefault(int(tid), {})[int(sp)] = [
-                    {"player_id": r["playerId"], "slot": r["lineupSlotId"], "points": r["points"]} for r in rows]
+                    {"player_id": r["playerId"], "slot": r["lineupSlotId"], "points": r["points"],
+                     **{k: r[k] for k in ("name", "position") if r.get(k)}} for r in rows]
         return weekly
     for item in raw.get("schedule") or []:
         week = int(item.get("matchupPeriodId") or 0)
@@ -254,6 +256,9 @@ def normalize_weekly(raw: Dict[str, Any]) -> Dict[int, Dict[int, List[Dict[str, 
     return weekly
 
 
+def lineup_slots(raw: Dict[str, Any]) -> Dict[int, int]:
+    counts = ((raw.get("settings") or {}).get("rosterSettings") or {}).get("lineupSlotCounts") or {}
+    return {int(k): int(v) for k, v in sorted(counts.items(), key=lambda kv: int(kv[0])) if int(v) > 0}
 def normalize_draft(raw: Dict[str, Any]) -> Dict[str, Any]:
     settings = ((raw.get("settings") or {}).get("draftSettings") or {})
     dtype = "auction" if str(settings.get("type", "")).upper() == "AUCTION" else "snake"
@@ -355,6 +360,7 @@ def normalize_season(
         "draft": normalize_draft(raw),
         "players": normalize_players(raw),
         "weekly": normalize_weekly(raw),
+        "lineup_slots": lineup_slots(raw),
         "transactions": normalize_transactions(raw),
         "tx_coverage": tx_coverage(raw),
         "scoring": scoring_map(raw),

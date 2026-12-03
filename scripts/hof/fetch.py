@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from .config import Config, ROOT, redact
+from .normalize import POSITIONS
 
 BASE = "https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl"
 # mMatchupScore adds schedule[].playoffTierType (brackets); mBoxscore adds weekly lineups (waivers).
@@ -194,8 +195,14 @@ def _trim_entries(entries: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         pid = e.get("playerId", (pool.get("player") or {}).get("id"))
         if pid is None:
             continue
-        rows.append({"playerId": int(pid), "lineupSlotId": int(e.get("lineupSlotId", 20)),
-                     "points": round(float(pool.get("appliedStatTotal") or 0.0), 2)})
+        row = {"playerId": int(pid), "lineupSlotId": int(e.get("lineupSlotId", 20)),
+               "points": round(float(pool.get("appliedStatTotal") or 0.0), 2)}
+        player = pool.get("player") or {}
+        if player.get("fullName"):  # optional: names dropped players for lineup efficiency and the draft board
+            row["name"] = str(player["fullName"])
+        if POSITIONS.get(player.get("defaultPositionId")):
+            row["position"] = POSITIONS[player["defaultPositionId"]]
+        rows.append(row)
     return rows
 
 

@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "top_bench": {
+      "type": ["object", "null"],
+      "required": ["player_id", "name", "position", "points"],
+      "properties": {
+        "player_id": {"type": "integer"},
+        "name": {"type": ["string", "null"]},
+        "position": {"type": ["string", "null"]},
+        "points": {"type": "number"}
+      }
+    },
+    "blunder": {
+      "type": "object",
+      "required": ["week", "team_id", "manager", "team_name", "actual", "optimal", "bench_left", "top_bench"],
+      "properties": {
+        "week": {"type": "integer"},
+        "team_id": {"type": "integer"},
+        "manager": {"type": "string"},
+        "team_name": {"type": "string"},
+        "actual": {"type": "number"},
+        "optimal": {"type": "number"},
+        "bench_left": {"type": "number"},
+        "top_bench": {"$ref": "#/definitions/top_bench"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons", "all_time", "biggest_blunder"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "available", "reason", "weeks", "teams", "rows", "weekly_blunders",
+                     "best_setters", "worst_setters", "score_mismatch_weeks"],
+        "properties": {
+          "status": {"enum": ["final", "in_progress"]},
+          "available": {"type": "boolean"},
+          "reason": {"type": ["string", "null"]},
+          "weeks": {"type": "array", "items": {"type": "integer"}},
+          "score_mismatch_weeks": {"type": "integer", "minimum": 0},
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["team_id", "manager", "team_name", "weeks", "actual", "optimal", "bench_left",
+                           "efficiency", "perfect_weeks", "unknown_players"],
+              "properties": {
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "team_name": {"type": "string"},
+                "weeks": {"type": "integer"},
+                "actual": {"type": "number"},
+                "optimal": {"type": "number"},
+                "bench_left": {"type": "number"},
+                "efficiency": {"type": "number"},
+                "perfect_weeks": {"type": "integer"},
+                "unknown_players": {"type": "integer"}
+              }
+            }
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["team_id", "manager", "team_name", "week", "actual", "optimal", "bench_left",
+                           "efficiency", "unknown_players"],
+              "properties": {
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "team_name": {"type": "string"},
+                "week": {"type": "integer"},
+                "actual": {"type": "number"},
+                "optimal": {"type": "number"},
+                "bench_left": {"type": "number"},
+                "efficiency": {"type": "number"},
+                "unknown_players": {"type": "integer"}
+              }
+            }
+          },
+          "weekly_blunders": {"type": "array", "items": {"$ref": "#/definitions/blunder"}},
+          "best_setters": {"type": "array", "items": {"type": "string"}},
+          "worst_setters": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "all_time": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["manager", "seasons", "weeks", "actual", "optimal", "bench_left", "efficiency",
+                     "perfect_weeks", "best_year", "best_efficiency", "worst_year", "worst_efficiency"],
+        "properties": {
+          "manager": {"type": "string"},
+          "seasons": {"type": "integer"},
+          "weeks": {"type": "integer"},
+          "actual": {"type": "number"},
+          "optimal": {"type": "number"},
+          "bench_left": {"type": "number"},
+          "efficiency": {"type": "number"},
+          "perfect_weeks": {"type": "integer"},
+          "best_year": {"type": ["integer", "null"]},
+          "best_efficiency": {"type": ["number", "null"]},
+          "worst_year": {"type": ["integer", "null"]},
+          "worst_efficiency": {"type": ["number", "null"]}
+        }
+      }
+    },
+    "biggest_blunder": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "allOf": [{"$ref": "#/definitions/blunder"}],
+          "required": ["year"],
+          "properties": {"year": {"type": "integer"}}
+        }
+      ]
+    }
+  }
+}

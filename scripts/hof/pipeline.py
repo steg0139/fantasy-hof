@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .brackets import build_bracket
 from .draft_awards import build_draft_awards
+from . import lineup
 from .luck import build_luck
 from .median import all_time_from, median_seasons_out
 from .normalize import decided, game_periods
@@ -154,6 +155,7 @@ def build_outputs(
     draft: Dict[str, Any] = {}
     waivers: Dict[str, Any] = {}
     activity: Dict[str, Any] = {}
+    lineups: Dict[str, Any] = {}
     period_games: List[Dict[str, Any]] = []
     sim_inputs: Dict[str, Any] = {}
     for year, model in sorted(models.items()):
@@ -178,6 +180,7 @@ def build_outputs(
         if gems or model["weekly"]:
             waivers[str(year)] = gems
         activity[str(year)] = build_waiver_season(model)
+        lineups[str(year)] = lineup.build_season(model)
     all_models: Dict[int, Dict[str, Any]] = dict(models)
     median_seasons = median_seasons_out(models)
     for year_s, entry in carried.get("seasons", {}).items():
@@ -188,7 +191,8 @@ def build_outputs(
         all_models[year] = model_from_output(entry, carried.get("period_scores"))
         period_games += [r for r in carried.get("period_scores", []) if r["year"] == year]
         for key, target in (("brackets", brackets), ("draft_awards", draft), ("waiver_gems", waivers),
-                            ("waiver_activity", activity), ("median", median_seasons)):
+                            ("waiver_activity", activity), ("lineup_efficiency", lineups),
+                            ("median", median_seasons)):
             if year_s in carried.get(key, {}):
                 target[year_s] = carried[key][year_s]
     all_time, totals = all_time_from(median_seasons)
@@ -214,6 +218,7 @@ def build_outputs(
         "waiver_activity": {"meta": m, "seasons": dict(sorted(activity.items())),
                             "all_time": build_waiver_totals(activity)},
         "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
+        "lineup_efficiency": {"meta": m, "seasons": dict(sorted(lineups.items())), **lineup.build_all_time(lineups)},
         "luck": {"meta": m, **build_luck(all_models)},
         "weekly_awards": {"meta": m, "seasons": build_weekly_awards(all_models)},
         "brackets": {"meta": m, "brackets": brackets},

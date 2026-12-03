@@ -12,7 +12,8 @@ DATA_DIR = ROOT / "src" / "data"
 SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
              "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard",
-             "power_rankings", "power_rankings_history", "predictions", "luck", "weekly_awards"]
+             "power_rankings", "power_rankings_history", "predictions", "luck", "weekly_awards",
+             "lineup_efficiency"]
 
 
 def dumps(obj: Any) -> str:
@@ -78,7 +79,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
         return None
 
     out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {}, "waiver_activity": {},
-                           "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None,
+                           "lineup_efficiency": {}, "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None,
                            "power_history": {}, "power_rankings": None, "predictions": None}
     seasons = real("seasons")
     if seasons:
@@ -86,6 +87,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
     for key, name, field in (("brackets", "brackets", "brackets"), ("draft_awards", "draft_awards", "seasons"),
                              ("waiver_gems", "waiver_gems", "seasons"),
                              ("waiver_activity", "waiver_activity", "seasons"),
+                             ("lineup_efficiency", "lineup_efficiency", "seasons"),
                              ("median", "median_standings", "seasons")):
         data = real(name)
         if data:
