@@ -28,6 +28,7 @@ DATA_FILES = [
     "predictions",
     "luck",
     "weekly_awards",
+    "draft_board",
 ]
 
 

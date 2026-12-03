@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "position_counts": {
+      "type": "object",
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons", "tendencies"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "available", "reason", "draft_type", "pick_count", "missing_names",
+                     "unknown_positions", "picks"],
+        "properties": {
+          "status": {"enum": ["final", "in_progress"]},
+          "available": {"type": "boolean"},
+          "reason": {"type": ["string", "null"]},
+          "draft_type": {"enum": ["snake", "auction", null]},
+          "pick_count": {"type": "integer", "minimum": 0},
+          "missing_names": {"type": "integer", "minimum": 0},
+          "unknown_positions": {"type": "integer", "minimum": 0},
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["overall", "round", "round_pick", "team_id", "manager", "team_name", "player_id",
+                           "player", "name_known", "position", "price"],
+              "properties": {
+                "overall": {"type": "integer"},
+                "round": {"type": "integer"},
+                "round_pick": {"type": "integer"},
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "team_name": {"type": "string"},
+                "player_id": {"type": "integer"},
+                "player": {"type": "string"},
+                "name_known": {"type": "boolean"},
+                "position": {"type": ["string", "null"]},
+                "price": {"type": ["integer", "null"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "tendencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["manager", "seasons", "unknown_positions", "rounds_1_2", "first_pick"],
+        "properties": {
+          "manager": {"type": "string"},
+          "seasons": {"type": "integer", "minimum": 0},
+          "unknown_positions": {"type": "integer", "minimum": 0},
+          "rounds_1_2": {
+            "type": "object",
+            "required": ["overall", "by_year"],
+            "properties": {
+              "overall": {"$ref": "#/definitions/position_counts"},
+              "by_year": {"type": "object", "additionalProperties": {"$ref": "#/definitions/position_counts"}}
+            }
+          },
+          "first_pick": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["seasons", "average"],
+              "properties": {
+                "seasons": {"type": "integer", "minimum": 0},
+                "average": {"type": ["number", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
