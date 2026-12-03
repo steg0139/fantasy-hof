@@ -9,6 +9,8 @@ import type {
   PredictionsFile,
   ScoreboardFile,
   Season,
+  WeeklyAwardsFile,
+  WeeklyAwardsWeek,
 } from "./types";
 
 export const FEE_START_YEAR = 2020;
@@ -295,4 +297,16 @@ export function formatOdds(p: number): string {
   if (p < 0.005) return "<1%";
   if (p > 0.995) return ">99%";
   return `${Math.round(p * 100)}%`;
+}
+
+/** Latest week's awards of the in-progress current season, or null (card hidden) when there are none. */
+export function currentWeekAwards(
+  file: WeeklyAwardsFile,
+  seasons: Season[],
+  currentYear: number,
+): WeeklyAwardsWeek | null {
+  const season = seasons.find((s) => s.year === currentYear);
+  if (!season || season.status !== "in_progress") return null;
+  const weeks = file.seasons[String(currentYear)]?.weeks ?? [];
+  return weeks.length === 0 ? null : weeks[weeks.length - 1];
 }

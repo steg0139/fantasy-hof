@@ -3,10 +3,11 @@ import type { BracketSeasonView } from "@/components/BracketsView";
 import type { StandingsSeasonView } from "@/components/StandingsView";
 import type { PayoutLine } from "@/components/PayoutCard";
 import type { TeamLabel } from "@/components/BracketTree";
+import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
 import { displayName, getBracketsFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
-import type { PayoutCategory, Season } from "./types";
+import { AWARD_KEYS, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
 export const PAYOUT_LABELS: Record<PayoutCategory, string> = {
   first: "Champion",
@@ -139,4 +140,19 @@ export function waiverActivityView(): WaiverActivityView {
     record_total: r.best_year === null ? null : r.best_total,
   }));
   return { seasons, allTime, asOf: file.meta.generated_at, currentYear: file.meta.current_year };
+}
+
+/** Resolve manager ids to display names for the weekly awards components. */
+export function awardsRows(week: WeeklyAwardsWeek): AwardsRows {
+  const rows = {} as AwardsRows;
+  for (const key of AWARD_KEYS) {
+    rows[key] = week.awards[key].map((e) => ({
+      name: displayName(e.manager),
+      team_name: e.team_name,
+      opponent_name: displayName(e.opponent),
+      score: e.score,
+      opponent_score: e.opponent_score,
+    }));
+  }
+  return rows;
 }

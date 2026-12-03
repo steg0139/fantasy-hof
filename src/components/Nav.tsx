@@ -16,6 +16,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/power-rankings", label: "Power Rankings" },
       { href: "/standings", label: "Standings" },
       { href: "/brackets", label: "Brackets" },
+      { href: "/awards", label: "Weekly Awards" },
     ],
   },
   {
@@ -25,6 +26,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/records", label: "Records" },
       { href: "/all-time", label: "All-Time" },
       { href: "/median", label: "Median Lab" },
+      { href: "/luck", label: "Luck Index" },
     ],
   },
   {

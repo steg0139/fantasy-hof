@@ -509,3 +509,62 @@ export interface UnmappedOwnersFile {
   meta: Meta;
   unmapped: { year: number; owner_id: string; display_name: string; team_name: string }[];
 }
+
+export interface LuckTeam {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  games: number;
+  actual_wins: number;
+  expected_wins: number;
+  luck: number;
+}
+export interface LuckSeasonPick {
+  year: number;
+  manager: ManagerId;
+  team_name: string;
+  actual_wins: number;
+  expected_wins: number;
+  luck: number;
+}
+export interface LuckFile {
+  meta: Meta;
+  seasons: Record<string, { teams: LuckTeam[] }>;
+  all_time: {
+    manager: ManagerId;
+    seasons: number;
+    games: number;
+    actual_wins: number;
+    expected_wins: number;
+    luck: number;
+  }[];
+  luckiest: LuckSeasonPick | null;
+  unluckiest: LuckSeasonPick | null;
+}
+
+export const AWARD_KEYS = [
+  "high_score",
+  "low_score",
+  "biggest_blowout",
+  "closest_game",
+  "most_points_in_loss",
+  "fewest_points_in_win",
+] as const;
+export type AwardKey = (typeof AWARD_KEYS)[number];
+export interface AwardEntry {
+  manager: ManagerId;
+  team_name: string;
+  opponent: ManagerId;
+  opponent_team_name: string;
+  score: number;
+  opponent_score: number;
+}
+export interface WeeklyAwardsWeek {
+  week: number;
+  is_playoff: boolean;
+  awards: Record<AwardKey, AwardEntry[]>;
+}
+export interface WeeklyAwardsFile {
+  meta: Meta;
+  seasons: Record<string, { weeks: WeeklyAwardsWeek[] }>;
+}

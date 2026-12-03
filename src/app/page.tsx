@@ -1,5 +1,7 @@
+import { AwardsList } from "@/components/AwardsList";
 import { Badge } from "@/components/Badge";
 import { Card, EmptyState, PageHeading } from "@/components/Card";
+import Link from "next/link";
 import { MatchupsCard } from "@/components/MatchupsCard";
 import { PowerRankingsSnippet } from "@/components/PowerRankings";
 import {
@@ -9,10 +11,13 @@ import {
   getRecordsFile,
   getScoreboardFile,
   getSeasons,
+  getWeeklyAwardsFile,
 } from "@/lib/data";
 import { formatMoney, formatScore } from "@/lib/format";
+import { awardsRows } from "@/lib/views";
 import {
   currentSeasonHigh,
+  currentWeekAwards,
   hallOfShame,
   reigningChampion,
   trophyCase,
@@ -27,6 +32,7 @@ export default function HomePage() {
   const currentYear = getRecordsFile().meta.current_year;
   const high = currentSeasonHigh(seasons, currentYear, HIGH_SCORE_PRIZE);
   const board = visibleScoreboard(getScoreboardFile(), seasons, currentYear);
+  const awards = currentWeekAwards(getWeeklyAwardsFile(), seasons, currentYear);
   const power = visiblePowerRankings(getPowerRankingsFile(), currentYear);
   const champ = reigningChampion(seasons);
   const trophies = trophyCase(seasons, getBracketsFile());
@@ -48,6 +54,16 @@ export default function HomePage() {
       )}
 
       {board ? <MatchupsCard board={board} /> : null}
+      {awards ? (
+        <Card title={`Week ${awards.week} awards`}>
+          <AwardsList awards={awardsRows(awards)} />
+          <p className="mt-3 text-sm">
+            <Link href={`/awards?season=${currentYear}&week=${awards.week}`} className="text-amber-300 underline">
+              See all weekly awards
+            </Link>
+          </p>
+        </Card>
+      ) : null}
       {power ? <PowerRankingsSnippet file={power} /> : null}
       <Card title={`${currentYear} weekly high-score prize`}>
         {high ? (

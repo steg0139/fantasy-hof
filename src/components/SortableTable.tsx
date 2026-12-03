@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { formatMoney, formatPct, formatScore } from "@/lib/format";
 
-export type CellFormat = "text" | "int" | "money" | "profit" | "pct" | "score";
+export type CellFormat = "text" | "int" | "money" | "profit" | "pct" | "score" | "dec" | "luck";
 export type CellValue = string | number | null;
 
 export interface Column {
@@ -29,6 +29,10 @@ function formatCell(value: CellValue, format: CellFormat = "text"): string {
       return formatPct(value);
     case "score":
       return formatScore(value);
+    case "dec":
+      return value.toFixed(2);
+    case "luck":
+      return value > 0 ? `+${value.toFixed(2)}` : value.toFixed(2);
     default:
       return String(value);
   }
@@ -37,6 +41,7 @@ function formatCell(value: CellValue, format: CellFormat = "text"): string {
 function toneClass(value: CellValue, format?: CellFormat): string {
   if (typeof value !== "number") return "";
   if (format === "money" && value > 0) return "text-amber-300";
+  if (format === "luck") return value > 0 ? "text-emerald-300" : value < 0 ? "text-rose-300" : "";
   if (format === "profit") return value > 0 ? "text-emerald-300" : value < 0 ? "text-rose-300" : "";
   return "";
 }

@@ -3,6 +3,7 @@ import brackets from "@/data/brackets.json";
 import draftAwards from "@/data/draft_awards.json";
 import legacyOverrides from "@/data/legacy_overrides.json";
 import lore from "@/data/lore.json";
+import luck from "@/data/luck.json";
 import managers from "@/data/managers.json";
 import medianStandings from "@/data/median_standings.json";
 import ownersMap from "@/data/owners_map.json";
@@ -15,10 +16,12 @@ import seasons from "@/data/seasons.json";
 import unmappedOwners from "@/data/unmapped_owners.json";
 import waiverActivity from "@/data/waiver_activity.json";
 import waiverGems from "@/data/waiver_gems.json";
+import weeklyAwards from "@/data/weekly_awards.json";
 import type {
   BracketsFile,
   DraftAwardsFile,
   LegacyOverrides,
+  LuckFile,
   Lore,
   ManagersFile,
   MedianStandingsFile,
@@ -34,6 +37,7 @@ import type {
   UnmappedOwnersFile,
   WaiverActivityFile,
   WaiverGemsFile,
+  WeeklyAwardsFile,
 } from "./types";
 
 // JSON imports widen literal unions (e.g. "final" to string), so cast once here.
@@ -47,6 +51,9 @@ export const getWaiverActivityFile = (): WaiverActivityFile =>
   waiverActivity as unknown as WaiverActivityFile;
 export const getMedianStandingsFile = (): MedianStandingsFile =>
   medianStandings as unknown as MedianStandingsFile;
+export const getLuckFile = (): LuckFile => luck as unknown as LuckFile;
+export const getWeeklyAwardsFile = (): WeeklyAwardsFile =>
+  weeklyAwards as unknown as WeeklyAwardsFile;
 export const getScoreboardFile = (): ScoreboardFile => scoreboard as unknown as ScoreboardFile;
 export const getPowerRankingsFile = (): PowerRankingsFile => powerRankings as unknown as PowerRankingsFile;
 export const getPowerRankingsHistoryFile = (): PowerRankingsHistoryFile =>
@@ -78,6 +85,8 @@ export function getAllMeta(): Meta[] {
     getPowerRankingsFile().meta,
     getPowerRankingsHistoryFile().meta,
     getPredictionsFile().meta,
+    getLuckFile().meta,
+    getWeeklyAwardsFile().meta,
     getUnmappedOwnersFile().meta,
   ];
 }
