@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "draft_awards", "predictions", "power_rankings", "head_to_head", "records", "draft_order"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "draft_awards": {
+      "type": "object",
+      "required": ["top_n", "steal_round", "steal_price", "steal_finish", "bust_round", "bust_price",
+                   "special_positions", "special_early_rank", "special_bust_bottom", "special_late_rank",
+                   "special_steal_top"],
+      "properties": {
+        "top_n": {"type": "integer"},
+        "steal_round": {"type": "integer"},
+        "steal_price": {"type": "number"},
+        "steal_finish": {"type": "integer"},
+        "bust_round": {"type": "integer"},
+        "bust_price": {"type": "number"},
+        "special_positions": {"type": "array", "items": {"type": "string"}},
+        "special_early_rank": {"type": "integer"},
+        "special_bust_bottom": {"type": "integer"},
+        "special_late_rank": {"type": "integer"},
+        "special_steal_top": {"type": "integer"}
+      }
+    },
+    "predictions": {
+      "type": "object",
+      "required": ["n_sims", "half_life_weeks", "std_prior_weeks", "projection_weight", "n_teams", "n_playoff"],
+      "properties": {
+        "n_sims": {"type": "integer"},
+        "half_life_weeks": {"type": "number"},
+        "std_prior_weeks": {"type": "number"},
+        "projection_weight": {"type": "number"},
+        "n_teams": {"type": "integer"},
+        "n_playoff": {"type": "integer"}
+      }
+    },
+    "power_rankings": {
+      "type": "object",
+      "required": ["weights", "form_weeks", "normalization"],
+      "properties": {
+        "weights": {"type": "object", "additionalProperties": {"type": "number"}},
+        "form_weeks": {"type": "integer"},
+        "normalization": {"type": "string"}
+      }
+    },
+    "head_to_head": {"type": "object", "required": ["min_games"], "properties": {"min_games": {"type": "integer"}}},
+    "records": {
+      "type": "object",
+      "required": ["top_n", "fee_start_year"],
+      "properties": {"top_n": {"type": "integer"}, "fee_start_year": {"type": "integer"}}
+    },
+    "draft_order": {
+      "type": "object",
+      "required": ["bracket_first_year", "non_money_pick_first_year"],
+      "properties": {
+        "bracket_first_year": {"type": "integer"},
+        "non_money_pick_first_year": {"type": "integer"}
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@ CURRENT = 2026
 ENV = {"LEAGUE_ID": "123", "START_YEAR": "2015", "END_YEAR": "2026", "CURRENT_YEAR": "2026"}
 OVERRIDES = {"seasons": {}}
 NAMES = ["seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity", "median_standings",
-         "brackets", "unmapped_owners", "luck", "weekly_awards", "head_to_head"]
+         "brackets", "unmapped_owners", "luck", "weekly_awards", "head_to_head", "rules"]
 
 
 def in_progress_raw(played_weeks, owner_ids=None):

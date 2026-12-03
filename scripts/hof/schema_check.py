@@ -31,6 +31,7 @@ DATA_FILES = [
     "weekly_awards",
     "draft_board",
     "head_to_head",
+    "rules",
 ]
 
 

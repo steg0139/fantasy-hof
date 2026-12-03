@@ -1,0 +1,53 @@
+{
+  "draft_awards": {
+    "bust_price": 35,
+    "bust_round": 3,
+    "special_bust_bottom": 10,
+    "special_early_rank": 2,
+    "special_late_rank": 2,
+    "special_positions": [
+      "K",
+      "D/ST"
+    ],
+    "special_steal_top": 5,
+    "steal_finish": 12,
+    "steal_price": 5,
+    "steal_round": 8,
+    "top_n": 5
+  },
+  "draft_order": {
+    "bracket_first_year": 2024,
+    "non_money_pick_first_year": 2026
+  },
+  "head_to_head": {
+    "min_games": 3
+  },
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
+  },
+  "power_rankings": {
+    "form_weeks": 3,
+    "normalization": "min-max",
+    "weights": {
+      "all_play": 0.3,
+      "points_for": 0.4,
+      "recent_form": 0.2,
+      "win_pct": 0.1
+    }
+  },
+  "predictions": {
+    "half_life_weeks": 4.0,
+    "n_playoff": 6,
+    "n_sims": 10000,
+    "n_teams": 12,
+    "projection_weight": 0.25,
+    "std_prior_weeks": 3.0
+  },
+  "records": {
+    "fee_start_year": 2020,
+    "top_n": 5
+  }
+}

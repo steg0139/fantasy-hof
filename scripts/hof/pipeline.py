@@ -7,6 +7,7 @@ from .brackets import build_bracket
 from .draft_awards import build_draft_awards
 from . import draft_board, lineup
 from .head_to_head import build_head_to_head
+from .rules import build_rules
 from .luck import build_luck
 from .median import all_time_from, median_seasons_out
 from .normalize import decided, game_periods
@@ -230,6 +231,7 @@ def build_outputs(
                         "tendencies": draft_board.build_tendencies(boards)},
         "luck": {"meta": m, **build_luck(all_models)},
         "head_to_head": {"meta": m, **build_head_to_head(all_models)},
+        "rules": {"meta": m, **build_rules()},
         "weekly_awards": {"meta": m, "seasons": build_weekly_awards(all_models)},
         "brackets": {"meta": m, "brackets": brackets},
         "period_scores": {"meta": m, "games": sorted(
