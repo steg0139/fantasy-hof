@@ -54,7 +54,7 @@ Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-
 ```
 - `category` enum: `first, second, third, regular_season_first, losers_bracket_winner, first_losers_bracket, highest_week`.
 - `payouts` present: used verbatim. Absent: computed from `rules` (2021, 2022, 2026).
-- `draft_order_next` (order for the following year's draft, array of `{choice, manager|null, note}`) overrides the computed order. 2024 holds the confirmed 2025 order (slot 9 is `null`, "TBD"). 2025 holds the partial 2026 order (#1, #7 Josh S, #8 Gabby, #10, #11, #12).
+- `draft_order_next` (order for the following year's draft, array of `{choice, manager|null, note}`) overrides the computed order. 2024 holds the confirmed 2025 order (slot 9 is `null`, "TBD"). 2025 holds the partial 2026 order (#1, #7 Josh S, #8 Gabby, #10, #11, #12; these match the computed order).
 - 2016 to 2019: `buy_in: 0, pot: 0, payouts: []`.
 - Rules for 2021/2022: `{first:100, second:60, regular_season_first:50, third:30, losers_bracket_winner:10}`. 2026: `{first:175, second:125, third:60, regular_season_first:80, highest_week:40}`.
 - The 2020 "First Losers Bracket" prize is categorized `first_losers_bracket` since it is the explicit label in the source. Treated like `losers_bracket_winner` for display.
@@ -88,7 +88,7 @@ Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-
   "losers": { same shape },
   "draft_order_next": [ {"choice":1,"manager":"..","source":"losers_1st|override|...","confirmed":true} ] } } }
 ```
-From 2024 on, `dual6` trees (see README "Brackets from 2024 on") add optional fields: `seeds[].bye`; matchups with `bye: true` (only `top`), `week`, `no_espn_game`; `placement_games[]` (matchups with `label` such as "5th place game" and `overall_places`); `placements[].overall_place` (Losers 1st is 7th overall); and `notes[]` for games ESPN never played. Losers seeds are 7 to 12. Earlier seasons omit these fields. The BracketTree draws bye cards in round 1, placement games below the tree, and a muted note when a game has no ESPN match.
+From 2024 on, `dual6` trees (see README "Brackets from 2024 on") add optional fields (ESPN plays each 5th/6th place pair for two weeks; only the first week counts): `seeds[].bye`; matchups with `bye: true` (only `top`), `week`, `no_espn_game`; `placement_games[]` (matchups with `label` such as "5th place game" and `overall_places`); `placements[].overall_place` (Losers 1st is 7th overall); and `notes[]` for games ESPN never played. Losers seeds are 7 to 12. Earlier seasons omit these fields. The BracketTree draws bye cards in round 1, placement games below the tree, and a muted note when a game has no ESPN match.
 
 In the `dual6` format, seeds 1 and 2 are byes (they appear only from round 2). `single8` seasons (2016 to 2022) have one `winners` bracket of 8 seeds, no `losers` bracket (unless ESPN data supports reconstructing one), and no computed `draft_order_next`. `none` means no bracket data and the UI shows "No bracket data". Round 2: 1 vs lowest remaining seed, 2 vs the other. The bracket is reseeded or fixed per ESPN's setting. `format` is detected from ESPN data (playoff team count in settings, playoff matchup periods, byes), not by year. The script records matchups as ESPN returns them and does not assume.
 Placements 3rd to 6th use ESPN's consolation or placement games where they exist, otherwise round of elimination then seed.
@@ -161,7 +161,7 @@ Normalize the response to the same internal model as espn-api objects so downstr
 
 **Payout computation** (when `payouts` absent): first, second, third from `final_rank` (Winners placements); `regular_season_first` from regular-season rank 1 (record, then PF tiebreak); `losers_bracket_winner` from Losers placement 1; `highest_week` from max single-week score across all weeks (playoffs included). Ties are flagged `needs_review` in the output. Sum is validated against the pot.
 
-**Draft order.** Computed from brackets per R4, with the Winners 5th/6th place game winner at choice 7 and loser at choice 8 from 2025, then `draft_order_next` overrides replace matching choices and mark `confirmed: true`.
+**Draft order.** Computed from brackets per R4, with the standard mapping for 2024 and 2025 and, from the 2026 season, the winner of any playoff game not played for money (decided from the season's payout categories) getting the better pick (today only the Winners 5th/6th game: winner choice 7, loser choice 8), then `draft_order_next` overrides replace matching choices and mark `confirmed: true`.
 
 **Steals.** Candidates: snake round >= 8 or auction price <= 5. Position finish by total season points among all rostered players at the position (ESPN player stats). Steal if finish <= 12 (top-12 at position). Sort by `(round or price)` descending then by finish ascending. Keep top 5 per season.
 

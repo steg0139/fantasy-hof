@@ -14,7 +14,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 ## Each year, by hand
 
 - [ ] Add the new season to `src/data/legacy_overrides.json`: `teams`, `buy_in`, `pot`, `rules` (the payout rules) and `draft_order_next`. Without an entry the season still builds, with a buy-in of 0 and no payouts, so the money pages will be wrong until you add it.
-- [ ] Confirm the draft choice order for next year in `draft_order_next`. It is shown only for 2024 and later. From 2025 the Winners 5th/6th place game winner picks 7th and the loser 8th (not for money); the computed order already does this.
+- [ ] Confirm the draft choice order for next year in `draft_order_next`. It is shown only for 2024 and later. From the 2026 season, a playoff game not played for money gives its winner the better pick: with the 2026 payout rules the Winners 5th/6th place game winner picks 7th and the loser 8th. The computed order decides this from the season's payout `rules`/`payouts`, so check those first. 2024 and 2025 use the standard order.
 - [ ] Add any new managers to `src/data/owners_map.json`, then open `src/data/unmapped_owners.json` and fix every entry (see "Owners and hand-edited files" in the README).
 - [ ] Run the full script once locally and commit what changed in `src/data` and `owners_map.json`:
   `.venv/bin/python scripts/fetch_espn_history.py`

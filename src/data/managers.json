@@ -5089,7 +5089,7 @@
         {
           "earnings": 0,
           "fee": 30,
-          "final_rank": 6,
+          "final_rank": 5,
           "losses": 5,
           "pa": 2377.9,
           "pf": 2454.3,
@@ -10680,7 +10680,7 @@
         {
           "earnings": 0,
           "fee": 30,
-          "final_rank": 5,
+          "final_rank": 6,
           "losses": 4,
           "pa": 2193.7,
           "pf": 2433.6,

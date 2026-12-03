@@ -8339,7 +8339,7 @@
       "status": "final",
       "teams": [
         {
-          "final_rank": 5,
+          "final_rank": 6,
           "losers_bracket_rank": null,
           "losses": 4,
           "made_winners_bracket": true,
@@ -8479,7 +8479,7 @@
           "wins": 4
         },
         {
-          "final_rank": 6,
+          "final_rank": 5,
           "losers_bracket_rank": null,
           "losses": 5,
           "made_winners_bracket": true,

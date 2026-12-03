@@ -6,11 +6,13 @@ The format is detected from the data, never by year:
   none:    no playoff games, or a shape this module does not recognize.
 
 From RULES_FIRST_YEAR on, dual6 seasons are shown by the league's own rules instead of ESPN's ladder:
-  Winners (seeds 1-6): ESPN's winners bracket, plus the 5th place game between the two round 1 losers.
+  Winners (seeds 1-6): ESPN's winners bracket, plus the 5th place game between the two round 1 losers
+  (ESPN plays that pair for two weeks; only the first week counts).
   Losers (seeds 7-12 by regular-season rank): a 6-team single-elimination bracket. Seeds 7 and 8 get a
   bye. Round 1 is 9 v 12 and 10 v 11. Round 2 is seed 7 v the lowest remaining seed and seed 8 v the
-  other winner. Round 3 is the final (Losers 1st/2nd = 7th/8th overall), the 3rd place game between the
-  round 2 losers (9th/10th overall) and the 5th place game between the round 1 losers (11th/12th overall).
+  other winner. Round 3 is the final (Losers 1st/2nd = 7th/8th overall) and the 3rd place game between the
+  round 2 losers (9th/10th overall). The 5th place game between the round 1 losers (11th/12th overall) is
+  played in round 2's week (the first meeting counts; ESPN's following week is meaningless).
 Every game is looked up in the real ESPN matchups for that round's week. A pairing ESPN never played is
 marked no_espn_game and reported; no score is invented.
 """
@@ -21,7 +23,9 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from .normalize import decided
 
 DRAFT_ORDER_FIRST_YEAR = 2024  # next-year draft order is built only for dual6 seasons >= 2024
-WINNERS_5TH_PICK_FIRST_YEAR = 2025  # Winners 5th/6th game is not for money: its winner picks 7th
+NON_MONEY_PICK_FIRST_YEAR = 2026  # from this season a playoff game not played for money gives its winner the better pick
+# Winners Bracket places each payout category pays. A Winners game over places nobody is paid for is not for money.
+PAID_WINNERS_PLACES = {"first": (1,), "second": (2,), "third": (3,)}
 RULES_FIRST_YEAR = 2024  # the league-rules display: 5th place game and the rule-based Losers Bracket
 WINNERS_TIER = "WINNERS_BRACKET"
 LOSERS_TIER = "LOSERS_CONSOLATION_LADDER"
@@ -264,7 +268,7 @@ def add_winners_rules(tree: Dict[str, Any], season: Dict[str, Any], winner_games
         out = ctx.outcome(m)
         losers.append(out[1] if out else None)
     a, b = (losers + [None, None])[:2]
-    game = ctx.game("W-PLACE-5", a, b, first_week + 2, "5th place game", [5, 6])
+    game = ctx.game("W-PLACE-5", a, b, first_week + 1, "5th place game", [5, 6])
     tree["placement_games"] = [game]
     tree["placements"] = [dict(p, overall_place=p["place"]) for p in tree["placements"]]
     ctx.report_missing([(game, "Winners Bracket 5th place game")])
@@ -294,7 +298,7 @@ def build_losers_rules(season: Dict[str, Any], teams: List[int], first_week: int
     oa, ob = ctx.outcome(r2a), ctx.outcome(r2b)
     final = ctx.game("L-R3-M1", oa[0] if oa else None, ob[0] if ob else None, w3)
     third = ctx.game("L-PLACE-3", oa[1] if oa else None, ob[1] if ob else None, w3, "3rd place game", [9, 10])
-    fifth = ctx.game("L-PLACE-5", o912[1] if o912 else None, o1011[1] if o1011 else None, w3,
+    fifth = ctx.game("L-PLACE-5", o912[1] if o912 else None, o1011[1] if o1011 else None, w2,
                      "5th place game", [11, 12])
     pairs = (ctx.places(final, 1, "final") + ctx.places(third, 3, "3rd place game")
              + ctx.places(fifth, 5, "5th place game"))
@@ -332,12 +336,16 @@ def detect_format(winner_games: List[Dict[str, Any]]) -> str:
 
 
 def compute_draft_order(
-    fmt: str, year: int, winners: Optional[Dict[str, Any]], losers: Optional[Dict[str, Any]]
+    fmt: str, year: int, winners: Optional[Dict[str, Any]], losers: Optional[Dict[str, Any]],
+    paid_categories: Optional[Set[str]] = None,
 ) -> Optional[List[Dict[str, Any]]]:
     """Choices 1-6 Losers 1st-6th, 7 Winners 6th ... 12 Champion. Dual6 seasons >= 2024 only.
 
-    From 2025 the Winners 5th/6th place game winner takes choice 7 and the loser choice 8
-    (the placements keep the game result). 2024 keeps the normal order (its picks are overrides).
+    From the 2026 season a game not played for money gives its winner the better pick. The Winners
+    5th/6th game is for money only if the season's payout categories (`paid_categories`, taken from the
+    payouts or rules in legacy_overrides.json) pay place 5 or 6. Otherwise its winner takes choice 7 and
+    its loser choice 8. The Losers Bracket already gives the winner the better pick. Earlier seasons use
+    the standard order.
     """
     if fmt != "dual6" or year < DRAFT_ORDER_FIRST_YEAR or not winners or not winners["placements"]:
         return None
@@ -346,7 +354,8 @@ def compute_draft_order(
     managers: List[Optional[str]] = [lo.get(i) for i in range(1, 7)]
     managers += [w.get(6), w.get(5), w.get(4), w.get(3), w.get(2), w.get(1)]
     sources = list(DRAFT_SOURCES)
-    if year >= WINNERS_5TH_PICK_FIRST_YEAR:
+    paid_places = {pl for c in (paid_categories or set()) for pl in PAID_WINNERS_PLACES.get(c, ())}
+    if year >= NON_MONEY_PICK_FIRST_YEAR and not paid_places & {5, 6}:
         managers[6], managers[7] = w.get(5), w.get(6)
         sources[6], sources[7] = "winners_5th_6th_game_winner", "winners_5th_6th_game_loser"
     return [
@@ -372,8 +381,25 @@ def apply_draft_override(
     return [base[k] for k in sorted(base)]
 
 
+def _rules_placement_games(placement_games: List[Dict[str, Any]],
+                           winner_games: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ESPN schedules the 5th/6th place pair (the two round 1 losers) for two weeks and only the FIRST
+    week counts. Any other placement game (the 3rd place game) keeps the last playoff week."""
+    last_week = max(g["week"] for g in winner_games)
+    first_week = min(g["week"] for g in winner_games)
+    first_round = [g for g in winner_games if g["week"] == first_week and g["away"] is not None]
+    r1_losers = {wl[1] for wl in (_winner_loser(g) for g in first_round) if wl}
+    out = [g for g in placement_games
+           if g["week"] == last_week and not {g["home"], g["away"]} <= r1_losers]
+    pair_games = [g for g in placement_games if {g["home"], g["away"]} <= r1_losers]
+    if pair_games:
+        out.append(min(pair_games, key=lambda g: g["week"]))
+    return out
+
+
 def build_bracket(
-    season: Dict[str, Any], override_order: Optional[List[Dict[str, Any]]] = None
+    season: Dict[str, Any], override_order: Optional[List[Dict[str, Any]]] = None,
+    paid_categories: Optional[Set[str]] = None,
 ) -> Dict[str, Any]:
     """Return {bracket, winners_places, losers_places, winner_teams, notes}."""
     teams = {t["team_id"]: t for t in season["teams"]}
@@ -393,10 +419,7 @@ def build_bracket(
         placement_games = [g for g in playoff if g["tier"] == PLACEMENT_TIER]
         rules = fmt == "dual6" and season["year"] >= RULES_FIRST_YEAR
         if rules:
-            # ESPN also schedules the placement pair a week early; the last week decides (it matches
-            # ESPN's own final rank).
-            last_week = max(g["week"] for g in winner_games)
-            placement_games = [g for g in placement_games if g["week"] == last_week]
+            placement_games = _rules_placement_games(placement_games, winner_games)
         winners = _build_tree(winner_games, "W", w_seeds, mgr_of, placement_games)
         l_parts = sorted(_participants(loser_games), key=lambda t: (reg_rank[t], t))
         l_seeds = {t: i + 1 for i, t in enumerate(l_parts)}
@@ -410,7 +433,7 @@ def build_bracket(
     complete = bool(winners and winners["placements"])
     draft = None
     if fmt != "none" and complete:
-        draft = compute_draft_order(fmt, season["year"], winners, losers)
+        draft = compute_draft_order(fmt, season["year"], winners, losers, paid_categories)
     draft = apply_draft_override(draft, override_order, len(season["teams"]))
     bracket = {
         "format": fmt,

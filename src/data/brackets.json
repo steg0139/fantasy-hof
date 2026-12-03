@@ -2574,7 +2574,7 @@
           },
           {
             "bottom": {
-              "score": 160.15,
+              "score": 131.05,
               "seed": 12,
               "team_id": 2
             },
@@ -2586,11 +2586,11 @@
               12
             ],
             "top": {
-              "score": 204.4,
+              "score": 162.1,
               "seed": 10,
               "team_id": 14
             },
-            "week": 17,
+            "week": 16,
             "winner_team_id": 14
           }
         ],
@@ -2796,7 +2796,7 @@
         "placement_games": [
           {
             "bottom": {
-              "score": 208.3,
+              "score": 196.3,
               "seed": 5,
               "team_id": 16
             },
@@ -2808,11 +2808,11 @@
               6
             ],
             "top": {
-              "score": 145.95,
+              "score": 171.6,
               "seed": 3,
               "team_id": 4
             },
-            "week": 17,
+            "week": 16,
             "winner_team_id": 16
           }
         ],
@@ -3080,7 +3080,7 @@
           },
           {
             "bottom": {
-              "score": 112.4,
+              "score": 159.15,
               "seed": 11,
               "team_id": 15
             },
@@ -3092,11 +3092,11 @@
               12
             ],
             "top": {
-              "score": 185.15,
+              "score": 223.4,
               "seed": 9,
               "team_id": 17
             },
-            "week": 17,
+            "week": 16,
             "winner_team_id": 17
           }
         ],
@@ -3302,7 +3302,7 @@
         "placement_games": [
           {
             "bottom": {
-              "score": 145.25,
+              "score": 224.95,
               "seed": 4,
               "team_id": 16
             },
@@ -3314,12 +3314,12 @@
               6
             ],
             "top": {
-              "score": 146.5,
+              "score": 164.05,
               "seed": 3,
               "team_id": 1
             },
-            "week": 17,
-            "winner_team_id": 1
+            "week": 16,
+            "winner_team_id": 16
           }
         ],
         "placements": [
@@ -3348,16 +3348,16 @@
             "team_id": 7
           },
           {
-            "manager": "josh-s",
+            "manager": "gabby",
             "overall_place": 5,
             "place": 5,
-            "team_id": 1
+            "team_id": 16
           },
           {
-            "manager": "gabby",
+            "manager": "josh-s",
             "overall_place": 6,
             "place": 6,
-            "team_id": 16
+            "team_id": 1
           }
         ],
         "rounds": [

@@ -87,8 +87,8 @@
       ],
       "draft_order_next": [
         {"choice": 1, "manager": "john-i", "note": "Losers Bracket Champion"},
-        {"choice": 7, "manager": "josh-s", "note": "2026 draft, confirmed: Winners 5th/6th game winner picks 7th"},
-        {"choice": 8, "manager": "gabby", "note": "2026 draft, confirmed: Winners 5th/6th game loser picks 8th"},
+        {"choice": 7, "manager": "josh-s", "note": "2026 draft, confirmed: Winners 6th (lost the week 16 5th/6th game)"},
+        {"choice": 8, "manager": "gabby", "note": "2026 draft, confirmed: Winners 5th (won the week 16 5th/6th game)"},
         {"choice": 10, "manager": "nicole", "note": "2026 draft, partial"},
         {"choice": 11, "manager": "nick-stegman", "note": "2026 draft, partial"},
         {"choice": 12, "manager": "aidan", "note": "2026 draft, partial"}

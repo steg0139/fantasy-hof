@@ -131,7 +131,9 @@ def build_outputs(
     period_games: List[Dict[str, Any]] = []
     for year, model in sorted(models.items()):
         override = overrides.get("seasons", {}).get(str(year))
-        info = build_bracket(model, (override or {}).get("draft_order_next"))
+        paid = {p["category"] for p in (override or {}).get("payouts", [])} | set(
+            (override or {}).get("rules", {}))
+        info = build_bracket(model, (override or {}).get("draft_order_next"), paid)
         problems += info["notes"]
         assign_ranks(model, info)
         finances, issues = resolve_finances(year, model["status"], override, model["teams"], model["games"])

@@ -23,7 +23,7 @@ def _model(year, losers_games=None, extra_winners=(), drop_placement=False):
         raw["schedule"] = [g for g in raw["schedule"] if g["playoffTierType"] != LOSERS] + list(losers_games)
     if drop_placement:  # ESPN never played the 3rd and 5th place pairings
         pairs = [{5, 6}, {9, 10}, {11, 12}]
-        raw["schedule"] = [g for g in raw["schedule"] if g["matchupPeriodId"] != 14
+        raw["schedule"] = [g for g in raw["schedule"] if g["matchupPeriodId"] not in (13, 14)
                            or {g["home"]["teamId"], (g.get("away") or {}).get("teamId")} not in pairs]
     raw["schedule"] += list(extra_winners)
     model, _ = normalize_season(raw, year, OwnerMatcher(OWNERS_MAP), 2026)
@@ -39,7 +39,7 @@ def test_byes_reseed_and_placement_mapping():
     # 9 beats 12 and 11 beats 10, so 11 is the lowest remaining seed and meets seed 7; 9 meets seed 8.
     games = [game(12, 9, 12, LOSERS), _flip(game(12, 10, 11, LOSERS)),
              game(13, 7, 11, LOSERS), game(13, 8, 9, LOSERS),
-             game(14, 7, 8, LOSERS), game(14, 9, 11, LOSERS), game(14, 10, 12, LOSERS)]
+             game(14, 7, 8, LOSERS), game(14, 9, 11, LOSERS), game(13, 10, 12, LOSERS)]
     info = build_bracket(_model(2024, games))
     lo = info["bracket"]["losers"]
     assert [s["seed"] for s in lo["seeds"]] == [7, 8, 9, 10, 11, 12]
@@ -93,17 +93,30 @@ def test_game_in_the_wrong_week_does_not_match():
     assert g912["no_espn_game"] is True and g912["top"]["score"] is None
 
 
-def test_winners_fifth_place_game_ignores_the_earlier_rematch():
-    early = _flip(game(13, 5, 6, WCL))  # ESPN also schedules the pair a week early; 6 wins that one
-    late = game(14, 5, 6, WCL)          # 5 wins the deciding game
-    info = build_bracket(_model(2024, None, [early, late], drop_placement=True))
+def test_losers_fifth_place_game_uses_the_first_week_of_the_pair():
+    games = [game(12, 9, 12, LOSERS), game(12, 10, 11, LOSERS), game(13, 7, 10, LOSERS),
+             game(13, 8, 9, LOSERS), game(14, 7, 8, LOSERS), game(14, 9, 10, LOSERS),
+             _flip(game(13, 11, 12, LOSERS)),  # week 1 of the pair: 12 wins and counts
+             game(14, 11, 12, LOSERS)]         # week 2: 11 wins and is meaningless
+    lo = build_bracket(_model(2024, games, drop_placement=False))["bracket"]["losers"]
+    g = next(m for m in lo["placement_games"] if m["id"] == "L-PLACE-5")
+    assert (g["week"], g["winner_team_id"], g["no_espn_game"]) == (13, 12, False)
+    assert {p["place"]: p["team_id"] for p in lo["placements"]}[5] == 12
+
+
+def test_winners_fifth_place_game_uses_the_first_week_of_the_pair():
+    first = _flip(game(13, 5, 6, WCL))  # ESPN plays the pair for two weeks; 6 wins week 1, which counts
+    second = game(14, 5, 6, WCL)        # 5 wins week 2, which is meaningless
+    info = build_bracket(_model(2024, None, [first, second], drop_placement=True))
     w = info["bracket"]["winners"]
     (g,) = w["placement_games"]
-    assert (g["id"], g["label"], g["overall_places"], g["week"]) == ("W-PLACE-5", "5th place game", [5, 6], 14)
-    assert (g["top"]["seed"], g["bottom"]["seed"], g["winner_team_id"]) == (5, 6, 5)
+    assert (g["id"], g["label"], g["overall_places"], g["week"]) == ("W-PLACE-5", "5th place game", [5, 6], 13)
+    assert (g["top"]["seed"], g["bottom"]["seed"], g["winner_team_id"]) == (5, 6, 6)
     assert g["top"]["score"] is not None and not g["no_espn_game"]
     places = {p["place"]: p["team_id"] for p in w["placements"]}
-    assert places[5] == 5 and places[6] == 6
+    assert places[5] == 6 and places[6] == 5
+    order = info["bracket"]["draft_order_next"]  # standard mapping before 2026: 6th picks 7th, 5th picks 8th
+    assert [order[6]["manager"], order[7]["manager"]] == ["team-5", "team-6"]
     assert [s["bye"] for s in w["seeds"]] == [True, True, False, False, False, False]
     assert [p["overall_place"] for p in w["placements"]] == [1, 2, 3, 4, 5, 6]
 
@@ -125,7 +138,7 @@ def test_rules_do_not_apply_before_2024():
 def test_rule_based_losers_feed_draft_order_and_ranks():
     games = [game(12, 9, 12, LOSERS), game(12, 10, 11, LOSERS), game(13, 7, 10, LOSERS),
              game(13, 8, 9, LOSERS), game(14, 7, 8, LOSERS), game(14, 9, 10, LOSERS),
-             game(14, 11, 12, LOSERS)]
+             game(13, 11, 12, LOSERS)]
     m = _model(2024, games)
     info = build_bracket(m)
     managers = [c["manager"] for c in info["bracket"]["draft_order_next"]]

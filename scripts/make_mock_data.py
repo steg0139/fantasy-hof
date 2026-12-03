@@ -240,7 +240,7 @@ def draft_order(year: int, winners: Dict[str, Any], losers: Dict[str, Any],
     for i in range(6):
         order.append({"choice": i + 1, "manager": lp[i], "source": "losers_" + ords[i],
                       "confirmed": False})
-    if year >= 2025:  # the Winners 5th/6th place game winner picks 7th
+    if year >= 2026:  # the Winners 5th/6th game is not for money: its winner picks 7th
         order.append({"choice": 7, "manager": wp[4], "source": "winners_5th_6th_game_winner",
                       "confirmed": False})
         order.append({"choice": 8, "manager": wp[5], "source": "winners_5th_6th_game_loser",

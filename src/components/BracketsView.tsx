@@ -48,9 +48,9 @@ export function DraftOrderCard({ season }: { season: BracketSeasonView }) {
   if (!season.draft_order) return null;
   return (
     <Card title={`${season.year + 1} draft order`}>
-      {season.year >= 2025 ? (
+      {season.year >= 2026 ? (
         <p className="mb-2 text-sm text-slate-300">
-          The Winners Bracket 5th/6th place game is not played for money, so its winner picks 7th and the loser picks 8th.
+          From the 2026 season, a playoff game not played for money gives its winner the better pick. The Winners Bracket 5th/6th place game is not played for money, so its winner picks 7th and the loser picks 8th.
         </p>
       ) : null}
       <ol className="divide-y divide-slate-800">

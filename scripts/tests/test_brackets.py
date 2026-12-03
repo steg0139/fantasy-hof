@@ -58,20 +58,29 @@ def test_dual6_draft_order_computed_from_brackets():
     assert not any(c["confirmed"] for c in order)
 
 
-def test_winners_5th_6th_game_winner_picks_7th_from_2025():
-    m = _model(2025, 12, 11, 6, "dual6")
-    order = build_bracket(m)["bracket"]["draft_order_next"]
+def test_standard_draft_mapping_before_2026():
+    for year in (2024, 2025):
+        order = build_bracket(_model(year, 12, 11, 6, "dual6"))["bracket"]["draft_order_next"]
+        assert [order[6]["manager"], order[7]["manager"]] == ["team-6", "team-5"]  # Winners 6th, then 5th
+        assert order[6]["source"] == "winners_6th" and order[7]["source"] == "winners_5th"
+
+
+def test_non_money_5th_6th_game_winner_picks_7th_from_2026():
+    paid = {"first", "second", "third", "regular_season_first", "highest_week"}
+    order = build_bracket(_model(2026, 12, 11, 6, "dual6"), None, paid)["bracket"]["draft_order_next"]
     assert [c["manager"] for c in order[:6]] == ["team-7", "team-8", "team-9", "team-10", "team-11", "team-12"]
     # the game winner (Winners 5th, team-5) picks 7th, the loser (team-6) 8th
     assert [order[6]["manager"], order[7]["manager"]] == ["team-5", "team-6"]
     assert order[6]["source"] == "winners_5th_6th_game_winner"
+    assert order[8]["manager"] == "team-4"  # money games keep the standard order
 
 
-def test_2024_and_losers_5th_6th_keep_normal_order():
-    o24 = build_bracket(_model(2024, 12, 11, 6, "dual6"))["bracket"]["draft_order_next"]
-    assert [o24[6]["manager"], o24[7]["manager"]] == ["team-6", "team-5"]  # 2024: Winners 6th then 5th
-    o25 = build_bracket(_model(2025, 12, 11, 6, "dual6"))["bracket"]["draft_order_next"]
-    assert [o25[4]["manager"], o25[5]["manager"]] == ["team-11", "team-12"]  # Losers 5th, 6th unchanged
+def test_paid_5th_place_keeps_standard_order_in_2026(monkeypatch):
+    # No payout category pays place 5 or 6 today; if one did, the game would be for money.
+    import hof.brackets as hb
+    monkeypatch.setitem(hb.PAID_WINNERS_PLACES, "fifth", (5,))
+    order = build_bracket(_model(2026, 12, 11, 6, "dual6"), None, {"fifth"})["bracket"]["draft_order_next"]
+    assert [order[6]["manager"], order[7]["manager"]] == ["team-6", "team-5"]
 
 
 def test_draft_order_not_computed_before_2024():

@@ -78,14 +78,14 @@ def make_raw(n_teams: int, reg_weeks: int, playoff_teams: int, playoffs: str,
             schedule.append(game(p + 2, a, b, "WINNERS_BRACKET"))
         schedule.append(game(p + 3, 1, 2, "WINNERS_BRACKET"))
         schedule.append(game(p + 3, 3, 4, "WINNERS_CONSOLATION_LADDER"))
-        schedule.append(game(p + 3, 5, 6, "WINNERS_CONSOLATION_LADDER"))  # the round 1 losers
+        schedule.append(game(p + 2, 5, 6, "WINNERS_CONSOLATION_LADDER"))  # the round 1 losers, week 1 of 2
         for a, b in [(9, 12), (10, 11)]:
             schedule.append(game(p + 1, a, b, "LOSERS_CONSOLATION_LADDER"))
         for a, b in [(7, 10), (8, 9)]:
             schedule.append(game(p + 2, a, b, "LOSERS_CONSOLATION_LADDER"))
         schedule.append(game(p + 3, 7, 8, "LOSERS_CONSOLATION_LADDER"))
         schedule.append(game(p + 3, 9, 10, "LOSERS_CONSOLATION_LADDER"))  # round 2 losers
-        schedule.append(game(p + 3, 11, 12, "LOSERS_CONSOLATION_LADDER"))  # round 1 losers
+        schedule.append(game(p + 2, 11, 12, "LOSERS_CONSOLATION_LADDER"))  # round 1 losers, week 1 of 2
     teams = [{"id": i, "name": "%s FC" % NAMES[i - 1], "owners": [owner_id(i)], "rankCalculatedFinal": i}
              for i in range(1, n_teams + 1)]
     mem = [{"id": owner_id(i), "displayName": "espn%d" % i, "firstName": NAMES[i - 1], "lastName": "X"}
