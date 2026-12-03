@@ -65,6 +65,7 @@ Covers seasons 2016 to present (2026 is the current season). ESPN has no data fo
 5. Next-season draft choice order (dual-format seasons only):
    - Choices 1 to 6: Losers Bracket 1st to 6th, in that order.
    - Choice 7 Winners 6th, 8 = 5th, 9 = 4th, 10 = 3rd, 11 = Runner-Up, 12 = Champion.
+   - Exception from the 2025 season: the Winners 5th/6th place game is not played for money, so its winner gets choice 7 and its loser choice 8. Placements still show the game result. 2024 keeps its confirmed override. The Losers 5th/6th game is unaffected.
 6. Each season has a `format` field. A season without bracket data shows a "No bracket data" state in the UI.
 
 ## R5. Draft steals and busts

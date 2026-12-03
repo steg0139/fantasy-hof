@@ -54,7 +54,7 @@ Slugs: josh-s, nick-stegman, jacob-stegman, zach, aidan, kathleen, nicole, ryan-
 ```
 - `category` enum: `first, second, third, regular_season_first, losers_bracket_winner, first_losers_bracket, highest_week`.
 - `payouts` present: used verbatim. Absent: computed from `rules` (2021, 2022, 2026).
-- `draft_order_next` (order for the following year's draft, array of `{choice, manager|null, note}`) overrides the computed order. 2024 holds the confirmed 2025 order (slot 9 is `null`, "TBD"). 2025 holds the partial 2026 order (#1, #10, #11, #12).
+- `draft_order_next` (order for the following year's draft, array of `{choice, manager|null, note}`) overrides the computed order. 2024 holds the confirmed 2025 order (slot 9 is `null`, "TBD"). 2025 holds the partial 2026 order (#1, #7 Josh S, #8 Gabby, #10, #11, #12).
 - 2016 to 2019: `buy_in: 0, pot: 0, payouts: []`.
 - Rules for 2021/2022: `{first:100, second:60, regular_season_first:50, third:30, losers_bracket_winner:10}`. 2026: `{first:175, second:125, third:60, regular_season_first:80, highest_week:40}`.
 - The 2020 "First Losers Bracket" prize is categorized `first_losers_bracket` since it is the explicit label in the source. Treated like `losers_bracket_winner` for display.
@@ -161,7 +161,7 @@ Normalize the response to the same internal model as espn-api objects so downstr
 
 **Payout computation** (when `payouts` absent): first, second, third from `final_rank` (Winners placements); `regular_season_first` from regular-season rank 1 (record, then PF tiebreak); `losers_bracket_winner` from Losers placement 1; `highest_week` from max single-week score across all weeks (playoffs included). Ties are flagged `needs_review` in the output. Sum is validated against the pot.
 
-**Draft order.** Computed from brackets per R4, then `draft_order_next` overrides replace matching choices and mark `confirmed: true`.
+**Draft order.** Computed from brackets per R4, with the Winners 5th/6th place game winner at choice 7 and loser at choice 8 from 2025, then `draft_order_next` overrides replace matching choices and mark `confirmed: true`.
 
 **Steals.** Candidates: snake round >= 8 or auction price <= 5. Position finish by total season points among all rostered players at the position (ESPN player stats). Steal if finish <= 12 (top-12 at position). Sort by `(round or price)` descending then by finish ascending. Keep top 5 per season.
 
