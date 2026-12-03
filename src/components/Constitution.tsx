@@ -198,7 +198,7 @@ export function Constitution({
           <div className="space-y-4">
             <Rule title="Order by season">
               <ul className="list-disc pl-5">
-                <li>Before {rules.draft_order.bracket_first_year}: the draft order was random.</li>
+                <li>Before {rules.draft_order.bracket_first_year}: this site builds no bracket-based draft order.</li>
                 <li>
                   From {rules.draft_order.bracket_first_year}: set by the playoff results. Choices 1 to 6 go to the
                   Losers Bracket finishers from 1st to 6th. Choices 7 to 12 go to the Winners Bracket finishers from
