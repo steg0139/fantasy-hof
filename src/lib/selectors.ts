@@ -1,5 +1,15 @@
 // Pure selectors over the loaded data. Each takes its inputs explicitly so it can be unit tested.
-import type { BracketsFile, ManagerId, OwnersMap, ScoreboardFile, Season } from "./types";
+import type {
+  BracketsFile,
+  ManagerId,
+  OwnersMap,
+  PowerHistoryEntry,
+  PowerRankingsFile,
+  PowerRankingsHistoryFile,
+  PredictionsFile,
+  ScoreboardFile,
+  Season,
+} from "./types";
 
 export const FEE_START_YEAR = 2020;
 
@@ -258,3 +268,31 @@ export function visibleScoreboard(file: ScoreboardFile, seasons: Season[], curre
 
 /** Key for a manager pair, "idA|idB" with idA < idB. */
 export const pairKey = (a: ManagerId, b: ManagerId): string => (a < b ? `${a}|${b}` : `${b}|${a}`);
+
+/** Power rankings to show, or null (sections hidden) when they are not for the current season or empty. */
+export function visiblePowerRankings(file: PowerRankingsFile, currentYear: number): PowerRankingsFile | null {
+  if (file.season !== currentYear || file.week == null || file.rankings.length === 0) return null;
+  return file;
+}
+
+/** Predictions to show, or null when they are not for the current season or there is nothing to show. */
+export function visiblePredictions(file: PredictionsFile, currentYear: number): PredictionsFile | null {
+  if (file.season !== currentYear) return null;
+  if (file.status === "in_progress" && file.teams.length > 0 && file.most_likely) return file;
+  if (file.status === "final" && file.final.length > 0) return file;
+  return null;
+}
+
+/** The current season's stored weekly rankings, oldest first. */
+export function seasonPowerHistory(file: PowerRankingsHistoryFile, season: number): PowerHistoryEntry[] {
+  return [...(file.seasons[String(season)] ?? [])].sort((a, b) => a.week - b.week);
+}
+
+/** Odds as a whole percent: "–" for none, "<1%" and ">99%" at the edges, "100%" when certain. */
+export function formatOdds(p: number): string {
+  if (p <= 0) return "–";
+  if (p >= 1) return "100%";
+  if (p < 0.005) return "<1%";
+  if (p > 0.995) return ">99%";
+  return `${Math.round(p * 100)}%`;
+}

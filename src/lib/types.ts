@@ -129,6 +129,117 @@ export interface ScoreboardFile {
   matchups: ScoreboardMatchup[];
 }
 
+export interface PowerRecord {
+  wins: number;
+  losses: number;
+  ties: number;
+}
+export interface PowerComponents {
+  points_for: number;
+  all_play: number;
+  recent_form: number;
+  win_pct: number;
+}
+export interface PowerRankingRow {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  rank: number;
+  previous_rank: number | null;
+  /** Positive = moved up since the previous stored ranking. Null when there is no earlier week. */
+  change: number | null;
+  score: number;
+  record: PowerRecord;
+  points_for: number;
+  all_play: PowerRecord & { pct: number };
+  recent_form: { average: number; scores: number[] };
+  win_pct: number;
+  normalized: PowerComponents;
+  reason: string;
+}
+export interface PowerRankingsFile {
+  meta: Meta;
+  season: number | null;
+  week: number | null;
+  formula: { weights: PowerComponents; form_weeks: number; normalization: string };
+  rankings: PowerRankingRow[];
+}
+export interface PowerHistoryEntry {
+  week: number;
+  teams: { team_id: number; manager: ManagerId; rank: number; score: number }[];
+}
+export interface PowerRankingsHistoryFile {
+  meta: Meta;
+  seasons: Record<string, PowerHistoryEntry[]>;
+}
+export interface PredictionTeam {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  points_for: number;
+  mean_score: number;
+  std_score: number;
+  projected_wins: number;
+  projected_record: { wins: number; losses: number };
+  /** Index 0 = seed 1. */
+  seed_odds: number[];
+  winners_bracket_odds: number;
+  bye_odds: number;
+  champion_odds: number;
+  losers_champion_odds: number;
+  /** Index 0 = draft choice 1. */
+  draft_odds: number[];
+}
+export interface PredictedGame {
+  id: string;
+  week: number;
+  top: number;
+  bottom: number;
+  winner: number;
+  known: boolean;
+  top_win_prob: number;
+}
+export interface PredictionFinalRow {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  wins: number;
+  losses: number;
+  ties: number;
+  points_for: number;
+  final_rank: number;
+  draft_choice: number | null;
+}
+export interface PredictionsFile {
+  meta: Meta;
+  season: number | null;
+  status: "none" | "in_progress" | "final";
+  week: number | null;
+  simulations: number;
+  seed: string | null;
+  model: {
+    half_life_weeks: number;
+    std_prior_weeks: number;
+    espn_projection: { used: boolean; weeks: number[]; weight: number };
+  } | null;
+  regular_season_weeks: number | null;
+  remaining_games: number;
+  teams: PredictionTeam[];
+  most_likely: {
+    /** Team ids by seed 1..12. */
+    seeds: number[];
+    games: PredictedGame[];
+    winners_places: number[];
+    losers_places: number[];
+    /** Team ids by draft choice 1..12. */
+    draft_order: number[];
+  } | null;
+  final: PredictionFinalRow[];
+}
+
 export interface BracketSide {
   seed: number;
   team_id: number;

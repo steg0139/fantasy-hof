@@ -25,6 +25,9 @@ const DATA_FILES = [
   "waiver_activity",
   "median_standings",
   "scoreboard",
+  "power_rankings",
+  "power_rankings_history",
+  "predictions",
   "brackets",
   "unmapped_owners",
 ];

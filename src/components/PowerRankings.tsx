@@ -1,0 +1,443 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { displayName } from "@/lib/data";
+import { formatCentral, formatPct, formatRecord, formatScore, ordinal } from "@/lib/format";
+import { formatOdds } from "@/lib/selectors";
+import type {
+  PowerHistoryEntry,
+  PowerRankingRow,
+  PowerRankingsFile,
+  PredictedGame,
+  PredictionsFile,
+  PredictionTeam,
+} from "@/lib/types";
+import { Badge, ShiftBadge } from "./Badge";
+import { Card, EmptyState } from "./Card";
+
+function Change({ row }: { row: PowerRankingRow }) {
+  if (row.change == null) {
+    return (
+      <Badge tone="flat">
+        <span aria-hidden="true">–</span>
+        <span className="sr-only">no earlier ranking</span>
+      </Badge>
+    );
+  }
+  return <ShiftBadge change={row.change} />;
+}
+
+/** A horizontally scrolling table region that keyboard users can focus and scroll. */
+function ScrollTable({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div role="region" aria-label={label} tabIndex={0} className="-mx-4 overflow-x-auto px-4 focus:outline-2 focus:outline-amber-400 sm:mx-0 sm:px-0">
+      {children}
+    </div>
+  );
+}
+
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+
+export function AsOf({ iso, season, week }: { iso: string; season: number; week: number }) {
+  return (
+    <p className="text-sm text-slate-300">
+      {season} · after week {week} · as of <time dateTime={iso}>{formatCentral(iso)}</time>
+    </p>
+  );
+}
+
+export function RankingsList({ file }: { file: PowerRankingsFile }) {
+  return (
+    <Card title={`Power rankings after week ${file.week}`}>
+      <AsOf iso={file.meta.generated_at} season={file.season!} week={file.week!} />
+      <ol className="mt-3 divide-y divide-slate-800" aria-label="Power rankings">
+        {file.rankings.map((r) => (
+          <li key={r.team_id} className="py-3 first:pt-0 last:pb-0">
+            <div className="flex items-start gap-3">
+              <span className="w-8 shrink-0 text-2xl font-bold tabular-nums text-amber-300" aria-hidden="true">
+                {r.rank}
+              </span>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-semibold text-slate-50">
+                  <span className="sr-only">Rank {r.rank}: </span>
+                  {displayName(r.manager)}
+                </h3>
+                <p className="break-words text-sm text-slate-300">{r.team_name}</p>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-lg font-bold tabular-nums text-slate-100">
+                  {formatScore(r.score)}
+                  <span className="sr-only"> points out of 100</span>
+                </p>
+                <Change row={r} />
+              </div>
+            </div>
+            <p className="mt-1 text-sm text-slate-200 sm:ml-11">{r.reason}</p>
+            <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-300 sm:ml-11 sm:grid-cols-4">
+              <div className="flex justify-between gap-2 sm:block">
+                <dt>Points for</dt>
+                <dd className="tabular-nums text-slate-100">{formatScore(r.points_for)}</dd>
+              </div>
+              <div className="flex justify-between gap-2 sm:block">
+                <dt>All-play</dt>
+                <dd className="tabular-nums text-slate-100">
+                  {formatRecord(r.all_play.wins, r.all_play.losses, r.all_play.ties)} ({formatPct(r.all_play.pct)})
+                </dd>
+              </div>
+              <div className="flex justify-between gap-2 sm:block">
+                <dt>Last {file.formula.form_weeks} avg</dt>
+                <dd className="tabular-nums text-slate-100">{formatScore(r.recent_form.average)}</dd>
+              </div>
+              <div className="flex justify-between gap-2 sm:block">
+                <dt>Record</dt>
+                <dd className="tabular-nums text-slate-100">
+                  {formatRecord(r.record.wins, r.record.losses, r.record.ties)} ({formatPct(r.win_pct)})
+                </dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ol>
+    </Card>
+  );
+}
+
+export function RankMovement({ file, history }: { file: PowerRankingsFile; history: PowerHistoryEntry[] }) {
+  const weeks = history.filter((h) => h.week <= file.week!);
+  const rankAt = new Map(weeks.map((h) => [h.week, new Map(h.teams.map((t) => [t.team_id, t.rank]))]));
+  return (
+    <Card title="Rank movement">
+      {weeks.length < 2 ? (
+        <p className="mb-3 text-sm text-slate-300">
+          Rankings history starts with week {weeks[0]?.week ?? file.week}. Movement shows up after the next completed
+          week.
+        </p>
+      ) : null}
+      <ScrollTable label="Power rank by week">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Power rank by week</caption>
+          <thead className="text-left text-slate-300">
+            <tr>
+              <th scope="col" className="sticky left-0 bg-slate-900 py-1 pr-3">Manager</th>
+              {weeks.map((h) => (
+                <th key={h.week} scope="col" className="px-2 py-1 text-right tabular-nums">
+                  Wk {h.week}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {file.rankings.map((r) => (
+              <tr key={r.team_id} className="border-t border-slate-800">
+                <th scope="row" className="sticky left-0 bg-slate-900 py-1.5 pr-3 text-left font-medium text-slate-100">
+                  {displayName(r.manager)}
+                </th>
+                {weeks.map((h) => (
+                  <td key={h.week} className="px-2 py-1.5 text-right tabular-nums">
+                    {rankAt.get(h.week)?.get(r.team_id) ?? "–"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+    </Card>
+  );
+}
+
+export function FormulaCard({ file }: { file: PowerRankingsFile }) {
+  const w = file.formula.weights;
+  return (
+    <Card title="How the score works">
+      <ul className="list-disc space-y-1 pl-5 text-sm text-slate-200">
+        <li>{pct(w.points_for)} season points for (regular season).</li>
+        <li>{pct(w.all_play)} all-play record: each team&apos;s record if it had played every other team every week.</li>
+        <li>{pct(w.recent_form)} recent form: average points over the last {file.formula.form_weeks} completed weeks.</li>
+        <li>{pct(w.win_pct)} actual win percentage.</li>
+      </ul>
+      <p className="mt-2 text-sm text-slate-300">
+        Each part is scaled across the 12 teams for that week (min-max: the best team gets 1, the worst 0, the rest in
+        proportion) before weighting, so the score runs from 0 to 100. Rankings use completed weeks only and update
+        after each one. The arrow compares with the previous stored week.
+      </p>
+    </Card>
+  );
+}
+
+export function PowerRankingsSnippet({ file }: { file: PowerRankingsFile }) {
+  return (
+    <Card title="Power rankings">
+      <AsOf iso={file.meta.generated_at} season={file.season!} week={file.week!} />
+      <ol className="mt-3 space-y-2" aria-label="Top 3 power rankings">
+        {file.rankings.slice(0, 3).map((r) => (
+          <li key={r.team_id} className="flex items-start gap-3 rounded-lg bg-slate-950/50 p-3">
+            <span className="w-6 shrink-0 text-xl font-bold tabular-nums text-amber-300" aria-hidden="true">{r.rank}</span>
+            <span className="min-w-0 flex-1">
+              <span className="font-semibold text-slate-50">
+                <span className="sr-only">Rank {r.rank}: </span>
+                {displayName(r.manager)}
+              </span>
+              <span className="block text-sm text-slate-300">{r.reason}</span>
+            </span>
+            <span className="shrink-0 tabular-nums text-slate-100">{formatScore(r.score)}</span>
+          </li>
+        ))}
+      </ol>
+      <Link
+        href="/power-rankings"
+        className="mt-3 inline-flex min-h-11 items-center font-medium text-amber-300 underline underline-offset-4 hover:text-amber-200"
+      >
+        Full power rankings and playoff odds
+      </Link>
+    </Card>
+  );
+}
+
+// ---------------------------------------------------------------- predictions
+
+const GAME_LABEL: Record<string, string> = {
+  "W-R1": "Winners round 1",
+  "W-R2": "Winners semifinal",
+  "W-PLACE-5": "Winners 5th place game",
+  "W-FINAL": "Championship",
+  "W-PLACE-3": "Winners 3rd place game",
+  "L-R1": "Losers round 1",
+  "L-R2": "Losers semifinal",
+  "L-PLACE-5": "Losers 5th place game (11th/12th)",
+  "L-FINAL": "Losers final",
+  "L-PLACE-3": "Losers 3rd place game (9th/10th)",
+};
+const gameLabel = (id: string) => GAME_LABEL[id] ?? GAME_LABEL[id.split("-").slice(0, 2).join("-")] ?? id;
+
+function OddsTable({ file }: { file: PredictionsFile }) {
+  const byId = new Map(file.teams.map((t) => [t.team_id, t]));
+  const rows = file.most_likely!.seeds.map((id) => byId.get(id)!).filter(Boolean);
+  return (
+    <Card title="Playoff and title odds">
+      <p className="mb-3 text-sm text-slate-300">
+        Ordered by projected seed. Projected record is the average of {file.simulations.toLocaleString("en-US")} simulated
+        seasons, rounded.
+      </p>
+      <ScrollTable label="Playoff and title odds">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Playoff and title odds by team</caption>
+          <thead className="text-left text-slate-300">
+            <tr>
+              <th scope="col" className="py-1 pr-2">#</th>
+              <th scope="col" className="sticky left-0 bg-slate-900 py-1 pr-2">Manager</th>
+              <th scope="col" className="px-2 py-1 text-right">Proj.</th>
+              <th scope="col" className="px-2 py-1 text-right">Winners Bracket</th>
+              <th scope="col" className="px-2 py-1 text-right">Bye</th>
+              <th scope="col" className="px-2 py-1 text-right">Title</th>
+              <th scope="col" className="py-1 pl-2 text-right">Losers champ</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((t, i) => (
+              <tr key={t.team_id} className={`border-t ${i === 6 ? "border-amber-400/60" : "border-slate-800"}`}>
+                <td className="py-1.5 pr-2 tabular-nums text-slate-300">{i + 1}</td>
+                <th scope="row" className="sticky left-0 bg-slate-900 py-1.5 pr-2 text-left font-medium text-slate-100">
+                  {displayName(t.manager)}
+                </th>
+                <td className="px-2 py-1.5 whitespace-nowrap text-right tabular-nums">
+                  {formatRecord(t.projected_record.wins, t.projected_record.losses)}
+                </td>
+                <td className="px-2 py-1.5 text-right tabular-nums">{formatOdds(t.winners_bracket_odds)}</td>
+                <td className="px-2 py-1.5 text-right tabular-nums">{formatOdds(t.bye_odds)}</td>
+                <td className="px-2 py-1.5 text-right font-semibold tabular-nums text-amber-300">{formatOdds(t.champion_odds)}</td>
+                <td className="py-1.5 pl-2 text-right tabular-nums">{formatOdds(t.losers_champion_odds)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+      <p className="mt-2 text-xs text-slate-400">The line marks the Winners Bracket cutoff (top 6).</p>
+    </Card>
+  );
+}
+
+function GridTable({ title, label, note, teams, values, order }: {
+  title: string; label: string; note: string; teams: PredictionTeam[]; values: (t: PredictionTeam) => number[];
+  order: number[];
+}) {
+  const byId = new Map(teams.map((t) => [t.team_id, t]));
+  const rows = order.map((id) => byId.get(id)!).filter(Boolean);
+  const cols = Array.from({ length: values(rows[0]).length }, (_, i) => i + 1);
+  return (
+    <Card title={title}>
+      <p className="mb-3 text-sm text-slate-300">{note}</p>
+      <ScrollTable label={title}>
+        <table className="w-full text-xs">
+          <caption className="sr-only">{label}</caption>
+          <thead className="text-slate-300">
+            <tr>
+              <th scope="col" className="sticky left-0 bg-slate-900 py-1 pr-2 text-left">Manager</th>
+              {cols.map((c) => (
+                <th key={c} scope="col" className="px-1.5 py-1 text-right tabular-nums">{c}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((t) => (
+              <tr key={t.team_id} className="border-t border-slate-800">
+                <th scope="row" className="sticky left-0 whitespace-nowrap bg-slate-900 py-1.5 pr-2 text-left font-medium text-slate-100">
+                  {displayName(t.manager)}
+                </th>
+                {values(t).map((p, i) => (
+                  <td key={i} className={`px-1.5 py-1.5 text-right tabular-nums ${p >= 0.5 ? "font-semibold text-amber-300" : p > 0 ? "text-slate-200" : "text-slate-500"}`}>
+                    {formatOdds(p)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+    </Card>
+  );
+}
+
+function GameRow({ g, seedOf, nameOf }: { g: PredictedGame; seedOf: Map<number, number>; nameOf: (id: number) => string }) {
+  const winProb = g.winner === g.top ? g.top_win_prob : 1 - g.top_win_prob;
+  return (
+    <li className="rounded-lg bg-slate-950/50 p-3">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+        {gameLabel(g.id)} · week {g.week}
+      </p>
+      <p className="mt-1 text-slate-100">
+        <span className="tabular-nums text-slate-400">({seedOf.get(g.top)})</span> {nameOf(g.top)}{" "}
+        <span className="text-slate-400">vs</span>{" "}
+        <span className="tabular-nums text-slate-400">({seedOf.get(g.bottom)})</span> {nameOf(g.bottom)}
+      </p>
+      <p className="text-sm text-amber-300">
+        {g.known ? `Final: ${nameOf(g.winner)} won` : `${nameOf(g.winner)} favored, ${formatOdds(winProb)} to win`}
+      </p>
+    </li>
+  );
+}
+
+function LikelyBracket({ file }: { file: PredictionsFile }) {
+  const ml = file.most_likely!;
+  const byId = new Map(file.teams.map((t) => [t.team_id, t]));
+  const nameOf = (id: number) => displayName(byId.get(id)?.manager);
+  const seedOf = new Map(ml.seeds.map((id, i) => [id, i + 1]));
+  const part = (prefix: string) => ml.games.filter((g) => g.id.startsWith(prefix));
+  return (
+    <Card title="Most likely bracket">
+      <p className="mb-3 text-sm text-slate-300">
+        Seeds by average simulated finish; each game goes to the team with the better chance to win it.
+      </p>
+      <div className="grid gap-4 md:grid-cols-2">
+        {([["W-", "Winners Bracket", 0], ["L-", "Losers Bracket", 6]] as const).map(([prefix, title, off]) => (
+          <section key={prefix} aria-label={title}>
+            <h3 className="mb-2 font-semibold text-slate-100">{title}</h3>
+            <p className="mb-2 text-sm text-slate-300">
+              Byes: ({off + 1}) {nameOf(ml.seeds[off])}, ({off + 2}) {nameOf(ml.seeds[off + 1])}
+            </p>
+            <ul className="space-y-2">
+              {part(prefix).map((g) => (
+                <GameRow key={g.id} g={g} seedOf={seedOf} nameOf={nameOf} />
+              ))}
+            </ul>
+            <p className="mt-2 text-sm text-slate-200">
+              Finish: {(prefix === "W-" ? ml.winners_places : ml.losers_places).map((id, i) => `${ordinal(i + 1)} ${nameOf(id)}`).join(", ")}
+            </p>
+          </section>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-slate-200">
+        Draft order from this bracket: {ml.draft_order.map((id, i) => `${i + 1}. ${nameOf(id)}`).join(", ")}
+      </p>
+    </Card>
+  );
+}
+
+function ModelNotes({ file }: { file: PredictionsFile }) {
+  const m = file.model!;
+  return (
+    <Card title="About the predictions">
+      <ul className="list-disc space-y-1 pl-5 text-sm text-slate-200">
+        <li>
+          {file.simulations.toLocaleString("en-US")} simulations of the {file.remaining_games} remaining regular-season
+          games and both playoff brackets, with the league&apos;s rules (byes for seeds 1, 2, 7 and 8, reseeding,
+          placement games, the 2026 draft pick rule). Seeds use best record, then points for.
+        </li>
+        <li>
+          Each team&apos;s weekly score is drawn from a normal distribution with its own average and spread. Recent weeks
+          count more: a score from {m.half_life_weeks} weeks ago counts half as much as this week&apos;s.
+        </li>
+        <li>
+          {m.espn_projection.used
+            ? `ESPN's projected points are blended in (${Math.round(m.espn_projection.weight * 100)}%) for week ${m.espn_projection.weeks.join(", ")}, the only week ESPN projects.`
+            : "ESPN projections were not available, so none are used."}
+        </li>
+        <li>Games that are final use the real result. Games in progress are simulated from scratch.</li>
+        <li>The model knows nothing about injuries, byes, trades or player news, so treat the odds as rough.</li>
+      </ul>
+    </Card>
+  );
+}
+
+function FinalResults({ file }: { file: PredictionsFile }) {
+  return (
+    <Card title={`${file.season} final results`}>
+      <p className="mb-3 text-sm text-slate-300">The season is over, so these are the real results instead of odds.</p>
+      <ScrollTable label="Final results">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Final results</caption>
+          <thead className="text-left text-slate-300">
+            <tr>
+              <th scope="col" className="py-1 pr-2">Finish</th>
+              <th scope="col" className="py-1 pr-2">Manager</th>
+              <th scope="col" className="px-2 py-1 text-right">Record</th>
+              <th scope="col" className="py-1 pl-2 text-right">Next draft</th>
+            </tr>
+          </thead>
+          <tbody>
+            {file.final.map((r) => (
+              <tr key={r.team_id} className="border-t border-slate-800">
+                <td className="py-1.5 pr-2 tabular-nums">{ordinal(r.final_rank)}</td>
+                <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100">{displayName(r.manager)}</th>
+                <td className="px-2 py-1.5 text-right tabular-nums">{formatRecord(r.wins, r.losses, r.ties)}</td>
+                <td className="py-1.5 pl-2 text-right tabular-nums">{r.draft_choice ?? "–"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+    </Card>
+  );
+}
+
+export function PredictionsSection({ file }: { file: PredictionsFile | null }) {
+  if (!file) return <EmptyState>No predictions yet for this season.</EmptyState>;
+  if (file.status === "final") return <FinalResults file={file} />;
+  const order = file.most_likely!.seeds;
+  return (
+    <>
+      <h2 className="text-xl font-bold text-amber-400">Predictions</h2>
+      <p className="text-sm text-slate-300">
+        As of <time dateTime={file.meta.generated_at}>{formatCentral(file.meta.generated_at)}</time>, after week {file.week}.
+      </p>
+      <OddsTable file={file} />
+      <GridTable
+        title="Projected final standings"
+        label="Chance of each final regular-season seed, 1 to 12"
+        note="Chance of finishing the regular season at each seed (columns 1 to 12). Seeds 1-6 make the Winners Bracket."
+        teams={file.teams}
+        values={(t) => t.seed_odds}
+        order={order}
+      />
+      <LikelyBracket file={file} />
+      <GridTable
+        title="Next season draft pick odds"
+        label="Chance of each draft choice in next season's draft, 1 to 12"
+        note="Chance of each choice in next season's draft (column 1 is the first pick). Losers Bracket 1st-6th pick 1-6; the Winners Bracket picks 7-12, with the 5th place game winner at 7."
+        teams={file.teams}
+        values={(t) => t.draft_odds}
+        order={file.most_likely!.draft_order}
+      />
+      <ModelNotes file={file} />
+    </>
+  );
+}
