@@ -1,0 +1,63 @@
+"""All-time head-to-head records between managers, with nemesis and favorite victim.
+
+Every decided game (regular season and playoffs; byes and undecided games are not games) counts once for each
+side. Games are attributed to the mapped manager slug, so merged owners (Kathleen with Thomas George, Gabby's
+two accounts) count as one manager, and unmapped owners and a manager playing themselves are skipped.
+Nemesis is the opponent with the worst win percentage and favorite victim the one with the best, among
+opponents met at least MIN_GAMES times. Ties on percentage go to the opponent with more games, then to the
+lower slug. A tie in a game counts as half a win.
+"""
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from .normalize import UNMAPPED_PREFIX, decided
+
+MIN_GAMES = 3
+
+
+def _pct(wins: int, losses: int, ties: int) -> float:
+    games = wins + losses + ties
+    return round((wins + 0.5 * ties) / games, 4) if games else 0.0
+
+
+def _pick(rows: List[Dict[str, Any]], worst: bool) -> Optional[Dict[str, Any]]:
+    eligible = [r for r in rows if r["games"] >= MIN_GAMES]
+    if not eligible:
+        return None
+    sign = 1 if worst else -1
+    return sorted(eligible, key=lambda r: (sign * r["win_pct"], -r["games"], r["opponent"]))[0]
+
+
+def build_head_to_head(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
+    """{min_games, managers: {slug: {opponents, nemesis, favorite_victim}}}."""
+    tally: Dict[str, Dict[str, Dict[str, float]]] = {}
+
+    def add(me: str, opp: str, mine: float, theirs: float) -> None:
+        r = tally.setdefault(me, {}).setdefault(opp, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0})
+        r["wins"] += mine > theirs
+        r["losses"] += mine < theirs
+        r["ties"] += mine == theirs
+        r["pf"] += mine
+        r["pa"] += theirs
+
+    for _year, s in sorted(seasons.items()):
+        who = {t["team_id"]: t["manager"] for t in s["teams"]}
+        for g in s["games"]:
+            if not decided(g):
+                continue
+            a, b = who.get(g["home"]), who.get(g["away"])
+            if not a or not b or a == b or a.startswith(UNMAPPED_PREFIX) or b.startswith(UNMAPPED_PREFIX):
+                continue
+            add(a, b, g["home_score"], g["away_score"])
+            add(b, a, g["away_score"], g["home_score"])
+    managers: Dict[str, Any] = {}
+    for me in sorted(tally):
+        rows = []
+        for opp in sorted(tally[me]):
+            r = tally[me][opp]
+            w, l, t = int(r["wins"]), int(r["losses"]), int(r["ties"])
+            rows.append({"opponent": opp, "games": w + l + t, "wins": w, "losses": l, "ties": t,
+                         "win_pct": _pct(w, l, t), "pf": round(r["pf"], 2), "pa": round(r["pa"], 2)})
+        managers[me] = {"opponents": rows, "nemesis": _pick(rows, True), "favorite_victim": _pick(rows, False)}
+    return {"min_games": MIN_GAMES, "managers": managers}

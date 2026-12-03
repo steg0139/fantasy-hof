@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "line": {
+      "type": "object",
+      "required": ["opponent", "games", "wins", "losses", "ties", "win_pct", "pf", "pa"],
+      "properties": {
+        "opponent": {"type": "string"},
+        "games": {"type": "integer"},
+        "wins": {"type": "integer"},
+        "losses": {"type": "integer"},
+        "ties": {"type": "integer"},
+        "win_pct": {"type": "number"},
+        "pf": {"type": "number"},
+        "pa": {"type": "number"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "min_games", "managers"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "min_games": {"type": "integer"},
+    "managers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["opponents", "nemesis", "favorite_victim"],
+        "properties": {
+          "opponents": {"type": "array", "items": {"$ref": "#/definitions/line"}},
+          "nemesis": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/line"}]},
+          "favorite_victim": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/line"}]}
+        }
+      }
+    }
+  }
+}

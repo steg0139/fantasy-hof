@@ -1,0 +1,4711 @@
+{
+  "managers": {
+    "aidan": {
+      "favorite_victim": {
+        "games": 9,
+        "losses": 3,
+        "opponent": "ryan-b",
+        "pa": 2038.05,
+        "pf": 2120.1,
+        "ties": 0,
+        "win_pct": 0.6667,
+        "wins": 6
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "kathleen",
+        "pa": 528.6,
+        "pf": 422.05,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 11,
+          "losses": 5,
+          "opponent": "bob",
+          "pa": 1936.1,
+          "pf": 1833.7,
+          "ties": 0,
+          "win_pct": 0.5455,
+          "wins": 6
+        },
+        {
+          "games": 4,
+          "losses": 2,
+          "opponent": "elliut-fonseca",
+          "pa": 694.5,
+          "pf": 633.55,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 2
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 826.35,
+          "pf": 762.55,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 13,
+          "losses": 6,
+          "opponent": "jacob-stegman",
+          "pa": 2409.7,
+          "pf": 2334.0,
+          "ties": 0,
+          "win_pct": 0.5385,
+          "wins": 7
+        },
+        {
+          "games": 12,
+          "losses": 8,
+          "opponent": "john-b",
+          "pa": 2273.6,
+          "pf": 1982.8,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 4
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "john-i",
+          "pa": 1850.65,
+          "pf": 1833.25,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "josh-s",
+          "pa": 2112.85,
+          "pf": 2025.8,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "kathleen",
+          "pa": 528.6,
+          "pf": 422.05,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 11,
+          "losses": 5,
+          "opponent": "nick-stegman",
+          "pa": 2365.35,
+          "pf": 2272.5,
+          "ties": 0,
+          "win_pct": 0.5455,
+          "wins": 6
+        },
+        {
+          "games": 6,
+          "losses": 4,
+          "opponent": "nicole",
+          "pa": 1049.45,
+          "pf": 972.6,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 2
+        },
+        {
+          "games": 9,
+          "losses": 3,
+          "opponent": "ryan-b",
+          "pa": 2038.05,
+          "pf": 2120.1,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 6
+        },
+        {
+          "games": 9,
+          "losses": 7,
+          "opponent": "zach",
+          "pa": 1942.7,
+          "pf": 1645.45,
+          "ties": 0,
+          "win_pct": 0.2222,
+          "wins": 2
+        }
+      ]
+    },
+    "alyssa-roder": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "gabby",
+        "pa": 290.9,
+        "pf": 483.75,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "ryan-b",
+        "pa": 394.85,
+        "pf": 341.15,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 4,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 460.7,
+          "pf": 490.55,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 173.25,
+          "pf": 198.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "bob",
+          "pa": 323.75,
+          "pf": 265.1,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "cami-anderson",
+          "pa": 307.35,
+          "pf": 237.8,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "gabby",
+          "pa": 290.9,
+          "pf": 483.75,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 271.35,
+          "pf": 248.3,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 309.45,
+          "pf": 255.65,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "josh-s",
+          "pa": 327.1,
+          "pf": 395.3,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 302.65,
+          "pf": 243.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 190.8,
+          "pf": 235.6,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 116.75,
+          "pf": 107.45,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 4,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 592.4,
+          "pf": 615.75,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 3
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "ryan-b",
+          "pa": 394.85,
+          "pf": 341.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        }
+      ]
+    },
+    "andrew-hanson": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "ben-flaig",
+          "pa": 142.4,
+          "pf": 179.55,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 136.25,
+          "pf": 120.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "danna-hayes",
+          "pa": 54.95,
+          "pf": 76.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "jacob-stegman",
+          "pa": 249.35,
+          "pf": 206.6,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jon-stegman",
+          "pa": 117.7,
+          "pf": 139.45,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 248.15,
+          "pf": 170.3,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "josh-s",
+          "pa": 158.6,
+          "pf": 220.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 105.45,
+          "pf": 79.1,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 236.6,
+          "pf": 184.2,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "nick-stegman",
+          "pa": 116.55,
+          "pf": 121.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "ryan-b",
+          "pa": 117.15,
+          "pf": 81.6,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        }
+      ]
+    },
+    "anna-scherber": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 1,
+        "opponent": "kelli-bukwra",
+        "pa": 295.75,
+        "pf": 346.75,
+        "ties": 0,
+        "win_pct": 0.6667,
+        "wins": 2
+      },
+      "nemesis": {
+        "games": 4,
+        "losses": 3,
+        "opponent": "alyssa-roder",
+        "pa": 490.55,
+        "pf": 460.7,
+        "ties": 0,
+        "win_pct": 0.25,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 4,
+          "losses": 3,
+          "opponent": "alyssa-roder",
+          "pa": 490.55,
+          "pf": 460.7,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "austin-ahner",
+          "pa": 110.65,
+          "pf": 114.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "bob",
+          "pa": 148.9,
+          "pf": 125.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 162.0,
+          "pf": 140.35,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "gabby",
+          "pa": 590.05,
+          "pf": 525.25,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "jacob-stegman",
+          "pa": 359.45,
+          "pf": 332.45,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "jon-stegman",
+          "pa": 404.8,
+          "pf": 343.3,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "josh-s",
+          "pa": 419.75,
+          "pf": 415.6,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kathleen",
+          "pa": 237.1,
+          "pf": 231.35,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 295.75,
+          "pf": 346.75,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 135.9,
+          "pf": 76.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 314.1,
+          "pf": 251.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "ryan-b",
+          "pa": 345.75,
+          "pf": 316.2,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        }
+      ]
+    },
+    "austin-ahner": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "alyssa-roder",
+          "pa": 198.15,
+          "pf": 173.25,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 114.15,
+          "pf": 110.65,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "gabby",
+          "pa": 108.05,
+          "pf": 160.25,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jacob-stegman",
+          "pa": 85.75,
+          "pf": 127.65,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 231.2,
+          "pf": 224.95,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "josh-s",
+          "pa": 309.25,
+          "pf": 256.35,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kathleen",
+          "pa": 107.4,
+          "pf": 85.65,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 87.2,
+          "pf": 137.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "megan-stegman",
+          "pa": 263.85,
+          "pf": 200.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "nick-stegman",
+          "pa": 301.85,
+          "pf": 185.35,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 109.45,
+          "pf": 116.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        }
+      ]
+    },
+    "ben-flaig": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "billy-connell",
+        "pa": 276.25,
+        "pf": 318.0,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "billy-connell",
+        "pa": 276.25,
+        "pf": 318.0,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 179.55,
+          "pf": 142.4,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "billy-connell",
+          "pa": 276.25,
+          "pf": 318.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 86.35,
+          "pf": 71.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 115.0,
+          "pf": 94.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jon-stegman",
+          "pa": 57.9,
+          "pf": 147.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 142.9,
+          "pf": 76.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "josh-s",
+          "pa": 90.7,
+          "pf": 131.8,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 210.55,
+          "pf": 178.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 95.5,
+          "pf": 72.65,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "nick-stegman",
+          "pa": 111.35,
+          "pf": 124.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 188.5,
+          "pf": 221.1,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        }
+      ]
+    },
+    "billy-connell": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "ben-flaig",
+        "pa": 318.0,
+        "pf": 276.25,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "ben-flaig",
+        "pa": 318.0,
+        "pf": 276.25,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "andrew-hanson",
+          "pa": 120.25,
+          "pf": 136.25,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "ben-flaig",
+          "pa": 318.0,
+          "pf": 276.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "danna-hayes",
+          "pa": 53.9,
+          "pf": 90.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 125.75,
+          "pf": 102.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 111.25,
+          "pf": 64.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 204.45,
+          "pf": 168.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "josh-s",
+          "pa": 65.85,
+          "pf": 83.55,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 99.25,
+          "pf": 131.2,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 199.7,
+          "pf": 199.4,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 201.5,
+          "pf": 175.55,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 95.3,
+          "pf": 103.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        }
+      ]
+    },
+    "bob": {
+      "favorite_victim": {
+        "games": 4,
+        "losses": 1,
+        "opponent": "gabby",
+        "pa": 587.85,
+        "pf": 599.65,
+        "ties": 0,
+        "win_pct": 0.75,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 11,
+        "losses": 7,
+        "opponent": "jacob-stegman",
+        "pa": 1817.6,
+        "pf": 1657.25,
+        "ties": 0,
+        "win_pct": 0.3636,
+        "wins": 4
+      },
+      "opponents": [
+        {
+          "games": 11,
+          "losses": 6,
+          "opponent": "aidan",
+          "pa": 1833.7,
+          "pf": 1936.1,
+          "ties": 0,
+          "win_pct": 0.4545,
+          "wins": 5
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "alyssa-roder",
+          "pa": 265.1,
+          "pf": 323.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "anna-scherber",
+          "pa": 125.95,
+          "pf": 148.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 216.0,
+          "pf": 221.25,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 9,
+          "losses": 5,
+          "opponent": "elliut-fonseca",
+          "pa": 1622.75,
+          "pf": 1647.65,
+          "ties": 0,
+          "win_pct": 0.4444,
+          "wins": 4
+        },
+        {
+          "games": 4,
+          "losses": 1,
+          "opponent": "gabby",
+          "pa": 587.85,
+          "pf": 599.65,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 3
+        },
+        {
+          "games": 11,
+          "losses": 7,
+          "opponent": "jacob-stegman",
+          "pa": 1817.6,
+          "pf": 1657.25,
+          "ties": 0,
+          "win_pct": 0.3636,
+          "wins": 4
+        },
+        {
+          "games": 10,
+          "losses": 6,
+          "opponent": "john-b",
+          "pa": 1951.0,
+          "pf": 1924.2,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 4
+        },
+        {
+          "games": 12,
+          "losses": 5,
+          "opponent": "john-i",
+          "pa": 2531.65,
+          "pf": 2654.25,
+          "ties": 0,
+          "win_pct": 0.5833,
+          "wins": 7
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "jon-stegman",
+          "pa": 287.8,
+          "pf": 363.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 12,
+          "losses": 7,
+          "opponent": "josh-s",
+          "pa": 2282.15,
+          "pf": 2314.3,
+          "ties": 0,
+          "win_pct": 0.4167,
+          "wins": 5
+        },
+        {
+          "games": 8,
+          "losses": 4,
+          "opponent": "kathleen",
+          "pa": 1248.45,
+          "pf": 1282.45,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 4
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 122.85,
+          "pf": 138.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 122.6,
+          "pf": 129.45,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 13,
+          "losses": 4,
+          "opponent": "nick-stegman",
+          "pa": 2344.8,
+          "pf": 2605.0,
+          "ties": 0,
+          "win_pct": 0.6923,
+          "wins": 9
+        },
+        {
+          "games": 8,
+          "losses": 3,
+          "opponent": "nicole",
+          "pa": 1319.25,
+          "pf": 1452.45,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 5
+        },
+        {
+          "games": 13,
+          "losses": 5,
+          "opponent": "ryan-b",
+          "pa": 2333.95,
+          "pf": 2462.3,
+          "ties": 0,
+          "win_pct": 0.6154,
+          "wins": 8
+        },
+        {
+          "games": 14,
+          "losses": 4,
+          "opponent": "zach",
+          "pa": 2791.35,
+          "pf": 2929.2,
+          "ties": 0,
+          "win_pct": 0.7143,
+          "wins": 10
+        }
+      ]
+    },
+    "cami-anderson": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "alyssa-roder",
+          "pa": 237.8,
+          "pf": 307.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "anna-scherber",
+          "pa": 140.35,
+          "pf": 162.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "bob",
+          "pa": 221.25,
+          "pf": 216.0,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "gabby",
+          "pa": 103.45,
+          "pf": 120.4,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 281.85,
+          "pf": 262.2,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "jon-stegman",
+          "pa": 236.6,
+          "pf": 195.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "josh-s",
+          "pa": 110.95,
+          "pf": 108.65,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "kathleen",
+          "pa": 213.85,
+          "pf": 282.6,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 129.25,
+          "pf": 140.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 128.2,
+          "pf": 120.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 129.15,
+          "pf": 155.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        }
+      ]
+    },
+    "danna-hayes": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 2,
+        "opponent": "josh-s",
+        "pa": 363.15,
+        "pf": 298.6,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 1
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 2,
+        "opponent": "josh-s",
+        "pa": 363.15,
+        "pf": 298.6,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 76.7,
+          "pf": 54.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ben-flaig",
+          "pa": 71.2,
+          "pf": 86.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 90.15,
+          "pf": 53.9,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jacob-stegman",
+          "pa": 113.7,
+          "pf": 113.8,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 172.85,
+          "pf": 144.0,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 101.8,
+          "pf": 76.05,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "josh-s",
+          "pa": 363.15,
+          "pf": 298.6,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 166.85,
+          "pf": 168.6,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 68.1,
+          "pf": 52.6,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 109.5,
+          "pf": 53.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "ryan-b",
+          "pa": 169.15,
+          "pf": 162.6,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        }
+      ]
+    },
+    "elliut-fonseca": {
+      "favorite_victim": {
+        "games": 5,
+        "losses": 1,
+        "opponent": "jacob-stegman",
+        "pa": 944.65,
+        "pf": 1076.3,
+        "ties": 0,
+        "win_pct": 0.8,
+        "wins": 4
+      },
+      "nemesis": {
+        "games": 5,
+        "losses": 4,
+        "opponent": "josh-s",
+        "pa": 1123.3,
+        "pf": 992.0,
+        "ties": 0,
+        "win_pct": 0.2,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 4,
+          "losses": 2,
+          "opponent": "aidan",
+          "pa": 633.55,
+          "pf": 694.5,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 2
+        },
+        {
+          "games": 9,
+          "losses": 4,
+          "opponent": "bob",
+          "pa": 1647.65,
+          "pf": 1622.75,
+          "ties": 0,
+          "win_pct": 0.5556,
+          "wins": 5
+        },
+        {
+          "games": 5,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 944.65,
+          "pf": 1076.3,
+          "ties": 0,
+          "win_pct": 0.8,
+          "wins": 4
+        },
+        {
+          "games": 8,
+          "losses": 3,
+          "opponent": "john-b",
+          "pa": 1731.15,
+          "pf": 1801.5,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 5
+        },
+        {
+          "games": 7,
+          "losses": 4,
+          "opponent": "john-i",
+          "pa": 1205.3,
+          "pf": 1094.2,
+          "ties": 0,
+          "win_pct": 0.4286,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 146.7,
+          "pf": 118.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 4,
+          "opponent": "josh-s",
+          "pa": 1123.3,
+          "pf": 992.0,
+          "ties": 0,
+          "win_pct": 0.2,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kathleen",
+          "pa": 134.15,
+          "pf": 144.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 136.9,
+          "pf": 145.1,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "nick-stegman",
+          "pa": 1157.05,
+          "pf": 1257.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "ryan-b",
+          "pa": 1010.15,
+          "pf": 950.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 7,
+          "losses": 5,
+          "opponent": "zach",
+          "pa": 1248.6,
+          "pf": 1073.55,
+          "ties": 0,
+          "win_pct": 0.2857,
+          "wins": 2
+        }
+      ]
+    },
+    "gabby": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "john-b",
+        "pa": 492.75,
+        "pf": 561.25,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "alyssa-roder",
+        "pa": 483.75,
+        "pf": 290.9,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "aidan",
+          "pa": 762.55,
+          "pf": 826.35,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "alyssa-roder",
+          "pa": 483.75,
+          "pf": 290.9,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "anna-scherber",
+          "pa": 525.25,
+          "pf": 590.05,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 160.25,
+          "pf": 108.05,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 4,
+          "losses": 3,
+          "opponent": "bob",
+          "pa": 599.65,
+          "pf": 587.85,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 120.4,
+          "pf": 103.45,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 9,
+          "losses": 6,
+          "opponent": "jacob-stegman",
+          "pa": 1479.3,
+          "pf": 1342.8,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 3
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "john-b",
+          "pa": 492.75,
+          "pf": 561.25,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 5,
+          "losses": 1,
+          "opponent": "john-i",
+          "pa": 811.15,
+          "pf": 923.85,
+          "ties": 0,
+          "win_pct": 0.8,
+          "wins": 4
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 260.7,
+          "pf": 282.35,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 7,
+          "losses": 5,
+          "opponent": "josh-s",
+          "pa": 1135.2,
+          "pf": 1071.0,
+          "ties": 0,
+          "win_pct": 0.2857,
+          "wins": 2
+        },
+        {
+          "games": 6,
+          "losses": 4,
+          "opponent": "kathleen",
+          "pa": 976.25,
+          "pf": 903.9,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 2
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "kelli-bukwra",
+          "pa": 630.15,
+          "pf": 577.65,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 146.3,
+          "pf": 107.85,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 7,
+          "losses": 6,
+          "opponent": "nick-stegman",
+          "pa": 1195.4,
+          "pf": 951.1,
+          "ties": 0,
+          "win_pct": 0.1429,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "nicole",
+          "pa": 400.5,
+          "pf": 468.3,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 8,
+          "losses": 6,
+          "opponent": "ryan-b",
+          "pa": 1261.15,
+          "pf": 1226.1,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "zach",
+          "pa": 523.35,
+          "pf": 552.45,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        }
+      ]
+    },
+    "jacob-stegman": {
+      "favorite_victim": {
+        "games": 8,
+        "losses": 2,
+        "opponent": "kathleen",
+        "pa": 1148.25,
+        "pf": 1430.35,
+        "ties": 0,
+        "win_pct": 0.75,
+        "wins": 6
+      },
+      "nemesis": {
+        "games": 5,
+        "losses": 4,
+        "opponent": "elliut-fonseca",
+        "pa": 1076.3,
+        "pf": 944.65,
+        "ties": 0,
+        "win_pct": 0.2,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 13,
+          "losses": 7,
+          "opponent": "aidan",
+          "pa": 2334.0,
+          "pf": 2409.7,
+          "ties": 0,
+          "win_pct": 0.4615,
+          "wins": 6
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "alyssa-roder",
+          "pa": 248.3,
+          "pf": 271.35,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "andrew-hanson",
+          "pa": 206.6,
+          "pf": 249.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 332.45,
+          "pf": 359.45,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 127.65,
+          "pf": 85.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ben-flaig",
+          "pa": 94.5,
+          "pf": 115.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "billy-connell",
+          "pa": 102.75,
+          "pf": 125.75,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 11,
+          "losses": 4,
+          "opponent": "bob",
+          "pa": 1657.25,
+          "pf": 1817.6,
+          "ties": 0,
+          "win_pct": 0.6364,
+          "wins": 7
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 262.2,
+          "pf": 281.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 113.8,
+          "pf": 113.7,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 4,
+          "opponent": "elliut-fonseca",
+          "pa": 1076.3,
+          "pf": 944.65,
+          "ties": 0,
+          "win_pct": 0.2,
+          "wins": 1
+        },
+        {
+          "games": 9,
+          "losses": 3,
+          "opponent": "gabby",
+          "pa": 1342.8,
+          "pf": 1479.3,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 6
+        },
+        {
+          "games": 16,
+          "losses": 9,
+          "opponent": "john-b",
+          "pa": 3164.7,
+          "pf": 3228.85,
+          "ties": 0,
+          "win_pct": 0.4375,
+          "wins": 7
+        },
+        {
+          "games": 15,
+          "losses": 9,
+          "opponent": "john-i",
+          "pa": 3106.85,
+          "pf": 3000.35,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 6
+        },
+        {
+          "games": 8,
+          "losses": 3,
+          "opponent": "jon-stegman",
+          "pa": 970.95,
+          "pf": 1028.8,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 5
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 211.85,
+          "pf": 215.4,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 17,
+          "losses": 9,
+          "opponent": "josh-s",
+          "pa": 2986.2,
+          "pf": 2778.15,
+          "ties": 0,
+          "win_pct": 0.4706,
+          "wins": 8
+        },
+        {
+          "games": 8,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 1148.25,
+          "pf": 1430.35,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 6
+        },
+        {
+          "games": 4,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 516.05,
+          "pf": 553.25,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 139.35,
+          "pf": 196.6,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 202.5,
+          "pf": 265.1,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 128.15,
+          "pf": 125.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 16,
+          "losses": 9,
+          "opponent": "nick-stegman",
+          "pa": 2586.0,
+          "pf": 2625.05,
+          "ties": 0,
+          "win_pct": 0.4375,
+          "wins": 7
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "nicole",
+          "pa": 846.75,
+          "pf": 864.6,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 11,
+          "losses": 6,
+          "opponent": "ryan-b",
+          "pa": 1852.1,
+          "pf": 1641.5,
+          "ties": 0,
+          "win_pct": 0.4545,
+          "wins": 5
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "zach",
+          "pa": 1801.75,
+          "pf": 1874.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        }
+      ]
+    },
+    "john-b": {
+      "favorite_victim": {
+        "games": 6,
+        "losses": 1,
+        "opponent": "kathleen",
+        "pa": 914.0,
+        "pf": 1107.25,
+        "ties": 0,
+        "win_pct": 0.8333,
+        "wins": 5
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "gabby",
+        "pa": 561.25,
+        "pf": 492.75,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 12,
+          "losses": 4,
+          "opponent": "aidan",
+          "pa": 1982.8,
+          "pf": 2273.6,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 8
+        },
+        {
+          "games": 10,
+          "losses": 4,
+          "opponent": "bob",
+          "pa": 1924.2,
+          "pf": 1951.0,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 6
+        },
+        {
+          "games": 8,
+          "losses": 5,
+          "opponent": "elliut-fonseca",
+          "pa": 1801.5,
+          "pf": 1731.15,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 3
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "gabby",
+          "pa": 561.25,
+          "pf": 492.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 16,
+          "losses": 7,
+          "opponent": "jacob-stegman",
+          "pa": 3228.85,
+          "pf": 3164.7,
+          "ties": 0,
+          "win_pct": 0.5625,
+          "wins": 9
+        },
+        {
+          "games": 11,
+          "losses": 6,
+          "opponent": "john-i",
+          "pa": 2008.2,
+          "pf": 1950.1,
+          "ties": 0,
+          "win_pct": 0.4545,
+          "wins": 5
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 294.7,
+          "pf": 302.9,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "josh-s",
+          "pa": 1869.4,
+          "pf": 1880.6,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 6,
+          "losses": 1,
+          "opponent": "kathleen",
+          "pa": 914.0,
+          "pf": 1107.25,
+          "ties": 0,
+          "win_pct": 0.8333,
+          "wins": 5
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 131.95,
+          "pf": 134.3,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 9,
+          "losses": 4,
+          "opponent": "nick-stegman",
+          "pa": 1643.25,
+          "pf": 1680.15,
+          "ties": 0,
+          "win_pct": 0.5556,
+          "wins": 5
+        },
+        {
+          "games": 8,
+          "losses": 3,
+          "opponent": "nicole",
+          "pa": 1781.9,
+          "pf": 1919.35,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 5
+        },
+        {
+          "games": 13,
+          "losses": 6,
+          "opponent": "ryan-b",
+          "pa": 2398.65,
+          "pf": 2635.4,
+          "ties": 0,
+          "win_pct": 0.5385,
+          "wins": 7
+        },
+        {
+          "games": 11,
+          "losses": 7,
+          "opponent": "zach",
+          "pa": 1960.3,
+          "pf": 1936.05,
+          "ties": 0,
+          "win_pct": 0.3636,
+          "wins": 4
+        }
+      ]
+    },
+    "john-i": {
+      "favorite_victim": {
+        "games": 5,
+        "losses": 1,
+        "opponent": "nicole",
+        "pa": 986.05,
+        "pf": 1166.1,
+        "ties": 0,
+        "win_pct": 0.8,
+        "wins": 4
+      },
+      "nemesis": {
+        "games": 5,
+        "losses": 4,
+        "opponent": "gabby",
+        "pa": 923.85,
+        "pf": 811.15,
+        "ties": 0,
+        "win_pct": 0.2,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "aidan",
+          "pa": 1833.25,
+          "pf": 1850.65,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 12,
+          "losses": 7,
+          "opponent": "bob",
+          "pa": 2654.25,
+          "pf": 2531.65,
+          "ties": 0,
+          "win_pct": 0.4167,
+          "wins": 5
+        },
+        {
+          "games": 7,
+          "losses": 3,
+          "opponent": "elliut-fonseca",
+          "pa": 1094.2,
+          "pf": 1205.3,
+          "ties": 0,
+          "win_pct": 0.5714,
+          "wins": 4
+        },
+        {
+          "games": 5,
+          "losses": 4,
+          "opponent": "gabby",
+          "pa": 923.85,
+          "pf": 811.15,
+          "ties": 0,
+          "win_pct": 0.2,
+          "wins": 1
+        },
+        {
+          "games": 15,
+          "losses": 6,
+          "opponent": "jacob-stegman",
+          "pa": 3000.35,
+          "pf": 3106.85,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 9
+        },
+        {
+          "games": 11,
+          "losses": 5,
+          "opponent": "john-b",
+          "pa": 1950.1,
+          "pf": 2008.2,
+          "ties": 0,
+          "win_pct": 0.5455,
+          "wins": 6
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 203.95,
+          "pf": 153.1,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 16,
+          "losses": 10,
+          "opponent": "josh-s",
+          "pa": 3049.8,
+          "pf": 2519.9,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 6
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "kathleen",
+          "pa": 1029.75,
+          "pf": 1062.1,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 107.95,
+          "pf": 127.85,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 10,
+          "losses": 3,
+          "opponent": "nick-stegman",
+          "pa": 1577.15,
+          "pf": 1762.4,
+          "ties": 0,
+          "win_pct": 0.7,
+          "wins": 7
+        },
+        {
+          "games": 5,
+          "losses": 1,
+          "opponent": "nicole",
+          "pa": 986.05,
+          "pf": 1166.1,
+          "ties": 0,
+          "win_pct": 0.8,
+          "wins": 4
+        },
+        {
+          "games": 8,
+          "losses": 5,
+          "opponent": "ryan-b",
+          "pa": 1377.7,
+          "pf": 1273.85,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 3
+        },
+        {
+          "games": 13,
+          "losses": 7,
+          "opponent": "zach",
+          "pa": 2690.75,
+          "pf": 2678.7,
+          "ties": 0,
+          "win_pct": 0.4615,
+          "wins": 6
+        }
+      ]
+    },
+    "jon-stegman": {
+      "favorite_victim": {
+        "games": 4,
+        "losses": 1,
+        "opponent": "kelli-bukwra",
+        "pa": 510.65,
+        "pf": 521.85,
+        "ties": 0,
+        "win_pct": 0.75,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 8,
+        "losses": 5,
+        "opponent": "jacob-stegman",
+        "pa": 1028.8,
+        "pf": 970.95,
+        "ties": 0,
+        "win_pct": 0.375,
+        "wins": 3
+      },
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "alyssa-roder",
+          "pa": 255.65,
+          "pf": 309.45,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 139.45,
+          "pf": 117.7,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 343.3,
+          "pf": 404.8,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 224.95,
+          "pf": 231.2,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "ben-flaig",
+          "pa": 147.35,
+          "pf": 57.9,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "billy-connell",
+          "pa": 64.75,
+          "pf": 111.25,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "bob",
+          "pa": 363.95,
+          "pf": 287.8,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "cami-anderson",
+          "pa": 195.5,
+          "pf": 236.6,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 144.0,
+          "pf": 172.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "elliut-fonseca",
+          "pa": 118.5,
+          "pf": 146.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "gabby",
+          "pa": 282.35,
+          "pf": 260.7,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 8,
+          "losses": 5,
+          "opponent": "jacob-stegman",
+          "pa": 1028.8,
+          "pf": 970.95,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "john-b",
+          "pa": 302.9,
+          "pf": 294.7,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "john-i",
+          "pa": 153.1,
+          "pf": 203.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 97.25,
+          "pf": 91.8,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "josh-s",
+          "pa": 706.7,
+          "pf": 685.25,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 733.1,
+          "pf": 731.95,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 4,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 510.65,
+          "pf": 521.85,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kenny-erickson",
+          "pa": 87.15,
+          "pf": 96.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 237.25,
+          "pf": 314.5,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "megan-stegman",
+          "pa": 102.2,
+          "pf": 165.8,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 7,
+          "losses": 4,
+          "opponent": "nick-stegman",
+          "pa": 863.3,
+          "pf": 927.05,
+          "ties": 0,
+          "win_pct": 0.4286,
+          "wins": 3
+        },
+        {
+          "games": 7,
+          "losses": 4,
+          "opponent": "ryan-b",
+          "pa": 924.1,
+          "pf": 867.5,
+          "ties": 0,
+          "win_pct": 0.4286,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "zach",
+          "pa": 116.95,
+          "pf": 111.05,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        }
+      ]
+    },
+    "jordan-hayes": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 170.3,
+          "pf": 248.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ben-flaig",
+          "pa": 76.75,
+          "pf": 142.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 168.75,
+          "pf": 204.45,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "danna-hayes",
+          "pa": 76.05,
+          "pf": 101.8,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 215.4,
+          "pf": 211.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jon-stegman",
+          "pa": 91.8,
+          "pf": 97.25,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "josh-s",
+          "pa": 60.5,
+          "pf": 90.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 198.45,
+          "pf": 195.65,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kenny-erickson",
+          "pa": 108.15,
+          "pf": 85.4,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "nick-stegman",
+          "pa": 163.75,
+          "pf": 194.55,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "ryan-b",
+          "pa": 110.7,
+          "pf": 55.0,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        }
+      ]
+    },
+    "josh-s": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "kelli-bukwra",
+        "pa": 318.35,
+        "pf": 345.65,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 2,
+        "opponent": "alyssa-roder",
+        "pa": 395.3,
+        "pf": 327.1,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "aidan",
+          "pa": 2025.8,
+          "pf": 2112.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "alyssa-roder",
+          "pa": 395.3,
+          "pf": 327.1,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "andrew-hanson",
+          "pa": 220.15,
+          "pf": 158.6,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 415.6,
+          "pf": 419.75,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 256.35,
+          "pf": 309.25,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "ben-flaig",
+          "pa": 131.8,
+          "pf": 90.7,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 83.55,
+          "pf": 65.85,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 12,
+          "losses": 5,
+          "opponent": "bob",
+          "pa": 2314.3,
+          "pf": 2282.15,
+          "ties": 0,
+          "win_pct": 0.5833,
+          "wins": 7
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "cami-anderson",
+          "pa": 108.65,
+          "pf": 110.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 298.6,
+          "pf": 363.15,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 5,
+          "losses": 1,
+          "opponent": "elliut-fonseca",
+          "pa": 992.0,
+          "pf": 1123.3,
+          "ties": 0,
+          "win_pct": 0.8,
+          "wins": 4
+        },
+        {
+          "games": 7,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 1071.0,
+          "pf": 1135.2,
+          "ties": 0,
+          "win_pct": 0.7143,
+          "wins": 5
+        },
+        {
+          "games": 17,
+          "losses": 8,
+          "opponent": "jacob-stegman",
+          "pa": 2778.15,
+          "pf": 2986.2,
+          "ties": 0,
+          "win_pct": 0.5294,
+          "wins": 9
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "john-b",
+          "pa": 1880.6,
+          "pf": 1869.4,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 16,
+          "losses": 6,
+          "opponent": "john-i",
+          "pa": 2519.9,
+          "pf": 3049.8,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 10
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "jon-stegman",
+          "pa": 685.25,
+          "pf": 706.7,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 90.9,
+          "pf": 60.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "kathleen",
+          "pa": 1419.5,
+          "pf": 1400.3,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 318.35,
+          "pf": 345.65,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kenny-erickson",
+          "pa": 111.25,
+          "pf": 121.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 251.3,
+          "pf": 384.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 356.3,
+          "pf": 451.5,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 14,
+          "losses": 5,
+          "opponent": "nick-stegman",
+          "pa": 2320.4,
+          "pf": 2410.0,
+          "ties": 0,
+          "win_pct": 0.6429,
+          "wins": 9
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "nicole",
+          "pa": 853.5,
+          "pf": 815.35,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 20,
+          "losses": 8,
+          "opponent": "ryan-b",
+          "pa": 3954.8,
+          "pf": 3989.65,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 12
+        },
+        {
+          "games": 11,
+          "losses": 3,
+          "opponent": "zach",
+          "pa": 1806.7,
+          "pf": 2083.8,
+          "ties": 0,
+          "win_pct": 0.7273,
+          "wins": 8
+        }
+      ]
+    },
+    "kathleen": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "aidan",
+        "pa": 422.05,
+        "pf": 528.6,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 6,
+        "losses": 5,
+        "opponent": "john-b",
+        "pa": 1107.25,
+        "pf": 914.0,
+        "ties": 0,
+        "win_pct": 0.1667,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "aidan",
+          "pa": 422.05,
+          "pf": 528.6,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "alyssa-roder",
+          "pa": 243.2,
+          "pf": 302.65,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 231.35,
+          "pf": 237.1,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "austin-ahner",
+          "pa": 85.65,
+          "pf": 107.4,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 8,
+          "losses": 4,
+          "opponent": "bob",
+          "pa": 1282.45,
+          "pf": 1248.45,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 4
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "cami-anderson",
+          "pa": 282.6,
+          "pf": 213.85,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "elliut-fonseca",
+          "pa": 144.95,
+          "pf": 134.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 6,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 903.9,
+          "pf": 976.25,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 4
+        },
+        {
+          "games": 8,
+          "losses": 6,
+          "opponent": "jacob-stegman",
+          "pa": 1430.35,
+          "pf": 1148.25,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 2
+        },
+        {
+          "games": 6,
+          "losses": 5,
+          "opponent": "john-b",
+          "pa": 1107.25,
+          "pf": 914.0,
+          "ties": 0,
+          "win_pct": 0.1667,
+          "wins": 1
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "john-i",
+          "pa": 1062.1,
+          "pf": 1029.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "jon-stegman",
+          "pa": 731.95,
+          "pf": 733.1,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "josh-s",
+          "pa": 1400.3,
+          "pf": 1419.5,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 223.25,
+          "pf": 264.3,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 139.2,
+          "pf": 323.65,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 249.7,
+          "pf": 268.1,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 9,
+          "losses": 7,
+          "opponent": "nick-stegman",
+          "pa": 1449.65,
+          "pf": 1203.15,
+          "ties": 0,
+          "win_pct": 0.2222,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "nicole",
+          "pa": 522.25,
+          "pf": 478.45,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 9,
+          "losses": 3,
+          "opponent": "ryan-b",
+          "pa": 1356.6,
+          "pf": 1336.9,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 6
+        },
+        {
+          "games": 7,
+          "losses": 5,
+          "opponent": "zach",
+          "pa": 1176.35,
+          "pf": 1136.4,
+          "ties": 0,
+          "win_pct": 0.2857,
+          "wins": 2
+        }
+      ]
+    },
+    "kelli-bukwra": {
+      "favorite_victim": {
+        "games": 5,
+        "losses": 2,
+        "opponent": "gabby",
+        "pa": 577.65,
+        "pf": 630.15,
+        "ties": 0,
+        "win_pct": 0.6,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "josh-s",
+        "pa": 345.65,
+        "pf": 318.35,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "alyssa-roder",
+          "pa": 235.6,
+          "pf": 190.8,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "andrew-hanson",
+          "pa": 79.1,
+          "pf": 105.45,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "anna-scherber",
+          "pa": 346.75,
+          "pf": 295.75,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 137.15,
+          "pf": 87.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "ben-flaig",
+          "pa": 178.75,
+          "pf": 210.55,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 131.2,
+          "pf": 99.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "bob",
+          "pa": 138.0,
+          "pf": 122.85,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 140.35,
+          "pf": 129.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 168.6,
+          "pf": 166.85,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 577.65,
+          "pf": 630.15,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        },
+        {
+          "games": 4,
+          "losses": 3,
+          "opponent": "jacob-stegman",
+          "pa": 553.25,
+          "pf": 516.05,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 1
+        },
+        {
+          "games": 4,
+          "losses": 3,
+          "opponent": "jon-stegman",
+          "pa": 521.85,
+          "pf": 510.65,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jordan-hayes",
+          "pa": 195.65,
+          "pf": 198.45,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "josh-s",
+          "pa": 345.65,
+          "pf": 318.35,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 264.3,
+          "pf": 223.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kenny-erickson",
+          "pa": 80.75,
+          "pf": 110.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "megan-stegman",
+          "pa": 100.35,
+          "pf": 76.1,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "nick-stegman",
+          "pa": 702.7,
+          "pf": 659.8,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "ryan-b",
+          "pa": 844.05,
+          "pf": 755.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        }
+      ]
+    },
+    "kenny-erickson": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 184.2,
+          "pf": 236.6,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ben-flaig",
+          "pa": 72.65,
+          "pf": 95.5,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 199.4,
+          "pf": 199.7,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "danna-hayes",
+          "pa": 52.6,
+          "pf": 68.1,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "jacob-stegman",
+          "pa": 196.6,
+          "pf": 139.35,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 96.35,
+          "pf": 87.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jordan-hayes",
+          "pa": 85.4,
+          "pf": 108.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "josh-s",
+          "pa": 121.0,
+          "pf": 111.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "kelli-bukwra",
+          "pa": 110.35,
+          "pf": 80.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "nick-stegman",
+          "pa": 245.0,
+          "pf": 205.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 213.85,
+          "pf": 223.45,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        }
+      ]
+    },
+    "matthew-kruc": {
+      "favorite_victim": null,
+      "nemesis": null,
+      "opponents": [
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "bob",
+          "pa": 129.45,
+          "pf": 122.6,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "elliut-fonseca",
+          "pa": 145.1,
+          "pf": 136.9,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "jacob-stegman",
+          "pa": 265.1,
+          "pf": 202.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "john-b",
+          "pa": 134.3,
+          "pf": 131.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "john-i",
+          "pa": 127.85,
+          "pf": 107.95,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "jon-stegman",
+          "pa": 314.5,
+          "pf": 237.25,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "josh-s",
+          "pa": 384.9,
+          "pf": 251.3,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 323.65,
+          "pf": 139.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 268.05,
+          "pf": 221.4,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 153.2,
+          "pf": 159.6,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "zach",
+          "pa": 141.7,
+          "pf": 116.9,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        }
+      ]
+    },
+    "megan-stegman": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 2,
+        "opponent": "josh-s",
+        "pa": 451.5,
+        "pf": 356.3,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 1
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 2,
+        "opponent": "josh-s",
+        "pa": 451.5,
+        "pf": 356.3,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "alyssa-roder",
+          "pa": 107.45,
+          "pf": 116.75,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "anna-scherber",
+          "pa": 76.5,
+          "pf": 135.9,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "austin-ahner",
+          "pa": 200.15,
+          "pf": 263.85,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "gabby",
+          "pa": 107.85,
+          "pf": 146.3,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jacob-stegman",
+          "pa": 125.15,
+          "pf": 128.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "jon-stegman",
+          "pa": 165.8,
+          "pf": 102.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "josh-s",
+          "pa": 451.5,
+          "pf": 356.3,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "kathleen",
+          "pa": 268.1,
+          "pf": 249.7,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "kelli-bukwra",
+          "pa": 76.1,
+          "pf": 100.35,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 134.5,
+          "pf": 107.8,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "ryan-b",
+          "pa": 264.65,
+          "pf": 300.75,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        }
+      ]
+    },
+    "nick-stegman": {
+      "favorite_victim": {
+        "games": 7,
+        "losses": 1,
+        "opponent": "gabby",
+        "pa": 951.1,
+        "pf": 1195.4,
+        "ties": 0,
+        "win_pct": 0.8571,
+        "wins": 6
+      },
+      "nemesis": {
+        "games": 5,
+        "losses": 4,
+        "opponent": "nicole",
+        "pa": 857.55,
+        "pf": 758.05,
+        "ties": 0,
+        "win_pct": 0.2,
+        "wins": 1
+      },
+      "opponents": [
+        {
+          "games": 11,
+          "losses": 6,
+          "opponent": "aidan",
+          "pa": 2272.5,
+          "pf": 2365.35,
+          "ties": 0,
+          "win_pct": 0.4545,
+          "wins": 5
+        },
+        {
+          "games": 4,
+          "losses": 3,
+          "opponent": "alyssa-roder",
+          "pa": 615.75,
+          "pf": 592.4,
+          "ties": 0,
+          "win_pct": 0.25,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "andrew-hanson",
+          "pa": 121.35,
+          "pf": 116.55,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 251.15,
+          "pf": 314.1,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "austin-ahner",
+          "pa": 185.35,
+          "pf": 301.85,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "ben-flaig",
+          "pa": 124.7,
+          "pf": 111.35,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 175.55,
+          "pf": 201.5,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 13,
+          "losses": 9,
+          "opponent": "bob",
+          "pa": 2605.0,
+          "pf": 2344.8,
+          "ties": 0,
+          "win_pct": 0.3077,
+          "wins": 4
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "cami-anderson",
+          "pa": 120.15,
+          "pf": 128.2,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "danna-hayes",
+          "pa": 53.95,
+          "pf": 109.5,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "elliut-fonseca",
+          "pa": 1257.15,
+          "pf": 1157.05,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 7,
+          "losses": 1,
+          "opponent": "gabby",
+          "pa": 951.1,
+          "pf": 1195.4,
+          "ties": 0,
+          "win_pct": 0.8571,
+          "wins": 6
+        },
+        {
+          "games": 16,
+          "losses": 7,
+          "opponent": "jacob-stegman",
+          "pa": 2625.05,
+          "pf": 2586.0,
+          "ties": 0,
+          "win_pct": 0.5625,
+          "wins": 9
+        },
+        {
+          "games": 9,
+          "losses": 5,
+          "opponent": "john-b",
+          "pa": 1680.15,
+          "pf": 1643.25,
+          "ties": 0,
+          "win_pct": 0.4444,
+          "wins": 4
+        },
+        {
+          "games": 10,
+          "losses": 7,
+          "opponent": "john-i",
+          "pa": 1762.4,
+          "pf": 1577.15,
+          "ties": 0,
+          "win_pct": 0.3,
+          "wins": 3
+        },
+        {
+          "games": 7,
+          "losses": 3,
+          "opponent": "jon-stegman",
+          "pa": 927.05,
+          "pf": 863.3,
+          "ties": 0,
+          "win_pct": 0.5714,
+          "wins": 4
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "jordan-hayes",
+          "pa": 194.55,
+          "pf": 163.75,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 14,
+          "losses": 9,
+          "opponent": "josh-s",
+          "pa": 2410.0,
+          "pf": 2320.4,
+          "ties": 0,
+          "win_pct": 0.3571,
+          "wins": 5
+        },
+        {
+          "games": 9,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 1203.15,
+          "pf": 1449.65,
+          "ties": 0,
+          "win_pct": 0.7778,
+          "wins": 7
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "kelli-bukwra",
+          "pa": 659.8,
+          "pf": 702.7,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 0,
+          "opponent": "kenny-erickson",
+          "pa": 205.95,
+          "pf": 245.0,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 2
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "matthew-kruc",
+          "pa": 221.4,
+          "pf": 268.05,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "megan-stegman",
+          "pa": 107.8,
+          "pf": 134.5,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 5,
+          "losses": 4,
+          "opponent": "nicole",
+          "pa": 857.55,
+          "pf": 758.05,
+          "ties": 0,
+          "win_pct": 0.2,
+          "wins": 1
+        },
+        {
+          "games": 19,
+          "losses": 9,
+          "opponent": "ryan-b",
+          "pa": 3763.6,
+          "pf": 3558.05,
+          "ties": 0,
+          "win_pct": 0.5263,
+          "wins": 10
+        },
+        {
+          "games": 14,
+          "losses": 7,
+          "opponent": "zach",
+          "pa": 2489.95,
+          "pf": 2671.05,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 7
+        }
+      ]
+    },
+    "nicole": {
+      "favorite_victim": {
+        "games": 5,
+        "losses": 1,
+        "opponent": "nick-stegman",
+        "pa": 758.05,
+        "pf": 857.55,
+        "ties": 0,
+        "win_pct": 0.8,
+        "wins": 4
+      },
+      "nemesis": {
+        "games": 3,
+        "losses": 3,
+        "opponent": "gabby",
+        "pa": 468.3,
+        "pf": 400.5,
+        "ties": 0,
+        "win_pct": 0.0,
+        "wins": 0
+      },
+      "opponents": [
+        {
+          "games": 6,
+          "losses": 2,
+          "opponent": "aidan",
+          "pa": 972.6,
+          "pf": 1049.45,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 4
+        },
+        {
+          "games": 8,
+          "losses": 5,
+          "opponent": "bob",
+          "pa": 1452.45,
+          "pf": 1319.25,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 3
+        },
+        {
+          "games": 3,
+          "losses": 3,
+          "opponent": "gabby",
+          "pa": 468.3,
+          "pf": 400.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "jacob-stegman",
+          "pa": 864.6,
+          "pf": 846.75,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 8,
+          "losses": 5,
+          "opponent": "john-b",
+          "pa": 1919.35,
+          "pf": 1781.9,
+          "ties": 0,
+          "win_pct": 0.375,
+          "wins": 3
+        },
+        {
+          "games": 5,
+          "losses": 4,
+          "opponent": "john-i",
+          "pa": 1166.1,
+          "pf": 986.05,
+          "ties": 0,
+          "win_pct": 0.2,
+          "wins": 1
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "josh-s",
+          "pa": 815.35,
+          "pf": 853.5,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "kathleen",
+          "pa": 478.45,
+          "pf": 522.25,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 5,
+          "losses": 1,
+          "opponent": "nick-stegman",
+          "pa": 758.05,
+          "pf": 857.55,
+          "ties": 0,
+          "win_pct": 0.8,
+          "wins": 4
+        },
+        {
+          "games": 7,
+          "losses": 4,
+          "opponent": "ryan-b",
+          "pa": 1241.6,
+          "pf": 1213.6,
+          "ties": 0,
+          "win_pct": 0.4286,
+          "wins": 3
+        },
+        {
+          "games": 5,
+          "losses": 2,
+          "opponent": "zach",
+          "pa": 884.5,
+          "pf": 846.75,
+          "ties": 0,
+          "win_pct": 0.6,
+          "wins": 3
+        }
+      ]
+    },
+    "ryan-b": {
+      "favorite_victim": {
+        "games": 3,
+        "losses": 0,
+        "opponent": "alyssa-roder",
+        "pa": 341.15,
+        "pf": 394.85,
+        "ties": 0,
+        "win_pct": 1.0,
+        "wins": 3
+      },
+      "nemesis": {
+        "games": 9,
+        "losses": 6,
+        "opponent": "aidan",
+        "pa": 2120.1,
+        "pf": 2038.05,
+        "ties": 0,
+        "win_pct": 0.3333,
+        "wins": 3
+      },
+      "opponents": [
+        {
+          "games": 9,
+          "losses": 6,
+          "opponent": "aidan",
+          "pa": 2120.1,
+          "pf": 2038.05,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 3
+        },
+        {
+          "games": 3,
+          "losses": 0,
+          "opponent": "alyssa-roder",
+          "pa": 341.15,
+          "pf": 394.85,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 3
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "andrew-hanson",
+          "pa": 81.6,
+          "pf": 117.15,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 3,
+          "losses": 1,
+          "opponent": "anna-scherber",
+          "pa": 316.2,
+          "pf": 345.75,
+          "ties": 0,
+          "win_pct": 0.6667,
+          "wins": 2
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "austin-ahner",
+          "pa": 116.9,
+          "pf": 109.45,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "ben-flaig",
+          "pa": 221.1,
+          "pf": 188.5,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "billy-connell",
+          "pa": 103.7,
+          "pf": 95.3,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 13,
+          "losses": 8,
+          "opponent": "bob",
+          "pa": 2462.3,
+          "pf": 2333.95,
+          "ties": 0,
+          "win_pct": 0.3846,
+          "wins": 5
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "cami-anderson",
+          "pa": 155.95,
+          "pf": 129.15,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 1,
+          "opponent": "danna-hayes",
+          "pa": 162.6,
+          "pf": 169.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 1
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "elliut-fonseca",
+          "pa": 950.15,
+          "pf": 1010.15,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 8,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 1226.1,
+          "pf": 1261.15,
+          "ties": 0,
+          "win_pct": 0.75,
+          "wins": 6
+        },
+        {
+          "games": 11,
+          "losses": 5,
+          "opponent": "jacob-stegman",
+          "pa": 1641.5,
+          "pf": 1852.1,
+          "ties": 0,
+          "win_pct": 0.5455,
+          "wins": 6
+        },
+        {
+          "games": 13,
+          "losses": 7,
+          "opponent": "john-b",
+          "pa": 2635.4,
+          "pf": 2398.65,
+          "ties": 0,
+          "win_pct": 0.4615,
+          "wins": 6
+        },
+        {
+          "games": 8,
+          "losses": 3,
+          "opponent": "john-i",
+          "pa": 1273.85,
+          "pf": 1377.7,
+          "ties": 0,
+          "win_pct": 0.625,
+          "wins": 5
+        },
+        {
+          "games": 7,
+          "losses": 3,
+          "opponent": "jon-stegman",
+          "pa": 867.5,
+          "pf": 924.1,
+          "ties": 0,
+          "win_pct": 0.5714,
+          "wins": 4
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jordan-hayes",
+          "pa": 55.0,
+          "pf": 110.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 20,
+          "losses": 12,
+          "opponent": "josh-s",
+          "pa": 3989.65,
+          "pf": 3954.8,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 8
+        },
+        {
+          "games": 9,
+          "losses": 6,
+          "opponent": "kathleen",
+          "pa": 1336.9,
+          "pf": 1356.6,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 3
+        },
+        {
+          "games": 6,
+          "losses": 3,
+          "opponent": "kelli-bukwra",
+          "pa": 755.75,
+          "pf": 844.05,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 3
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "kenny-erickson",
+          "pa": 223.45,
+          "pf": 213.85,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 1,
+          "losses": 1,
+          "opponent": "matthew-kruc",
+          "pa": 159.6,
+          "pf": 153.2,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 2,
+          "losses": 2,
+          "opponent": "megan-stegman",
+          "pa": 300.75,
+          "pf": 264.65,
+          "ties": 0,
+          "win_pct": 0.0,
+          "wins": 0
+        },
+        {
+          "games": 19,
+          "losses": 10,
+          "opponent": "nick-stegman",
+          "pa": 3558.05,
+          "pf": 3763.6,
+          "ties": 0,
+          "win_pct": 0.4737,
+          "wins": 9
+        },
+        {
+          "games": 7,
+          "losses": 3,
+          "opponent": "nicole",
+          "pa": 1213.6,
+          "pf": 1241.6,
+          "ties": 0,
+          "win_pct": 0.5714,
+          "wins": 4
+        },
+        {
+          "games": 12,
+          "losses": 7,
+          "opponent": "zach",
+          "pa": 2030.3,
+          "pf": 1901.25,
+          "ties": 0,
+          "win_pct": 0.4167,
+          "wins": 5
+        }
+      ]
+    },
+    "zach": {
+      "favorite_victim": {
+        "games": 9,
+        "losses": 2,
+        "opponent": "aidan",
+        "pa": 1645.45,
+        "pf": 1942.7,
+        "ties": 0,
+        "win_pct": 0.7778,
+        "wins": 7
+      },
+      "nemesis": {
+        "games": 11,
+        "losses": 8,
+        "opponent": "josh-s",
+        "pa": 2083.8,
+        "pf": 1806.7,
+        "ties": 0,
+        "win_pct": 0.2727,
+        "wins": 3
+      },
+      "opponents": [
+        {
+          "games": 9,
+          "losses": 2,
+          "opponent": "aidan",
+          "pa": 1645.45,
+          "pf": 1942.7,
+          "ties": 0,
+          "win_pct": 0.7778,
+          "wins": 7
+        },
+        {
+          "games": 14,
+          "losses": 10,
+          "opponent": "bob",
+          "pa": 2929.2,
+          "pf": 2791.35,
+          "ties": 0,
+          "win_pct": 0.2857,
+          "wins": 4
+        },
+        {
+          "games": 7,
+          "losses": 2,
+          "opponent": "elliut-fonseca",
+          "pa": 1073.55,
+          "pf": 1248.6,
+          "ties": 0,
+          "win_pct": 0.7143,
+          "wins": 5
+        },
+        {
+          "games": 3,
+          "losses": 2,
+          "opponent": "gabby",
+          "pa": 552.45,
+          "pf": 523.35,
+          "ties": 0,
+          "win_pct": 0.3333,
+          "wins": 1
+        },
+        {
+          "games": 10,
+          "losses": 5,
+          "opponent": "jacob-stegman",
+          "pa": 1874.85,
+          "pf": 1801.75,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 5
+        },
+        {
+          "games": 11,
+          "losses": 4,
+          "opponent": "john-b",
+          "pa": 1936.05,
+          "pf": 1960.3,
+          "ties": 0,
+          "win_pct": 0.6364,
+          "wins": 7
+        },
+        {
+          "games": 13,
+          "losses": 6,
+          "opponent": "john-i",
+          "pa": 2678.7,
+          "pf": 2690.75,
+          "ties": 0,
+          "win_pct": 0.5385,
+          "wins": 7
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "jon-stegman",
+          "pa": 111.05,
+          "pf": 116.95,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 11,
+          "losses": 8,
+          "opponent": "josh-s",
+          "pa": 2083.8,
+          "pf": 1806.7,
+          "ties": 0,
+          "win_pct": 0.2727,
+          "wins": 3
+        },
+        {
+          "games": 7,
+          "losses": 2,
+          "opponent": "kathleen",
+          "pa": 1136.4,
+          "pf": 1176.35,
+          "ties": 0,
+          "win_pct": 0.7143,
+          "wins": 5
+        },
+        {
+          "games": 1,
+          "losses": 0,
+          "opponent": "matthew-kruc",
+          "pa": 116.9,
+          "pf": 141.7,
+          "ties": 0,
+          "win_pct": 1.0,
+          "wins": 1
+        },
+        {
+          "games": 14,
+          "losses": 7,
+          "opponent": "nick-stegman",
+          "pa": 2671.05,
+          "pf": 2489.95,
+          "ties": 0,
+          "win_pct": 0.5,
+          "wins": 7
+        },
+        {
+          "games": 5,
+          "losses": 3,
+          "opponent": "nicole",
+          "pa": 846.75,
+          "pf": 884.5,
+          "ties": 0,
+          "win_pct": 0.4,
+          "wins": 2
+        },
+        {
+          "games": 12,
+          "losses": 5,
+          "opponent": "ryan-b",
+          "pa": 1901.25,
+          "pf": 2030.3,
+          "ties": 0,
+          "win_pct": 0.5833,
+          "wins": 7
+        }
+      ]
+    }
+  },
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
+  },
+  "min_games": 3
+}

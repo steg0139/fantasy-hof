@@ -13,7 +13,7 @@ SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
              "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard",
              "power_rankings", "power_rankings_history", "predictions", "predictions_history", "luck", "weekly_awards",
-             "lineup_efficiency", "draft_board"]
+             "lineup_efficiency", "draft_board", "head_to_head"]
 
 
 def dumps(obj: Any) -> str:

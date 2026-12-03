@@ -30,6 +30,7 @@ DATA_FILES = [
     "luck",
     "weekly_awards",
     "draft_board",
+    "head_to_head",
 ]
 
 

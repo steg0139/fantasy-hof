@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 from hof import power_rankings, predictions  # noqa: E402
+from hof.head_to_head import build_head_to_head  # noqa: E402
 from hof.luck import build_luck  # noqa: E402
 from hof.pipeline import model_from_output  # noqa: E402
 from hof.weekly_awards import build_weekly_awards  # noqa: E402
@@ -494,6 +495,7 @@ def build_all() -> Dict[str, Any]:
         "brackets": {"meta": meta(), "brackets": brackets_out},
         "median_standings": medians["file"],
         "luck": {"meta": meta(), **build_luck(models)},
+        "head_to_head": {"meta": meta(), **build_head_to_head(models)},
         "weekly_awards": {"meta": meta(), "seasons": build_weekly_awards(models)},
         "lineup_efficiency": {"meta": meta(), "seasons": {}, "all_time": [], "biggest_blunder": None},
         "draft_board": {"meta": meta(), "seasons": {}, "tendencies": []},
@@ -813,7 +815,7 @@ def main() -> int:
     out = build_all()
     for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity",
                  "median_standings", "brackets", "unmapped_owners", "scoreboard", "power_rankings",
-                 "power_rankings_history", "predictions", "predictions_history", "luck", "weekly_awards", "lineup_efficiency", "draft_board"):
+                 "power_rankings_history", "predictions", "predictions_history", "luck", "weekly_awards", "lineup_efficiency", "draft_board", "head_to_head"):
         write_json(name, out[name])
     try:
         import jsonschema  # noqa: F401
