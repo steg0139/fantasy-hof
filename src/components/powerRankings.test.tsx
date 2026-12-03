@@ -3,9 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "@/app/page";
 import PowerRankingsPage from "@/app/power-rankings/page";
 import { getPowerRankingsFile, getPredictionsFile } from "@/lib/data";
-import { formatOdds, seasonPowerHistory, visiblePowerRankings, visiblePredictions } from "@/lib/selectors";
+import {
+  formatOdds,
+  seasonPowerHistory,
+  seasonPredictionsHistory,
+  visiblePowerRankings,
+  visiblePredictions,
+} from "@/lib/selectors";
 import type { PowerRankingsFile, PredictionsFile } from "@/lib/types";
 import { NAV_ITEMS } from "./Nav";
+import { OddsChart } from "./OddsChart";
 import { PowerRankingsSnippet, PredictionsSection, RankMovement, RankingsList } from "./PowerRankings";
 
 vi.mock("next/navigation", () => ({
@@ -113,5 +120,40 @@ describe("home snippet", () => {
     const out = html(<HomePage />);
     expect(out).toContain("Power rankings");
     expect(out).toContain('href="/power-rankings"');
+  });
+});
+
+describe("odds over time", () => {
+  const entry = (week: number, a: number, b: number) => ({
+    week,
+    teams: [
+      { team_id: 1, manager: "josh-s", playoff_odds: a, title_odds: a / 2 },
+      { team_id: 2, manager: "aidan", playoff_odds: b, title_odds: b / 2 },
+    ],
+  });
+  const names = { 1: "Josh", 2: "Aidan" };
+  it("renders an accessible chart and a data table for two or more weeks", () => {
+    const out = html(<OddsChart entries={[entry(3, 0.5, 0.2), entry(4, 0.75, 0.1)]} names={names} />);
+    expect(out).toContain("Odds over time");
+    expect(out).toMatch(/<svg[^>]*role="img"[^>]*aria-label="Line chart of playoff odds/);
+    expect(out).toContain("<polyline");
+    expect(out).toContain('aria-pressed="true"');
+    expect(out).toContain('type="checkbox"');
+    expect(out).toContain("<table");
+    expect(out).toContain("Wk 3");
+    expect(out).toContain("75%");
+    expect(out).toContain("10%");
+  });
+  it("shows only the table and a note with one week", () => {
+    const out = html(<OddsChart entries={[entry(3, 0.5, 0.2)]} names={names} />);
+    expect(out).not.toContain("<svg");
+    expect(out).toContain("<table");
+    expect(out).toContain("History starts with week 3");
+  });
+  it("is on the Power Rankings page and selects the current season's entries", () => {
+    expect(html(<PowerRankingsPage />)).toContain("Odds over time");
+    const file = { meta, seasons: { "2026": [entry(5, 0, 0), entry(4, 0, 0)] } };
+    expect(seasonPredictionsHistory(file, 2026).map((e) => e.week)).toEqual([4, 5]);
+    expect(seasonPredictionsHistory(file, 2027)).toEqual([]);
   });
 });

@@ -11,6 +11,7 @@ import medianStandings from "@/data/median_standings.json";
 import ownersMap from "@/data/owners_map.json";
 import powerRankings from "@/data/power_rankings.json";
 import powerRankingsHistory from "@/data/power_rankings_history.json";
+import predictionsHistory from "@/data/predictions_history.json";
 import predictions from "@/data/predictions.json";
 import records from "@/data/records.json";
 import scoreboard from "@/data/scoreboard.json";
@@ -34,6 +35,7 @@ import type {
   PowerRankingsFile,
   PowerRankingsHistoryFile,
   PredictionsFile,
+  PredictionsHistoryFile,
   RecordsFile,
   ScoreboardFile,
   Season,
@@ -65,6 +67,8 @@ export const getScoreboardFile = (): ScoreboardFile => scoreboard as unknown as 
 export const getPowerRankingsFile = (): PowerRankingsFile => powerRankings as unknown as PowerRankingsFile;
 export const getPowerRankingsHistoryFile = (): PowerRankingsHistoryFile =>
   powerRankingsHistory as unknown as PowerRankingsHistoryFile;
+export const getPredictionsHistoryFile = (): PredictionsHistoryFile =>
+  predictionsHistory as unknown as PredictionsHistoryFile;
 export const getPredictionsFile = (): PredictionsFile => predictions as unknown as PredictionsFile;
 export const getUnmappedOwnersFile = (): UnmappedOwnersFile =>
   unmappedOwners as unknown as UnmappedOwnersFile;
@@ -93,6 +97,7 @@ export function getAllMeta(): Meta[] {
     getPowerRankingsFile().meta,
     getPowerRankingsHistoryFile().meta,
     getPredictionsFile().meta,
+    getPredictionsHistoryFile().meta,
     getLuckFile().meta,
     getWeeklyAwardsFile().meta,
     getLineupEfficiencyFile().meta,

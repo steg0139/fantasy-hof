@@ -28,6 +28,7 @@ const DATA_FILES = [
   "power_rankings",
   "power_rankings_history",
   "predictions",
+  "predictions_history",
   "brackets",
   "unmapped_owners",
 ];

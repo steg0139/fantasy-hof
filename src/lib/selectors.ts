@@ -7,6 +7,8 @@ import type {
   PowerRankingsFile,
   PowerRankingsHistoryFile,
   PredictionsFile,
+  PredictionsHistoryEntry,
+  PredictionsHistoryFile,
   ScoreboardFile,
   Season,
   WeeklyAwardsFile,
@@ -287,6 +289,10 @@ export function visiblePredictions(file: PredictionsFile, currentYear: number): 
 
 /** The current season's stored weekly rankings, oldest first. */
 export function seasonPowerHistory(file: PowerRankingsHistoryFile, season: number): PowerHistoryEntry[] {
+  return [...(file.seasons[String(season)] ?? [])].sort((a, b) => a.week - b.week);
+}
+
+export function seasonPredictionsHistory(file: PredictionsHistoryFile, season: number): PredictionsHistoryEntry[] {
   return [...(file.seasons[String(season)] ?? [])].sort((a, b) => a.week - b.week);
 }
 

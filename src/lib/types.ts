@@ -172,6 +172,14 @@ export interface PowerRankingsHistoryFile {
   meta: Meta;
   seasons: Record<string, PowerHistoryEntry[]>;
 }
+export interface PredictionsHistoryEntry {
+  week: number;
+  teams: { team_id: number; manager: ManagerId; playoff_odds: number; title_odds: number }[];
+}
+export interface PredictionsHistoryFile {
+  meta: Meta;
+  seasons: Record<string, PredictionsHistoryEntry[]>;
+}
 export interface PredictionTeam {
   team_id: number;
   manager: ManagerId;

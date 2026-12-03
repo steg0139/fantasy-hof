@@ -1,15 +1,29 @@
 import { EmptyState, PageHeading } from "@/components/Card";
+import { OddsChart } from "@/components/OddsChart";
 import { FormulaCard, PredictionsSection, RankingsList, RankMovement } from "@/components/PowerRankings";
-import { getPowerRankingsFile, getPowerRankingsHistoryFile, getPredictionsFile, getRecordsFile } from "@/lib/data";
-import { seasonPowerHistory, visiblePowerRankings, visiblePredictions } from "@/lib/selectors";
-
+import {
+  displayName,
+  getPowerRankingsFile,
+  getPowerRankingsHistoryFile,
+  getPredictionsFile,
+  getPredictionsHistoryFile,
+  getRecordsFile,
+} from "@/lib/data";
+import {
+  seasonPowerHistory,
+  seasonPredictionsHistory,
+  visiblePowerRankings,
+  visiblePredictions,
+} from "@/lib/selectors";
 export const metadata = { title: "Power Rankings | Fantasy Football Hall of Fame" };
-
 export default function PowerRankingsPage() {
   const currentYear = getRecordsFile().meta.current_year;
   const rankings = visiblePowerRankings(getPowerRankingsFile(), currentYear);
   const predictions = visiblePredictions(getPredictionsFile(), currentYear);
   const history = seasonPowerHistory(getPowerRankingsHistoryFile(), currentYear);
+  const oddsHistory = seasonPredictionsHistory(getPredictionsHistoryFile(), currentYear);
+  const names: Record<number, string> = {};
+  for (const t of oddsHistory[oddsHistory.length - 1]?.teams ?? []) names[t.team_id] = displayName(t.manager);
   return (
     <div className="space-y-6">
       <PageHeading
@@ -26,6 +40,7 @@ export default function PowerRankingsPage() {
         <EmptyState>No power rankings yet: the {currentYear} season has no completed week.</EmptyState>
       )}
       {rankings || predictions ? <PredictionsSection file={predictions} /> : null}
+      {predictions && oddsHistory.length > 0 ? <OddsChart entries={oddsHistory} names={names} /> : null}
     </div>
   );
 }
