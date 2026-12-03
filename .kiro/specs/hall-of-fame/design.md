@@ -11,7 +11,7 @@
 
 - Script and site are decoupled by JSON files. The site never calls ESPN.
 - Hand-edited inputs (never overwritten by the script): `owners_map.json` (script may append only `espn_owner_ids` on a match), `legacy_overrides.json`, `lore.json`.
-- Generated outputs (overwritten each run): `seasons.json`, `managers.json`, `records.json`, `draft_awards.json`, `waiver_gems.json`, `median_standings.json`, `brackets.json`, `unmapped_owners.json`.
+- Generated outputs (overwritten each run): `seasons.json`, `managers.json`, `records.json`, `draft_awards.json`, `waiver_gems.json`, `waiver_activity.json`, `median_standings.json`, `brackets.json`, `unmapped_owners.json`.
 
 ## 2. Repository layout
 
@@ -19,7 +19,7 @@
 .kiro/specs/hall-of-fame/{requirements,design,tasks}.md
 scripts/
   fetch_espn_history.py      # CLI entry, orchestration
-  hof/ fetch.py normalize.py brackets.py payouts.py draft_awards.py waivers.py median.py records.py
+  hof/ fetch.py normalize.py brackets.py payouts.py draft_awards.py waivers.py waiver_activity.py median.py records.py
   requirements.txt  tests/
 src/
   app/ layout.tsx page.tsx brackets/ standings/ all-time/ draft-waivers/ median/ records/
@@ -136,6 +136,9 @@ Each record also keeps a top-5 list. Highest week and all single-game records in
    "points_for_team":187.4,"lore":"..." } ] } }
 ```
 
+### waiver_activity.json
+`{meta, seasons: {"<year>": {status, available, reason, periods_checked, periods_with_records, teams: [{manager, claims, free_agent_adds, total}], leaders: [manager], leader_total, total_moves}}, all_time: [{manager, claims, free_agent_adds, total, seasons_counted, seasons_led, best_total, best_year}]}`. Teams are sorted by total (then slug) and include managers with zero moves. `leaders` lists every tied leader. Not available seasons have `available: false`, a `reason`, no teams, no leaders and null totals. `all_time` sums available seasons (the in-progress season as a running total); `seasons_led` and the single-season record (`best_total`, `best_year`, earliest year on ties) use finished seasons only. Schema: `scripts/schemas/waiver_activity.schema.json`.
+
 ### median_standings.json
 ```json
 { "seasons": { "2024": { "teams": [ { "team_id","manager","actual":{"w","l","t","rank"},
@@ -177,6 +180,10 @@ Position finishes are unchanged. A player's season points are the ESPN `player.s
 **Median simulator.** For each regular-season week, rank the N scores. Top N/2 get +1 W, bottom N/2 get +1 L, tied at the cutoff share a half. Add to the actual record. Rank by wins then PF. Playoff shift compares the top K actual vs top K median, where K is that season's playoff team count (8 for 2016 to 2022, 6 from 2023).
 
 **Net profit and earnings.** Gross earnings = sum of payouts. Entry fees from `buy_in` per season played (all 0 before 2020; data starts at 2016).
+
+**Waiver wire activity** (`scripts/hof/waiver_activity.py`). A move is one executed ADD item of a WAIVER transaction (claim) or a FREEAGENT transaction (free-agent add). `normalize_transactions` already drops non-EXECUTED transactions, so FAILED_*, CANCELED and PENDING claims are never counted. The DROP in the same transaction, standalone drops (ROSTER), lineup changes, drafts and trades have no such ADD item and do not count. Each ADD item is one move, so a player dropped and picked up again in the same week counts twice (this happens a few times a year). The acquiring team comes from the item's `toTeamId` (2018 waivers carry a bogus transaction `teamId`), and the team's manager slug comes from the normal owner mapping, so merged owner ids (Kathleen and Thomas George) and Gabby's two accounts are one manager.
+
+Incomplete data detection: the weekly transaction request is one call per scoring period. For a season ESPN really keeps, every period has at least one transaction record of any type (roster moves and lineup changes included). A season is "not available" when no weekly data was fetched or any period has no record at all (the newest period of an in-progress season is exempt). 2016 and 2017 return no transaction records in any week. Cross-check done once on the cached lineups: a player who appears in a team's lineup and was not there the week before should match an ADD or trade within one week; 2018 to 2026 have 0 to 2 unmatched arrivals per season, 2016 and 2017 have 349 and 430, so their silence is missing data rather than quiet seasons.
 
 ## 5. Frontend design
 - **Standings page** (`/standings`): one regular season table per season (rank, manager, team, record, win %, PF, PA, playoff result, finish) with the season selector and the playoff cutoff note. Built by `standingsSeasonViews()` in `src/lib/views.ts` from `seasons.json`. The table sits in an `overflow-x-auto` wrapper, so a narrow screen scrolls the table, not the page.

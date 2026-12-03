@@ -122,6 +122,13 @@ A red run means ESPN could not be read after 3 attempts (each with its own retri
 - `period_scores.json is missing`: run the full script locally once and commit the file.
 - The push or rebase step failed: someone changed `main` during the run. Rerun the workflow.
 
+## Waiver wire activity
+The Draft & Waivers page has a "Waiver wire activity" section: a season selector with every manager's waiver claims, free-agent adds and total (leader highlighted, ties shown), the leader of each season, and an all-time tally (sortable, with seasons led and best single season). The data is `src/data/waiver_activity.json`, built by `scripts/hof/waiver_activity.py` from the per-week transactions in `scripts/.cache/{year}_weekly.json`, so `--from-cache` regenerates it with no network calls.
+- A move is a successful pickup: an executed waiver claim or free-agent add. The drop in the same add is not counted separately. Standalone drops, trades, lineup changes and failed, cancelled or pending claims do not count. A player dropped and re-added is counted each time.
+- Managers use `owners_map.json`, so merged owners count as one manager.
+- A season is shown as "not available" (not zeros) when ESPN returned no transaction record for one or more weeks. 2016 and 2017 are not available. The detection rule is in `design.md` (Waiver wire activity).
+- `--current-only` refetches the current season's weeks and recounts it, takes past seasons from the committed `waiver_activity.json` and recomputes the all-time tally. The current season is a running total with an "as of" time (the file's `generated_at`). It adds to the all-time totals but does not count toward seasons led or the best-season record until it is final.
+
 ## Standings, percent records and scoring eras
 **Standings** (`/standings`) shows the final regular season standings for every season, with a season selector (`?season=`), the playoff cutoff, each team's playoff result and its final finish.
 
