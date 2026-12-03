@@ -5,9 +5,10 @@ import type { PayoutLine } from "@/components/PayoutCard";
 import type { TeamLabel } from "@/components/BracketTree";
 import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
-import { displayName, getBracketsFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
+import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
+import { displayName, getBracketsFile, getLineupEfficiencyFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
-import { AWARD_KEYS, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
+import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
 export const PAYOUT_LABELS: Record<PayoutCategory, string> = {
   first: "Champion",
@@ -155,4 +156,47 @@ export function awardsRows(week: WeeklyAwardsWeek): AwardsRows {
     }));
   }
   return rows;
+}
+
+export function lineupBlunderView(year: number, b: LineupBlunder): LineupBlunderView {
+  const t = b.top_bench;
+  const who = t ? (t.name ?? "Unknown player (ESPN id " + t.player_id + ")") : "";
+  return {
+    id: year + "-" + b.week + "-" + b.team_id,
+    week: b.week,
+    name: displayName(b.manager),
+    team_name: b.team_name,
+    bench_left: b.bench_left,
+    actual: b.actual,
+    optimal: b.optimal,
+    top_bench: t ? who + (t.position ? " (" + t.position + ")" : "") + ", " + t.points.toFixed(1) + " pts" : null,
+  };
+}
+
+/** Every season with lineup data, oldest first; seasons without data keep their reason. */
+export function lineupSeasonViews(): LineupSeasonView[] {
+  return Object.entries(getLineupEfficiencyFile().seasons)
+    .map(([year, s]) => ({
+      year: Number(year),
+      status: s.status,
+      available: s.available,
+      reason: s.reason,
+      mismatch: s.score_mismatch_weeks,
+      unknown_players: s.teams.reduce((n, t) => n + t.unknown_players, 0),
+      teams: s.teams.map((t) => ({
+        id: year + "-" + t.team_id,
+        name: displayName(t.manager),
+        team_name: t.team_name,
+        weeks: t.weeks,
+        actual: t.actual,
+        optimal: t.optimal,
+        bench_left: t.bench_left,
+        efficiency: t.efficiency,
+        perfect_weeks: t.perfect_weeks,
+      })),
+      blunders: s.weekly_blunders.map((b) => lineupBlunderView(Number(year), b)),
+      best: s.best_setters.map(displayName),
+      worst: s.worst_setters.map(displayName),
+    }))
+    .sort((a, b) => a.year - b.year);
 }

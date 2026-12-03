@@ -542,6 +542,77 @@ export interface LuckFile {
   unluckiest: LuckSeasonPick | null;
 }
 
+export interface LineupTopBench {
+  player_id: number;
+  name: string | null;
+  position: string | null;
+  points: number;
+}
+export interface LineupBlunder {
+  week: number;
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  actual: number;
+  optimal: number;
+  bench_left: number;
+  top_bench: LineupTopBench | null;
+}
+export interface LineupTeamSeason {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  weeks: number;
+  actual: number;
+  optimal: number;
+  bench_left: number;
+  efficiency: number;
+  perfect_weeks: number;
+  unknown_players: number;
+}
+export interface LineupWeekRow {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  week: number;
+  actual: number;
+  optimal: number;
+  bench_left: number;
+  efficiency: number;
+  unknown_players: number;
+}
+export interface LineupSeason {
+  status: "final" | "in_progress";
+  available: boolean;
+  reason: string | null;
+  weeks: number[];
+  score_mismatch_weeks: number;
+  teams: LineupTeamSeason[];
+  rows: LineupWeekRow[];
+  weekly_blunders: LineupBlunder[];
+  best_setters: ManagerId[];
+  worst_setters: ManagerId[];
+}
+export interface LineupAllTime {
+  manager: ManagerId;
+  seasons: number;
+  weeks: number;
+  actual: number;
+  optimal: number;
+  bench_left: number;
+  efficiency: number;
+  perfect_weeks: number;
+  best_year: number | null;
+  best_efficiency: number | null;
+  worst_year: number | null;
+  worst_efficiency: number | null;
+}
+export interface LineupEfficiencyFile {
+  meta: Meta;
+  seasons: Record<string, LineupSeason>;
+  all_time: LineupAllTime[];
+  biggest_blunder: (LineupBlunder & { year: number }) | null;
+}
 export const AWARD_KEYS = [
   "high_score",
   "low_score",

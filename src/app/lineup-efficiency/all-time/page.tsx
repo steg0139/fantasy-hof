@@ -1,0 +1,37 @@
+import { PageHeading } from "@/components/Card";
+import { LineupAllTimeView } from "@/components/LineupView";
+import { displayName, getLineupEfficiencyFile } from "@/lib/data";
+import { lineupBlunderView, lineupSeasonViews } from "@/lib/views";
+
+export const metadata = { title: "Lineup Efficiency All-Time | Fantasy Football Hall of Fame" };
+
+export default function LineupAllTimePage() {
+  const file = getLineupEfficiencyFile();
+  const rows = file.all_time.map((r) => ({
+    id: r.manager,
+    name: displayName(r.manager),
+    seasons: r.seasons,
+    weeks: r.weeks,
+    bench_left: r.bench_left,
+    efficiency: r.efficiency,
+    perfect_weeks: r.perfect_weeks,
+    best: r.best_year ? `${r.best_year} (${r.best_efficiency?.toFixed(1)}%)` : "–",
+    worst: r.worst_year ? `${r.worst_year} (${r.worst_efficiency?.toFixed(1)}%)` : "–",
+  }));
+  const biggest = file.biggest_blunder && {
+    ...lineupBlunderView(file.biggest_blunder.year, file.biggest_blunder),
+    year: file.biggest_blunder.year,
+  };
+  const notAvailable = lineupSeasonViews()
+    .filter((s) => !s.available)
+    .map((s) => ({ year: s.year, reason: s.reason }));
+  return (
+    <div className="space-y-6">
+      <PageHeading
+        title="Lineup Efficiency All-Time"
+        subtitle="Each manager's started points as a share of the best lineup they could have started, over every season with lineup data."
+      />
+      <LineupAllTimeView rows={rows} biggest={biggest} notAvailable={notAvailable} />
+    </div>
+  );
+}

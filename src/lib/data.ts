@@ -3,6 +3,7 @@ import brackets from "@/data/brackets.json";
 import draftAwards from "@/data/draft_awards.json";
 import legacyOverrides from "@/data/legacy_overrides.json";
 import lore from "@/data/lore.json";
+import lineupEfficiency from "@/data/lineup_efficiency.json";
 import luck from "@/data/luck.json";
 import managers from "@/data/managers.json";
 import medianStandings from "@/data/median_standings.json";
@@ -21,6 +22,7 @@ import type {
   BracketsFile,
   DraftAwardsFile,
   LegacyOverrides,
+  LineupEfficiencyFile,
   LuckFile,
   Lore,
   ManagersFile,
@@ -52,6 +54,8 @@ export const getWaiverActivityFile = (): WaiverActivityFile =>
 export const getMedianStandingsFile = (): MedianStandingsFile =>
   medianStandings as unknown as MedianStandingsFile;
 export const getLuckFile = (): LuckFile => luck as unknown as LuckFile;
+export const getLineupEfficiencyFile = (): LineupEfficiencyFile =>
+  lineupEfficiency as unknown as LineupEfficiencyFile;
 export const getWeeklyAwardsFile = (): WeeklyAwardsFile =>
   weeklyAwards as unknown as WeeklyAwardsFile;
 export const getScoreboardFile = (): ScoreboardFile => scoreboard as unknown as ScoreboardFile;
@@ -87,6 +91,7 @@ export function getAllMeta(): Meta[] {
     getPredictionsFile().meta,
     getLuckFile().meta,
     getWeeklyAwardsFile().meta,
+    getLineupEfficiencyFile().meta,
     getUnmappedOwnersFile().meta,
   ];
 }
