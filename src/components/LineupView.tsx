@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
 import { SortableTable, type Column, type Row } from "./SortableTable";
@@ -8,6 +9,7 @@ export interface LineupBlunderView {
   id: string;
   week: number;
   name: string;
+  mid?: string;
   team_name: string;
   bench_left: number;
   actual: number;
@@ -27,6 +29,7 @@ export interface LineupSeasonView {
   teams: {
     id: string;
     name: string;
+    mid?: string;
     team_name: string;
     weeks: number;
     actual: number;
@@ -38,11 +41,14 @@ export interface LineupSeasonView {
   blunders: LineupBlunderView[];
   best: string[];
   worst: string[];
+  best_ids?: string[];
+  worst_ids?: string[];
 }
 
 export type LineupAllTimeRowView = {
   id: string;
   name: string;
+  mid?: string;
   seasons: number;
   weeks: number;
   bench_left: number;
@@ -93,7 +99,7 @@ export function NotAvailableList({ seasons }: { seasons: { year: number; reason:
 }
 
 const TEAM_COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "mid" },
   { key: "team_name", label: "Team" },
   { key: "efficiency", label: "Efficiency %", format: "dec" },
   { key: "bench_left", label: "Points left on bench", format: "dec" },
@@ -104,7 +110,7 @@ const TEAM_COLUMNS: Column[] = [
 
 const BLUNDER_COLUMNS: Column[] = [
   { key: "week", label: "Week", format: "int" },
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "mid" },
   { key: "bench_left", label: "Points left", format: "dec" },
   { key: "actual", label: "Started", format: "dec" },
   { key: "optimal", label: "Best lineup", format: "dec" },
@@ -118,7 +124,7 @@ export function BlunderCard({ title, blunder }: { title: string; blunder: Lineup
         <>
           <p className="text-3xl font-bold tabular-nums text-rose-300">{f1(blunder.bench_left)} pts</p>
           <p className="mt-1 font-semibold text-slate-100">
-            {blunder.name} <span className="font-normal text-slate-300">· {blunder.year} week {blunder.week}</span>
+            <ManagerLink id={blunder.mid} name={blunder.name} /> <span className="font-normal text-slate-300">· {blunder.year} week {blunder.week}</span>
           </p>
           <p className="text-sm text-slate-300">{blunder.team_name}</p>
           <p className="text-sm tabular-nums text-slate-300">
@@ -133,10 +139,15 @@ export function BlunderCard({ title, blunder }: { title: string; blunder: Lineup
   );
 }
 
-function SetterCard({ title, names, tone }: { title: string; names: string[]; tone: string }) {
+function SetterCard({ title, names, ids, tone }: { title: string; names: string[]; ids?: string[]; tone: string }) {
   return (
     <Card title={title}>
-      <p className={`text-xl font-bold ${tone}`}>{names.length ? names.join(", ") : "–"}</p>
+      <p className={`text-xl font-bold ${tone}`}>{names.length ? names.map((n, i) => (
+          <span key={n}>
+            {i > 0 ? ", " : ""}
+            <ManagerLink id={ids?.[i]} name={n} />
+          </span>
+        )) : "–"}</p>
     </Card>
   );
 }
@@ -156,8 +167,8 @@ export function LineupSeasonPanel({ seasons }: { seasons: LineupSeasonView[] }) 
       {season.available ? (
         <>
           <div className="grid gap-6 sm:grid-cols-2">
-            <SetterCard title={`Best lineup setter${season.best.length > 1 ? "s" : ""}${inProgress}`} names={season.best} tone="text-emerald-300" />
-            <SetterCard title={`Worst lineup setter${season.worst.length > 1 ? "s" : ""}${inProgress}`} names={season.worst} tone="text-rose-300" />
+            <SetterCard title={`Best lineup setter${season.best.length > 1 ? "s" : ""}${inProgress}`} names={season.best} ids={season.best_ids} tone="text-emerald-300" />
+            <SetterCard title={`Worst lineup setter${season.worst.length > 1 ? "s" : ""}${inProgress}`} names={season.worst} ids={season.worst_ids} tone="text-rose-300" />
           </div>
           <Card title={`${season.year} lineup efficiency by team`}>
             <SortableTable
@@ -187,7 +198,7 @@ export function LineupSeasonPanel({ seasons }: { seasons: LineupSeasonView[] }) 
 }
 
 const ALL_TIME_COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "mid" },
   { key: "efficiency", label: "Efficiency %", format: "dec" },
   { key: "bench_left", label: "Points left on bench", format: "dec" },
   { key: "perfect_weeks", label: "Perfect weeks", format: "int" },

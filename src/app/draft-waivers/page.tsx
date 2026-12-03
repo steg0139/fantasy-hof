@@ -20,6 +20,7 @@ export default function DraftWaiversPage() {
     player: a.player,
     position: a.position,
     manager: displayName(a.manager),
+    mid: a.manager,
     detail:
       (a.price !== null ? `${formatMoney(a.price)} auction` : a.round !== null ? `Round ${a.round}, pick ${a.pick ?? "?"}` : "Draft slot unknown") +
       `, finished ${a.position}${a.pos_finish} with ${formatScore(a.points)} pts`,
@@ -44,6 +45,7 @@ export default function DraftWaiversPage() {
           player: g.player,
           position: g.position,
           manager: displayName(g.manager),
+          mid: g.manager,
           detail: `${g.acquisition === "FA" ? "Free agent" : "Waiver"} in week ${g.acquired_week}`,
           stat: `${formatScore(g.points_for_team)} pts`,
           rank_value: g.points_for_team,

@@ -8,7 +8,7 @@ import { careerTable, headToHead, pairKey, type H2HSummary } from "@/lib/selecto
 export const metadata = { title: "All-Time | Fantasy Football Hall of Fame" };
 
 const COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "id" },
   { key: "gross", label: "Gross Earnings", format: "money" },
   { key: "net", label: "Net Profit", format: "profit" },
   { key: "record", label: "W-L", sortKey: "wins" },

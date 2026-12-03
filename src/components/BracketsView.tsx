@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { Badge } from "./Badge";
 import { BracketTree, type TeamLabel } from "./BracketTree";
@@ -14,6 +15,7 @@ export const DRAFT_ORDER_FIRST_YEAR = 2024;
 export interface DraftOrderRow {
   choice: number;
   manager: string;
+  mid?: string | null;
   source: string;
   confirmed: boolean;
 }
@@ -58,7 +60,7 @@ export function DraftOrderCard({ season }: { season: BracketSeasonView }) {
           <li key={d.choice} className="flex flex-wrap items-center justify-between gap-2 py-2">
             <span className="flex items-center gap-3">
               <span className="w-8 font-semibold tabular-nums text-amber-300">#{d.choice}</span>
-              <span className={d.manager === "TBD" ? "text-slate-400" : "font-medium text-slate-100"}>{d.manager}</span>
+              <span className={d.manager === "TBD" ? "text-slate-400" : "font-medium text-slate-100"}><ManagerLink id={d.mid} name={d.manager} /></span>
             </span>
             <span className="flex items-center gap-2 text-sm text-slate-300">
               {d.source}

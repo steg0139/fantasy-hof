@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { Badge } from "./Badge";
 import { Card, EmptyState } from "./Card";
@@ -11,6 +12,7 @@ export interface PickItem {
   player: string;
   position: string;
   manager: string;
+  mid?: string;
   detail: string;
   stat: string;
   /** Higher is better; used to rank the all-time view. */
@@ -44,7 +46,7 @@ function PickList({ title, items, empty }: { title: string; items: PickItem[]; e
                 <span className="font-semibold tabular-nums text-amber-300">{p.stat}</span>
               </div>
               <p className="text-sm text-slate-300">
-                {p.manager} · {p.year} · {p.detail}
+                <ManagerLink id={p.mid} name={p.manager} /> · {p.year} · {p.detail}
               </p>
               {p.lore ? <p className="mt-1 text-sm italic text-slate-300">“{p.lore}”</p> : null}
             </li>

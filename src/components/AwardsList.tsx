@@ -1,10 +1,13 @@
+import { ManagerLink } from "./ManagerLink";
 import { formatScore } from "@/lib/format";
 import type { AwardKey } from "@/lib/types";
 
 export interface AwardRow {
   name: string;
+  mid?: string;
   team_name: string;
   opponent_name: string;
+  opponent_mid?: string;
   score: number;
   opponent_score: number;
 }
@@ -34,10 +37,10 @@ export function AwardsList({ awards }: { awards: AwardsRows }) {
               {awards[key].map((r) => (
                 <li key={`${r.name}|${r.opponent_name}`} className="py-1.5">
                   <p className="break-words font-medium text-slate-100">
-                    {r.name} <span className="font-normal text-slate-300">· {r.team_name}</span>
+                    <ManagerLink id={r.mid} name={r.name} /> <span className="font-normal text-slate-300">· {r.team_name}</span>
                   </p>
                   <p className="text-sm tabular-nums text-slate-300">
-                    {formatScore(r.score)} vs {r.opponent_name} {formatScore(r.opponent_score)}
+                    {formatScore(r.score)} vs <ManagerLink id={r.opponent_mid} name={r.opponent_name} /> {formatScore(r.opponent_score)}
                   </p>
                 </li>
               ))}

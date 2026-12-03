@@ -7,7 +7,7 @@ import { displayName, getMedianStandingsFile } from "@/lib/data";
 export const metadata = { title: "Median Lab | Fantasy Football Hall of Fame" };
 
 const COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "id" },
   { key: "median_wins", label: "Median W", format: "int" },
   { key: "median_losses", label: "Median L", format: "int" },
   { key: "median_pct", label: "Median Win %", format: "pct" },
@@ -23,6 +23,7 @@ export default function MedianPage() {
       teams: s.teams.map((t) => ({
         team_id: t.team_id,
         name: displayName(t.manager),
+        mid: t.manager,
         actual: t.actual,
         median: t.median,
         rank_change: t.rank_change,

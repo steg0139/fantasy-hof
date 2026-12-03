@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { useState } from "react";
 import { formatCentral } from "@/lib/format";
@@ -8,6 +9,7 @@ import { SortableTable, type Column, type Row } from "./SortableTable";
 
 export interface WaiverRow {
   manager: string;
+  mid?: string;
   claims: number;
   free_agent_adds: number;
   total: number;
@@ -36,7 +38,7 @@ export interface WaiverActivityView {
 }
 
 const ALL_TIME_COLUMNS: Column[] = [
-  { key: "manager", label: "Manager" },
+  { key: "manager", label: "Manager", managerKey: "mid" },
   { key: "total", label: "Total", format: "int" },
   { key: "claims", label: "Claims", format: "int" },
   { key: "free_agent_adds", label: "FA adds", format: "int" },
@@ -135,7 +137,7 @@ export function WaiverActivity({ view }: { view: WaiverActivityView }) {
                         className={`border-t border-slate-800 ${r.leader ? "bg-amber-400/10" : ""}`}
                       >
                         <th scope="row" className="py-2 pr-2 text-left font-semibold text-slate-100">
-                          <span className="break-words">{r.manager}</span>
+                          <span className="break-words"><ManagerLink id={r.mid} name={r.manager} /></span>
                           {r.leader ? (
                             <span className="ml-2 align-middle">
                               <Badge tone="gold">{season.leaders.length > 1 ? "Tied leader" : "Leader"}</Badge>

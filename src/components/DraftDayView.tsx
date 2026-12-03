@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 import Link from "next/link";
 import { Badge } from "./Badge";
 import { Card, EmptyState } from "./Card";
@@ -9,6 +10,7 @@ import { useSeasonParam } from "./useSeasonParam";
 export interface DraftOrderRowView {
   choice: number;
   manager: string;
+  mid?: string | null;
   confirmed: boolean;
 }
 export interface DraftBoardSeasonView {
@@ -36,7 +38,7 @@ export const POSITION_KEYS = ["QB", "RB", "WR", "TE", "K", "DST"] as const;
 const label = (p: string) => (p === "DST" ? "D/ST" : p);
 
 const earlyColumns = (): Column[] => [
-  { key: "manager", label: "Manager" },
+  { key: "manager", label: "Manager", managerKey: "mid" },
   ...POSITION_KEYS.map((p) => ({ key: p, label: label(p), format: "int" as const })),
 ];
 const TENDENCY_COLUMNS: Column[] = [
@@ -52,7 +54,7 @@ function boardColumns(auction: boolean): Column[] {
   return [
     { key: "overall", label: "Pick", format: "int" },
     { key: "round", label: "Round", format: "int" },
-    { key: "manager", label: "Manager" },
+    { key: "manager", label: "Manager", managerKey: "mid" },
     { key: "team_name", label: "Team" },
     { key: "player", label: "Player" },
     { key: "position", label: "Position" },
@@ -83,7 +85,7 @@ function NextOrder({ year, order }: { year: number | null; order: DraftOrderRowV
           >
             <span className="flex min-w-0 items-baseline gap-2">
               <span className="w-6 shrink-0 text-right font-bold tabular-nums text-amber-300">{o.choice}</span>
-              <span className="truncate font-semibold text-slate-100">{o.manager}</span>
+              <span className="truncate font-semibold text-slate-100"><ManagerLink id={o.mid} name={o.manager} /></span>
             </span>
             {o.confirmed ? <Badge tone="up">✓ Confirmed</Badge> : <Badge tone="info">Computed</Badge>}
           </li>

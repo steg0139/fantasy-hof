@@ -1,3 +1,4 @@
+import { ManagerLink } from "./ManagerLink";
 import { EmptyState } from "./Card";
 import { formatScore, ordinal } from "@/lib/format";
 import type { BracketMatchup, BracketSide, BracketTree as Tree } from "@/lib/types";
@@ -5,6 +6,7 @@ import type { BracketMatchup, BracketSide, BracketTree as Tree } from "@/lib/typ
 export interface TeamLabel {
   name: string;
   manager: string;
+  mid?: string;
 }
 
 const isThirdPlace = (m: BracketMatchup) => m.id.endsWith("3RD");
@@ -34,7 +36,7 @@ function Side({
       <span className="flex min-w-0 items-center gap-2">
         <span className="w-5 shrink-0 text-xs text-slate-400">#{side.seed}</span>
         <span className="min-w-0">
-          <span className="block truncate">{label?.manager ?? `Team ${side.team_id}`}</span>
+          <span className="block truncate">{label ? <ManagerLink id={label.mid} name={label.manager} /> : `Team ${side.team_id}`}</span>
           {label?.name ? (
             <span className="block truncate text-xs font-normal text-slate-400">{label.name}</span>
           ) : null}
@@ -214,7 +216,7 @@ export function BracketTree({
             .map((p) => (
               <li key={p.place} className="flex gap-2">
                 <span className="w-10 shrink-0 text-slate-400">{ordinal(p.place)}</span>
-                <span className="font-medium text-slate-100">{labels[p.team_id]?.manager ?? p.manager}</span>
+                <span className="font-medium text-slate-100"><ManagerLink id={labels[p.team_id]?.mid ?? p.manager} name={labels[p.team_id]?.manager ?? p.manager} /></span>
                 {p.overall_place && p.overall_place !== p.place ? (
                   <span className="text-slate-400">({ordinal(p.overall_place)} overall)</span>
                 ) : null}

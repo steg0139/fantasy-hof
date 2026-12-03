@@ -10,6 +10,7 @@ const pickView = (p: LuckSeasonPick | null): LuckPickView | null =>
   p && {
     year: p.year,
     name: displayName(p.manager),
+    mid: p.manager,
     team_name: p.team_name,
     actual: p.actual_wins,
     expected: p.expected_wins,
@@ -23,6 +24,7 @@ export default function LuckPage() {
       year: Number(year),
       rows: s.teams.map((t) => ({
         id: `${year}-${t.team_id}`,
+        mid: t.manager,
         name: displayName(t.manager),
         team_name: t.team_name,
         games: t.games,
@@ -35,6 +37,7 @@ export default function LuckPage() {
     .sort((a, b) => a.year - b.year);
   const allTime = file.all_time.map((r) => ({
     id: r.manager,
+    mid: r.manager,
     name: displayName(r.manager),
     seasons: r.seasons,
     actual: r.actual_wins,

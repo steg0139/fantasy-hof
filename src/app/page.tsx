@@ -1,3 +1,4 @@
+import { ManagerLink } from "@/components/ManagerLink";
 import { AwardsList } from "@/components/AwardsList";
 import { Badge } from "@/components/Badge";
 import { Card, EmptyState, PageHeading } from "@/components/Card";
@@ -46,7 +47,7 @@ export default function HomePage() {
       {champ ? (
         <Card accent>
           <p className="text-sm font-semibold uppercase tracking-wide text-amber-300">Reigning champion · {champ.year}</p>
-          <p className="mt-1 text-2xl font-bold text-slate-50 sm:text-3xl">🏆 {displayName(champ.champion)}</p>
+          <p className="mt-1 text-2xl font-bold text-slate-50 sm:text-3xl">🏆 <ManagerLink id={champ.champion} /></p>
           {champ.team_name ? <p className="text-slate-300">{champ.team_name}</p> : null}
         </Card>
       ) : (
@@ -70,10 +71,10 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-lg font-semibold text-slate-100">
-                {displayName(high.manager)} <span className="font-normal text-slate-300">· {high.team_name}</span>
+                <ManagerLink id={high.manager} /> <span className="font-normal text-slate-300">· {high.team_name}</span>
               </p>
               <p className="text-sm text-slate-300">
-                Week {high.week} vs {displayName(high.opponent)}
+                Week {high.week} vs <ManagerLink id={high.opponent} />
               </p>
               {high.tied_with.length > 0 ? (
                 <p className="text-sm text-slate-300">Tied with {high.tied_with.map(displayName).join(", ")}</p>
@@ -105,13 +106,13 @@ export default function HomePage() {
               <h3 className="text-lg font-bold tabular-nums text-amber-300">{t.year}</h3>
               <p className="mt-1 sm:mt-0">
                 <span className="sr-only">Champion: </span>
-                <span className="font-semibold text-slate-100">🏆 {displayName(t.champion)}</span>
+                <span className="font-semibold text-slate-100">🏆 <ManagerLink id={t.champion} /></span>
                 {t.team_name ? <span className="block text-sm text-slate-300">{t.team_name}</span> : null}
               </p>
               {t.losers_champion ? (
                 <p className="mt-2 flex items-baseline justify-between gap-3 border-t border-slate-800 pt-2 text-sm sm:mt-0 sm:block sm:border-0 sm:pt-0 sm:text-right">
                   <span className="text-xs font-semibold uppercase tracking-wide text-slate-400 sm:block">Losers Bracket champ</span>
-                  <span className="text-slate-200">{displayName(t.losers_champion)}</span>
+                  <span className="text-slate-200"><ManagerLink id={t.losers_champion} /></span>
                 </p>
               ) : null}
             </li>
@@ -129,7 +130,7 @@ export default function HomePage() {
               <li key={s.year} className="flex items-start gap-3 py-2.5">
                 <span className="w-12 shrink-0 font-semibold tabular-nums text-rose-300">{s.year}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-medium text-slate-100">{displayName(s.manager)}</span>
+                  <span className="font-medium text-slate-100"><ManagerLink id={s.manager} /></span>
                   <span className="block text-sm text-slate-300">{s.team_name}</span>
                 </span>
                 <span className="shrink-0 text-sm tabular-nums text-slate-300">

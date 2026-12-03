@@ -24,6 +24,7 @@ export const PAYOUT_LABELS: Record<PayoutCategory, string> = {
 export function payoutLines(season: Season): PayoutLine[] {
   return season.finances.payouts.map((p) => ({
     manager: displayName(p.manager),
+    mid: p.manager,
     category: PAYOUT_LABELS[p.category] ?? p.category,
     amount: p.amount,
     computed: p.computed,
@@ -33,7 +34,7 @@ export function payoutLines(season: Season): PayoutLine[] {
 
 export function teamLabels(season: Season): Record<number, TeamLabel> {
   return Object.fromEntries(
-    season.teams.map((t) => [t.team_id, { name: t.team_name, manager: displayName(t.manager) }]),
+    season.teams.map((t) => [t.team_id, { name: t.team_name, manager: displayName(t.manager), mid: t.manager }]),
   );
 }
 
@@ -51,6 +52,7 @@ export function bracketSeasonViews(): BracketSeasonView[] {
         b?.draft_order_next?.map((d) => ({
           choice: d.choice,
           manager: displayName(d.manager),
+          mid: d.manager,
           source: d.source.replace(/_/g, " "),
           confirmed: d.confirmed,
         })) ?? null,
@@ -83,6 +85,7 @@ export function standingsSeasonViews(): StandingsSeasonView[] {
             team_id: t.team_id,
             rank: t.regular_season_rank,
             manager: displayName(t.manager),
+            mid: t.manager,
             team_name: t.team_name,
             record: formatRecord(t.wins, t.losses, t.ties),
             win_pct: formatPct(games ? (t.wins + 0.5 * t.ties) / games : 0),
@@ -124,6 +127,7 @@ export function waiverActivityView(): WaiverActivityView {
         total_moves: s.total_moves,
         rows: s.teams.map((t) => ({
           manager: displayName(t.manager),
+          mid: t.manager,
           claims: t.claims,
           free_agent_adds: t.free_agent_adds,
           total: t.total,
@@ -133,6 +137,7 @@ export function waiverActivityView(): WaiverActivityView {
     });
   const allTime = file.all_time.map((r) => ({
     manager: displayName(r.manager),
+    mid: r.manager,
     total: r.total,
     claims: r.claims,
     free_agent_adds: r.free_agent_adds,
@@ -150,8 +155,10 @@ export function awardsRows(week: WeeklyAwardsWeek): AwardsRows {
   for (const key of AWARD_KEYS) {
     rows[key] = week.awards[key].map((e) => ({
       name: displayName(e.manager),
+      mid: e.manager,
       team_name: e.team_name,
       opponent_name: displayName(e.opponent),
+      opponent_mid: e.opponent,
       score: e.score,
       opponent_score: e.opponent_score,
     }));
@@ -166,6 +173,7 @@ export function lineupBlunderView(year: number, b: LineupBlunder): LineupBlunder
     id: year + "-" + b.week + "-" + b.team_id,
     week: b.week,
     name: displayName(b.manager),
+    mid: b.manager,
     team_name: b.team_name,
     bench_left: b.bench_left,
     actual: b.actual,
@@ -187,6 +195,7 @@ export function lineupSeasonViews(): LineupSeasonView[] {
       teams: s.teams.map((t) => ({
         id: year + "-" + t.team_id,
         name: displayName(t.manager),
+        mid: t.manager,
         team_name: t.team_name,
         weeks: t.weeks,
         actual: t.actual,
@@ -198,6 +207,8 @@ export function lineupSeasonViews(): LineupSeasonView[] {
       blunders: s.weekly_blunders.map((b) => lineupBlunderView(Number(year), b)),
       best: s.best_setters.map(displayName),
       worst: s.worst_setters.map(displayName),
+      best_ids: s.best_setters,
+      worst_ids: s.worst_setters,
     }))
     .sort((a, b) => a.year - b.year);
 }
@@ -232,6 +243,7 @@ export function draftDayView(): DraftDayViewData {
         overall: p.overall,
         round: p.round,
         manager: displayName(p.manager),
+        mid: p.manager,
         team_name: p.team_name,
         player: p.player,
         position: p.position ?? "Unknown",
@@ -242,17 +254,19 @@ export function draftDayView(): DraftDayViewData {
         .map((t) => ({
           id: `${year}-${t.manager}`,
           manager: displayName(t.manager),
+          mid: t.manager,
           ...counts(t.rounds_1_2.by_year[year]),
         })),
     }))
     .sort((a, b) => a.year - b.year);
   return {
     next_year: upcoming ? upcoming + 1 : null,
-    next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), confirmed: d.confirmed })),
+    next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), mid: d.manager, confirmed: d.confirmed })),
     seasons,
     tendencies: file.tendencies.map((t) => ({
       id: t.manager,
       manager: displayName(t.manager),
+      mid: t.manager,
       ...counts(t.rounds_1_2.overall),
       avg_QB: t.first_pick["QB"]?.average ?? null,
       avg_TE: t.first_pick["TE"]?.average ?? null,

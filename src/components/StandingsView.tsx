@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
@@ -9,6 +10,7 @@ export interface StandingsRow {
   team_id: number;
   rank: number;
   manager: string;
+  mid?: string;
   team_name: string;
   record: string;
   win_pct: string;
@@ -72,7 +74,7 @@ export function StandingsView({ seasons }: { seasons: StandingsSeasonView[] }) {
                   >
                     <td className="py-1.5 pr-2 tabular-nums text-slate-300">{r.rank}</td>
                     <th scope="row" className="py-1.5 pr-3 text-left font-medium text-slate-100">
-                      {r.manager}
+                      <ManagerLink id={r.mid} name={r.manager} />
                       <span className="block text-xs font-normal text-slate-300 sm:hidden">{r.team_name}</span>
                     </th>
                     <td className="hidden py-1.5 pr-3 text-slate-300 sm:table-cell">{r.team_name}</td>

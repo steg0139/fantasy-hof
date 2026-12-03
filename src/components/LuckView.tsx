@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
@@ -7,11 +8,12 @@ import { useSeasonParam } from "./useSeasonParam";
 
 export interface LuckSeasonView {
   year: number;
-  rows: { id: string; name: string; team_name: string; games: number; actual: number; expected: number; luck: number }[];
+  rows: { id: string; mid?: string; name: string; team_name: string; games: number; actual: number; expected: number; luck: number }[];
 }
 export interface LuckPickView {
   year: number;
   name: string;
+  mid?: string;
   team_name: string;
   actual: number;
   expected: number;
@@ -19,7 +21,7 @@ export interface LuckPickView {
 }
 
 const SEASON_COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "mid" },
   { key: "team_name", label: "Team" },
   { key: "actual", label: "Wins", format: "dec" },
   { key: "expected", label: "Expected wins", format: "dec" },
@@ -35,7 +37,7 @@ export function LuckPick({ title, pick, tone }: { title: string; pick: LuckPickV
         <>
           <p className={`text-3xl font-bold tabular-nums ${tone}`}>{fmt(pick.luck)}</p>
           <p className="mt-1 font-semibold text-slate-100">
-            {pick.name} <span className="font-normal text-slate-300">· {pick.year}</span>
+            <ManagerLink id={pick.mid} name={pick.name} /> <span className="font-normal text-slate-300">· {pick.year}</span>
           </p>
           <p className="text-sm text-slate-300">{pick.team_name}</p>
           <p className="text-sm tabular-nums text-slate-300">
@@ -73,7 +75,7 @@ export function LuckSeasonTable({ seasons }: { seasons: LuckSeasonView[] }) {
 }
 
 const ALL_TIME_COLUMNS: Column[] = [
-  { key: "name", label: "Manager" },
+  { key: "name", label: "Manager", managerKey: "mid" },
   { key: "seasons", label: "Seasons", format: "int" },
   { key: "actual", label: "Wins", format: "dec" },
   { key: "expected", label: "Expected wins", format: "dec" },
@@ -82,6 +84,7 @@ const ALL_TIME_COLUMNS: Column[] = [
 
 export type LuckAllTimeRow = {
   id: string;
+  mid?: string;
   name: string;
   seasons: number;
   actual: number;

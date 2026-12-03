@@ -1,3 +1,4 @@
+import { ManagerLink } from "./ManagerLink";
 import { displayName } from "@/lib/data";
 import { formatCentral, formatScore } from "@/lib/format";
 import type { ScoreboardFile, ScoreboardMatchup, ScoreboardSide } from "@/lib/types";
@@ -12,7 +13,7 @@ function Side({ side, state }: { side: ScoreboardSide; state: "leading" | "won" 
     <div className="flex items-center justify-between gap-3 py-2">
       <div className="min-w-0">
         <p className={`break-words ${state === "leading" || state === "won" ? "font-semibold text-slate-50" : "text-slate-200"}`}>
-          {displayName(side.manager)}
+          <ManagerLink id={side.manager} />
         </p>
         <p className="break-words text-sm text-slate-300">{side.team_name}</p>
       </div>

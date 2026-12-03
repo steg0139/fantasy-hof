@@ -9,6 +9,7 @@ export default function LineupAllTimePage() {
   const file = getLineupEfficiencyFile();
   const rows = file.all_time.map((r) => ({
     id: r.manager,
+    mid: r.manager,
     name: displayName(r.manager),
     seasons: r.seasons,
     weeks: r.weeks,

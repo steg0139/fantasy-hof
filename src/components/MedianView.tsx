@@ -1,4 +1,5 @@
 "use client";
+import { ManagerLink } from "./ManagerLink";
 
 import { PlayoffShiftBadge, ShiftBadge } from "./Badge";
 import { Card, EmptyState } from "./Card";
@@ -9,6 +10,7 @@ import { formatRecord } from "@/lib/format";
 export interface MedianRow {
   team_id: number;
   name: string;
+  mid?: string;
   actual: { w: number; l: number; t: number; rank: number };
   median: { w: number; l: number; t: number; rank: number };
   rank_change: number;
@@ -39,7 +41,7 @@ function Standings({ title, rows, kind }: { title: string; rows: MedianRow[]; ki
             {sorted.map((t) => (
               <tr key={t.team_id} className="border-t border-slate-800">
                 <td className="py-1.5 pr-2 tabular-nums text-slate-300">{t[kind].rank}</td>
-                <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100">{t.name}</th>
+                <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100"><ManagerLink id={t.mid} name={t.name} /></th>
                 <td className="py-1.5 text-right tabular-nums">{formatRecord(t[kind].w, t[kind].l, t[kind].t)}</td>
                 {kind === "median" ? (
                   <td className="py-1.5 pl-2 text-right">
@@ -79,7 +81,7 @@ export function MedianView({ seasons }: { seasons: MedianSeasonView[] }) {
               <ul className="divide-y divide-slate-800">
                 {swaps.map((t) => (
                   <li key={t.team_id} className="flex items-center justify-between gap-3 py-2">
-                    <span className="font-medium text-slate-100">{t.name}</span>
+                    <span className="font-medium text-slate-100"><ManagerLink id={t.mid} name={t.name} /></span>
                     <PlayoffShiftBadge shift={t.playoff_shift} />
                   </li>
                 ))}

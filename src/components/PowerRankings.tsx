@@ -1,3 +1,4 @@
+import { ManagerLink } from "./ManagerLink";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { displayName } from "@/lib/data";
@@ -59,7 +60,7 @@ export function RankingsList({ file }: { file: PowerRankingsFile }) {
               <div className="min-w-0 flex-1">
                 <h3 className="font-semibold text-slate-50">
                   <span className="sr-only">Rank {r.rank}: </span>
-                  {displayName(r.manager)}
+                  <ManagerLink id={r.manager} />
                 </h3>
                 <p className="break-words text-sm text-slate-300">{r.team_name}</p>
               </div>
@@ -129,7 +130,7 @@ export function RankMovement({ file, history }: { file: PowerRankingsFile; histo
             {file.rankings.map((r) => (
               <tr key={r.team_id} className="border-t border-slate-800">
                 <th scope="row" className="sticky left-0 bg-slate-900 py-1.5 pr-3 text-left font-medium text-slate-100">
-                  {displayName(r.manager)}
+                  <ManagerLink id={r.manager} />
                 </th>
                 {weeks.map((h) => (
                   <td key={h.week} className="px-2 py-1.5 text-right tabular-nums">
@@ -175,7 +176,7 @@ export function PowerRankingsSnippet({ file }: { file: PowerRankingsFile }) {
             <span className="min-w-0 flex-1">
               <span className="font-semibold text-slate-50">
                 <span className="sr-only">Rank {r.rank}: </span>
-                {displayName(r.manager)}
+                <ManagerLink id={r.manager} />
               </span>
               <span className="block text-sm text-slate-300">{r.reason}</span>
             </span>
@@ -237,7 +238,7 @@ function OddsTable({ file }: { file: PredictionsFile }) {
               <tr key={t.team_id} className={`border-t ${i === 6 ? "border-amber-400/60" : "border-slate-800"}`}>
                 <td className="py-1.5 pr-2 tabular-nums text-slate-300">{i + 1}</td>
                 <th scope="row" className="sticky left-0 bg-slate-900 py-1.5 pr-2 text-left font-medium text-slate-100">
-                  {displayName(t.manager)}
+                  <ManagerLink id={t.manager} />
                 </th>
                 <td className="px-2 py-1.5 whitespace-nowrap text-right tabular-nums">
                   {formatRecord(t.projected_record.wins, t.projected_record.losses)}
@@ -281,7 +282,7 @@ function GridTable({ title, label, note, teams, values, order }: {
             {rows.map((t) => (
               <tr key={t.team_id} className="border-t border-slate-800">
                 <th scope="row" className="sticky left-0 whitespace-nowrap bg-slate-900 py-1.5 pr-2 text-left font-medium text-slate-100">
-                  {displayName(t.manager)}
+                  <ManagerLink id={t.manager} />
                 </th>
                 {values(t).map((p, i) => (
                   <td key={i} className={`px-1.5 py-1.5 text-right tabular-nums ${p >= 0.5 ? "font-semibold text-amber-300" : p > 0 ? "text-slate-200" : "text-slate-500"}`}>
@@ -397,7 +398,7 @@ function FinalResults({ file }: { file: PredictionsFile }) {
             {file.final.map((r) => (
               <tr key={r.team_id} className="border-t border-slate-800">
                 <td className="py-1.5 pr-2 tabular-nums">{ordinal(r.final_rank)}</td>
-                <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100">{displayName(r.manager)}</th>
+                <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100"><ManagerLink id={r.manager} /></th>
                 <td className="px-2 py-1.5 text-right tabular-nums">{formatRecord(r.wins, r.losses, r.ties)}</td>
                 <td className="py-1.5 pl-2 text-right tabular-nums">{r.draft_choice ?? "–"}</td>
               </tr>

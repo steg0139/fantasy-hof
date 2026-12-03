@@ -1,3 +1,4 @@
+import { ManagerLink } from "@/components/ManagerLink";
 import { PageHeading } from "@/components/Card";
 import { RecordBook, type RecordItem } from "@/components/RecordBook";
 import { ScoringEras } from "@/components/ScoringEras";
@@ -14,14 +15,18 @@ const weekDetail = (w: RecordWeek) =>
   `${w.year} Week ${w.week} vs ${displayName(w.opponent)}${playoffTag(w.is_playoff)}`;
 const weekKey = (w: RecordWeek) => `${w.year}-${w.week}-${w.manager}`;
 const gameKey = (g: RecordGame) => `${g.year}-${g.week}-${g.winner}`;
-const gameWho = (g: RecordGame) => `${displayName(g.winner)} over ${displayName(g.loser)}`;
+const gameWho = (g: RecordGame) => (
+  <>
+    <ManagerLink id={g.winner} /> over <ManagerLink id={g.loser} />
+  </>
+);
 const gameDetail = (g: RecordGame) =>
   `${formatScore(g.winner_score)} to ${formatScore(g.loser_score)}, ${g.year} Week ${g.week}${playoffTag(g.is_playoff)}`;
 
 const rawWeek = (w: RecordWeek): RecordItem => ({
   key: weekKey(w),
   value: formatScore(w.score),
-  who: displayName(w.manager),
+  who: <ManagerLink id={w.manager} />,
   detail: weekDetail(w),
 });
 const rawGame = (g: RecordGame): RecordItem => ({
@@ -33,13 +38,13 @@ const rawGame = (g: RecordGame): RecordItem => ({
 const rawPf = (s: { pf: number; manager: string; year: number }): RecordItem => ({
   key: `${s.year}-${s.manager}`,
   value: formatScore(s.pf),
-  who: displayName(s.manager),
+  who: <ManagerLink id={s.manager} />,
   detail: String(s.year),
 });
 const pctWeek = (w: PctRecordWeek): RecordItem => ({
   key: weekKey(w),
   value: pctText(w.pct),
-  who: displayName(w.manager),
+  who: <ManagerLink id={w.manager} />,
   detail: `${weekDetail(w)}, ${formatScore(w.score)} vs ${formatScore(w.season_avg)} season avg`,
 });
 const pctGame = (g: PctRecordGame): RecordItem => ({
@@ -51,7 +56,7 @@ const pctGame = (g: PctRecordGame): RecordItem => ({
 const pctPf = (s: PctRecordSeasonPf): RecordItem => ({
   key: `${s.year}-${s.manager}`,
   value: pctText(s.pct),
-  who: displayName(s.manager),
+  who: <ManagerLink id={s.manager} />,
   detail: `${s.year}, ${formatScore(s.pf)} PF, ${formatScore(s.season_avg)} season avg weekly team score`,
 });
 
