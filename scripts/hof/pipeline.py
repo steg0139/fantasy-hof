@@ -5,6 +5,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .brackets import build_bracket
 from .draft_awards import build_draft_awards
+from .luck import build_luck
 from .median import all_time_from, median_seasons_out
 from .normalize import decided, game_periods
 from .payouts import resolve_finances
@@ -13,6 +14,7 @@ from .scoreboard import build_scoreboard, empty as empty_scoreboard
 from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
 from .waiver_activity import build_all_time as build_waiver_totals, build_season as build_waiver_season
 from .waivers import build_waiver_gems
+from .weekly_awards import build_weekly_awards
 
 SOURCE = "espn"
 
@@ -212,6 +214,8 @@ def build_outputs(
         "waiver_activity": {"meta": m, "seasons": dict(sorted(activity.items())),
                             "all_time": build_waiver_totals(activity)},
         "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
+        "luck": {"meta": m, **build_luck(all_models)},
+        "weekly_awards": {"meta": m, "seasons": build_weekly_awards(all_models)},
         "brackets": {"meta": m, "brackets": brackets},
         "period_scores": {"meta": m, "games": sorted(
             period_games, key=lambda r: (r["year"], r["week"], r["home"], r["away"]))},

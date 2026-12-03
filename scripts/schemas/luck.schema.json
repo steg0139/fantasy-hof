@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "season_pick": {
+      "type": ["object", "null"],
+      "required": ["year", "manager", "team_name", "actual_wins", "expected_wins", "luck"],
+      "properties": {
+        "year": {"type": "integer"},
+        "manager": {"type": "string"},
+        "team_name": {"type": "string"},
+        "actual_wins": {"type": "number"},
+        "expected_wins": {"type": "number"},
+        "luck": {"type": "number"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons", "all_time", "luckiest", "unluckiest"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["teams"],
+        "properties": {
+          "teams": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["team_id", "manager", "team_name", "games", "actual_wins", "expected_wins", "luck"],
+              "properties": {
+                "team_id": {"type": "integer"},
+                "manager": {"type": "string"},
+                "team_name": {"type": "string"},
+                "games": {"type": "integer"},
+                "actual_wins": {"type": "number"},
+                "expected_wins": {"type": "number"},
+                "luck": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "all_time": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["manager", "seasons", "games", "actual_wins", "expected_wins", "luck"],
+        "properties": {
+          "manager": {"type": "string"},
+          "seasons": {"type": "integer"},
+          "games": {"type": "integer"},
+          "actual_wins": {"type": "number"},
+          "expected_wins": {"type": "number"},
+          "luck": {"type": "number"}
+        }
+      }
+    },
+    "luckiest": {"$ref": "#/definitions/season_pick"},
+    "unluckiest": {"$ref": "#/definitions/season_pick"}
+  }
+}

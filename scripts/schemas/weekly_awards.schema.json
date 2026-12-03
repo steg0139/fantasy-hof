@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["manager", "team_name", "opponent", "opponent_team_name", "score", "opponent_score"],
+        "properties": {
+          "manager": {"type": "string"},
+          "team_name": {"type": "string"},
+          "opponent": {"type": "string"},
+          "opponent_team_name": {"type": "string"},
+          "score": {"type": "number"},
+          "opponent_score": {"type": "number"}
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["weeks"],
+        "properties": {
+          "weeks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["week", "is_playoff", "awards"],
+              "properties": {
+                "week": {"type": "integer"},
+                "is_playoff": {"type": "boolean"},
+                "awards": {
+                  "type": "object",
+                  "required": ["high_score", "low_score", "biggest_blowout", "closest_game",
+                               "most_points_in_loss", "fewest_points_in_win"],
+                  "properties": {
+                    "high_score": {"$ref": "#/definitions/entries"},
+                    "low_score": {"$ref": "#/definitions/entries"},
+                    "biggest_blowout": {"$ref": "#/definitions/entries"},
+                    "closest_game": {"$ref": "#/definitions/entries"},
+                    "most_points_in_loss": {"$ref": "#/definitions/entries"},
+                    "fewest_points_in_win": {"$ref": "#/definitions/entries"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 from hof import power_rankings, predictions  # noqa: E402
+from hof.luck import build_luck  # noqa: E402
+from hof.pipeline import model_from_output  # noqa: E402
+from hof.weekly_awards import build_weekly_awards  # noqa: E402
 
 GENERATED_AT = "2026-11-10T12:00:00Z"
 FIRST_YEAR = 2016
@@ -484,11 +487,14 @@ def build_all() -> Dict[str, Any]:
 
     medians = build_median(built)
     managers = build_managers(built, owners, medians)
+    models = {e["year"]: model_from_output(e) for e in seasons_out}
     return {
         "owners": owners, "built": built,
         "seasons": {"meta": meta(), "seasons": seasons_out},
         "brackets": {"meta": meta(), "brackets": brackets_out},
         "median_standings": medians["file"],
+        "luck": {"meta": meta(), **build_luck(models)},
+        "weekly_awards": {"meta": meta(), "seasons": build_weekly_awards(models)},
         "managers": managers,
         "records": build_records(built),
         "draft_awards": build_draft(built, lore),
@@ -804,7 +810,7 @@ def main() -> int:
     out = build_all()
     for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity",
                  "median_standings", "brackets", "unmapped_owners", "scoreboard", "power_rankings",
-                 "power_rankings_history", "predictions"):
+                 "power_rankings_history", "predictions", "luck", "weekly_awards"):
         write_json(name, out[name])
     try:
         import jsonschema  # noqa: F401
