@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { formatMoney, formatPct, formatScore } from "@/lib/format";
+import { ManagerLink } from "./ManagerLink";
 
 export type CellFormat = "text" | "int" | "money" | "profit" | "pct" | "score" | "dec" | "luck";
 export type CellValue = string | number | null;
@@ -12,6 +13,8 @@ export interface Column {
   format?: CellFormat;
   /** Row field used for sorting when it differs from the displayed field. */
   sortKey?: string;
+  /** Row field holding a manager id: the cell text then links to that manager's profile. */
+  managerKey?: string;
 }
 
 export type Row = Record<string, CellValue>;
@@ -46,6 +49,11 @@ function toneClass(value: CellValue, format?: CellFormat): string {
   return "";
 }
 
+function renderCell(row: Row, c: Column): ReactNode {
+  const text = formatCell(row[c.key], c.format);
+  const id = c.managerKey ? row[c.managerKey] : null;
+  return typeof id === "string" ? <ManagerLink id={id} name={text} /> : text;
+}
 export function SortableTable({
   columns,
   rows,
@@ -136,14 +144,14 @@ export function SortableTable({
                       scope="row"
                       className="sticky left-0 z-10 whitespace-nowrap bg-slate-900 px-3 py-2 text-left font-semibold text-slate-100"
                     >
-                      {formatCell(row[c.key], c.format)}
+                      {renderCell(row, c)}
                     </th>
                   ) : (
                     <td
                       key={c.key}
                       className={`whitespace-nowrap px-3 py-2 text-right tabular-nums ${toneClass(row[c.key], c.format)}`}
                     >
-                      {formatCell(row[c.key], c.format)}
+                      {renderCell(row, c)}
                     </td>
                   ),
                 )}
@@ -171,13 +179,13 @@ export function SortableTable({
         <ul className="space-y-3">
           {sorted.map((row) => (
             <li key={String(row[rowKey])} className="rounded-lg border border-slate-800 bg-slate-900 p-3">
-              <p className="mb-2 font-semibold text-slate-100">{formatCell(row[firstKey], columns[0].format)}</p>
+              <p className="mb-2 font-semibold text-slate-100">{renderCell(row, columns[0])}</p>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-sm">
                 {columns.slice(1).map((c) => (
                   <div key={c.key}>
                     <dt className="text-xs text-slate-400">{c.label}</dt>
                     <dd className={`tabular-nums ${toneClass(row[c.key], c.format)}`}>
-                      {formatCell(row[c.key], c.format)}
+                      {renderCell(row, c)}
                     </dd>
                   </div>
                 ))}

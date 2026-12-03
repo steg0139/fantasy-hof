@@ -39,7 +39,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: "/draft-waivers", label: "Hall of Fame" },
     ],
   },
-  { id: "league", label: "League", tabs: [] },
+  { id: "league", label: "League", tabs: [{ href: "/managers", label: "Managers" }] },
 ];
 
 export const NAV_ITEMS: NavTab[] = NAV_SECTIONS.flatMap((s) => s.tabs);

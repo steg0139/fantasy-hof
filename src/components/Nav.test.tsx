@@ -42,10 +42,15 @@ describe("Nav", () => {
     expect(out).toMatch(/aria-current="page"[^>]*>Records</);
   });
 
-  it("keeps the section active on nested paths and hides empty sections", () => {
+  it("keeps the section active on nested paths", () => {
     const out = render("/all-time/x");
     expect(out).toMatch(/aria-current="page"[^>]*>History</);
-    expect(out).not.toContain(">League<");
+    expect(out.match(/aria-current="page"/g)?.length).toBe(2);
+  });
+  it("selects League for a manager profile", () => {
+    const out = render("/managers/josh-s");
+    expect(out).toMatch(/aria-current="page"[^>]*>League</);
+    expect(NAV_SECTIONS.find((s) => s.id === "league")?.tabs.map((t) => t.href)).toContain("/managers");
   });
 
   it("omits the sub-tab row for the single-page Home section", () => {

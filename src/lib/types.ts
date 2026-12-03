@@ -686,3 +686,25 @@ export interface WeeklyAwardsFile {
   meta: Meta;
   seasons: Record<string, { weeks: WeeklyAwardsWeek[] }>;
 }
+export interface HeadToHeadLine {
+  opponent: ManagerId;
+  games: number;
+  wins: number;
+  losses: number;
+  ties: number;
+  win_pct: number;
+  pf: number;
+  pa: number;
+}
+export interface HeadToHeadManager {
+  opponents: HeadToHeadLine[];
+  /** Worst win percentage against an opponent met at least min_games times. */
+  nemesis: HeadToHeadLine | null;
+  /** Best win percentage against an opponent met at least min_games times. */
+  favorite_victim: HeadToHeadLine | null;
+}
+export interface HeadToHeadFile {
+  meta: Meta;
+  min_games: number;
+  managers: Record<ManagerId, HeadToHeadManager>;
+}
