@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MockBadge } from "@/components/Badge";
 import { Nav } from "@/components/Nav";
@@ -48,6 +49,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className="border-t border-slate-800 px-4 py-4 text-center text-sm text-slate-400">
           Fantasy Football League Hall of Fame{mock ? " · sample data" : ""}
+          {" · "}
+          <Link href="/constitution" className="inline-flex min-h-11 items-center underline hover:text-slate-100">
+            League Constitution
+          </Link>
         </footer>
       </body>
     </html>

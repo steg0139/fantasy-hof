@@ -10,6 +10,7 @@ import luck from "@/data/luck.json";
 import managers from "@/data/managers.json";
 import medianStandings from "@/data/median_standings.json";
 import ownersMap from "@/data/owners_map.json";
+import rules from "@/data/rules.json";
 import powerRankings from "@/data/power_rankings.json";
 import powerRankingsHistory from "@/data/power_rankings_history.json";
 import predictionsHistory from "@/data/predictions_history.json";
@@ -39,6 +40,7 @@ import type {
   PredictionsFile,
   PredictionsHistoryFile,
   RecordsFile,
+  RulesFile,
   ScoreboardFile,
   Season,
   SeasonsFile,
@@ -61,6 +63,7 @@ export const getWaiverActivityFile = (): WaiverActivityFile =>
 export const getMedianStandingsFile = (): MedianStandingsFile =>
   medianStandings as unknown as MedianStandingsFile;
 export const getHeadToHeadFile = (): HeadToHeadFile => headToHead as unknown as HeadToHeadFile;
+export const getRulesFile = (): RulesFile => rules as unknown as RulesFile;
 export const getLuckFile = (): LuckFile => luck as unknown as LuckFile;
 export const getLineupEfficiencyFile = (): LineupEfficiencyFile =>
   lineupEfficiency as unknown as LineupEfficiencyFile;
@@ -103,6 +106,7 @@ export function getAllMeta(): Meta[] {
     getPredictionsHistoryFile().meta,
     getLuckFile().meta,
     getHeadToHeadFile().meta,
+    getRulesFile().meta,
     getWeeklyAwardsFile().meta,
     getLineupEfficiencyFile().meta,
     getUnmappedOwnersFile().meta,

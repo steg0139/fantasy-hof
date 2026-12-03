@@ -708,3 +708,33 @@ export interface HeadToHeadFile {
   min_games: number;
   managers: Record<ManagerId, HeadToHeadManager>;
 }
+
+/** Numeric rules written from the Python constants (scripts/hof/rules.py). */
+export interface RulesFile {
+  meta: Meta;
+  draft_awards: {
+    top_n: number;
+    steal_round: number;
+    steal_price: number;
+    steal_finish: number;
+    bust_round: number;
+    bust_price: number;
+    special_positions: string[];
+    special_early_rank: number;
+    special_bust_bottom: number;
+    special_late_rank: number;
+    special_steal_top: number;
+  };
+  predictions: {
+    n_sims: number;
+    half_life_weeks: number;
+    std_prior_weeks: number;
+    projection_weight: number;
+    n_teams: number;
+    n_playoff: number;
+  };
+  power_rankings: { weights: Record<string, number>; form_weeks: number; normalization: string };
+  head_to_head: { min_games: number };
+  records: { top_n: number; fee_start_year: number };
+  draft_order: { bracket_first_year: number; non_money_pick_first_year: number };
+}

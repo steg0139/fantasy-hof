@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import ConstitutionPage from "@/app/constitution/page";
+import { formatSpans, potRows } from "./Constitution";
+import { NAV_SECTIONS } from "./Nav";
+import { getLegacyOverrides, getRulesFile } from "@/lib/data";
+import { formatMoney } from "@/lib/format";
+
+describe("Constitution page", () => {
+  const out = renderToStaticMarkup(<ConstitutionPage />);
+
+  it("has one h1 and a heading per rule group", () => {
+    expect(out.match(/<h1/g)?.length).toBe(1);
+    for (const h of ["Money", "Playoffs and tiebreakers", "Draft order", "Scoring and records", "How the site works"]) {
+      expect(out).toContain(`>${h}</span></h2>`);
+    }
+    expect(out).toContain("Scoring eras");
+  });
+
+  it("renders every season's pot from legacy_overrides.json", () => {
+    const seasons = getLegacyOverrides().seasons;
+    const rows = potRows(seasons);
+    expect(rows.map((r) => r.year)).toEqual(Object.keys(seasons).map(Number).sort((a, b) => a - b));
+    for (const r of rows) {
+      expect(out).toContain(`<th scope="row" class="py-2 pr-3 font-semibold text-slate-100">${r.year}</th>`);
+      expect(out).toContain(formatMoney(r.pot));
+    }
+  });
+
+  it("quotes the thresholds from rules.json", () => {
+    const d = getRulesFile().draft_awards;
+    expect(out).toContain(`round ${d.steal_round} or later`);
+    expect(out).toContain(`top ${d.steal_finish}`);
+    expect(out).toContain("10,000 simulated seasons");
+    expect(out).toContain("at least 3 times");
+  });
+
+  it("states that highest week counts all weeks and the fee start year", () => {
+    expect(out).toContain("counts every week of the season, regular season and playoffs");
+    expect(out).toContain("Fees count from 2020 on");
+  });
+
+  it("is in the League nav section", () => {
+    expect(NAV_SECTIONS.find((s) => s.id === "league")!.tabs.map((t) => t.href)).toContain("/constitution");
+  });
+
+  it("groups bracket formats into spans", () => {
+    expect(formatSpans({ "2016": "single8", "2017": "single8", "2018": "dual6", "2019": "none" })).toEqual([
+      { format: "single8", from: 2016, to: 2017 },
+      { format: "dual6", from: 2018, to: 2018 },
+    ]);
+  });
+});
