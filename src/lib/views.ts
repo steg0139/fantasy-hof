@@ -6,7 +6,8 @@ import type { TeamLabel } from "@/components/BracketTree";
 import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
 import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
-import { displayName, getBracketsFile, getLineupEfficiencyFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
+import type { DraftBoardSeasonView, DraftDayViewData } from "@/components/DraftDayView";
+import { displayName, getBracketsFile, getDraftBoardFile, getLineupEfficiencyFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
 import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
@@ -199,4 +200,65 @@ export function lineupSeasonViews(): LineupSeasonView[] {
       worst: s.worst_setters.map(displayName),
     }))
     .sort((a, b) => a.year - b.year);
+}
+
+const DRAFT_POSITIONS = ["QB", "RB", "WR", "TE", "K", "D/ST"] as const;
+const posKey = (p: string) => (p === "D/ST" ? "DST" : p);
+
+/** Draft Day page data: the next order (when its draft has not happened yet), boards and tendencies. */
+export function draftDayView(): DraftDayViewData {
+  const brackets = getBracketsFile().brackets;
+  const file = getDraftBoardFile();
+  const orderYear = Object.keys(brackets)
+    .map(Number)
+    .filter((y) => (brackets[String(y)]?.draft_order_next ?? []).length > 0)
+    .sort((a, b) => b - a)[0];
+  // An order whose draft already happened is history, not the next draft.
+  const upcoming = orderYear && !file.seasons[String(orderYear + 1)]?.available ? orderYear : 0;
+  const order = upcoming ? (brackets[String(upcoming)].draft_order_next ?? []) : [];
+  const counts = (c: Record<string, number> | undefined) =>
+    Object.fromEntries(DRAFT_POSITIONS.map((p) => [posKey(p), c?.[p] ?? 0]));
+  const seasons: DraftBoardSeasonView[] = Object.entries(file.seasons)
+    .map(([year, s]) => ({
+      year: Number(year),
+      available: s.available,
+      reason: s.reason,
+      draft_type: s.draft_type,
+      pick_count: s.pick_count,
+      missing_names: s.missing_names,
+      unknown_positions: s.unknown_positions,
+      picks: s.picks.map((p) => ({
+        id: `${year}-${p.overall}`,
+        overall: p.overall,
+        round: p.round,
+        manager: displayName(p.manager),
+        team_name: p.team_name,
+        player: p.player,
+        position: p.position ?? "Unknown",
+        price: p.price,
+      })),
+      early: file.tendencies
+        .filter((t) => t.rounds_1_2.by_year[year])
+        .map((t) => ({
+          id: `${year}-${t.manager}`,
+          manager: displayName(t.manager),
+          ...counts(t.rounds_1_2.by_year[year]),
+        })),
+    }))
+    .sort((a, b) => a.year - b.year);
+  return {
+    next_year: upcoming ? upcoming + 1 : null,
+    next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), confirmed: d.confirmed })),
+    seasons,
+    tendencies: file.tendencies.map((t) => ({
+      id: t.manager,
+      manager: displayName(t.manager),
+      ...counts(t.rounds_1_2.overall),
+      avg_QB: t.first_pick["QB"]?.average ?? null,
+      avg_TE: t.first_pick["TE"]?.average ?? null,
+      avg_K: t.first_pick["K"]?.average ?? null,
+      avg_DST: t.first_pick["D/ST"]?.average ?? null,
+      unknown: t.unknown_positions,
+    })),
+  };
 }

@@ -1,6 +1,7 @@
 // Typed build-time loaders for the JSON files in src/data.
 import brackets from "@/data/brackets.json";
 import draftAwards from "@/data/draft_awards.json";
+import draftBoard from "@/data/draft_board.json";
 import legacyOverrides from "@/data/legacy_overrides.json";
 import lore from "@/data/lore.json";
 import lineupEfficiency from "@/data/lineup_efficiency.json";
@@ -21,6 +22,7 @@ import weeklyAwards from "@/data/weekly_awards.json";
 import type {
   BracketsFile,
   DraftAwardsFile,
+  DraftBoardFile,
   LegacyOverrides,
   LineupEfficiencyFile,
   LuckFile,
@@ -48,6 +50,7 @@ export const getBracketsFile = (): BracketsFile => brackets as unknown as Bracke
 export const getManagersFile = (): ManagersFile => managers as unknown as ManagersFile;
 export const getRecordsFile = (): RecordsFile => records as unknown as RecordsFile;
 export const getDraftAwardsFile = (): DraftAwardsFile => draftAwards as unknown as DraftAwardsFile;
+export const getDraftBoardFile = (): DraftBoardFile => draftBoard as unknown as DraftBoardFile;
 export const getWaiverGemsFile = (): WaiverGemsFile => waiverGems as unknown as WaiverGemsFile;
 export const getWaiverActivityFile = (): WaiverActivityFile =>
   waiverActivity as unknown as WaiverActivityFile;
@@ -82,6 +85,7 @@ export function getAllMeta(): Meta[] {
     getManagersFile().meta,
     getRecordsFile().meta,
     getDraftAwardsFile().meta,
+    getDraftBoardFile().meta,
     getWaiverGemsFile().meta,
     getWaiverActivityFile().meta,
     getMedianStandingsFile().meta,

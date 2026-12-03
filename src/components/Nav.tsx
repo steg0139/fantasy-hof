@@ -34,7 +34,10 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     id: "draft",
     label: "Draft & Waivers",
-    tabs: [{ href: "/draft-waivers", label: "Hall of Fame" }],
+    tabs: [
+      { href: "/draft-day", label: "Draft Day" },
+      { href: "/draft-waivers", label: "Hall of Fame" },
+    ],
   },
   { id: "league", label: "League", tabs: [] },
 ];

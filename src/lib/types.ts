@@ -613,6 +613,45 @@ export interface LineupEfficiencyFile {
   all_time: LineupAllTime[];
   biggest_blunder: (LineupBlunder & { year: number }) | null;
 }
+export interface DraftBoardPick {
+  overall: number;
+  round: number;
+  round_pick: number;
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  player_id: number;
+  /** "Unknown player (ESPN id N)" when ESPN's data has no name. */
+  player: string;
+  name_known: boolean;
+  /** null when the position could not be worked out. */
+  position: string | null;
+  /** Auction price; null for snake drafts. */
+  price: number | null;
+}
+export interface DraftBoardSeason {
+  status: "final" | "in_progress";
+  available: boolean;
+  reason: string | null;
+  draft_type: "snake" | "auction" | null;
+  pick_count: number;
+  missing_names: number;
+  unknown_positions: number;
+  picks: DraftBoardPick[];
+}
+export type DraftPositionCounts = Record<string, number>;
+export interface DraftTendency {
+  manager: ManagerId;
+  seasons: number;
+  unknown_positions: number;
+  rounds_1_2: { overall: DraftPositionCounts; by_year: Record<string, DraftPositionCounts> };
+  first_pick: Record<string, { seasons: number; average: number | null }>;
+}
+export interface DraftBoardFile {
+  meta: Meta;
+  seasons: Record<string, DraftBoardSeason>;
+  tendencies: DraftTendency[];
+}
 export const AWARD_KEYS = [
   "high_score",
   "low_score",
