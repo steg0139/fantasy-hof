@@ -12,6 +12,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 - [x] Power rankings and predictions switch to the new season by themselves. `src/data/power_rankings_history.json` keeps every past season's weekly rankings and starts a new list for the new season with its first completed week; nothing is deleted. Until week 1 is complete the Power Rankings page says there are no rankings yet and the Trophy Room card is hidden. Do not delete or reset the history file: past weeks cannot be rebuilt.
 - [x] The schedule is Sunday 3:30 PM, 7:00 PM and 11:00 PM, Monday 11:00 PM, Thursday 11:00 PM and Tuesday 7:00 AM (stat corrections), all US Central, September to January. Daylight saving is handled by a time check in the workflow.
 
+- [x] Luck index, weekly awards, head-to-head and manager profiles, the Draft Day page, lineup efficiency, the odds-over-time chart and the Constitution page need nothing from you. They rebuild from the data on every run. `predictions_history.json` starts a new list for the new season, like the power-ranking history, and must not be deleted. The Constitution reads the new season's pot from `legacy_overrides.json` (the entry you add below), so it shows the new row once that entry exists.
 ## Each year, by hand
 
 - [ ] Add the new season to `src/data/legacy_overrides.json`: `teams`, `buy_in`, `pot`, `rules` (the payout rules) and `draft_order_next`. Without an entry the season still builds, with a buy-in of 0 and no payouts, so the money pages will be wrong until you add it.
@@ -20,6 +21,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 - [ ] Run the full script once locally and commit what changed in `src/data` and `owners_map.json`:
   `.venv/bin/python scripts/fetch_espn_history.py`
 - [ ] Before committing, run: `.venv/bin/python -m pytest scripts/tests`, `npx vitest run`, `npx tsc --noEmit`, `npm run lint` and `env -i npm run build`.
+- [ ] Optional, once: to fill in names and positions of players dropped before a season ended (draft board names, lineup efficiency completeness), run `.venv/bin/python scripts/fetch_espn_history.py --refresh` with your `.env`, then `--from-cache` twice and commit `src/data`. Nothing else is manual for the new pages.
 - [ ] Refresh the ESPN cookies if the script reports HTTP 401: copy new `espn_s2` and `SWID` values from a logged-in browser into `.env`. If you use the optional GitHub secrets `ESPN_S2` and `SWID`, update them too (Settings, Secrets and variables, Actions). Never paste the values into a file that is committed.
 - [ ] Check the Vercel deploy. The bot commit from the workflow triggers it. Open the Deployments tab and confirm it succeeded, then look at the live pages (Trophy Room, Power Rankings, Standings, Records, Draft & Waivers).
 
