@@ -48,6 +48,11 @@ export function DraftOrderCard({ season }: { season: BracketSeasonView }) {
   if (!season.draft_order) return null;
   return (
     <Card title={`${season.year + 1} draft order`}>
+      {season.year >= 2025 ? (
+        <p className="mb-2 text-sm text-slate-300">
+          The Winners Bracket 5th/6th place game is not played for money, so its winner picks 7th and the loser picks 8th.
+        </p>
+      ) : null}
       <ol className="divide-y divide-slate-800">
         {season.draft_order.map((d) => (
           <li key={d.choice} className="flex flex-wrap items-center justify-between gap-2 py-2">

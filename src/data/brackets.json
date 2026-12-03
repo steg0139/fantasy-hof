@@ -3018,15 +3018,15 @@
         },
         {
           "choice": 7,
-          "confirmed": false,
-          "manager": "gabby",
-          "source": "winners_6th"
+          "confirmed": true,
+          "manager": "josh-s",
+          "source": "override"
         },
         {
           "choice": 8,
-          "confirmed": false,
-          "manager": "josh-s",
-          "source": "winners_5th"
+          "confirmed": true,
+          "manager": "gabby",
+          "source": "override"
         },
         {
           "choice": 9,
