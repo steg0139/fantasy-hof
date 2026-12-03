@@ -14,8 +14,8 @@ from hof.normalize import OwnerMatcher, normalize_season
 CURRENT = 2026
 ENV = {"LEAGUE_ID": "123", "START_YEAR": "2015", "END_YEAR": "2026", "CURRENT_YEAR": "2026"}
 OVERRIDES = {"seasons": {}}
-NAMES = ["seasons", "managers", "records", "draft_awards", "waiver_gems", "median_standings", "brackets",
-         "unmapped_owners"]
+NAMES = ["seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity", "median_standings",
+         "brackets", "unmapped_owners"]
 
 
 def in_progress_raw(played_weeks, owner_ids=None):
@@ -124,13 +124,13 @@ def test_past_seasons_stay_byte_identical_and_all_time_files_include_refresh(dat
     for y in (2024, 2025):
         assert writer.dumps(by_year(new)[y]) == writer.dumps(by_year(old)[y])
         for name, field in (("brackets", "brackets"), ("draft_awards", "seasons"), ("waiver_gems", "seasons"),
-                            ("median_standings", "seasons")):
+                            ("waiver_activity", "seasons"), ("median_standings", "seasons")):
             assert new[name][field].get(str(y)) == old[name][field].get(str(y))
     assert by_year(new)[CURRENT]["weeks_played"] == 7 and by_year(old)[CURRENT]["weeks_played"] == 4
     # The all-time files equal a full rebuild from all three seasons' models.
     full = build({2024: model_for(past_2024(), 2024),
                   2025: model_for(make_raw(8, 7, 8, "single8"), 2025), CURRENT: model_for(raw, CURRENT)})
-    for name in NAMES:
+    for name in [n for n in NAMES if n != "waiver_activity"]:  # that file has its own test below
         expected = json.loads(writer.dumps(full[name]))
         expected["meta"] = new[name]["meta"]
         assert new[name] == expected, name
@@ -231,3 +231,52 @@ def test_refuses_to_run_without_committed_seasons(data_dir, monkeypatch, capsys)
 def test_cannot_combine_with_year_or_refresh(data_dir, capsys):
     assert fetch_espn_history.main(["--current-only", "--year", "2025"]) == 2
     assert fetch_espn_history.main(["--current-only", "--refresh"]) == 2
+
+
+def test_current_only_recounts_the_current_season_and_recomputes_the_all_time_tally(data_dir, monkeypatch, capsys):
+    past = {"status": "final", "available": True, "reason": None, "periods_checked": 17,
+            "periods_with_records": 17, "leaders": ["alpha-a"], "leader_total": 9, "total_moves": 12,
+            "teams": [{"manager": "alpha-a", "claims": 4, "free_agent_adds": 5, "total": 9},
+                      {"manager": "bravo-b", "claims": 1, "free_agent_adds": 2, "total": 3}]}
+    committed = json.loads((data_dir / "waiver_activity.json").read_text())
+    committed["seasons"]["2025"] = past
+    committed["all_time"] = []
+    (data_dir / "waiver_activity.json").write_text(writer.dumps(committed))
+    adds = [{"id": "a", "scoringPeriodId": 2, "type": "WAIVER", "status": "EXECUTED", "teamId": 2,
+             "items": [{"type": "ADD", "toTeamId": 2, "fromTeamId": 0, "playerId": 5}]},
+            {"id": "b", "scoringPeriodId": 3, "type": "FREEAGENT", "status": "EXECUTED", "teamId": 2,
+             "items": [{"type": "ADD", "toTeamId": 2, "fromTeamId": 0, "playerId": 6}]},
+            {"id": "c", "scoringPeriodId": 3, "type": "WAIVER", "status": "FAILED_ROSTERLIMIT", "teamId": 2,
+             "items": [{"type": "ADD", "toTeamId": 2, "fromTeamId": 0, "playerId": 7}]}]
+
+    class Resp:
+        status_code = 200
+
+        def __init__(self, body):
+            self._body = body
+
+        def json(self):
+            return self._body
+
+    class Session:
+        def get(self, url, headers=None, timeout=None):
+            if "scoringPeriodId=" not in url:
+                return Resp(in_progress_raw(7))
+            sp = int(url.split("scoringPeriodId=")[1].split("&")[0])
+            txs = [{"id": "r%d" % sp, "scoringPeriodId": sp, "type": "ROSTER", "status": "EXECUTED", "items": []}]
+            return Resp({"schedule": [], "transactions": txs + [t for t in adds if t["scoringPeriodId"] == sp]})
+
+    monkeypatch.setattr(requests, "Session", Session)
+    code, _log = run(capsys)
+    assert code == 0
+    out = json.loads((data_dir / "waiver_activity.json").read_text())
+    assert out["seasons"]["2025"] == past
+    cur = out["seasons"][str(CURRENT)]
+    assert cur["available"] is True and cur["status"] == "in_progress"
+    got = {t["manager"]: (t["claims"], t["free_agent_adds"]) for t in cur["teams"]}
+    assert got["bravo-b"] == (1, 1) and got["alpha-a"] == (0, 0)
+    assert cur["leaders"] == ["bravo-b"]
+    rows = {r["manager"]: r for r in out["all_time"]}
+    assert (rows["bravo-b"]["claims"], rows["bravo-b"]["free_agent_adds"], rows["bravo-b"]["total"]) == (2, 3, 5)
+    assert rows["alpha-a"]["total"] == 9 and rows["alpha-a"]["seasons_led"] == 1
+    assert rows["bravo-b"]["seasons_led"] == 0  # the running season gives no leader credit

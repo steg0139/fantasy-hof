@@ -11,7 +11,7 @@ from .config import ROOT
 DATA_DIR = ROOT / "src" / "data"
 SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
-             "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard"]
+             "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard"]
 
 
 def dumps(obj: Any) -> str:
@@ -76,13 +76,14 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
             return data
         return None
 
-    out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {},
+    out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {}, "waiver_activity": {},
                            "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None}
     seasons = real("seasons")
     if seasons:
         out["seasons"] = {str(s["year"]): s for s in seasons["seasons"]}
     for key, name, field in (("brackets", "brackets", "brackets"), ("draft_awards", "draft_awards", "seasons"),
                              ("waiver_gems", "waiver_gems", "seasons"),
+                             ("waiver_activity", "waiver_activity", "seasons"),
                              ("median", "median_standings", "seasons")):
         data = real(name)
         if data:

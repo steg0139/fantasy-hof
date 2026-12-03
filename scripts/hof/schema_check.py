@@ -18,6 +18,7 @@ DATA_FILES = [
     "records",
     "draft_awards",
     "waiver_gems",
+    "waiver_activity",
     "median_standings",
     "brackets",
     "unmapped_owners",

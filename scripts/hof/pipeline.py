@@ -10,6 +10,7 @@ from .normalize import decided, game_periods
 from .payouts import resolve_finances
 from .scoreboard import build_scoreboard, empty as empty_scoreboard
 from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
+from .waiver_activity import build_all_time as build_waiver_totals, build_season as build_waiver_season
 from .waivers import build_waiver_gems
 
 SOURCE = "espn"
@@ -128,6 +129,7 @@ def build_outputs(
     brackets: Dict[str, Any] = {}
     draft: Dict[str, Any] = {}
     waivers: Dict[str, Any] = {}
+    activity: Dict[str, Any] = {}
     period_games: List[Dict[str, Any]] = []
     for year, model in sorted(models.items()):
         override = overrides.get("seasons", {}).get(str(year))
@@ -148,6 +150,7 @@ def build_outputs(
         gems = build_waiver_gems(model)
         if gems or model["weekly"]:
             waivers[str(year)] = gems
+        activity[str(year)] = build_waiver_season(model)
     all_models: Dict[int, Dict[str, Any]] = dict(models)
     median_seasons = median_seasons_out(models)
     for year_s, entry in carried.get("seasons", {}).items():
@@ -158,7 +161,7 @@ def build_outputs(
         all_models[year] = model_from_output(entry, carried.get("period_scores"))
         period_games += [r for r in carried.get("period_scores", []) if r["year"] == year]
         for key, target in (("brackets", brackets), ("draft_awards", draft), ("waiver_gems", waivers),
-                            ("median", median_seasons)):
+                            ("waiver_activity", activity), ("median", median_seasons)):
             if year_s in carried.get(key, {}):
                 target[year_s] = carried[key][year_s]
     all_time, totals = all_time_from(median_seasons)
@@ -179,6 +182,8 @@ def build_outputs(
         "records": {"meta": m, "records": build_records(all_models, current_year, prize)},
         "draft_awards": {"meta": m, "seasons": draft},
         "waiver_gems": {"meta": m, "seasons": waivers},
+        "waiver_activity": {"meta": m, "seasons": dict(sorted(activity.items())),
+                            "all_time": build_waiver_totals(activity)},
         "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
         "brackets": {"meta": m, "brackets": brackets},
         "period_scores": {"meta": m, "games": sorted(

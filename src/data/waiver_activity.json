@@ -1,0 +1,950 @@
+{
+  "all_time": [
+    {
+      "best_total": 73,
+      "best_year": 2024,
+      "claims": 303,
+      "free_agent_adds": 192,
+      "manager": "josh-s",
+      "seasons_counted": 9,
+      "seasons_led": 8,
+      "total": 495
+    },
+    {
+      "best_total": 43,
+      "best_year": 2024,
+      "claims": 127,
+      "free_agent_adds": 111,
+      "manager": "bob",
+      "seasons_counted": 9,
+      "seasons_led": 0,
+      "total": 238
+    },
+    {
+      "best_total": 25,
+      "best_year": 2022,
+      "claims": 89,
+      "free_agent_adds": 89,
+      "manager": "ryan-b",
+      "seasons_counted": 9,
+      "seasons_led": 0,
+      "total": 178
+    },
+    {
+      "best_total": 24,
+      "best_year": 2025,
+      "claims": 49,
+      "free_agent_adds": 91,
+      "manager": "zach",
+      "seasons_counted": 8,
+      "seasons_led": 0,
+      "total": 140
+    },
+    {
+      "best_total": 21,
+      "best_year": 2025,
+      "claims": 21,
+      "free_agent_adds": 104,
+      "manager": "nick-stegman",
+      "seasons_counted": 9,
+      "seasons_led": 0,
+      "total": 125
+    },
+    {
+      "best_total": 23,
+      "best_year": 2025,
+      "claims": 33,
+      "free_agent_adds": 88,
+      "manager": "jacob-stegman",
+      "seasons_counted": 9,
+      "seasons_led": 0,
+      "total": 121
+    },
+    {
+      "best_total": 23,
+      "best_year": 2023,
+      "claims": 35,
+      "free_agent_adds": 84,
+      "manager": "john-i",
+      "seasons_counted": 8,
+      "seasons_led": 0,
+      "total": 119
+    },
+    {
+      "best_total": 30,
+      "best_year": 2021,
+      "claims": 56,
+      "free_agent_adds": 56,
+      "manager": "john-b",
+      "seasons_counted": 8,
+      "seasons_led": 0,
+      "total": 112
+    },
+    {
+      "best_total": 26,
+      "best_year": 2018,
+      "claims": 58,
+      "free_agent_adds": 34,
+      "manager": "kathleen",
+      "seasons_counted": 5,
+      "seasons_led": 0,
+      "total": 92
+    },
+    {
+      "best_total": 11,
+      "best_year": 2024,
+      "claims": 10,
+      "free_agent_adds": 37,
+      "manager": "aidan",
+      "seasons_counted": 7,
+      "seasons_led": 0,
+      "total": 47
+    },
+    {
+      "best_total": 12,
+      "best_year": 2018,
+      "claims": 4,
+      "free_agent_adds": 41,
+      "manager": "gabby",
+      "seasons_counted": 4,
+      "seasons_led": 0,
+      "total": 45
+    },
+    {
+      "best_total": 23,
+      "best_year": 2018,
+      "claims": 6,
+      "free_agent_adds": 26,
+      "manager": "jon-stegman",
+      "seasons_counted": 2,
+      "seasons_led": 0,
+      "total": 32
+    },
+    {
+      "best_total": 10,
+      "best_year": 2023,
+      "claims": 5,
+      "free_agent_adds": 24,
+      "manager": "nicole",
+      "seasons_counted": 4,
+      "seasons_led": 0,
+      "total": 29
+    },
+    {
+      "best_total": 10,
+      "best_year": 2020,
+      "claims": 10,
+      "free_agent_adds": 13,
+      "manager": "elliut-fonseca",
+      "seasons_counted": 4,
+      "seasons_led": 0,
+      "total": 23
+    },
+    {
+      "best_total": 9,
+      "best_year": 2018,
+      "claims": 0,
+      "free_agent_adds": 9,
+      "manager": "cami-anderson",
+      "seasons_counted": 1,
+      "seasons_led": 0,
+      "total": 9
+    },
+    {
+      "best_total": 7,
+      "best_year": 2018,
+      "claims": 0,
+      "free_agent_adds": 7,
+      "manager": "anna-scherber",
+      "seasons_counted": 1,
+      "seasons_led": 0,
+      "total": 7
+    },
+    {
+      "best_total": 6,
+      "best_year": 2018,
+      "claims": 1,
+      "free_agent_adds": 5,
+      "manager": "kelli-bukwra",
+      "seasons_counted": 1,
+      "seasons_led": 0,
+      "total": 6
+    },
+    {
+      "best_total": 4,
+      "best_year": 2019,
+      "claims": 2,
+      "free_agent_adds": 2,
+      "manager": "matthew-kruc",
+      "seasons_counted": 1,
+      "seasons_led": 0,
+      "total": 4
+    },
+    {
+      "best_total": 1,
+      "best_year": 2018,
+      "claims": 1,
+      "free_agent_adds": 0,
+      "manager": "alyssa-roder",
+      "seasons_counted": 1,
+      "seasons_led": 0,
+      "total": 1
+    }
+  ],
+  "meta": {
+    "current_year": 2026,
+    "generated_at": "2026-12-01T20:58:11Z",
+    "is_mock": false,
+    "source": "espn"
+  },
+  "seasons": {
+    "2016": {
+      "available": false,
+      "leader_total": null,
+      "leaders": [],
+      "periods_checked": 16,
+      "periods_with_records": 0,
+      "reason": "ESPN returned no transaction records for any of the 16 weeks.",
+      "status": "final",
+      "teams": [],
+      "total_moves": null
+    },
+    "2017": {
+      "available": false,
+      "leader_total": null,
+      "leaders": [],
+      "periods_checked": 16,
+      "periods_with_records": 0,
+      "reason": "ESPN returned no transaction records for any of the 16 weeks.",
+      "status": "final",
+      "teams": [],
+      "total_moves": null
+    },
+    "2018": {
+      "available": true,
+      "leader_total": 54,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 16,
+      "periods_with_records": 16,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 35,
+          "free_agent_adds": 19,
+          "manager": "josh-s",
+          "total": 54
+        },
+        {
+          "claims": 14,
+          "free_agent_adds": 15,
+          "manager": "bob",
+          "total": 29
+        },
+        {
+          "claims": 20,
+          "free_agent_adds": 6,
+          "manager": "kathleen",
+          "total": 26
+        },
+        {
+          "claims": 17,
+          "free_agent_adds": 7,
+          "manager": "ryan-b",
+          "total": 24
+        },
+        {
+          "claims": 6,
+          "free_agent_adds": 17,
+          "manager": "jon-stegman",
+          "total": 23
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 14,
+          "manager": "nick-stegman",
+          "total": 15
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 12,
+          "manager": "gabby",
+          "total": 12
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 9,
+          "manager": "cami-anderson",
+          "total": 9
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 5,
+          "manager": "jacob-stegman",
+          "total": 8
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 7,
+          "manager": "anna-scherber",
+          "total": 7
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 5,
+          "manager": "kelli-bukwra",
+          "total": 6
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 0,
+          "manager": "alyssa-roder",
+          "total": 1
+        }
+      ],
+      "total_moves": 214
+    },
+    "2019": {
+      "available": true,
+      "leader_total": 50,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 16,
+      "periods_with_records": 16,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 38,
+          "free_agent_adds": 12,
+          "manager": "josh-s",
+          "total": 50
+        },
+        {
+          "claims": 10,
+          "free_agent_adds": 12,
+          "manager": "zach",
+          "total": 22
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 12,
+          "manager": "john-i",
+          "total": 17
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 16,
+          "manager": "nick-stegman",
+          "total": 17
+        },
+        {
+          "claims": 7,
+          "free_agent_adds": 8,
+          "manager": "bob",
+          "total": 15
+        },
+        {
+          "claims": 7,
+          "free_agent_adds": 6,
+          "manager": "kathleen",
+          "total": 13
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 5,
+          "manager": "ryan-b",
+          "total": 10
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 9,
+          "manager": "jon-stegman",
+          "total": 9
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 4,
+          "manager": "john-b",
+          "total": 6
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 2,
+          "manager": "jacob-stegman",
+          "total": 4
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 2,
+          "manager": "matthew-kruc",
+          "total": 4
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 1,
+          "manager": "elliut-fonseca",
+          "total": 3
+        }
+      ],
+      "total_moves": 170
+    },
+    "2020": {
+      "available": true,
+      "leader_total": 60,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 16,
+      "periods_with_records": 16,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 35,
+          "free_agent_adds": 25,
+          "manager": "josh-s",
+          "total": 60
+        },
+        {
+          "claims": 13,
+          "free_agent_adds": 9,
+          "manager": "bob",
+          "total": 22
+        },
+        {
+          "claims": 9,
+          "free_agent_adds": 11,
+          "manager": "ryan-b",
+          "total": 20
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 16,
+          "manager": "jacob-stegman",
+          "total": 18
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 11,
+          "manager": "zach",
+          "total": 16
+        },
+        {
+          "claims": 10,
+          "free_agent_adds": 3,
+          "manager": "john-b",
+          "total": 13
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 8,
+          "manager": "nick-stegman",
+          "total": 11
+        },
+        {
+          "claims": 6,
+          "free_agent_adds": 4,
+          "manager": "elliut-fonseca",
+          "total": 10
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 6,
+          "manager": "john-i",
+          "total": 8
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 4,
+          "manager": "aidan",
+          "total": 4
+        }
+      ],
+      "total_moves": 182
+    },
+    "2021": {
+      "available": true,
+      "leader_total": 62,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 17,
+      "periods_with_records": 17,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 39,
+          "free_agent_adds": 23,
+          "manager": "josh-s",
+          "total": 62
+        },
+        {
+          "claims": 20,
+          "free_agent_adds": 21,
+          "manager": "bob",
+          "total": 41
+        },
+        {
+          "claims": 11,
+          "free_agent_adds": 19,
+          "manager": "john-b",
+          "total": 30
+        },
+        {
+          "claims": 10,
+          "free_agent_adds": 5,
+          "manager": "john-i",
+          "total": 15
+        },
+        {
+          "claims": 8,
+          "free_agent_adds": 7,
+          "manager": "ryan-b",
+          "total": 15
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 10,
+          "manager": "nick-stegman",
+          "total": 12
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 8,
+          "manager": "zach",
+          "total": 9
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 5,
+          "manager": "aidan",
+          "total": 8
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 7,
+          "manager": "jacob-stegman",
+          "total": 8
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 2,
+          "manager": "elliut-fonseca",
+          "total": 4
+        }
+      ],
+      "total_moves": 204
+    },
+    "2022": {
+      "available": true,
+      "leader_total": 63,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 17,
+      "periods_with_records": 17,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 31,
+          "free_agent_adds": 32,
+          "manager": "josh-s",
+          "total": 63
+        },
+        {
+          "claims": 21,
+          "free_agent_adds": 7,
+          "manager": "bob",
+          "total": 28
+        },
+        {
+          "claims": 11,
+          "free_agent_adds": 14,
+          "manager": "ryan-b",
+          "total": 25
+        },
+        {
+          "claims": 7,
+          "free_agent_adds": 10,
+          "manager": "john-b",
+          "total": 17
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 12,
+          "manager": "jacob-stegman",
+          "total": 16
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 9,
+          "manager": "zach",
+          "total": 13
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 7,
+          "manager": "john-i",
+          "total": 10
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 7,
+          "manager": "nick-stegman",
+          "total": 7
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 6,
+          "manager": "aidan",
+          "total": 6
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 6,
+          "manager": "elliut-fonseca",
+          "total": 6
+        }
+      ],
+      "total_moves": 191
+    },
+    "2023": {
+      "available": true,
+      "leader_total": 46,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 17,
+      "periods_with_records": 17,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 30,
+          "free_agent_adds": 16,
+          "manager": "josh-s",
+          "total": 46
+        },
+        {
+          "claims": 15,
+          "free_agent_adds": 9,
+          "manager": "ryan-b",
+          "total": 24
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 19,
+          "manager": "john-i",
+          "total": 23
+        },
+        {
+          "claims": 12,
+          "free_agent_adds": 7,
+          "manager": "bob",
+          "total": 19
+        },
+        {
+          "claims": 6,
+          "free_agent_adds": 12,
+          "manager": "zach",
+          "total": 18
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 13,
+          "manager": "jacob-stegman",
+          "total": 14
+        },
+        {
+          "claims": 6,
+          "free_agent_adds": 6,
+          "manager": "john-b",
+          "total": 12
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 10,
+          "manager": "nick-stegman",
+          "total": 12
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 9,
+          "manager": "nicole",
+          "total": 10
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 4,
+          "manager": "aidan",
+          "total": 5
+        }
+      ],
+      "total_moves": 183
+    },
+    "2024": {
+      "available": true,
+      "leader_total": 73,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 17,
+      "periods_with_records": 17,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 43,
+          "free_agent_adds": 30,
+          "manager": "josh-s",
+          "total": 73
+        },
+        {
+          "claims": 21,
+          "free_agent_adds": 22,
+          "manager": "bob",
+          "total": 43
+        },
+        {
+          "claims": 19,
+          "free_agent_adds": 7,
+          "manager": "kathleen",
+          "total": 26
+        },
+        {
+          "claims": 9,
+          "free_agent_adds": 14,
+          "manager": "ryan-b",
+          "total": 23
+        },
+        {
+          "claims": 9,
+          "free_agent_adds": 14,
+          "manager": "zach",
+          "total": 23
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 14,
+          "manager": "jacob-stegman",
+          "total": 18
+        },
+        {
+          "claims": 6,
+          "free_agent_adds": 12,
+          "manager": "john-i",
+          "total": 18
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 15,
+          "manager": "nick-stegman",
+          "total": 15
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 10,
+          "manager": "gabby",
+          "total": 12
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 8,
+          "manager": "aidan",
+          "total": 11
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 5,
+          "manager": "john-b",
+          "total": 10
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 3,
+          "manager": "nicole",
+          "total": 4
+        }
+      ],
+      "total_moves": 276
+    },
+    "2025": {
+      "available": true,
+      "leader_total": 50,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 17,
+      "periods_with_records": 17,
+      "reason": null,
+      "status": "final",
+      "teams": [
+        {
+          "claims": 29,
+          "free_agent_adds": 21,
+          "manager": "josh-s",
+          "total": 50
+        },
+        {
+          "claims": 19,
+          "free_agent_adds": 18,
+          "manager": "bob",
+          "total": 37
+        },
+        {
+          "claims": 10,
+          "free_agent_adds": 14,
+          "manager": "ryan-b",
+          "total": 24
+        },
+        {
+          "claims": 11,
+          "free_agent_adds": 13,
+          "manager": "zach",
+          "total": 24
+        },
+        {
+          "claims": 12,
+          "free_agent_adds": 11,
+          "manager": "jacob-stegman",
+          "total": 23
+        },
+        {
+          "claims": 9,
+          "free_agent_adds": 12,
+          "manager": "nick-stegman",
+          "total": 21
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 14,
+          "manager": "john-i",
+          "total": 16
+        },
+        {
+          "claims": 10,
+          "free_agent_adds": 5,
+          "manager": "john-b",
+          "total": 15
+        },
+        {
+          "claims": 8,
+          "free_agent_adds": 7,
+          "manager": "kathleen",
+          "total": 15
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 5,
+          "manager": "gabby",
+          "total": 7
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 5,
+          "manager": "nicole",
+          "total": 7
+        },
+        {
+          "claims": 2,
+          "free_agent_adds": 4,
+          "manager": "aidan",
+          "total": 6
+        }
+      ],
+      "total_moves": 245
+    },
+    "2026": {
+      "available": true,
+      "leader_total": 37,
+      "leaders": [
+        "josh-s"
+      ],
+      "periods_checked": 12,
+      "periods_with_records": 12,
+      "reason": null,
+      "status": "in_progress",
+      "teams": [
+        {
+          "claims": 23,
+          "free_agent_adds": 14,
+          "manager": "josh-s",
+          "total": 37
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 12,
+          "manager": "nick-stegman",
+          "total": 15
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 12,
+          "manager": "zach",
+          "total": 15
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 14,
+          "manager": "gabby",
+          "total": 14
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 8,
+          "manager": "ryan-b",
+          "total": 13
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 8,
+          "manager": "jacob-stegman",
+          "total": 12
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 9,
+          "manager": "john-i",
+          "total": 12
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 8,
+          "manager": "kathleen",
+          "total": 12
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 4,
+          "manager": "john-b",
+          "total": 9
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 7,
+          "manager": "nicole",
+          "total": 8
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 6,
+          "manager": "aidan",
+          "total": 7
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 4,
+          "manager": "bob",
+          "total": 4
+        }
+      ],
+      "total_moves": 158
+    }
+  }
+}

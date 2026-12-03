@@ -9,7 +9,8 @@ Internal season model (plain dicts):
   draft: {type, picks: [{overall, round, round_pick, team_id, player_id, price}]}
   players: {player_id: {name, position, total}}
   weekly: {team_id: {week: [{player_id, slot, points}]}}   (only when ESPN provides it)
-  transactions: [{week, team_id, type, player_id}]
+  transactions: [{week, team_id, type, player_id}]   (executed ADD items only)
+  tx_coverage: {periods: [scoring periods fetched], record_periods: [periods with any transaction record]}
 """
 from __future__ import annotations
 
@@ -287,6 +288,13 @@ def normalize_transactions(raw: Dict[str, Any]) -> List[Dict[str, Any]]:
     return out
 
 
+def tx_coverage(raw: Dict[str, Any]) -> Dict[str, List[int]]:
+    """Which scoring periods were fetched and which of them returned any transaction record."""
+    periods = sorted(int(sp) for sp in (raw.get("hofWeekly") or {}))
+    seen = {int(tx.get("scoringPeriodId") or 0) for tx in raw.get("transactions") or []}
+    return {"periods": periods, "record_periods": [p for p in periods if p in seen]}
+
+
 def normalize_season(
     raw: Dict[str, Any], year: int, matcher: OwnerMatcher, current_year: int
 ) -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
@@ -340,6 +348,7 @@ def normalize_season(
         "players": normalize_players(raw),
         "weekly": normalize_weekly(raw),
         "transactions": normalize_transactions(raw),
+        "tx_coverage": tx_coverage(raw),
         "scoring": scoring_map(raw),
         "current_week": int((raw.get("status") or {}).get("currentMatchupPeriod") or 0) or None,
     }

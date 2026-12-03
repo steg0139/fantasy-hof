@@ -492,6 +492,7 @@ def build_all() -> Dict[str, Any]:
         "records": build_records(built),
         "draft_awards": build_draft(built, lore),
         "waiver_gems": build_waivers(built, lore),
+        "waiver_activity": build_waiver_activity(built),
         "unmapped_owners": {"meta": meta(), "unmapped": []},
         "scoreboard": build_scoreboard(seasons_out[-1]),
     }
@@ -760,6 +761,33 @@ def build_waivers(built, lore) -> Dict[str, Any]:
     return {"meta": meta(), "seasons": seasons}
 
 
+def build_waiver_activity(built) -> Dict[str, Any]:
+    """Seeded move counts; 2016 and 2017 are "not available" like the real ESPN history."""
+    from hof.waiver_activity import build_all_time
+    seasons: Dict[str, Any] = {}
+    for year, s in built.items():
+        status = "in_progress" if s["in_progress"] else "final"
+        entry: Dict[str, Any] = {
+            "status": status, "available": year > 2017, "reason": None, "periods_checked": 0,
+            "periods_with_records": 0, "teams": [], "leaders": [], "leader_total": None, "total_moves": None}
+        if year <= 2017:
+            entry["reason"] = "ESPN returned no transaction records for any of the 16 weeks."
+            entry["periods_checked"] = 16
+        else:
+            rng = random.Random("%d-moves" % year)
+            teams = []
+            for t in s["teams"]:
+                c, f = rng.randint(2, 12), rng.randint(3, 18)
+                teams.append({"manager": t["manager"], "claims": c, "free_agent_adds": f, "total": c + f})
+            teams.sort(key=lambda r: (-r["total"], r["manager"]))
+            top = teams[0]["total"]
+            entry.update(teams=teams, leaders=sorted(t["manager"] for t in teams if t["total"] == top),
+                         leader_total=top, total_moves=sum(t["total"] for t in teams),
+                         periods_checked=10, periods_with_records=10)
+        seasons[str(year)] = entry
+    return {"meta": meta(), "seasons": seasons, "all_time": build_all_time(seasons)}
+
+
 # --------------------------------------------------------------------- main
 
 def write_json(name: str, obj: Any) -> None:
@@ -769,7 +797,7 @@ def write_json(name: str, obj: Any) -> None:
 
 def main() -> int:
     out = build_all()
-    for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems",
+    for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity",
                  "median_standings", "brackets", "unmapped_owners", "scoreboard"):
         write_json(name, out[name])
     try:
