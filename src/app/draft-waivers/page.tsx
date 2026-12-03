@@ -4,6 +4,8 @@ import { DraftWaiversView, type DraftWaiverSeason, type PickItem } from "@/compo
 import { displayName, getDraftAwardsFile, getLore, getSeasonYears, getWaiverGemsFile } from "@/lib/data";
 import { formatMoney, formatScore } from "@/lib/format";
 import type { DraftAward } from "@/lib/types";
+import { waiverActivityView } from "@/lib/views";
+import { WaiverActivity } from "@/components/WaiverActivity";
 
 export const metadata = { title: "Draft & Waivers | Fantasy Football Hall of Fame" };
 
@@ -53,9 +55,12 @@ export default function DraftWaiversPage() {
   return (
     <>
       <PageHeading title="Draft and Waivers" subtitle="The best and worst draft picks, and the pickups that saved seasons." />
-      <Suspense fallback={<p className="text-slate-300">Loading…</p>}>
-        <DraftWaiversView seasons={seasons} />
-      </Suspense>
+      <div className="space-y-10">
+        <Suspense fallback={<p className="text-slate-300">Loading…</p>}>
+          <DraftWaiversView seasons={seasons} />
+        </Suspense>
+        <WaiverActivity view={waiverActivityView()} />
+      </div>
     </>
   );
 }

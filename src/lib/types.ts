@@ -334,6 +334,39 @@ export interface WaiverGemsFile {
   seasons: Record<string, WaiverGem[]>;
 }
 
+export interface WaiverActivityTeam {
+  manager: ManagerId;
+  claims: number;
+  free_agent_adds: number;
+  total: number;
+}
+export interface WaiverActivitySeason {
+  status: "final" | "in_progress";
+  available: boolean;
+  /** Why the season is not available; null when it is. */
+  reason: string | null;
+  periods_checked: number;
+  periods_with_records: number;
+  teams: WaiverActivityTeam[];
+  leaders: ManagerId[];
+  leader_total: number | null;
+  total_moves: number | null;
+}
+export interface WaiverActivityAllTime {
+  manager: ManagerId;
+  claims: number;
+  free_agent_adds: number;
+  total: number;
+  seasons_counted: number;
+  seasons_led: number;
+  best_total: number;
+  best_year: number | null;
+}
+export interface WaiverActivityFile {
+  meta: Meta;
+  seasons: Record<string, WaiverActivitySeason>;
+  all_time: WaiverActivityAllTime[];
+}
 export interface MedianLine {
   w: number;
   l: number;

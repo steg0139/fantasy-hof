@@ -3,7 +3,8 @@ import type { BracketSeasonView } from "@/components/BracketsView";
 import type { StandingsSeasonView } from "@/components/StandingsView";
 import type { PayoutLine } from "@/components/PayoutCard";
 import type { TeamLabel } from "@/components/BracketTree";
-import { displayName, getBracketsFile, getSeasons } from "./data";
+import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
+import { displayName, getBracketsFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
 import type { PayoutCategory, Season } from "./types";
 
@@ -90,4 +91,52 @@ export function standingsSeasonViews(): StandingsSeasonView[] {
         }),
     };
   });
+}
+
+export function waiverActivityView(): WaiverActivityView {
+  const file = getWaiverActivityFile();
+  const seasons: WaiverSeasonView[] = [...getSeasonYears()]
+    .sort((a, b) => b - a)
+    .map((year) => {
+      const s = file.seasons[String(year)];
+      if (!s || !s.available) {
+        return {
+          year,
+          status: s?.status ?? "final",
+          available: false,
+          reason: s?.reason ?? "No waiver activity data for this season.",
+          leaders: [],
+          leader_total: null,
+          total_moves: null,
+          rows: [],
+        };
+      }
+      return {
+        year,
+        status: s.status,
+        available: true,
+        reason: null,
+        leaders: s.leaders.map(displayName),
+        leader_total: s.leader_total,
+        total_moves: s.total_moves,
+        rows: s.teams.map((t) => ({
+          manager: displayName(t.manager),
+          claims: t.claims,
+          free_agent_adds: t.free_agent_adds,
+          total: t.total,
+          leader: s.leaders.includes(t.manager),
+        })),
+      };
+    });
+  const allTime = file.all_time.map((r) => ({
+    manager: displayName(r.manager),
+    total: r.total,
+    claims: r.claims,
+    free_agent_adds: r.free_agent_adds,
+    seasons_counted: r.seasons_counted,
+    seasons_led: r.seasons_led,
+    record: r.best_year === null ? "–" : `${r.best_total} (${r.best_year})`,
+    record_total: r.best_year === null ? null : r.best_total,
+  }));
+  return { seasons, allTime, asOf: file.meta.generated_at, currentYear: file.meta.current_year };
 }

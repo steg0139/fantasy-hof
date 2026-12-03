@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import AllTimePage from "@/app/all-time/page";
 import HomePage from "@/app/page";
 import BracketsPage from "@/app/brackets/page";
+import DraftWaiversPage from "@/app/draft-waivers/page";
 import RecordsPage from "@/app/records/page";
 import StandingsPage from "@/app/standings/page";
 import { ShiftBadge } from "./Badge";
@@ -11,6 +12,7 @@ import { DraftOrderCard, SeasonBracket } from "./BracketsView";
 import { NAV_ITEMS } from "./Nav";
 import { RecordBook } from "./RecordBook";
 import { SortableTable } from "./SortableTable";
+import { WaiverActivity, type WaiverSeasonView } from "./WaiverActivity";
 import { bracketSeasonViews } from "@/lib/views";
 
 vi.mock("next/navigation", () => ({
@@ -176,5 +178,86 @@ describe("shared components", () => {
     );
     expect(out).toContain('aria-sort="descending"');
     expect(html(<SortableTable caption="t" columns={cols} rows={[]} rowKey="n" />)).toContain("No rows");
+  });
+});
+
+describe("waiver wire activity", () => {
+  const season = (year: number, extra: Partial<WaiverSeasonView> = {}): WaiverSeasonView => ({
+    year,
+    status: "final",
+    available: true,
+    reason: null,
+    leaders: ["Ann"],
+    leader_total: 9,
+    total_moves: 14,
+    rows: [
+      { manager: "Ann", claims: 4, free_agent_adds: 5, total: 9, leader: true },
+      { manager: "Bo", claims: 2, free_agent_adds: 3, total: 5, leader: false },
+    ],
+    ...extra,
+  });
+  const allTime = [
+    { manager: "Ann", total: 9, claims: 4, free_agent_adds: 5, seasons_counted: 1, seasons_led: 1, record: "9 (2025)", record_total: 9 },
+  ];
+  const view = (seasons: WaiverSeasonView[]) => ({ seasons, allTime, asOf: "2026-12-01T20:58:11Z", currentYear: 2026 });
+
+  it("states the definition, highlights the leader and shows claims, FA adds and total", () => {
+    const out = html(<WaiverActivity view={view([season(2025)])} />);
+    expect(out).toContain("Waiver wire activity");
+    expect(out).toContain("successful player pickup");
+    expect(out).toContain("failed or cancelled claims do not");
+    expect(out).toMatch(/>Claims</);
+    expect(out).toMatch(/>FA adds</);
+    expect(out).toMatch(/>Total</);
+    expect(out).toContain(">Leader<");
+    expect(out).toContain("bg-amber-400/10");
+  });
+
+  it("shows tied leaders and a running total with an as-of time for the in-progress season", () => {
+    const tied = season(2026, {
+      status: "in_progress",
+      leaders: ["Ann", "Bo"],
+      leader_total: 2,
+      rows: [
+        { manager: "Ann", claims: 1, free_agent_adds: 1, total: 2, leader: true },
+        { manager: "Bo", claims: 0, free_agent_adds: 2, total: 2, leader: true },
+      ],
+    });
+    const out = html(<WaiverActivity view={view([tied, season(2025)])} />);
+    expect(out).toContain("Tied for most moves");
+    expect(out).toContain("Tied leader");
+    expect(out).toContain("Ann &amp; Bo (2)");
+    expect(out).toMatch(/Running total[\s\S]*as of[\s\S]*Dec 1, 2026/);
+    expect(out).toContain('dateTime="2026-12-01T20:58:11Z"');
+  });
+
+  it("marks seasons without ESPN data as not available instead of zeros", () => {
+    const gone = season(2016, {
+      available: false,
+      reason: "ESPN returned no transaction records for any of the 16 weeks.",
+      leaders: [],
+      leader_total: null,
+      total_moves: null,
+      rows: [],
+    });
+    const out = html(<WaiverActivity view={view([gone])} />);
+    expect(out).toContain("2016 (not available)");
+    expect(out).toContain("Not available for 2016");
+    expect(out).toContain("no transaction records for any of the 16 weeks");
+  });
+
+  it("renders the all-time tally as a sortable table with seasons led and the single-season record", () => {
+    const out = html(<WaiverActivity view={view([season(2025)])} />);
+    expect(out).toContain("All-time tally");
+    expect(out).toContain('aria-sort="descending"');
+    expect(out).toContain("Seasons led");
+    expect(out).toContain("9 (2025)");
+  });
+
+  it("is on the Draft & Waivers page with real data", () => {
+    const out = html(<DraftWaiversPage />);
+    expect(out).toContain("Waiver wire activity");
+    expect(out).toContain("All-time tally");
+    expect(out).toContain("2016 (not available)");
   });
 });

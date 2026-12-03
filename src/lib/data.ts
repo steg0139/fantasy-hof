@@ -10,6 +10,7 @@ import records from "@/data/records.json";
 import scoreboard from "@/data/scoreboard.json";
 import seasons from "@/data/seasons.json";
 import unmappedOwners from "@/data/unmapped_owners.json";
+import waiverActivity from "@/data/waiver_activity.json";
 import waiverGems from "@/data/waiver_gems.json";
 import type {
   BracketsFile,
@@ -25,6 +26,7 @@ import type {
   Season,
   SeasonsFile,
   UnmappedOwnersFile,
+  WaiverActivityFile,
   WaiverGemsFile,
 } from "./types";
 
@@ -35,6 +37,8 @@ export const getManagersFile = (): ManagersFile => managers as unknown as Manage
 export const getRecordsFile = (): RecordsFile => records as unknown as RecordsFile;
 export const getDraftAwardsFile = (): DraftAwardsFile => draftAwards as unknown as DraftAwardsFile;
 export const getWaiverGemsFile = (): WaiverGemsFile => waiverGems as unknown as WaiverGemsFile;
+export const getWaiverActivityFile = (): WaiverActivityFile =>
+  waiverActivity as unknown as WaiverActivityFile;
 export const getMedianStandingsFile = (): MedianStandingsFile =>
   medianStandings as unknown as MedianStandingsFile;
 export const getScoreboardFile = (): ScoreboardFile => scoreboard as unknown as ScoreboardFile;
@@ -58,6 +62,7 @@ export function getAllMeta(): Meta[] {
     getRecordsFile().meta,
     getDraftAwardsFile().meta,
     getWaiverGemsFile().meta,
+    getWaiverActivityFile().meta,
     getMedianStandingsFile().meta,
     getScoreboardFile().meta,
     getUnmappedOwnersFile().meta,
