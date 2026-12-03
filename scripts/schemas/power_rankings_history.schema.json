@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    }
+  },
+  "type": "object",
+  "required": ["meta", "seasons"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "seasons": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[0-9]{4}$"},
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["week", "teams"],
+          "properties": {
+            "week": {"type": "integer", "minimum": 1},
+            "teams": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["team_id", "manager", "rank", "score"],
+                "properties": {
+                  "team_id": {"type": "integer"},
+                  "manager": {"type": "string"},
+                  "rank": {"type": "integer", "minimum": 1},
+                  "score": {"type": "number"}
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

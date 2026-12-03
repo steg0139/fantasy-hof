@@ -23,6 +23,9 @@ DATA_FILES = [
     "brackets",
     "unmapped_owners",
     "scoreboard",
+    "power_rankings",
+    "power_rankings_history",
+    "predictions",
 ]
 
 

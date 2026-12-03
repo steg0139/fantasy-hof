@@ -11,7 +11,8 @@ from .config import ROOT
 DATA_DIR = ROOT / "src" / "data"
 SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
-             "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard"]
+             "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard",
+             "power_rankings", "power_rankings_history", "predictions"]
 
 
 def dumps(obj: Any) -> str:
@@ -77,7 +78,8 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
         return None
 
     out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {}, "waiver_activity": {},
-                           "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None}
+                           "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None,
+                           "power_history": {}, "power_rankings": None, "predictions": None}
     seasons = real("seasons")
     if seasons:
         out["seasons"] = {str(s["year"]): s for s in seasons["seasons"]}
@@ -94,6 +96,13 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
     board = real("scoreboard")
     if board:
         out["scoreboard"] = {k: board[k] for k in ("season", "week", "matchups")}
+    history = real("power_rankings_history")
+    if history:
+        out["power_history"] = history["seasons"]
+    for name in ("power_rankings", "predictions"):
+        data = real(name)
+        if data:
+            out[name] = {k: v for k, v in data.items() if k != "meta"}
     unmapped = real("unmapped_owners")
     if unmapped:
         out["unmapped"] = unmapped["unmapped"]

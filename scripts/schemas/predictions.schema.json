@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "prob": {"type": "number", "minimum": 0, "maximum": 1},
+    "probs": {"type": "array", "items": {"$ref": "#/definitions/prob"}},
+    "ids": {"type": "array", "items": {"type": "integer"}}
+  },
+  "type": "object",
+  "required": ["meta", "season", "status", "week", "simulations", "seed", "model", "regular_season_weeks",
+               "remaining_games", "teams", "most_likely", "final"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "season": {"type": ["integer", "null"]},
+    "status": {"enum": ["none", "in_progress", "final"]},
+    "week": {"type": ["integer", "null"]},
+    "simulations": {"type": "integer", "minimum": 0},
+    "seed": {"type": ["string", "null"]},
+    "model": {
+      "type": ["object", "null"],
+      "required": ["half_life_weeks", "std_prior_weeks", "espn_projection"],
+      "properties": {
+        "half_life_weeks": {"type": "number"},
+        "std_prior_weeks": {"type": "number"},
+        "espn_projection": {
+          "type": "object",
+          "required": ["used", "weeks", "weight"],
+          "properties": {
+            "used": {"type": "boolean"},
+            "weeks": {"$ref": "#/definitions/ids"},
+            "weight": {"type": "number"}
+          }
+        }
+      }
+    },
+    "regular_season_weeks": {"type": ["integer", "null"]},
+    "remaining_games": {"type": "integer", "minimum": 0},
+    "teams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["team_id", "manager", "team_name", "wins", "losses", "ties", "points_for", "mean_score",
+                     "std_score", "projected_wins", "projected_record", "seed_odds", "winners_bracket_odds",
+                     "bye_odds", "champion_odds", "losers_champion_odds", "draft_odds"],
+        "properties": {
+          "team_id": {"type": "integer"},
+          "manager": {"type": "string"},
+          "team_name": {"type": "string"},
+          "wins": {"type": "integer"},
+          "losses": {"type": "integer"},
+          "ties": {"type": "integer"},
+          "points_for": {"type": "number"},
+          "mean_score": {"type": "number"},
+          "std_score": {"type": "number", "minimum": 0},
+          "projected_wins": {"type": "number"},
+          "projected_record": {
+            "type": "object",
+            "required": ["wins", "losses"],
+            "properties": {"wins": {"type": "integer"}, "losses": {"type": "integer"}}
+          },
+          "seed_odds": {"$ref": "#/definitions/probs"},
+          "winners_bracket_odds": {"$ref": "#/definitions/prob"},
+          "bye_odds": {"$ref": "#/definitions/prob"},
+          "champion_odds": {"$ref": "#/definitions/prob"},
+          "losers_champion_odds": {"$ref": "#/definitions/prob"},
+          "draft_odds": {"$ref": "#/definitions/probs"}
+        }
+      }
+    },
+    "most_likely": {
+      "type": ["object", "null"],
+      "required": ["seeds", "games", "winners_places", "losers_places", "draft_order"],
+      "properties": {
+        "seeds": {"$ref": "#/definitions/ids"},
+        "winners_places": {"$ref": "#/definitions/ids"},
+        "losers_places": {"$ref": "#/definitions/ids"},
+        "draft_order": {"$ref": "#/definitions/ids"},
+        "games": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "week", "top", "bottom", "winner", "known", "top_win_prob"],
+            "properties": {
+              "id": {"type": "string"},
+              "week": {"type": "integer"},
+              "top": {"type": "integer"},
+              "bottom": {"type": "integer"},
+              "winner": {"type": "integer"},
+              "known": {"type": "boolean"},
+              "top_win_prob": {"$ref": "#/definitions/prob"}
+            }
+          }
+        }
+      }
+    },
+    "final": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["team_id", "manager", "team_name", "wins", "losses", "ties", "points_for", "final_rank",
+                     "draft_choice"],
+        "properties": {
+          "team_id": {"type": "integer"},
+          "manager": {"type": "string"},
+          "team_name": {"type": "string"},
+          "final_rank": {"type": "integer"},
+          "draft_choice": {"type": ["integer", "null"]}
+        }
+      }
+    }
+  }
+}

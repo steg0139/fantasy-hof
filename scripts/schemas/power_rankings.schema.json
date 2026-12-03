@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "meta": {
+      "type": "object",
+      "required": ["generated_at", "is_mock", "current_year", "source"],
+      "properties": {
+        "generated_at": {"type": "string"},
+        "is_mock": {"type": "boolean"},
+        "current_year": {"type": "integer"},
+        "source": {"type": "string"}
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": ["wins", "losses", "ties"],
+      "properties": {
+        "wins": {"type": "integer", "minimum": 0},
+        "losses": {"type": "integer", "minimum": 0},
+        "ties": {"type": "integer", "minimum": 0}
+      }
+    },
+    "unit": {"type": "number", "minimum": 0, "maximum": 1}
+  },
+  "type": "object",
+  "required": ["meta", "season", "week", "formula", "rankings"],
+  "properties": {
+    "meta": {"$ref": "#/definitions/meta"},
+    "season": {"type": ["integer", "null"]},
+    "week": {"type": ["integer", "null"], "minimum": 1},
+    "formula": {
+      "type": "object",
+      "required": ["weights", "form_weeks", "normalization"],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": ["points_for", "all_play", "recent_form", "win_pct"],
+          "additionalProperties": {"$ref": "#/definitions/unit"}
+        },
+        "form_weeks": {"type": "integer", "minimum": 1},
+        "normalization": {"type": "string"}
+      }
+    },
+    "rankings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["team_id", "manager", "team_name", "rank", "previous_rank", "change", "score", "record",
+                     "points_for", "all_play", "recent_form", "win_pct", "normalized", "reason"],
+        "properties": {
+          "team_id": {"type": "integer"},
+          "manager": {"type": "string"},
+          "team_name": {"type": "string"},
+          "rank": {"type": "integer", "minimum": 1},
+          "previous_rank": {"type": ["integer", "null"], "minimum": 1},
+          "change": {"type": ["integer", "null"]},
+          "score": {"type": "number", "minimum": 0, "maximum": 100},
+          "record": {"$ref": "#/definitions/record"},
+          "points_for": {"type": "number"},
+          "all_play": {
+            "allOf": [{"$ref": "#/definitions/record"}],
+            "required": ["pct"],
+            "properties": {"pct": {"$ref": "#/definitions/unit"}}
+          },
+          "recent_form": {
+            "type": "object",
+            "required": ["average", "scores"],
+            "properties": {
+              "average": {"type": "number"},
+              "scores": {"type": "array", "items": {"type": "number"}}
+            }
+          },
+          "win_pct": {"$ref": "#/definitions/unit"},
+          "normalized": {
+            "type": "object",
+            "required": ["points_for", "all_play", "recent_form", "win_pct"],
+            "additionalProperties": {"$ref": "#/definitions/unit"}
+          },
+          "reason": {"type": "string"}
+        }
+      }
+    }
+  }
+}

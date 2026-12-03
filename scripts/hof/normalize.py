@@ -4,7 +4,7 @@ Internal season model (plain dicts):
   year, status, weeks_played, regular_season_weeks, playoff_team_count,
   teams: [{team_id, owner_id, manager, team_name, wins, losses, ties, pf, pa,
            regular_season_rank, espn_final_rank, playoff_seed}]
-  games: [{week, home, away, home_score, away_score, winner, tier, is_playoff}]
+  games: [{week, home, away, home_score, away_score, winner, tier, is_playoff, home_proj, away_proj}]
         away is None for a bye. winner is HOME, AWAY, TIE or UNDECIDED.
   draft: {type, picks: [{overall, round, round_pick, team_id, player_id, price}]}
   players: {player_id: {name, position, total}}
@@ -120,6 +120,12 @@ def _side_periods(side: Optional[Dict[str, Any]]) -> Dict[int, float]:
     """Points per scoring period; multi-week playoff matchups have one entry per NFL week."""
     pbp = (side or {}).get("pointsByScoringPeriod") or {}
     return {int(k): round(_num(v), 2) for k, v in pbp.items()}
+def _projection(side: Optional[Dict[str, Any]]) -> Optional[float]:
+    """ESPN's projected points for a side, only when it sent a positive number (current week only)."""
+    value = _num((side or {}).get("totalProjectedPoints"))
+    return round(value, 2) if value > 0 else None
+
+
 def game_periods(game: Dict[str, Any]) -> List[Tuple[int, float, float]]:
     """(scoring period, home points, away points) for a game; falls back to the matchup totals."""
     hp, ap = game.get("home_periods") or {}, game.get("away_periods") or {}
@@ -145,6 +151,8 @@ def normalize_games(raw: Dict[str, Any], reg_weeks: int) -> List[Dict[str, Any]]
             "tier": str(item.get("playoffTierType") or "NONE").upper(),
             "home_periods": _side_periods(home),
             "away_periods": _side_periods(away),
+            "home_proj": _projection(home),
+            "away_proj": _projection(away),
             "is_playoff": week > reg_weeks,
         })
     games.sort(key=lambda g: (g["week"], g["home"], g["away"] if g["away"] is not None else -1))

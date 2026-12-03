@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
+from hof import power_rankings, predictions  # noqa: E402
 
 GENERATED_AT = "2026-11-10T12:00:00Z"
 FIRST_YEAR = 2016
@@ -495,6 +496,10 @@ def build_all() -> Dict[str, Any]:
         "waiver_activity": build_waiver_activity(built),
         "unmapped_owners": {"meta": meta(), "unmapped": []},
         "scoreboard": build_scoreboard(seasons_out[-1]),
+        # Power rankings and predictions are real-data features; mock data leaves them empty (sections hidden).
+        "power_rankings": {"meta": meta(), **power_rankings.empty(CURRENT_YEAR)},
+        "power_rankings_history": {"meta": meta(), "seasons": {}},
+        "predictions": {"meta": meta(), **predictions.empty(CURRENT_YEAR)},
     }
 
 
@@ -798,7 +803,8 @@ def write_json(name: str, obj: Any) -> None:
 def main() -> int:
     out = build_all()
     for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity",
-                 "median_standings", "brackets", "unmapped_owners", "scoreboard"):
+                 "median_standings", "brackets", "unmapped_owners", "scoreboard", "power_rankings",
+                 "power_rankings_history", "predictions"):
         write_json(name, out[name])
     try:
         import jsonschema  # noqa: F401
