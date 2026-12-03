@@ -1,6 +1,6 @@
 # Fantasy Football League Hall of Fame
 
-A static Next.js site for ESPN league 649410: Trophy Room (`/`), Brackets, All-Time, Draft & Waivers, Standings, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON; a scheduled GitHub Actions workflow runs it for the current season. The site itself needs no ESPN access and no environment variables. Once a year there are a few manual steps: see [NEXT_SEASON.md](NEXT_SEASON.md).
+A static Next.js site for ESPN league 649410: Trophy Room (`/`), Power Rankings, Brackets, All-Time, Draft & Waivers, Standings, Median standings and Records. Pages read JSON in `src/data/` at build time. A Python script pulls the league history from ESPN and regenerates that JSON; a scheduled GitHub Actions workflow runs it for the current season. The site itself needs no ESPN access and no environment variables. Once a year there are a few manual steps: see [NEXT_SEASON.md](NEXT_SEASON.md).
 
 ## Setup
 
@@ -129,6 +129,13 @@ The Draft & Waivers page has a "Waiver wire activity" section: a season selector
 - A season is shown as "not available" (not zeros) when ESPN returned no transaction record for one or more weeks. 2016 and 2017 are not available. The detection rule is in `design.md` (Waiver wire activity).
 - `--current-only` refetches the current season's weeks and recounts it, takes past seasons from the committed `waiver_activity.json` and recomputes the all-time tally. The current season is a running total with an "as of" time (the file's `generated_at`). It adds to the all-time totals but does not count toward seasons led or the best-season record until it is final.
 
+## Power rankings and predictions
+The **Power Rankings** page (`/power-rankings`) and a top-3 card on the Trophy Room cover the current season only. Files: `src/data/power_rankings.json`, `power_rankings_history.json` and `predictions.json`, built by `scripts/hof/power_rankings.py` and `scripts/hof/predictions.py` on every run (`--from-cache` too), with no extra ESPN calls.
+- **Score** (0-100) = 40% season points for + 30% all-play record (the record if a team had played everyone every week) + 20% average of the last 3 completed weeks + 10% actual win %. Each part is min-max scaled across the teams that week (best 1, worst 0) before weighting. Only completed regular-season weeks count.
+- **History.** Each run appends the latest completed week to `power_rankings_history.json` if that season and week are not stored yet. Stored weeks are never changed or removed, so do not delete or hand-edit the file: weeks before it existed cannot be rebuilt. The 2026 history starts at week 12. The change arrow compares with the previous stored week.
+- **Predictions.** 10,000 simulated seasons. Scores are drawn per team from a normal distribution with a recency-weighted average and spread (half-life 4 weeks); ESPN's projection for the current week is blended in at 25% when ESPN sends one (it only projects the current week). Remaining games come from the ESPN schedule, final games use real results, and the playoffs follow the league rules (byes, reseeding, placement games, the draft mapping with the 2026 non-money rule). The random seed comes from the input data, so a rerun on the same data gives no diff. Takes about a second. Once the season is final the page shows the final results instead of odds. The model knows nothing about injuries or player news.
+- Mock data (`make_mock_data.py`) leaves these files empty, which hides the sections.
+Details: `design.md` (Power rankings, Ranking history, Predictions).
 ## Standings, percent records and scoring eras
 **Standings** (`/standings`) shows the final regular season standings for every season, with a season selector (`?season=`), the playoff cutoff, each team's playoff result and its final finish.
 

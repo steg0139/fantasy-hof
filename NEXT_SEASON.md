@@ -9,6 +9,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 - [x] The current season comes from the date: August or later is this year, January to July is last year. Nothing to edit in the workflow or `.env`.
 - [x] The first scheduled run after August 1 that finds data on ESPN creates the new season and commits it. Until ESPN has data, runs skip cleanly and stay green.
 - [x] Scoring changes show up in the **Scoring eras** panel on `/records` by themselves. The percent records use each season's own average, so no setup is needed for them.
+- [x] Power rankings and predictions switch to the new season by themselves. `src/data/power_rankings_history.json` keeps every past season's weekly rankings and starts a new list for the new season with its first completed week; nothing is deleted. Until week 1 is complete the Power Rankings page says there are no rankings yet and the Trophy Room card is hidden. Do not delete or reset the history file: past weeks cannot be rebuilt.
 - [x] The schedule is Sunday 3:30 PM, 7:00 PM and 11:00 PM, Monday 11:00 PM, Thursday 11:00 PM and Tuesday 7:00 AM (stat corrections), all US Central, September to January. Daylight saving is handled by a time check in the workflow.
 
 ## Each year, by hand
@@ -20,7 +21,7 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
   `.venv/bin/python scripts/fetch_espn_history.py`
 - [ ] Before committing, run: `.venv/bin/python -m pytest scripts/tests`, `npx vitest run`, `npx tsc --noEmit`, `npm run lint` and `env -i npm run build`.
 - [ ] Refresh the ESPN cookies if the script reports HTTP 401: copy new `espn_s2` and `SWID` values from a logged-in browser into `.env`. If you use the optional GitHub secrets `ESPN_S2` and `SWID`, update them too (Settings, Secrets and variables, Actions). Never paste the values into a file that is committed.
-- [ ] Check the Vercel deploy. The bot commit from the workflow triggers it. Open the Deployments tab and confirm it succeeded, then look at the live pages (Trophy Room, Standings, Records, Draft & Waivers).
+- [ ] Check the Vercel deploy. The bot commit from the workflow triggers it. Open the Deployments tab and confirm it succeeded, then look at the live pages (Trophy Room, Power Rankings, Standings, Records, Draft & Waivers).
 
 ## `.env` overrides
 
