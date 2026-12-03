@@ -302,3 +302,26 @@ def build_predictions(model: Dict[str, Any], scores: Dict[int, Dict[int, float]]
                   "espn_projection": projection_info(model)},
     })
     return body
+
+
+def history_entry(preds: Dict[str, Any]) -> Dict[str, Any]:
+    """One week of odds: per team the chance of making the Winners Bracket (playoffs) and of the title."""
+    return {"week": preds["week"], "teams": [
+        {"team_id": t["team_id"], "manager": t["manager"],
+         "playoff_odds": t["winners_bracket_odds"], "title_odds": t["champion_odds"]}
+        for t in sorted(preds["teams"], key=lambda t: t["team_id"])]}
+
+
+def merge_history(history: Dict[str, List[Dict[str, Any]]], year: int,
+                  preds: Optional[Dict[str, Any]]) -> Dict[str, List[Dict[str, Any]]]:
+    """Append the predictions' week to the season's history unless that season+week is already stored.
+    Stored entries are never changed or dropped, a new season starts a new list, and nothing is back-filled.
+    Only in-progress predictions are recorded (a final season has no odds)."""
+    out = {k: list(v) for k, v in history.items()}
+    if preds is None or preds.get("status") != "in_progress" or preds.get("week") is None:
+        return dict(sorted(out.items()))
+    entries = out.setdefault(str(year), [])
+    if not any(e["week"] == preds["week"] for e in entries):
+        entries.append(history_entry(preds))
+        entries.sort(key=lambda e: e["week"])
+    return dict(sorted(out.items()))

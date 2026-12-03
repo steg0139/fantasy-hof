@@ -12,7 +12,7 @@ DATA_DIR = ROOT / "src" / "data"
 SCHEMA_DIR = ROOT / "scripts" / "schemas"
 GENERATED = ["seasons", "managers", "records", "draft_awards", "waiver_gems",
              "waiver_activity", "median_standings", "brackets", "unmapped_owners", "period_scores", "scoreboard",
-             "power_rankings", "power_rankings_history", "predictions", "luck", "weekly_awards",
+             "power_rankings", "power_rankings_history", "predictions", "predictions_history", "luck", "weekly_awards",
              "lineup_efficiency", "draft_board"]
 
 
@@ -80,7 +80,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
 
     out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {}, "waiver_activity": {},
                            "lineup_efficiency": {}, "draft_board": {}, "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None,
-                           "power_history": {}, "power_rankings": None, "predictions": None}
+                           "power_history": {}, "predictions_history": {}, "power_rankings": None, "predictions": None}
     seasons = real("seasons")
     if seasons:
         out["seasons"] = {str(s["year"]): s for s in seasons["seasons"]}
@@ -102,6 +102,9 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
     history = real("power_rankings_history")
     if history:
         out["power_history"] = history["seasons"]
+    pred_history = real("predictions_history")
+    if pred_history:
+        out["predictions_history"] = pred_history["seasons"]
     for name in ("power_rankings", "predictions"):
         data = real(name)
         if data:

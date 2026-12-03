@@ -508,6 +508,7 @@ def build_all() -> Dict[str, Any]:
         "power_rankings": {"meta": meta(), **power_rankings.empty(CURRENT_YEAR)},
         "power_rankings_history": {"meta": meta(), "seasons": {}},
         "predictions": {"meta": meta(), **predictions.empty(CURRENT_YEAR)},
+        "predictions_history": {"meta": meta(), "seasons": {}},
     }
 
 
@@ -812,7 +813,7 @@ def main() -> int:
     out = build_all()
     for name in ("seasons", "managers", "records", "draft_awards", "waiver_gems", "waiver_activity",
                  "median_standings", "brackets", "unmapped_owners", "scoreboard", "power_rankings",
-                 "power_rankings_history", "predictions", "luck", "weekly_awards", "lineup_efficiency", "draft_board"):
+                 "power_rankings_history", "predictions", "predictions_history", "luck", "weekly_awards", "lineup_efficiency", "draft_board"):
         write_json(name, out[name])
     try:
         import jsonschema  # noqa: F401

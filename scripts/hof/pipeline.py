@@ -119,23 +119,26 @@ def model_from_output(entry: Dict[str, Any], periods: Optional[List[Dict[str, An
 
 def build_power_files(
     model: Optional[Dict[str, Any]], current_year: int, carried: Dict[str, Any], sim_inputs: Dict[str, Any],
-) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
-    """(power rankings, ranking history, predictions) for the current season.
+) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    """(power rankings, ranking history, predictions, predictions history) for the current season.
     History comes from the committed file, is only ever appended to, and keeps every season. When the
     current season was not rebuilt this run, the last rankings and predictions are kept."""
     history = {k: list(v) for k, v in (carried.get("power_history") or {}).items()}
+    pred_history = {k: list(v) for k, v in (carried.get("predictions_history") or {}).items()}
     if model is None or model["year"] != current_year:
         return (carried.get("power_rankings") or power_rankings.empty(current_year), dict(sorted(history.items())),
-                carried.get("predictions") or predictions.empty(current_year))
+                carried.get("predictions") or predictions.empty(current_year), dict(sorted(pred_history.items())))
     ranking = power_rankings.compute_rankings(model)
     history = power_rankings.merge_history(history, current_year, ranking)
     if ranking is None:
-        return power_rankings.empty(current_year), history, predictions.empty(current_year)
+        return (power_rankings.empty(current_year), history, predictions.empty(current_year),
+                dict(sorted(pred_history.items())))
     power_rankings.apply_previous(ranking, history.get(str(current_year), []))
     scores = power_rankings.weekly_scores(model, ranking["week"])
     preds = predictions.build_predictions(model, scores, ranking["week"], sim_inputs.get("paid"),
                                           sim_inputs.get("draft_order"))
-    return ranking, history, preds
+    pred_history = predictions.merge_history(pred_history, current_year, preds)
+    return ranking, history, preds, pred_history
 
 
 def build_outputs(
@@ -209,7 +212,7 @@ def build_outputs(
         board = build_scoreboard(models[current_year], current_year)
     else:  # the current season was not fetched this run: keep the last scoreboard
         board = carried.get("scoreboard") or empty_scoreboard(current_year)
-    rankings, history, preds = build_power_files(
+    rankings, history, preds, pred_history = build_power_files(
         models.get(current_year), current_year, carried, sim_inputs)
     m = meta(generated_at, current_year)
     outputs = {
@@ -233,6 +236,7 @@ def build_outputs(
         "power_rankings": {"meta": m, **rankings},
         "power_rankings_history": {"meta": m, "seasons": history},
         "predictions": {"meta": m, **preds},
+        "predictions_history": {"meta": m, "seasons": pred_history},
         "unmapped_owners": {"meta": m, "unmapped": [
             {"year": y, "owner_id": o, "display_name": d, "team_name": t} for (y, o, d, t) in unmapped_rows]},
     }

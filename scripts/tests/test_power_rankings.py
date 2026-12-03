@@ -264,5 +264,5 @@ def test_final_season_shows_results_not_odds():
 def test_power_files_keep_carried_when_current_season_absent():
     carried = {"power_history": {"2026": [{"week": 3, "teams": []}]}, "power_rankings": {"season": 2026, "week": 3},
                "predictions": {"season": 2026}}
-    r, h, p = pipeline.build_power_files(None, 2026, carried, {})
+    r, h, p, _ph = pipeline.build_power_files(None, 2026, carried, {})
     assert r == {"season": 2026, "week": 3} and h == carried["power_history"] and p == {"season": 2026}

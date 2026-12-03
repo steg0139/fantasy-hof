@@ -26,6 +26,7 @@ DATA_FILES = [
     "power_rankings",
     "power_rankings_history",
     "predictions",
+    "predictions_history",
     "luck",
     "weekly_awards",
     "draft_board",
