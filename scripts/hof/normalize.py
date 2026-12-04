@@ -100,8 +100,11 @@ def _num(value: Any) -> float:
         return 0.0
 
 
-def _side_score(side: Dict[str, Any]) -> float:
-    for key in ("totalPoints", "totalPointsLive", "rosterForMatchupPeriodTotal"):
+def _side_score(side: Dict[str, Any], final: bool = True) -> float:
+    """Final matchups use totalPoints. While a matchup is undecided ESPN keeps totalPoints at 0 and
+    sends the running score in totalPointsLive, so that comes first."""
+    keys = ("totalPoints", "totalPointsLive") if final else ("totalPointsLive", "totalPoints")
+    for key in keys + ("rosterForMatchupPeriodTotal",):
         if key in side and side[key] is not None:
             return round(_num(side[key]), 2)
     return 0.0
@@ -142,13 +145,15 @@ def normalize_games(raw: Dict[str, Any], reg_weeks: int) -> List[Dict[str, Any]]
         week = int(item.get("matchupPeriodId") or 0)
         if not home or not week:
             continue
+        winner = str(item.get("winner") or "UNDECIDED").upper()
+        final = winner in ("HOME", "AWAY", "TIE")
         games.append({
             "week": week,
             "home": int(home.get("teamId")),
             "away": int(away["teamId"]) if away else None,
-            "home_score": _side_score(home),
-            "away_score": _side_score(away) if away else 0.0,
-            "winner": str(item.get("winner") or "UNDECIDED").upper(),
+            "home_score": _side_score(home, final),
+            "away_score": _side_score(away, final) if away else 0.0,
+            "winner": winner,
             "tier": str(item.get("playoffTierType") or "NONE").upper(),
             "home_periods": _side_periods(home),
             "away_periods": _side_periods(away),
