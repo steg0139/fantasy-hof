@@ -1,4 +1,4 @@
-from hof.head_to_head import MIN_GAMES, build_head_to_head
+from hof.head_to_head import MIN_GAMES_RIVALRY, build_head_to_head
 
 
 def game(week, home, away, hs, as_, playoff=False, decided=True):
@@ -16,10 +16,10 @@ def rep(n, home, away, hs, as_, start=1):
     return [game(start + i, home, away, hs, as_) for i in range(n)]
 
 
-def test_threshold_two_games_is_not_enough_but_three_is():
-    two = build_head_to_head({2024: season(rep(2, 1, 2, 10, 5), ["a", "b"])})
+def test_threshold_four_games_is_not_enough_but_five_is():
+    two = build_head_to_head({2024: season(rep(MIN_GAMES_RIVALRY - 1, 1, 2, 10, 5), ["a", "b"])})
     assert two["managers"]["a"]["favorite_victim"] is None and two["managers"]["a"]["nemesis"] is None
-    three = build_head_to_head({2024: season(rep(MIN_GAMES, 1, 2, 10, 5), ["a", "b"])})
+    three = build_head_to_head({2024: season(rep(MIN_GAMES_RIVALRY, 1, 2, 10, 5), ["a", "b"])})
     assert three["managers"]["a"]["favorite_victim"]["opponent"] == "b"
     assert three["managers"]["b"]["nemesis"]["opponent"] == "a"
     assert three["managers"]["b"]["nemesis"]["win_pct"] == 0.0
@@ -40,25 +40,25 @@ def test_playoff_games_count_and_scores_are_summed():
 
 
 def test_nemesis_and_victim_tie_break_by_more_games_then_slug():
-    # a vs b: 3 games 3-0. a vs c: 4 games 4-0. a vs d: 4 games 4-0. Victim: most games, then slug -> c.
-    games = (rep(3, 1, 2, 9, 1) + rep(4, 1, 3, 9, 1, start=4) + rep(4, 1, 4, 9, 1, start=8))
+    # a vs b: 5 games 5-0. a vs c: 6 games 6-0. a vs d: 6 games 6-0. Victim: most games, then slug -> c.
+    games = (rep(5, 1, 2, 9, 1) + rep(6, 1, 3, 9, 1, start=6) + rep(6, 1, 4, 9, 1, start=12))
     out = build_head_to_head({2024: season(games, ["a", "b", "c", "d"])})
     assert out["managers"]["a"]["favorite_victim"]["opponent"] == "c"
-    # c, d and b all have a 0-n record against a; with equal pct c and d (4 games) each have one opponent.
+    # c, d and b all have a 0-n record against a; with equal pct c and d (6 games) each have one opponent.
     assert out["managers"]["b"]["nemesis"]["opponent"] == "a"
 
 
 def test_merged_owners_and_two_accounts_count_as_one_manager_across_seasons():
-    # Season 1: team 1 (Kathleen, mapped to tg) and season 2: team 1 (Thomas George) face "x" three times total.
-    s1 = season(rep(2, 1, 2, 10, 5), ["tg", "x"])
-    s2 = season(rep(1, 1, 2, 10, 5), ["tg", "x"])
+    # Season 1: team 1 (Kathleen, mapped to tg) and season 2: team 1 (Thomas George) face "x" five times total.
+    s1 = season(rep(3, 1, 2, 10, 5), ["tg", "x"])
+    s2 = season(rep(2, 1, 2, 10, 5), ["tg", "x"])
     out = build_head_to_head({2023: s1, 2024: s2})
-    assert out["managers"]["tg"]["opponents"][0]["games"] == 3
+    assert out["managers"]["tg"]["opponents"][0]["games"] == 5
     assert out["managers"]["tg"]["favorite_victim"]["opponent"] == "x"
 
 
 def test_unmapped_and_self_games_are_skipped():
-    games = rep(3, 1, 2, 9, 1) + rep(3, 1, 3, 9, 1, start=4)
+    games = rep(5, 1, 2, 9, 1) + rep(5, 1, 3, 9, 1, start=6)
     s = season(games, ["a", "unmapped-77", "a"])
     out = build_head_to_head({2024: s})
     assert out["managers"] == {}

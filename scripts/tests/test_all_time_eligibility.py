@@ -2,7 +2,7 @@ import copy
 from fixtures import OWNERS_MAP, make_raw
 from hof import draft_board, eligibility, pipeline, writer
 from hof.eligibility import MIN_SEASONS_ALL_TIME, qualifying_managers, season_counts
-from hof.head_to_head import MIN_GAMES, build_head_to_head
+from hof.head_to_head import MIN_GAMES_RIVALRY, build_head_to_head
 from hof.lineup import build_all_time as lineup_all_time
 from hof.luck import build_luck
 from hof.median import all_time_from
@@ -60,8 +60,8 @@ def test_unmapped_owners_never_qualify():
 
 
 def test_non_qualifying_opponent_is_never_nemesis_or_victim():
-    # "a" beats "rookie" 5-0 (the best record), beats "c" 3-0 and loses 0-3 to "d".
-    games = rep(5, 1, 2, 9, 1) + rep(3, 1, 3, 9, 1, start=6) + rep(3, 4, 1, 9, 1, start=9)
+    # "a" beats "rookie" 6-0 (the best record), beats "c" 5-0 and loses 0-5 to "d".
+    games = rep(6, 1, 2, 9, 1) + rep(5, 1, 3, 9, 1, start=7) + rep(5, 4, 1, 9, 1, start=12)
     seasons = {2024: season(["a", "rookie", "c", "d"], games)}
     out = build_head_to_head(seasons, {"a", "c", "d"})["managers"]
     assert out["a"]["favorite_victim"]["opponent"] == "c"
@@ -73,11 +73,11 @@ def test_non_qualifying_opponent_is_never_nemesis_or_victim():
 
 
 def test_games_between_qualifying_managers_still_count_when_a_non_qualifier_was_in_the_season():
-    s1 = season(["a", "rookie", "b"], rep(2, 1, 3, 9, 1))
-    s2 = season(["a", "b"], rep(1, 1, 2, 9, 1))
+    s1 = season(["a", "rookie", "b"], rep(3, 1, 3, 9, 1))
+    s2 = season(["a", "b"], rep(2, 1, 2, 9, 1))
     out = build_head_to_head({2023: s1, 2024: s2}, {"a", "b"})["managers"]
     line = out["a"]["opponents"][0]
-    assert line["opponent"] == "b" and line["games"] == 3 == MIN_GAMES
+    assert line["opponent"] == "b" and line["games"] == 5 == MIN_GAMES_RIVALRY
     assert out["a"]["favorite_victim"]["opponent"] == "b"
 
 

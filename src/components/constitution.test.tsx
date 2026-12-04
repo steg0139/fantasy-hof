@@ -32,7 +32,8 @@ describe("Constitution page", () => {
     expect(out).toContain(`round ${d.steal_round} or later`);
     expect(out).toContain(`top ${d.steal_finish}`);
     expect(out).toContain("10,000 simulated seasons");
-    expect(out).toContain("at least 3 times");
+    expect(getRulesFile().head_to_head.min_games).toBe(5);
+    expect(out).toContain("at least 5 times");
   });
 
   it("states the all-time qualification rule from rules.json", () => {

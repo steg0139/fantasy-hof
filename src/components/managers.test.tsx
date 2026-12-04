@@ -119,7 +119,7 @@ describe("manager profile pages", () => {
     expect(out).toContain("No seasons yet");
     expect(out).toContain("No career totals yet");
     expect(out).toContain("Not available");
-    expect(out).toContain("No opponent met at least 3 times yet");
+    expect(out).toContain("No opponent met at least 5 times yet");
     expect(out).not.toContain("Current power ranking");
   });
 

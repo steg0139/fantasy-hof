@@ -12,14 +12,14 @@
         "wins": 6
       },
       "nemesis": {
-        "games": 3,
-        "losses": 3,
-        "opponent": "kathleen",
-        "pa": 528.6,
-        "pf": 422.05,
+        "games": 9,
+        "losses": 7,
+        "opponent": "zach",
+        "pa": 1942.7,
+        "pf": 1645.45,
         "ties": 0,
-        "win_pct": 0.0,
-        "wins": 0
+        "win_pct": 0.2222,
+        "wins": 2
       },
       "opponents": [
         {
@@ -622,14 +622,14 @@
     },
     "bob": {
       "favorite_victim": {
-        "games": 4,
-        "losses": 1,
-        "opponent": "gabby",
-        "pa": 587.85,
-        "pf": 599.65,
+        "games": 14,
+        "losses": 4,
+        "opponent": "zach",
+        "pa": 2791.35,
+        "pf": 2929.2,
         "ties": 0,
-        "win_pct": 0.75,
-        "wins": 3
+        "win_pct": 0.7143,
+        "wins": 10
       },
       "nemesis": {
         "games": 11,
@@ -1082,14 +1082,14 @@
     },
     "gabby": {
       "favorite_victim": {
-        "games": 3,
-        "losses": 0,
-        "opponent": "john-b",
-        "pa": 492.75,
-        "pf": 561.25,
+        "games": 5,
+        "losses": 1,
+        "opponent": "john-i",
+        "pa": 811.15,
+        "pf": 923.85,
         "ties": 0,
-        "win_pct": 1.0,
-        "wins": 3
+        "win_pct": 0.8,
+        "wins": 4
       },
       "nemesis": {
         "games": 7,
@@ -1410,14 +1410,14 @@
         "wins": 5
       },
       "nemesis": {
-        "games": 3,
-        "losses": 3,
-        "opponent": "gabby",
-        "pa": 561.25,
-        "pf": 492.75,
+        "games": 11,
+        "losses": 7,
+        "opponent": "zach",
+        "pa": 1960.3,
+        "pf": 1936.05,
         "ties": 0,
-        "win_pct": 0.0,
-        "wins": 0
+        "win_pct": 0.3636,
+        "wins": 4
       },
       "opponents": [
         {
@@ -1708,13 +1708,13 @@
     },
     "jon-stegman": {
       "favorite_victim": {
-        "games": 4,
-        "losses": 1,
-        "opponent": "kelli-bukwra",
-        "pa": 510.65,
-        "pf": 521.85,
+        "games": 5,
+        "losses": 2,
+        "opponent": "kathleen",
+        "pa": 733.1,
+        "pf": 731.95,
         "ties": 0,
-        "win_pct": 0.75,
+        "win_pct": 0.6,
         "wins": 3
       },
       "nemesis": {
@@ -1918,14 +1918,14 @@
     },
     "josh-s": {
       "favorite_victim": {
-        "games": 3,
-        "losses": 0,
-        "opponent": "kelli-bukwra",
-        "pa": 318.35,
-        "pf": 345.65,
+        "games": 5,
+        "losses": 1,
+        "opponent": "elliut-fonseca",
+        "pa": 992.0,
+        "pf": 1123.3,
         "ties": 0,
-        "win_pct": 1.0,
-        "wins": 3
+        "win_pct": 0.8,
+        "wins": 4
       },
       "nemesis": {
         "games": 10,
@@ -2082,14 +2082,14 @@
     },
     "kathleen": {
       "favorite_victim": {
-        "games": 3,
-        "losses": 0,
-        "opponent": "aidan",
-        "pa": 422.05,
-        "pf": 528.6,
+        "games": 9,
+        "losses": 3,
+        "opponent": "ryan-b",
+        "pa": 1356.6,
+        "pf": 1336.9,
         "ties": 0,
-        "win_pct": 1.0,
-        "wins": 3
+        "win_pct": 0.6667,
+        "wins": 6
       },
       "nemesis": {
         "games": 6,
@@ -2256,14 +2256,14 @@
         "wins": 3
       },
       "nemesis": {
-        "games": 3,
+        "games": 6,
         "losses": 3,
-        "opponent": "josh-s",
-        "pa": 345.65,
-        "pf": 318.35,
+        "opponent": "nick-stegman",
+        "pa": 702.7,
+        "pf": 659.8,
         "ties": 0,
-        "win_pct": 0.0,
-        "wins": 0
+        "win_pct": 0.5,
+        "wins": 3
       },
       "opponents": [
         {
@@ -2792,14 +2792,14 @@
         "wins": 4
       },
       "nemesis": {
-        "games": 3,
-        "losses": 3,
-        "opponent": "gabby",
-        "pa": 468.3,
-        "pf": 400.5,
+        "games": 5,
+        "losses": 4,
+        "opponent": "john-i",
+        "pa": 1166.1,
+        "pf": 986.05,
         "ties": 0,
-        "win_pct": 0.0,
-        "wins": 0
+        "win_pct": 0.2,
+        "wins": 1
       },
       "opponents": [
         {
@@ -3239,5 +3239,5 @@
     "is_mock": false,
     "source": "espn"
   },
-  "min_games": 3
+  "min_games": 5
 }

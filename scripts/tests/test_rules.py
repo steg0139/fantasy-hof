@@ -16,7 +16,7 @@ def test_rules_mirror_the_constants():
     assert (p["n_teams"], p["n_playoff"]) == (predictions.N_TEAMS, predictions.N_PLAYOFF)
     assert r["power_rankings"]["weights"] == power_rankings.WEIGHTS
     assert r["power_rankings"]["form_weeks"] == power_rankings.FORM_WEEKS
-    assert r["head_to_head"]["min_games"] == head_to_head.MIN_GAMES == 3
+    assert r["head_to_head"]["min_games"] == head_to_head.MIN_GAMES_RIVALRY == 5
     assert r["records"] == {"top_n": records.TOP_N, "fee_start_year": 2020}
     assert r["draft_order"] == {"bracket_first_year": 2024, "non_money_pick_first_year": 2026}
     assert brackets.DRAFT_ORDER_FIRST_YEAR == r["draft_order"]["bracket_first_year"]

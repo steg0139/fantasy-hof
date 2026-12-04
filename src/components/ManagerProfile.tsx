@@ -244,7 +244,7 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
             </div>
             <p className="text-sm text-slate-300">
               Nemesis is the opponent with the worst record against this manager, favorite victim the best. Only opponents met
-              at least {p.min_games} times count. Playoff games are included.
+              at least {p.min_games} times, who themselves have {p.min_seasons} or more seasons, count. Playoff games are included.
             </p>
           </>
         ) : null}

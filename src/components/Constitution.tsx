@@ -315,7 +315,8 @@ export function Constitution({
               <p>
                 Every decided game counts, regular season and playoffs. A manager&apos;s nemesis is the opponent with the
                 worst record against them and the favorite victim the one with the best, among opponents met at least{" "}
-                {rules.head_to_head.min_games} times.
+                {rules.head_to_head.min_games} times who also have {rules.all_time.min_seasons} or more seasons. A manager with
+                no such opponent has no nemesis or favorite victim.
               </p>
             </Rule>
             <Rule title="Power rankings">

@@ -12,6 +12,7 @@ import {
   getManagersFile,
   getMedianStandingsFile,
   getMinSeasonsAllTime,
+  getRulesFile,
   getSeasons,
   getWaiverActivityFile,
   getDraftBoardFile,
@@ -62,6 +63,8 @@ describe("all-time eligibility in the generated data", () => {
     for (const [id, h] of Object.entries(getHeadToHeadFile().managers)) {
       expect(out.includes(id) ? [h.nemesis, h.favorite_victim] : []).toEqual(out.includes(id) ? [null, null] : []);
       for (const o of [h.nemesis, h.favorite_victim]) if (o) expect(inn.has(o.opponent)).toBe(true);
+      for (const o of [h.nemesis, h.favorite_victim]) if (o) expect(o.games).toBeGreaterThanOrEqual(getRulesFile().head_to_head.min_games);
+      for (const o of [h.nemesis, h.favorite_victim]) if (o) expect(o.games).toBeGreaterThanOrEqual(5);
       expect(h.opponents.filter((o) => out.includes(o.opponent))).toEqual([]);
     }
   });

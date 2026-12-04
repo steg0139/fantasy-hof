@@ -33,7 +33,7 @@ def build_rules() -> Dict[str, Any]:
             "normalization": power_rankings.NORMALIZATION,
         },
         "all_time": {"min_seasons": eligibility.MIN_SEASONS_ALL_TIME},
-        "head_to_head": {"min_games": head_to_head.MIN_GAMES},
+        "head_to_head": {"min_games": head_to_head.MIN_GAMES_RIVALRY},
         "records": {"top_n": records.TOP_N, "fee_start_year": records.FEE_START_YEAR},
         "draft_order": {
             "bracket_first_year": brackets.DRAFT_ORDER_FIRST_YEAR,

@@ -4,7 +4,7 @@ Every decided game (regular season and playoffs; byes and undecided games are no
 side. Games are attributed to the mapped manager slug, so merged owners (Kathleen with Thomas George, Gabby's
 two accounts) count as one manager, and unmapped owners and a manager playing themselves are skipped.
 Nemesis is the opponent with the worst win percentage and favorite victim the one with the best, among
-opponents met at least MIN_GAMES times. Ties on percentage go to the opponent with more games, then to the
+opponents met at least MIN_GAMES_RIVALRY times. Ties on percentage go to the opponent with more games, then to the
 lower slug. A tie in a game counts as half a win.
 Managers who played fewer than MIN_SEASONS_ALL_TIME seasons are not rivals: they never appear as an
 opponent row, nemesis or favorite victim, and their own entries have no nemesis or victim. Games between two
@@ -16,7 +16,7 @@ from typing import Any, Dict, List, Optional, Set
 
 from .normalize import UNMAPPED_PREFIX, decided
 
-MIN_GAMES = 3
+MIN_GAMES_RIVALRY = 5
 
 
 def _pct(wins: int, losses: int, ties: int) -> float:
@@ -25,7 +25,7 @@ def _pct(wins: int, losses: int, ties: int) -> float:
 
 
 def _pick(rows: List[Dict[str, Any]], worst: bool) -> Optional[Dict[str, Any]]:
-    eligible = [r for r in rows if r["games"] >= MIN_GAMES]
+    eligible = [r for r in rows if r["games"] >= MIN_GAMES_RIVALRY]
     if not eligible:
         return None
     sign = 1 if worst else -1
@@ -67,4 +67,4 @@ def build_head_to_head(seasons: Dict[int, Dict[str, Any]], qualifying: Optional[
         rival = qualifying is None or me in qualifying
         managers[me] = {"opponents": rows, "nemesis": _pick(rows, True) if rival else None,
                         "favorite_victim": _pick(rows, False) if rival else None}
-    return {"min_games": MIN_GAMES, "managers": managers}
+    return {"min_games": MIN_GAMES_RIVALRY, "managers": managers}
