@@ -69,19 +69,19 @@ From the 2024 season the Brackets page follows the league's rules, not ESPN's la
 
 | Local time | What it picks up | Cron (UTC) |
 | --- | --- | --- |
-| Sunday 3:30 PM | Early games | `30 20,21 * 9-12,1 0` |
-| Sunday 7:00 PM | Afternoon games | `0 0,1 * 9-12,1 1` |
-| Sunday 11:00 PM | Sunday night game | `0 4,5 * 9-12,1 1,2,5` |
-| Monday 11:00 PM | Monday night game | (same line) |
-| Thursday 11:00 PM | Thursday night game | (same line) |
-| Tuesday 7:00 AM | Overnight stat corrections | `0 12,13 * 9-12,1 2` |
+| Sunday 3:30 PM | Early games | `37 20,21 * 9-12,1 0` and `7 21,22,23 * 9-12,1 0` |
+| Sunday 7:00 PM | Afternoon games | `7 0,1 * 9-12,1 1` and `37 0,1,2 * 9-12,1 1` |
+| Sunday 11:00 PM | Sunday night game | `7 4,5 * 9-12,1 1,2,5` and `37 4,5,6 * 9-12,1 1,2,5` |
+| Monday 11:00 PM | Monday night game | (same lines) |
+| Thursday 11:00 PM | Thursday night game | (same lines) |
+| Tuesday 7:00 AM | Overnight stat corrections | `7 12,13 * 9-12,1 2` and `37 12,13,14 * 9-12,1 2` |
 
-Cron is UTC and ignores daylight saving, so every slot is scheduled at both possible UTC hours (CDT is UTC-5, CST is UTC-6). The first step, **Check Central time** (`scripts/schedule_window.py`), reads the current America/Chicago time and lets the run continue only if it is 0 to 45 minutes after one of the six slots. The other hour exits green with the remaining steps skipped, so two cron entries never refresh twice (the `refresh-data` concurrency group is a second guard). A run that GitHub starts more than 45 minutes late is skipped; the next slot catches up. **Run workflow** (`workflow_dispatch`) always runs. Months 9-12 and 1 are UTC months, so scheduled runs happen only from September through January; outside that, run it by hand if you need an update. To change a time, edit both the cron lines and `SLOTS` in `scripts/schedule_window.py` (a test checks they agree for CDT and CST). GitHub may start scheduled runs a few minutes late.
+GitHub starts scheduled runs late (sometimes hours late) or drops them, most often at the top of the hour. So the crons fire at :07 and :37, and every slot gets firings 7, 37 and 97 minutes after it in both CDT (UTC-5) and CST (UTC-6); cron is UTC and ignores daylight saving. Most firings find nothing to do. The first step, **Check Central time** (`scripts/schedule_window.py`), uses a catch-up rule: it finds the most recent slot at or before now (America/Chicago) and continues only if that slot is later than the one recorded in `.github/last-refresh`. After a refresh the commit step writes the slot into `.github/last-refresh`, also when ESPN data did not change (that commit is `chore: record refresh slot ... [skip ci]`). The file changes once per slot, so there is no commit loop. Later firings for the same slot, including the other DST hour, see the slot covered and exit green. A run GitHub starts hours late still refreshes, unless a newer slot was already covered. Scheduled runs skip when the latest slot is outside September to January. **Run workflow** (`workflow_dispatch`) always runs and also records the latest slot. Do not delete or hand-edit `.github/last-refresh` (if it is missing or unreadable, the next firing refreshes). To change a time, edit both the cron lines and `SLOTS` in `scripts/schedule_window.py` (a test checks they agree for CDT and CST).
 
 
 **What `--current-only` does:** it refetches only `CURRENT_YEAR` (the season plus its per-week lineups and transactions) and takes every other season from the committed `src/data/*.json`. It then rebuilds all generated files, so the all-time files (managers, records, median all-time, draft awards, waiver gems) include the refreshed season. Past seasons stay byte-identical. `src/data/period_scores.json` holds the per-week points of two-week playoff games, so single-week records come out the same as in a full run; do not delete it. The mode never touches `owners_map.json` or the discrepancy report.
 
-**This week's matchups.** Every run (and the full script) also writes `src/data/scoreboard.json`: the current matchup week with both teams' scores and a status of final, in progress or not started. The Trophy Room card "This week's matchups" shows it with an "as of" time in US Central taken from the file's `generated_at`. The file is empty (and the card hidden) when the season is final or ESPN reports no current week. Scores change during games, so a run on game days commits a new file; with unchanged ESPN data there is no diff. The weekly high-score card reads the same run's `seasons.json`.
+**This week's matchups.** Every run (and the full script) also writes `src/data/scoreboard.json`: the current matchup week with both teams' scores and a status of final, in progress or not started. While a matchup is undecided ESPN keeps `totalPoints` at 0 and sends the running score in `totalPointsLive`, so undecided games use the live score and decided games use `totalPoints`. Every stat page counts only decided games, so a week in progress is never treated as completed. The Trophy Room card "This week's matchups" shows it with an "as of" time in US Central taken from the file's `generated_at`. The file is empty (and the card hidden) when the season is final or ESPN reports no current week. Scores change during games, so a run on game days commits a new file; with unchanged ESPN data there is no diff. The weekly high-score card reads the same run's `seasons.json`.
 
 **Cookies are not needed.** ESPN serves the current season of this public league without `ESPN_S2` or `SWID`, so the workflow works without secrets. The cookies are only for past seasons, which the workflow never fetches.
 
@@ -110,7 +110,7 @@ The workflow passes them as environment variables, which are empty when the secr
 
 ### When the run is red or nothing is updating
 
-First check the Actions tab: if **Refresh data** is disabled (a banner says the scheduled workflow was disabled), click **Enable workflow**. Scheduled runs also happen only from September to January, and a run GitHub starts more than 45 minutes late is skipped.
+First check the Actions tab: if **Refresh data** is disabled (a banner says the scheduled workflow was disabled), click **Enable workflow**. Scheduled runs also happen only from September to January. A green run whose **Check Central time** step prints `run=False` found its slot already covered in `.github/last-refresh`; that is normal for the retry firings.
 
 
 A red run means ESPN could not be read after 3 attempts (each with its own retries), or the data failed a check. Nothing is committed in that case and the site keeps the last good data. Open the failed run on the **Actions** tab and read the **Refresh current season** step:

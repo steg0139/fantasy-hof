@@ -4,19 +4,25 @@ name: Refresh data
 # The commit triggers the normal Vercel deploy. See "Automatic updates" in README.md.
 on:
   schedule:
-    # Cron is UTC and ignores daylight saving, so each local slot is scheduled at both possible UTC
-    # hours (CDT = UTC-5, CST = UTC-6). The "Check Central time" step lets only the one that lands
-    # within 45 minutes after the intended America/Chicago time continue; the other exits green.
-    # Months 9-12 and 1 (September to January) cover the fantasy season in UTC.
-    #   Sunday    3:30 PM Central = 20:30 UTC (CDT) / 21:30 UTC (CST)
-    - cron: "30 20,21 * 9-12,1 0"
-    #   Sunday    7:00 PM Central = 00:00 UTC Monday (CDT) / 01:00 UTC Monday (CST)
-    - cron: "0 0,1 * 9-12,1 1"
-    #   Sunday 11:00 PM, Monday 11:00 PM and Thursday 11:00 PM Central
+    # Cron is UTC and ignores daylight saving, so each local slot is scheduled for both possible UTC
+    # hours (CDT = UTC-5, CST = UTC-6). GitHub starts scheduled runs late or drops them, especially
+    # at the top of the hour, so firings sit at :07 and :37 and each slot gets three tries, 7, 37
+    # and 97 minutes after it. The "Check Central time" step (scripts/schedule_window.py) runs a
+    # refresh only if the latest slot is not yet recorded in .github/last-refresh, so extra and
+    # late firings are harmless and a slot is refreshed once. Months 9-12 and 1 = September to January.
+    #   Sunday 3:30 PM Central = 20:30 UTC (CDT) / 21:30 UTC (CST)
+    - cron: "37 20,21 * 9-12,1 0"
+    - cron: "7 21,22,23 * 9-12,1 0"
+    #   Sunday 7:00 PM Central = 00:00 UTC Monday (CDT) / 01:00 UTC Monday (CST)
+    - cron: "7 0,1 * 9-12,1 1"
+    - cron: "37 0,1,2 * 9-12,1 1"
+    #   Sunday 11:00 PM, Monday 11:00 PM, Thursday 11:00 PM Central
     #   = 04:00 UTC (CDT) / 05:00 UTC (CST) on Monday, Tuesday and Friday
-    - cron: "0 4,5 * 9-12,1 1,2,5"
-    #   Tuesday   7:00 AM Central = 12:00 UTC (CDT) / 13:00 UTC (CST); overnight stat corrections
-    - cron: "0 12,13 * 9-12,1 2"
+    - cron: "7 4,5 * 9-12,1 1,2,5"
+    - cron: "37 4,5,6 * 9-12,1 1,2,5"
+    #   Tuesday 7:00 AM Central = 12:00 UTC (CDT) / 13:00 UTC (CST); overnight stat corrections
+    - cron: "7 12,13 * 9-12,1 2"
+    - cron: "37 12,13,14 * 9-12,1 2"
   workflow_dispatch:
 
 permissions:
@@ -38,9 +44,12 @@ jobs:
       SWID: ${{ secrets.SWID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Latest main, not the trigger commit: a queued run must see the slot an earlier run recorded.
+          ref: ${{ github.ref_name }}
 
       - name: Check Central time
-        # workflow_dispatch always runs. A scheduled run continues only inside a slot's window.
+        # workflow_dispatch always runs. A scheduled run continues only if the latest slot is not yet recorded in .github/last-refresh.
         id: guard
         run: python3 scripts/schedule_window.py >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
@@ -70,14 +79,24 @@ jobs:
 
       - name: Commit and push changed data
         if: steps.guard.outputs.run == 'true'
+        env:
+          SLOT: ${{ steps.guard.outputs.slot }}
         run: |
-          git add src/data
+          # Record the slot as covered even when ESPN data is unchanged. The file changes at most
+          # once per slot, so there is no commit loop.
+          echo "$SLOT" > .github/last-refresh
+          git add src/data .github/last-refresh
           if git diff --cached --quiet; then
-            echo "No data changes; nothing to commit."
+            echo "Nothing to commit."
             exit 0
+          fi
+          if git diff --cached --quiet -- src/data; then
+            message="chore: record refresh slot $SLOT [skip ci]"
+          else
+            message="chore(data): refresh current season data"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(data): refresh current season data"
+          git commit -m "$message"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
