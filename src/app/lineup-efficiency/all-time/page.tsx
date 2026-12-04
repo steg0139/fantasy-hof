@@ -1,6 +1,6 @@
 import { PageHeading } from "@/components/Card";
 import { LineupAllTimeView } from "@/components/LineupView";
-import { displayName, getLineupEfficiencyFile } from "@/lib/data";
+import { displayName, getLineupEfficiencyFile, getMinSeasonsAllTime } from "@/lib/data";
 import { lineupBlunderView, lineupSeasonViews } from "@/lib/views";
 
 export const metadata = { title: "Lineup Efficiency All-Time | Fantasy Football Hall of Fame" };
@@ -32,7 +32,7 @@ export default function LineupAllTimePage() {
         title="Lineup Efficiency All-Time"
         subtitle="Each manager's started points as a share of the best lineup they could have started, over every season with lineup data."
       />
-      <LineupAllTimeView rows={rows} biggest={biggest} notAvailable={notAvailable} />
+      <LineupAllTimeView rows={rows} biggest={biggest} notAvailable={notAvailable} minSeasons={getMinSeasonsAllTime()} />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { PageHeading } from "@/components/Card";
 import { LuckView, type LuckPickView } from "@/components/LuckView";
-import { displayName, getLuckFile } from "@/lib/data";
+import { displayName, getLuckFile, getMinSeasonsAllTime } from "@/lib/data";
 import type { LuckSeasonPick } from "@/lib/types";
 
 export const metadata = { title: "Luck Index | Fantasy Football Hall of Fame" };
@@ -54,6 +54,7 @@ export default function LuckPage() {
         <LuckView
           seasons={seasons}
           allTime={allTime}
+          minSeasons={getMinSeasonsAllTime()}
           luckiest={pickView(file.luckiest)}
           unluckiest={pickView(file.unluckiest)}
         />

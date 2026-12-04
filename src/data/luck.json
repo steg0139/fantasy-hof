@@ -25,14 +25,6 @@
       "seasons": 7
     },
     {
-      "actual_wins": 9.0,
-      "expected_wins": 5.455,
-      "games": 13,
-      "luck": 3.545,
-      "manager": "cami-anderson",
-      "seasons": 1
-    },
-    {
       "actual_wins": 65.0,
       "expected_wins": 62.101,
       "games": 112,
@@ -49,100 +41,12 @@
       "seasons": 8
     },
     {
-      "actual_wins": 9.0,
-      "expected_wins": 6.727,
-      "games": 13,
-      "luck": 2.273,
-      "manager": "jordan-hayes",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 9.0,
-      "expected_wins": 6.909,
-      "games": 13,
-      "luck": 2.091,
-      "manager": "ben-flaig",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 9.0,
-      "expected_wins": 7.091,
-      "games": 13,
-      "luck": 1.909,
-      "manager": "megan-stegman",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 4.0,
-      "expected_wins": 2.909,
-      "games": 13,
-      "luck": 1.091,
-      "manager": "danna-hayes",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 13.0,
-      "expected_wins": 12.0,
-      "games": 26,
-      "luck": 1.0,
-      "manager": "alyssa-roder",
-      "seasons": 2
-    },
-    {
       "actual_wins": 24.0,
       "expected_wins": 23.309,
       "games": 48,
       "luck": 0.691,
       "manager": "elliut-fonseca",
       "seasons": 4
-    },
-    {
-      "actual_wins": 6.0,
-      "expected_wins": 5.455,
-      "games": 13,
-      "luck": 0.545,
-      "manager": "austin-ahner",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 8.0,
-      "expected_wins": 7.636,
-      "games": 13,
-      "luck": 0.364,
-      "manager": "kenny-erickson",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 6.0,
-      "expected_wins": 5.818,
-      "games": 13,
-      "luck": 0.182,
-      "manager": "andrew-hanson",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 9.0,
-      "expected_wins": 8.909,
-      "games": 26,
-      "luck": 0.091,
-      "manager": "anna-scherber",
-      "seasons": 2
-    },
-    {
-      "actual_wins": 6.0,
-      "expected_wins": 5.909,
-      "games": 13,
-      "luck": 0.091,
-      "manager": "billy-connell",
-      "seasons": 1
-    },
-    {
-      "actual_wins": 2.0,
-      "expected_wins": 2.182,
-      "games": 13,
-      "luck": -0.182,
-      "manager": "matthew-kruc",
-      "seasons": 1
     },
     {
       "actual_wins": 37.0,

@@ -1,6 +1,7 @@
 {
   "managers": [
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 50,
@@ -940,6 +941,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -982,66 +984,6 @@
       },
       "display_name": "Alyssa Roder",
       "h2h": {
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 94.0,
-              "playoff": false,
-              "score": 125.35,
-              "week": 5,
-              "year": 2017
-            },
-            {
-              "opp_score": 156.55,
-              "playoff": true,
-              "score": 130.1,
-              "week": 14,
-              "year": 2017
-            },
-            {
-              "opp_score": 89.2,
-              "playoff": true,
-              "score": 113.1,
-              "week": 16,
-              "year": 2017
-            },
-            {
-              "opp_score": 120.95,
-              "playoff": false,
-              "score": 122.0,
-              "week": 6,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 460.7,
-          "pf": 490.5,
-          "ties": 0,
-          "wins": 3
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 74.95,
-              "playoff": false,
-              "score": 108.35,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 98.3,
-              "playoff": false,
-              "score": 89.8,
-              "week": 12,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 173.2,
-          "pf": 198.1,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -1064,29 +1006,6 @@
           "pf": 265.1,
           "ties": 0,
           "wins": 1
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 150.55,
-              "playoff": false,
-              "score": 110.8,
-              "week": 8,
-              "year": 2018
-            },
-            {
-              "opp_score": 156.8,
-              "playoff": true,
-              "score": 127.0,
-              "week": 14,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 307.4,
-          "pf": 237.8,
-          "ties": 0,
-          "wins": 0
         },
         "gabby": {
           "games": [
@@ -1240,22 +1159,6 @@
           "ties": 0,
           "wins": 2
         },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 116.75,
-              "playoff": false,
-              "score": 107.45,
-              "week": 11,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 116.8,
-          "pf": 107.5,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -1331,6 +1234,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -1362,61 +1266,6 @@
       },
       "display_name": "Andrew Hanson",
       "h2h": {
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 80.2,
-              "playoff": false,
-              "score": 78.4,
-              "week": 11,
-              "year": 2016
-            },
-            {
-              "opp_score": 62.2,
-              "playoff": true,
-              "score": 101.15,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 142.4,
-          "pf": 179.6,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 136.25,
-              "playoff": false,
-              "score": 120.25,
-              "week": 5,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 136.2,
-          "pf": 120.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 54.95,
-              "playoff": false,
-              "score": 76.7,
-              "week": 3,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 55.0,
-          "pf": 76.7,
-          "ties": 0,
-          "wins": 1
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -1453,29 +1302,6 @@
           "losses": 0,
           "pa": 117.7,
           "pf": 139.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 133.75,
-              "playoff": false,
-              "score": 53.25,
-              "week": 7,
-              "year": 2016
-            },
-            {
-              "opp_score": 114.4,
-              "playoff": true,
-              "score": 117.05,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 248.2,
-          "pf": 170.3,
           "ties": 0,
           "wins": 1
         },
@@ -1518,29 +1344,6 @@
           "ties": 0,
           "wins": 0
         },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 130.45,
-              "playoff": false,
-              "score": 74.55,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 106.15,
-              "playoff": false,
-              "score": 109.65,
-              "week": 12,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 236.6,
-          "pf": 184.2,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -1580,6 +1383,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -1622,59 +1426,6 @@
       },
       "display_name": "Anna Scherber",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 125.35,
-              "playoff": false,
-              "score": 94.0,
-              "week": 5,
-              "year": 2017
-            },
-            {
-              "opp_score": 130.1,
-              "playoff": true,
-              "score": 156.55,
-              "week": 14,
-              "year": 2017
-            },
-            {
-              "opp_score": 113.1,
-              "playoff": true,
-              "score": 89.2,
-              "week": 16,
-              "year": 2017
-            },
-            {
-              "opp_score": 122.0,
-              "playoff": false,
-              "score": 120.95,
-              "week": 6,
-              "year": 2018
-            }
-          ],
-          "losses": 3,
-          "pa": 490.5,
-          "pf": 460.7,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 110.65,
-              "playoff": false,
-              "score": 114.15,
-              "week": 4,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 110.7,
-          "pf": 114.2,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -1688,22 +1439,6 @@
           "losses": 1,
           "pa": 148.9,
           "pf": 126.0,
-          "ties": 0,
-          "wins": 0
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 162.0,
-              "playoff": false,
-              "score": 140.35,
-              "week": 11,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 162.0,
-          "pf": 140.3,
           "ties": 0,
           "wins": 0
         },
@@ -1894,22 +1629,6 @@
           "ties": 0,
           "wins": 2
         },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 135.9,
-              "playoff": false,
-              "score": 76.5,
-              "week": 3,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 135.9,
-          "pf": 76.5,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -1971,6 +1690,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -2002,45 +1722,6 @@
       },
       "display_name": "Austin Ahner",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 108.35,
-              "playoff": false,
-              "score": 74.95,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 89.8,
-              "playoff": false,
-              "score": 98.3,
-              "week": 12,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 198.1,
-          "pf": 173.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 114.15,
-              "playoff": false,
-              "score": 110.65,
-              "week": 4,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 114.2,
-          "pf": 110.7,
-          "ties": 0,
-          "wins": 0
-        },
         "gabby": {
           "games": [
             {
@@ -2151,29 +1832,6 @@
           "ties": 0,
           "wins": 1
         },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 105.5,
-              "playoff": false,
-              "score": 104.65,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 158.35,
-              "playoff": true,
-              "score": 95.5,
-              "week": 16,
-              "year": 2017
-            }
-          ],
-          "losses": 2,
-          "pa": 263.9,
-          "pf": 200.2,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -2220,6 +1878,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -2251,75 +1910,6 @@
       },
       "display_name": "Ben Flaig",
       "h2h": {
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 78.4,
-              "playoff": false,
-              "score": 80.2,
-              "week": 11,
-              "year": 2016
-            },
-            {
-              "opp_score": 101.15,
-              "playoff": true,
-              "score": 62.2,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 179.6,
-          "pf": 142.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 91.0,
-              "playoff": false,
-              "score": 93.7,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 116.15,
-              "playoff": false,
-              "score": 125.85,
-              "week": 13,
-              "year": 2016
-            },
-            {
-              "opp_score": 69.1,
-              "playoff": true,
-              "score": 98.45,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 276.2,
-          "pf": 318.0,
-          "ties": 0,
-          "wins": 3
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 86.35,
-              "playoff": false,
-              "score": 71.2,
-              "week": 8,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 86.3,
-          "pf": 71.2,
-          "ties": 0,
-          "wins": 0
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -2351,22 +1941,6 @@
           "pf": 147.3,
           "ties": 0,
           "wins": 1
-        },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 142.9,
-              "playoff": false,
-              "score": 76.75,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 142.9,
-          "pf": 76.8,
-          "ties": 0,
-          "wins": 0
         },
         "josh-s": {
           "games": [
@@ -2406,22 +1980,6 @@
           "pf": 178.8,
           "ties": 0,
           "wins": 1
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 95.5,
-              "playoff": false,
-              "score": 72.65,
-              "week": 9,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 95.5,
-          "pf": 72.7,
-          "ties": 0,
-          "wins": 0
         },
         "nick-stegman": {
           "games": [
@@ -2469,6 +2027,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -2500,68 +2059,6 @@
       },
       "display_name": "Billy Connell",
       "h2h": {
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 120.25,
-              "playoff": false,
-              "score": 136.25,
-              "week": 5,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 120.2,
-          "pf": 136.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 93.7,
-              "playoff": false,
-              "score": 91.0,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 125.85,
-              "playoff": false,
-              "score": 116.15,
-              "week": 13,
-              "year": 2016
-            },
-            {
-              "opp_score": 98.45,
-              "playoff": true,
-              "score": 69.1,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 3,
-          "pa": 318.0,
-          "pf": 276.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 53.9,
-              "playoff": false,
-              "score": 90.15,
-              "week": 7,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 53.9,
-          "pf": 90.2,
-          "ties": 0,
-          "wins": 1
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -2594,29 +2091,6 @@
           "ties": 0,
           "wins": 0
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 122.45,
-              "playoff": false,
-              "score": 56.35,
-              "week": 9,
-              "year": 2016
-            },
-            {
-              "opp_score": 82.0,
-              "playoff": true,
-              "score": 112.4,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 204.4,
-          "pf": 168.8,
-          "ties": 0,
-          "wins": 1
-        },
         "josh-s": {
           "games": [
             {
@@ -2646,29 +2120,6 @@
           "losses": 0,
           "pa": 99.2,
           "pf": 131.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 108.75,
-              "playoff": false,
-              "score": 106.8,
-              "week": 3,
-              "year": 2016
-            },
-            {
-              "opp_score": 90.95,
-              "playoff": true,
-              "score": 92.6,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 199.7,
-          "pf": 199.4,
           "ties": 0,
           "wins": 1
         },
@@ -2718,6 +2169,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -2922,68 +2374,6 @@
           "pf": 1936.1,
           "ties": 0,
           "wins": 5
-        },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 137.25,
-              "playoff": false,
-              "score": 197.6,
-              "week": 2,
-              "year": 2018
-            },
-            {
-              "opp_score": 127.85,
-              "playoff": false,
-              "score": 126.15,
-              "week": 13,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 265.1,
-          "pf": 323.8,
-          "ties": 0,
-          "wins": 1
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 125.95,
-              "playoff": false,
-              "score": 148.9,
-              "week": 5,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 126.0,
-          "pf": 148.9,
-          "ties": 0,
-          "wins": 1
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 107.4,
-              "playoff": false,
-              "score": 79.55,
-              "week": 7,
-              "year": 2018
-            },
-            {
-              "opp_score": 108.6,
-              "playoff": true,
-              "score": 141.7,
-              "week": 16,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 216.0,
-          "pf": 221.2,
-          "ties": 0,
-          "wins": 1
         },
         "elliut-fonseca": {
           "games": [
@@ -3549,22 +2939,6 @@
           "ties": 0,
           "wins": 1
         },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 122.6,
-              "playoff": false,
-              "score": 129.45,
-              "week": 11,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 122.6,
-          "pf": 129.4,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -3952,6 +3326,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -3983,45 +3358,6 @@
       },
       "display_name": "Cami Anderson",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 110.8,
-              "playoff": false,
-              "score": 150.55,
-              "week": 8,
-              "year": 2018
-            },
-            {
-              "opp_score": 127.0,
-              "playoff": true,
-              "score": 156.8,
-              "week": 14,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 237.8,
-          "pf": 307.4,
-          "ties": 0,
-          "wins": 2
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 140.35,
-              "playoff": false,
-              "score": 162.0,
-              "week": 11,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 140.3,
-          "pf": 162.0,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -4201,6 +3537,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -4232,54 +3569,6 @@
       },
       "display_name": "Danna Hayes",
       "h2h": {
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 76.7,
-              "playoff": false,
-              "score": 54.95,
-              "week": 3,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 76.7,
-          "pf": 55.0,
-          "ties": 0,
-          "wins": 0
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 71.2,
-              "playoff": false,
-              "score": 86.35,
-              "week": 8,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 71.2,
-          "pf": 86.3,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 90.15,
-              "playoff": false,
-              "score": 53.9,
-              "week": 7,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 90.2,
-          "pf": 53.9,
-          "ties": 0,
-          "wins": 0
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -4318,22 +3607,6 @@
           "pf": 144.0,
           "ties": 0,
           "wins": 1
-        },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 101.8,
-              "playoff": false,
-              "score": 76.05,
-              "week": 11,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 101.8,
-          "pf": 76.0,
-          "ties": 0,
-          "wins": 0
         },
         "josh-s": {
           "games": [
@@ -4388,22 +3661,6 @@
           "ties": 0,
           "wins": 1
         },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 68.1,
-              "playoff": false,
-              "score": 52.6,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 68.1,
-          "pf": 52.6,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -4450,6 +3707,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -4866,22 +4124,6 @@
           "ties": 0,
           "wins": 1
         },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 136.9,
-              "playoff": false,
-              "score": 145.1,
-              "week": 6,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 136.9,
-          "pf": 145.1,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -5052,6 +4294,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -5171,96 +4414,6 @@
           "ties": 0,
           "wins": 2
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 145.15,
-              "playoff": false,
-              "score": 79.6,
-              "week": 6,
-              "year": 2017
-            },
-            {
-              "opp_score": 131.05,
-              "playoff": true,
-              "score": 108.5,
-              "week": 15,
-              "year": 2017
-            },
-            {
-              "opp_score": 207.55,
-              "playoff": false,
-              "score": 102.8,
-              "week": 10,
-              "year": 2018
-            }
-          ],
-          "losses": 3,
-          "pa": 483.8,
-          "pf": 290.9,
-          "ties": 0,
-          "wins": 0
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 91.2,
-              "playoff": false,
-              "score": 157.6,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 137.85,
-              "playoff": false,
-              "score": 119.4,
-              "week": 2,
-              "year": 2018
-            },
-            {
-              "opp_score": 128.15,
-              "playoff": false,
-              "score": 80.9,
-              "week": 13,
-              "year": 2018
-            },
-            {
-              "opp_score": 105.45,
-              "playoff": true,
-              "score": 118.6,
-              "week": 14,
-              "year": 2018
-            },
-            {
-              "opp_score": 62.6,
-              "playoff": true,
-              "score": 113.55,
-              "week": 16,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 525.2,
-          "pf": 590.0,
-          "ties": 0,
-          "wins": 3
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 160.25,
-              "playoff": false,
-              "score": 108.05,
-              "week": 5,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 160.2,
-          "pf": 108.0,
-          "ties": 0,
-          "wins": 0
-        },
         "bob": {
           "games": [
             {
@@ -5297,22 +4450,6 @@
           "pf": 587.9,
           "ties": 0,
           "wins": 1
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 120.4,
-              "playoff": false,
-              "score": 103.45,
-              "week": 4,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 120.4,
-          "pf": 103.5,
-          "ties": 0,
-          "wins": 0
         },
         "jacob-stegman": {
           "games": [
@@ -5636,22 +4773,6 @@
           "ties": 0,
           "wins": 2
         },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 146.3,
-              "playoff": false,
-              "score": 107.85,
-              "week": 4,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 146.3,
-          "pf": 107.8,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -5846,6 +4967,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -6087,130 +5209,6 @@
           "ties": 0,
           "wins": 6
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 103.0,
-              "playoff": false,
-              "score": 131.25,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 145.3,
-              "playoff": false,
-              "score": 140.1,
-              "week": 3,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 248.3,
-          "pf": 271.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 92.3,
-              "playoff": false,
-              "score": 119.75,
-              "week": 9,
-              "year": 2016
-            },
-            {
-              "opp_score": 114.3,
-              "playoff": true,
-              "score": 129.6,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 206.6,
-          "pf": 249.3,
-          "ties": 0,
-          "wins": 2
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 90.7,
-              "playoff": false,
-              "score": 93.25,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 121.05,
-              "playoff": false,
-              "score": 120.45,
-              "week": 12,
-              "year": 2017
-            },
-            {
-              "opp_score": 120.7,
-              "playoff": false,
-              "score": 145.75,
-              "week": 9,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 332.4,
-          "pf": 359.4,
-          "ties": 0,
-          "wins": 2
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 127.65,
-              "playoff": false,
-              "score": 85.75,
-              "week": 8,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 127.7,
-          "pf": 85.8,
-          "ties": 0,
-          "wins": 0
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 94.5,
-              "playoff": false,
-              "score": 115.0,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 94.5,
-          "pf": 115.0,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 102.75,
-              "playoff": false,
-              "score": 125.75,
-              "week": 11,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 102.8,
-          "pf": 125.8,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -6296,45 +5294,6 @@
           "pf": 1817.6,
           "ties": 0,
           "wins": 7
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 141.2,
-              "playoff": false,
-              "score": 171.3,
-              "week": 2,
-              "year": 2018
-            },
-            {
-              "opp_score": 121.0,
-              "playoff": false,
-              "score": 110.55,
-              "week": 13,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 262.2,
-          "pf": 281.9,
-          "ties": 0,
-          "wins": 1
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 113.8,
-              "playoff": false,
-              "score": 113.7,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 113.8,
-          "pf": 113.7,
-          "ties": 0,
-          "wins": 0
         },
         "elliut-fonseca": {
           "games": [
@@ -6752,29 +5711,6 @@
           "ties": 0,
           "wins": 5
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 83.95,
-              "playoff": false,
-              "score": 99.85,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 127.9,
-              "playoff": false,
-              "score": 115.55,
-              "week": 13,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 211.9,
-          "pf": 215.4,
-          "ties": 0,
-          "wins": 1
-        },
         "josh-s": {
           "games": [
             {
@@ -7004,68 +5940,6 @@
           "pf": 553.2,
           "ties": 0,
           "wins": 3
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 92.5,
-              "playoff": false,
-              "score": 89.1,
-              "week": 7,
-              "year": 2016
-            },
-            {
-              "opp_score": 46.85,
-              "playoff": true,
-              "score": 107.5,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 139.3,
-          "pf": 196.6,
-          "ties": 0,
-          "wins": 1
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 121.1,
-              "playoff": false,
-              "score": 122.2,
-              "week": 2,
-              "year": 2019
-            },
-            {
-              "opp_score": 81.4,
-              "playoff": false,
-              "score": 142.9,
-              "week": 13,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 202.5,
-          "pf": 265.1,
-          "ties": 0,
-          "wins": 2
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 128.15,
-              "playoff": false,
-              "score": 125.15,
-              "week": 7,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 128.2,
-          "pf": 125.2,
-          "ties": 0,
-          "wins": 0
         },
         "nick-stegman": {
           "games": [
@@ -7414,6 +6288,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -8149,22 +7024,6 @@
           "ties": 0,
           "wins": 5
         },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 131.95,
-              "playoff": false,
-              "score": 134.3,
-              "week": 3,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 131.9,
-          "pf": 134.3,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -8502,6 +7361,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -9272,22 +8132,6 @@
           "ties": 0,
           "wins": 3
         },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 107.95,
-              "playoff": false,
-              "score": 127.85,
-              "week": 4,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 108.0,
-          "pf": 127.8,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -9590,6 +8434,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -9654,130 +8499,6 @@
       },
       "display_name": "Jon Stegman",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 156.4,
-              "playoff": false,
-              "score": 150.55,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 99.25,
-              "playoff": false,
-              "score": 158.9,
-              "week": 11,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 255.7,
-          "pf": 309.5,
-          "ties": 0,
-          "wins": 1
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 139.45,
-              "playoff": false,
-              "score": 117.7,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 139.4,
-          "pf": 117.7,
-          "ties": 0,
-          "wins": 0
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 121.05,
-              "playoff": false,
-              "score": 89.75,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 112.85,
-              "playoff": false,
-              "score": 131.65,
-              "week": 13,
-              "year": 2017
-            },
-            {
-              "opp_score": 109.4,
-              "playoff": false,
-              "score": 183.4,
-              "week": 3,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 343.3,
-          "pf": 404.8,
-          "ties": 0,
-          "wins": 2
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 104.8,
-              "playoff": false,
-              "score": 137.9,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 120.15,
-              "playoff": true,
-              "score": 93.3,
-              "week": 15,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 224.9,
-          "pf": 231.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 147.35,
-              "playoff": false,
-              "score": 57.9,
-              "week": 3,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 147.3,
-          "pf": 57.9,
-          "ties": 0,
-          "wins": 0
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 64.75,
-              "playoff": false,
-              "score": 111.25,
-              "week": 8,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 64.8,
-          "pf": 111.2,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -9800,52 +8521,6 @@
           "pf": 287.8,
           "ties": 0,
           "wins": 0
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 91.2,
-              "playoff": false,
-              "score": 130.4,
-              "week": 5,
-              "year": 2018
-            },
-            {
-              "opp_score": 104.3,
-              "playoff": true,
-              "score": 106.2,
-              "week": 15,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 195.5,
-          "pf": 236.6,
-          "ties": 0,
-          "wins": 2
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 62.9,
-              "playoff": false,
-              "score": 92.55,
-              "week": 9,
-              "year": 2016
-            },
-            {
-              "opp_score": 81.1,
-              "playoff": true,
-              "score": 80.3,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 144.0,
-          "pf": 172.8,
-          "ties": 0,
-          "wins": 1
         },
         "elliut-fonseca": {
           "games": [
@@ -9990,22 +8665,6 @@
           "ties": 0,
           "wins": 1
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 97.25,
-              "playoff": false,
-              "score": 91.8,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 97.2,
-          "pf": 91.8,
-          "ties": 0,
-          "wins": 0
-        },
         "josh-s": {
           "games": [
             {
@@ -10130,61 +8789,6 @@
           "pf": 521.9,
           "ties": 0,
           "wins": 3
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 87.15,
-              "playoff": false,
-              "score": 96.35,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 87.2,
-          "pf": 96.3,
-          "ties": 0,
-          "wins": 1
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 106.8,
-              "playoff": false,
-              "score": 158.2,
-              "week": 5,
-              "year": 2019
-            },
-            {
-              "opp_score": 130.45,
-              "playoff": true,
-              "score": 156.3,
-              "week": 16,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 237.2,
-          "pf": 314.5,
-          "ties": 0,
-          "wins": 2
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 102.2,
-              "playoff": false,
-              "score": 165.8,
-              "week": 8,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 102.2,
-          "pf": 165.8,
-          "ties": 0,
-          "wins": 1
         },
         "nick-stegman": {
           "games": [
@@ -10328,6 +8932,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -10359,84 +8964,6 @@
       },
       "display_name": "Jordan Hayes",
       "h2h": {
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 53.25,
-              "playoff": false,
-              "score": 133.75,
-              "week": 7,
-              "year": 2016
-            },
-            {
-              "opp_score": 117.05,
-              "playoff": true,
-              "score": 114.4,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 170.3,
-          "pf": 248.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 76.75,
-              "playoff": false,
-              "score": 142.9,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 76.8,
-          "pf": 142.9,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 56.35,
-              "playoff": false,
-              "score": 122.45,
-              "week": 9,
-              "year": 2016
-            },
-            {
-              "opp_score": 112.4,
-              "playoff": true,
-              "score": 82.0,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 168.8,
-          "pf": 204.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 76.05,
-              "playoff": false,
-              "score": 101.8,
-              "week": 11,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 76.0,
-          "pf": 101.8,
-          "ties": 0,
-          "wins": 1
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -10515,22 +9042,6 @@
           "ties": 0,
           "wins": 1
         },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 108.15,
-              "playoff": false,
-              "score": 85.4,
-              "week": 5,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 108.2,
-          "pf": 85.4,
-          "ties": 0,
-          "wins": 0
-        },
         "nick-stegman": {
           "games": [
             {
@@ -10577,6 +9088,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -10797,144 +9309,6 @@
           "ties": 0,
           "wins": 5
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 93.7,
-              "playoff": false,
-              "score": 100.05,
-              "week": 3,
-              "year": 2017
-            },
-            {
-              "opp_score": 154.85,
-              "playoff": false,
-              "score": 128.1,
-              "week": 9,
-              "year": 2018
-            },
-            {
-              "opp_score": 146.75,
-              "playoff": true,
-              "score": 98.95,
-              "week": 15,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 395.3,
-          "pf": 327.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 100.6,
-              "playoff": false,
-              "score": 68.2,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 119.55,
-              "playoff": false,
-              "score": 90.4,
-              "week": 13,
-              "year": 2016
-            }
-          ],
-          "losses": 2,
-          "pa": 220.1,
-          "pf": 158.6,
-          "ties": 0,
-          "wins": 0
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 111.75,
-              "playoff": false,
-              "score": 140.8,
-              "week": 6,
-              "year": 2017
-            },
-            {
-              "opp_score": 155.25,
-              "playoff": false,
-              "score": 107.95,
-              "week": 1,
-              "year": 2018
-            },
-            {
-              "opp_score": 148.6,
-              "playoff": false,
-              "score": 171.0,
-              "week": 12,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 415.6,
-          "pf": 419.8,
-          "ties": 0,
-          "wins": 2
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 138.65,
-              "playoff": false,
-              "score": 132.9,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 117.7,
-              "playoff": false,
-              "score": 176.35,
-              "week": 13,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 256.4,
-          "pf": 309.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 131.8,
-              "playoff": false,
-              "score": 90.7,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 131.8,
-          "pf": 90.7,
-          "ties": 0,
-          "wins": 0
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 83.55,
-              "playoff": false,
-              "score": 65.85,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 83.5,
-          "pf": 65.8,
-          "ties": 0,
-          "wins": 0
-        },
         "bob": {
           "games": [
             {
@@ -11027,52 +9401,6 @@
           "pf": 2282.2,
           "ties": 0,
           "wins": 7
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 108.65,
-              "playoff": false,
-              "score": 110.95,
-              "week": 3,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 108.7,
-          "pf": 111.0,
-          "ties": 0,
-          "wins": 1
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 124.7,
-              "playoff": false,
-              "score": 112.0,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 74.95,
-              "playoff": false,
-              "score": 81.75,
-              "week": 12,
-              "year": 2016
-            },
-            {
-              "opp_score": 98.95,
-              "playoff": true,
-              "score": 169.4,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 298.6,
-          "pf": 363.1,
-          "ties": 0,
-          "wins": 2
         },
         "elliut-fonseca": {
           "games": [
@@ -11548,22 +9876,6 @@
           "ties": 0,
           "wins": 3
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 90.9,
-              "playoff": false,
-              "score": 60.5,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 90.9,
-          "pf": 60.5,
-          "ties": 0,
-          "wins": 0
-        },
         "kathleen": {
           "games": [
             {
@@ -11672,75 +9984,6 @@
           "pf": 345.6,
           "ties": 0,
           "wins": 3
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 111.25,
-              "playoff": false,
-              "score": 121.0,
-              "week": 11,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 111.2,
-          "pf": 121.0,
-          "ties": 0,
-          "wins": 1
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 176.85,
-              "playoff": false,
-              "score": 225.45,
-              "week": 1,
-              "year": 2019
-            },
-            {
-              "opp_score": 74.45,
-              "playoff": false,
-              "score": 159.45,
-              "week": 12,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 251.3,
-          "pf": 384.9,
-          "ties": 0,
-          "wins": 2
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 147.4,
-              "playoff": false,
-              "score": 143.4,
-              "week": 1,
-              "year": 2017
-            },
-            {
-              "opp_score": 89.15,
-              "playoff": false,
-              "score": 179.8,
-              "week": 12,
-              "year": 2017
-            },
-            {
-              "opp_score": 119.75,
-              "playoff": true,
-              "score": 128.3,
-              "week": 14,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 356.3,
-          "pf": 451.5,
-          "ties": 0,
-          "wins": 2
         },
         "nick-stegman": {
           "games": [
@@ -12145,6 +10388,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -12261,68 +10505,6 @@
           "ties": 0,
           "wins": 3
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 102.0,
-              "playoff": false,
-              "score": 122.35,
-              "week": 4,
-              "year": 2017
-            },
-            {
-              "opp_score": 141.2,
-              "playoff": false,
-              "score": 180.3,
-              "week": 7,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 243.2,
-          "pf": 302.6,
-          "ties": 0,
-          "wins": 2
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 107.1,
-              "playoff": false,
-              "score": 120.35,
-              "week": 7,
-              "year": 2017
-            },
-            {
-              "opp_score": 124.25,
-              "playoff": false,
-              "score": 116.75,
-              "week": 10,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 231.3,
-          "pf": 237.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 85.65,
-              "playoff": false,
-              "score": 107.4,
-              "week": 3,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 85.7,
-          "pf": 107.4,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -12387,29 +10569,6 @@
           "pf": 1248.5,
           "ties": 0,
           "wins": 4
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 155.7,
-              "playoff": false,
-              "score": 124.0,
-              "week": 1,
-              "year": 2018
-            },
-            {
-              "opp_score": 126.9,
-              "playoff": false,
-              "score": 89.85,
-              "week": 12,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 282.6,
-          "pf": 213.8,
-          "ties": 0,
-          "wins": 0
         },
         "elliut-fonseca": {
           "games": [
@@ -12791,52 +10950,6 @@
           "ties": 0,
           "wins": 2
         },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 62.25,
-              "playoff": false,
-              "score": 175.3,
-              "week": 7,
-              "year": 2019
-            },
-            {
-              "opp_score": 76.95,
-              "playoff": true,
-              "score": 148.35,
-              "week": 15,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 139.2,
-          "pf": 323.6,
-          "ties": 0,
-          "wins": 2
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 122.55,
-              "playoff": false,
-              "score": 110.45,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 127.15,
-              "playoff": false,
-              "score": 157.65,
-              "week": 13,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 249.7,
-          "pf": 268.1,
-          "ties": 0,
-          "wins": 1
-        },
         "nick-stegman": {
           "games": [
             {
@@ -13081,6 +11194,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -13134,130 +11248,6 @@
       },
       "display_name": "Kelli Bukwra",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 96.15,
-              "playoff": false,
-              "score": 70.45,
-              "week": 7,
-              "year": 2017
-            },
-            {
-              "opp_score": 139.45,
-              "playoff": false,
-              "score": 120.35,
-              "week": 4,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 235.6,
-          "pf": 190.8,
-          "ties": 0,
-          "wins": 0
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 79.1,
-              "playoff": false,
-              "score": 105.45,
-              "week": 8,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 79.1,
-          "pf": 105.5,
-          "ties": 0,
-          "wins": 1
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 101.45,
-              "playoff": false,
-              "score": 111.15,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 108.3,
-              "playoff": true,
-              "score": 96.65,
-              "week": 15,
-              "year": 2017
-            },
-            {
-              "opp_score": 137.0,
-              "playoff": false,
-              "score": 87.95,
-              "week": 7,
-              "year": 2018
-            }
-          ],
-          "losses": 2,
-          "pa": 346.8,
-          "pf": 295.8,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 137.15,
-              "playoff": false,
-              "score": 87.2,
-              "week": 6,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 137.2,
-          "pf": 87.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 102.3,
-              "playoff": false,
-              "score": 78.5,
-              "week": 5,
-              "year": 2016
-            },
-            {
-              "opp_score": 76.45,
-              "playoff": true,
-              "score": 132.05,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 178.8,
-          "pf": 210.6,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 131.2,
-              "playoff": false,
-              "score": 99.25,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 131.2,
-          "pf": 99.2,
-          "ties": 0,
-          "wins": 0
-        },
         "bob": {
           "games": [
             {
@@ -13273,45 +11263,6 @@
           "pf": 122.8,
           "ties": 0,
           "wins": 0
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 140.35,
-              "playoff": false,
-              "score": 129.25,
-              "week": 9,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 140.3,
-          "pf": 129.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 104.85,
-              "playoff": false,
-              "score": 82.45,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 63.75,
-              "playoff": false,
-              "score": 84.4,
-              "week": 13,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 168.6,
-          "pf": 166.9,
-          "ties": 0,
-          "wins": 1
         },
         "gabby": {
           "games": [
@@ -13431,29 +11382,6 @@
           "ties": 0,
           "wins": 1
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 111.75,
-              "playoff": false,
-              "score": 99.05,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 83.9,
-              "playoff": false,
-              "score": 99.4,
-              "week": 12,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 195.7,
-          "pf": 198.4,
-          "ties": 0,
-          "wins": 1
-        },
         "josh-s": {
           "games": [
             {
@@ -13504,38 +11432,6 @@
           "losses": 2,
           "pa": 264.3,
           "pf": 223.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 80.75,
-              "playoff": false,
-              "score": 110.35,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 80.8,
-          "pf": 110.3,
-          "ties": 0,
-          "wins": 1
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 100.35,
-              "playoff": false,
-              "score": 76.1,
-              "week": 5,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 100.3,
-          "pf": 76.1,
           "ties": 0,
           "wins": 0
         },
@@ -13650,6 +11546,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -13681,84 +11578,6 @@
       },
       "display_name": "Kenny Erickson",
       "h2h": {
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 74.55,
-              "playoff": false,
-              "score": 130.45,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 109.65,
-              "playoff": false,
-              "score": 106.15,
-              "week": 12,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 184.2,
-          "pf": 236.6,
-          "ties": 0,
-          "wins": 1
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 72.65,
-              "playoff": false,
-              "score": 95.5,
-              "week": 9,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 72.7,
-          "pf": 95.5,
-          "ties": 0,
-          "wins": 1
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 106.8,
-              "playoff": false,
-              "score": 108.75,
-              "week": 3,
-              "year": 2016
-            },
-            {
-              "opp_score": 92.6,
-              "playoff": true,
-              "score": 90.95,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 199.4,
-          "pf": 199.7,
-          "ties": 0,
-          "wins": 1
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 52.6,
-              "playoff": false,
-              "score": 68.1,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 52.6,
-          "pf": 68.1,
-          "ties": 0,
-          "wins": 1
-        },
         "jacob-stegman": {
           "games": [
             {
@@ -13797,22 +11616,6 @@
           "pf": 87.2,
           "ties": 0,
           "wins": 0
-        },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 85.4,
-              "playoff": false,
-              "score": 108.15,
-              "week": 5,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 85.4,
-          "pf": 108.2,
-          "ties": 0,
-          "wins": 1
         },
         "josh-s": {
           "games": [
@@ -13899,6 +11702,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -14148,6 +11952,7 @@
       ]
     },
     {
+      "all_time_eligible": false,
       "by_season": [
         {
           "earnings": 0,
@@ -14179,61 +11984,6 @@
       },
       "display_name": "Megan Stegman",
       "h2h": {
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 107.45,
-              "playoff": false,
-              "score": 116.75,
-              "week": 11,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 107.5,
-          "pf": 116.8,
-          "ties": 0,
-          "wins": 1
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 76.5,
-              "playoff": false,
-              "score": 135.9,
-              "week": 3,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 76.5,
-          "pf": 135.9,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 104.65,
-              "playoff": false,
-              "score": 105.5,
-              "week": 10,
-              "year": 2017
-            },
-            {
-              "opp_score": 95.5,
-              "playoff": true,
-              "score": 158.35,
-              "week": 16,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 200.2,
-          "pf": 263.9,
-          "ties": 0,
-          "wins": 2
-        },
         "gabby": {
           "games": [
             {
@@ -14397,6 +12147,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -14624,144 +12375,6 @@
           "ties": 0,
           "wins": 5
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 113.3,
-              "playoff": false,
-              "score": 146.95,
-              "week": 8,
-              "year": 2017
-            },
-            {
-              "opp_score": 155.4,
-              "playoff": false,
-              "score": 144.0,
-              "week": 1,
-              "year": 2018
-            },
-            {
-              "opp_score": 167.85,
-              "playoff": false,
-              "score": 164.0,
-              "week": 12,
-              "year": 2018
-            },
-            {
-              "opp_score": 179.2,
-              "playoff": true,
-              "score": 137.45,
-              "week": 16,
-              "year": 2018
-            }
-          ],
-          "losses": 3,
-          "pa": 615.8,
-          "pf": 592.4,
-          "ties": 0,
-          "wins": 1
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 121.35,
-              "playoff": false,
-              "score": 116.55,
-              "week": 10,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 121.3,
-          "pf": 116.5,
-          "ties": 0,
-          "wins": 0
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 134.45,
-              "playoff": false,
-              "score": 115.7,
-              "week": 11,
-              "year": 2017
-            },
-            {
-              "opp_score": 116.7,
-              "playoff": false,
-              "score": 198.4,
-              "week": 4,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 251.1,
-          "pf": 314.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 91.65,
-              "playoff": false,
-              "score": 154.9,
-              "week": 7,
-              "year": 2017
-            },
-            {
-              "opp_score": 93.7,
-              "playoff": true,
-              "score": 146.95,
-              "week": 14,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 185.4,
-          "pf": 301.9,
-          "ties": 0,
-          "wins": 2
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 124.7,
-              "playoff": false,
-              "score": 111.35,
-              "week": 7,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 124.7,
-          "pf": 111.3,
-          "ties": 0,
-          "wins": 0
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 81.35,
-              "playoff": false,
-              "score": 118.15,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 94.2,
-              "playoff": false,
-              "score": 83.35,
-              "week": 12,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 175.6,
-          "pf": 201.5,
-          "ties": 0,
-          "wins": 1
-        },
         "bob": {
           "games": [
             {
@@ -14861,38 +12474,6 @@
           "pf": 2344.8,
           "ties": 0,
           "wins": 4
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 120.15,
-              "playoff": false,
-              "score": 128.2,
-              "week": 6,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 120.2,
-          "pf": 128.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 53.95,
-              "playoff": false,
-              "score": 109.5,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 54.0,
-          "pf": 109.5,
-          "ties": 0,
-          "wins": 1
         },
         "elliut-fonseca": {
           "games": [
@@ -15333,29 +12914,6 @@
           "ties": 0,
           "wins": 4
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 108.35,
-              "playoff": false,
-              "score": 103.7,
-              "week": 3,
-              "year": 2016
-            },
-            {
-              "opp_score": 86.2,
-              "playoff": true,
-              "score": 60.05,
-              "week": 15,
-              "year": 2016
-            }
-          ],
-          "losses": 2,
-          "pa": 194.6,
-          "pf": 163.8,
-          "ties": 0,
-          "wins": 0
-        },
         "josh-s": {
           "games": [
             {
@@ -15585,68 +13143,6 @@
           "pf": 702.7,
           "ties": 0,
           "wins": 3
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 110.55,
-              "playoff": false,
-              "score": 124.3,
-              "week": 8,
-              "year": 2016
-            },
-            {
-              "opp_score": 95.4,
-              "playoff": true,
-              "score": 120.7,
-              "week": 16,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 205.9,
-          "pf": 245.0,
-          "ties": 0,
-          "wins": 2
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 116.7,
-              "playoff": false,
-              "score": 105.25,
-              "week": 10,
-              "year": 2019
-            },
-            {
-              "opp_score": 104.7,
-              "playoff": true,
-              "score": 162.8,
-              "week": 14,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 221.4,
-          "pf": 268.1,
-          "ties": 0,
-          "wins": 1
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 107.8,
-              "playoff": false,
-              "score": 134.5,
-              "week": 6,
-              "year": 2017
-            }
-          ],
-          "losses": 0,
-          "pa": 107.8,
-          "pf": 134.5,
-          "ties": 0,
-          "wins": 1
         },
         "nicole": {
           "games": [
@@ -15958,6 +13454,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -16551,6 +14048,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -16764,137 +14262,6 @@
           "ties": 0,
           "wins": 3
         },
-        "alyssa-roder": {
-          "games": [
-            {
-              "opp_score": 118.35,
-              "playoff": false,
-              "score": 123.25,
-              "week": 2,
-              "year": 2017
-            },
-            {
-              "opp_score": 96.55,
-              "playoff": false,
-              "score": 107.45,
-              "week": 13,
-              "year": 2017
-            },
-            {
-              "opp_score": 126.25,
-              "playoff": false,
-              "score": 164.15,
-              "week": 5,
-              "year": 2018
-            }
-          ],
-          "losses": 0,
-          "pa": 341.1,
-          "pf": 394.9,
-          "ties": 0,
-          "wins": 3
-        },
-        "andrew-hanson": {
-          "games": [
-            {
-              "opp_score": 81.6,
-              "playoff": false,
-              "score": 117.15,
-              "week": 4,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 81.6,
-          "pf": 117.2,
-          "ties": 0,
-          "wins": 1
-        },
-        "anna-scherber": {
-          "games": [
-            {
-              "opp_score": 111.0,
-              "playoff": false,
-              "score": 153.2,
-              "week": 8,
-              "year": 2017
-            },
-            {
-              "opp_score": 89.3,
-              "playoff": false,
-              "score": 96.7,
-              "week": 8,
-              "year": 2018
-            },
-            {
-              "opp_score": 115.9,
-              "playoff": true,
-              "score": 95.85,
-              "week": 15,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 316.2,
-          "pf": 345.8,
-          "ties": 0,
-          "wins": 2
-        },
-        "austin-ahner": {
-          "games": [
-            {
-              "opp_score": 116.9,
-              "playoff": false,
-              "score": 109.45,
-              "week": 11,
-              "year": 2017
-            }
-          ],
-          "losses": 1,
-          "pa": 116.9,
-          "pf": 109.5,
-          "ties": 0,
-          "wins": 0
-        },
-        "ben-flaig": {
-          "games": [
-            {
-              "opp_score": 127.0,
-              "playoff": false,
-              "score": 125.3,
-              "week": 1,
-              "year": 2016
-            },
-            {
-              "opp_score": 94.1,
-              "playoff": false,
-              "score": 63.2,
-              "week": 12,
-              "year": 2016
-            }
-          ],
-          "losses": 2,
-          "pa": 221.1,
-          "pf": 188.5,
-          "ties": 0,
-          "wins": 0
-        },
-        "billy-connell": {
-          "games": [
-            {
-              "opp_score": 103.7,
-              "playoff": false,
-              "score": 95.3,
-              "week": 6,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 103.7,
-          "pf": 95.3,
-          "ties": 0,
-          "wins": 0
-        },
         "bob": {
           "games": [
             {
@@ -16994,45 +14361,6 @@
           "pf": 2333.9,
           "ties": 0,
           "wins": 5
-        },
-        "cami-anderson": {
-          "games": [
-            {
-              "opp_score": 155.95,
-              "playoff": false,
-              "score": 129.15,
-              "week": 10,
-              "year": 2018
-            }
-          ],
-          "losses": 1,
-          "pa": 155.9,
-          "pf": 129.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "danna-hayes": {
-          "games": [
-            {
-              "opp_score": 87.5,
-              "playoff": false,
-              "score": 95.35,
-              "week": 5,
-              "year": 2016
-            },
-            {
-              "opp_score": 75.1,
-              "playoff": true,
-              "score": 73.8,
-              "week": 14,
-              "year": 2016
-            }
-          ],
-          "losses": 1,
-          "pa": 162.6,
-          "pf": 169.1,
-          "ties": 0,
-          "wins": 1
         },
         "elliut-fonseca": {
           "games": [
@@ -17459,22 +14787,6 @@
           "ties": 0,
           "wins": 4
         },
-        "jordan-hayes": {
-          "games": [
-            {
-              "opp_score": 55.0,
-              "playoff": false,
-              "score": 110.7,
-              "week": 8,
-              "year": 2016
-            }
-          ],
-          "losses": 0,
-          "pa": 55.0,
-          "pf": 110.7,
-          "ties": 0,
-          "wins": 1
-        },
         "josh-s": {
           "games": [
             {
@@ -17746,68 +15058,6 @@
           "pf": 844.0,
           "ties": 0,
           "wins": 3
-        },
-        "kenny-erickson": {
-          "games": [
-            {
-              "opp_score": 133.95,
-              "playoff": false,
-              "score": 128.05,
-              "week": 2,
-              "year": 2016
-            },
-            {
-              "opp_score": 89.5,
-              "playoff": false,
-              "score": 85.8,
-              "week": 13,
-              "year": 2016
-            }
-          ],
-          "losses": 2,
-          "pa": 223.4,
-          "pf": 213.9,
-          "ties": 0,
-          "wins": 0
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 159.6,
-              "playoff": false,
-              "score": 153.2,
-              "week": 9,
-              "year": 2019
-            }
-          ],
-          "losses": 1,
-          "pa": 159.6,
-          "pf": 153.2,
-          "ties": 0,
-          "wins": 0
-        },
-        "megan-stegman": {
-          "games": [
-            {
-              "opp_score": 139.8,
-              "playoff": false,
-              "score": 123.05,
-              "week": 9,
-              "year": 2017
-            },
-            {
-              "opp_score": 160.95,
-              "playoff": true,
-              "score": 141.6,
-              "week": 15,
-              "year": 2017
-            }
-          ],
-          "losses": 2,
-          "pa": 300.8,
-          "pf": 264.6,
-          "ties": 0,
-          "wins": 0
         },
         "nick-stegman": {
           "games": [
@@ -18119,6 +15369,7 @@
       ]
     },
     {
+      "all_time_eligible": true,
       "by_season": [
         {
           "earnings": 0,
@@ -18918,22 +16169,6 @@
           "pf": 1176.3,
           "ties": 0,
           "wins": 5
-        },
-        "matthew-kruc": {
-          "games": [
-            {
-              "opp_score": 116.9,
-              "playoff": false,
-              "score": 141.7,
-              "week": 8,
-              "year": 2019
-            }
-          ],
-          "losses": 0,
-          "pa": 116.9,
-          "pf": 141.7,
-          "ties": 0,
-          "wins": 1
         },
         "nick-stegman": {
           "games": [

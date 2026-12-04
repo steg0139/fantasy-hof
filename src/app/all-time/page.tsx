@@ -1,7 +1,8 @@
+import { AllTimeNote } from "@/components/AllTimeNote";
 import { Card, PageHeading } from "@/components/Card";
 import { H2HComparator } from "@/components/H2HComparator";
 import { SortableTable, type Column, type Row } from "@/components/SortableTable";
-import { getOwnersMap, getSeasons } from "@/lib/data";
+import { getAllTimeEligibleIds, getMinSeasonsAllTime, getOwnersMap, getSeasons } from "@/lib/data";
 import { formatRecord } from "@/lib/format";
 import { careerTable, headToHead, pairKey, type H2HSummary } from "@/lib/selectors";
 
@@ -21,7 +22,9 @@ const COLUMNS: Column[] = [
 
 export default function AllTimePage() {
   const seasons = getSeasons();
-  const table = careerTable(seasons, getOwnersMap());
+  const eligible = getAllTimeEligibleIds();
+  const minSeasons = getMinSeasonsAllTime();
+  const table = careerTable(seasons, getOwnersMap()).filter((r) => eligible.has(r.manager));
   const rows: Row[] = table.map((r) => ({
     id: r.manager,
     name: r.display_name,
@@ -54,6 +57,7 @@ export default function AllTimePage() {
         subtitle="Career totals. Net profit is gross earnings minus entry fees paid since 2020."
       />
       <Card>
+        <AllTimeNote minSeasons={minSeasons} className="mb-3" />
         <SortableTable
           caption="All-time manager standings"
           columns={COLUMNS}

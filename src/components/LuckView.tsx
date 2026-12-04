@@ -1,6 +1,7 @@
 "use client";
 import { ManagerLink } from "./ManagerLink";
 
+import { AllTimeNote } from "./AllTimeNote";
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
 import { SortableTable, type Column, type Row } from "./SortableTable";
@@ -96,11 +97,13 @@ export type LuckAllTimeRow = {
 export function LuckView({
   seasons,
   allTime,
+  minSeasons,
   luckiest,
   unluckiest,
 }: {
   seasons: LuckSeasonView[];
   allTime: LuckAllTimeRow[];
+  minSeasons: number;
   luckiest: LuckPickView | null;
   unluckiest: LuckPickView | null;
 }) {
@@ -112,6 +115,7 @@ export function LuckView({
       </div>
       {seasons.length > 0 ? <LuckSeasonTable seasons={seasons} /> : <EmptyState>No seasons yet.</EmptyState>}
       <Card title="All-time luck by manager">
+        <AllTimeNote minSeasons={minSeasons} className="mb-3" />
         <SortableTable
           caption="All-time luck by manager"
           columns={ALL_TIME_COLUMNS}

@@ -83,6 +83,11 @@ export const getLegacyOverrides = (): LegacyOverrides =>
   legacyOverrides as unknown as LegacyOverrides;
 export const getLore = (): Lore => lore as Lore;
 
+/** Seasons a manager needs to appear in all-time and rivalry stats (MIN_SEASONS_ALL_TIME in the generator). */
+export const getMinSeasonsAllTime = (): number => getRulesFile().all_time.min_seasons;
+/** Manager ids that appear in all-time and rivalry stats. */
+export const getAllTimeEligibleIds = (): Set<string> =>
+  new Set(getManagersFile().managers.filter((m) => m.all_time_eligible).map((m) => m.id));
 export const getSeasons = (): Season[] => getSeasonsFile().seasons;
 export const getSeason = (year: number): Season | undefined =>
   getSeasons().find((s) => s.year === year);

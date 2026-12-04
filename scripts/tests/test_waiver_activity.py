@@ -2,7 +2,7 @@
 import copy
 
 from fixtures import OWNERS_MAP, make_raw
-from hof import fetch, pipeline
+from hof import eligibility, fetch, pipeline
 from hof.normalize import OwnerMatcher, normalize_season
 from hof.waiver_activity import availability, build_all_time, build_season
 
@@ -158,7 +158,8 @@ def test_all_time_totals_leader_counts_records_and_skipped_seasons():
     assert [r["manager"] for r in build_all_time(seasons)] == ["a", "b"]
 
 
-def test_pipeline_output_is_deterministic_and_carries_past_seasons():
+def test_pipeline_output_is_deterministic_and_carries_past_seasons(monkeypatch):
+    monkeypatch.setattr(eligibility, "MIN_SEASONS_ALL_TIME", 2)  # these tests span two seasons
     m25 = model_for({**FILL, 1: FILL[1] + [tx("a", 1, "WAIVER", [item(ADD, 1, 80)], team=1)]})
     m26 = model_for({**FILL, 1: FILL[1] + [tx("b", 1, "FREEAGENT", [item(ADD, 1, 81)], team=1)]}, year=2026)
     overrides = {"seasons": {}}

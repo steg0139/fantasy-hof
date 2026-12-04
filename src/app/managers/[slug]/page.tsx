@@ -6,6 +6,7 @@ import {
   getLineupEfficiencyFile,
   getLuckFile,
   getManagersFile,
+  getMinSeasonsAllTime,
   getOwnersMap,
   getPowerRankingsFile,
   getSeasons,
@@ -42,6 +43,7 @@ export default async function ManagerPage({ params }: { params: Promise<{ slug: 
       lineup: getLineupEfficiencyFile(),
       headToHead: getHeadToHeadFile(),
       power: visiblePowerRankings(getPowerRankingsFile(), currentYear),
+      minSeasons: getMinSeasonsAllTime(),
     },
     slug,
   );

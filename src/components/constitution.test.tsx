@@ -35,6 +35,11 @@ describe("Constitution page", () => {
     expect(out).toContain("at least 3 times");
   });
 
+  it("states the all-time qualification rule from rules.json", () => {
+    expect(getRulesFile().all_time.min_seasons).toBe(3);
+    expect(out).toContain("Who counts in all-time stats");
+    expect(out).toContain("Managers with fewer than 3 seasons are not included.");
+  });
   it("states that highest week counts all weeks and the fee start year", () => {
     expect(out).toContain("counts every week of the season, regular season and playoffs");
     expect(out).toContain("Fees count from 2020 on");

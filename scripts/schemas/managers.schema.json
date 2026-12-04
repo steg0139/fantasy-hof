@@ -45,11 +45,12 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "display_name", "seasons_played", "career", "by_season", "h2h"],
+        "required": ["id", "display_name", "seasons_played", "all_time_eligible", "career", "by_season", "h2h"],
         "properties": {
           "id": {"type": "string"},
           "display_name": {"type": "string"},
           "seasons_played": {"type": "array", "items": {"type": "integer"}},
+          "all_time_eligible": {"type": "boolean"},
           "career": {
             "type": "object",
             "required": ["wins", "losses", "ties", "win_pct", "pf", "pa", "rings", "losers_bracket_titles", "playoff_berths", "gross_earnings", "entry_fees_paid", "net_profit", "median_wins", "median_losses"],

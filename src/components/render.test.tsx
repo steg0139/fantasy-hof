@@ -199,7 +199,7 @@ describe("waiver wire activity", () => {
   const allTime = [
     { manager: "Ann", total: 9, claims: 4, free_agent_adds: 5, seasons_counted: 1, seasons_led: 1, record: "9 (2025)", record_total: 9 },
   ];
-  const view = (seasons: WaiverSeasonView[]) => ({ seasons, allTime, asOf: "2026-12-01T20:58:11Z", currentYear: 2026 });
+  const view = (seasons: WaiverSeasonView[]) => ({ seasons, allTime, asOf: "2026-12-01T20:58:11Z", currentYear: 2026, minSeasons: 3 });
 
   it("states the definition, highlights the leader and shows claims, FA adds and total", () => {
     const out = html(<WaiverActivity view={view([season(2025)])} />);
@@ -251,6 +251,7 @@ describe("waiver wire activity", () => {
     expect(out).toContain("All-time tally");
     expect(out).toContain('aria-sort="descending"');
     expect(out).toContain("Seasons led");
+    expect(out).toContain("Managers with fewer than 3 seasons are not included.");
     expect(out).toContain("9 (2025)");
   });
 

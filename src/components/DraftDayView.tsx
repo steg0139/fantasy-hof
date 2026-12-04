@@ -2,6 +2,7 @@
 import { ManagerLink } from "./ManagerLink";
 import Link from "next/link";
 import { Badge } from "./Badge";
+import { AllTimeNote } from "./AllTimeNote";
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
 import { SortableTable, type Column, type Row } from "./SortableTable";
@@ -32,6 +33,8 @@ export interface DraftDayViewData {
   seasons: DraftBoardSeasonView[];
   /** One row per manager: rounds 1-2 position counts, first-pick averages, unknown picks. */
   tendencies: Row[];
+  /** Seasons a manager needs to be in the tendencies table. */
+  minSeasons: number;
 }
 
 export const POSITION_KEYS = ["QB", "RB", "WR", "TE", "K", "DST"] as const;
@@ -167,6 +170,7 @@ export function DraftDayView({ data }: { data: DraftDayViewData }) {
         ) : null}
       </Card>
       <Card title="Draft tendencies by manager">
+        <AllTimeNote minSeasons={data.minSeasons} className="mb-3" />
         <p className="mb-3 text-sm text-slate-300">
           Players drafted in rounds 1 and 2 by position across every season with a draft, and the average overall
           pick at which each manager took their first QB, TE, K and D/ST. Picks whose position is unknown are left

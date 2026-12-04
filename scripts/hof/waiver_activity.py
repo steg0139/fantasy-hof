@@ -20,7 +20,7 @@ season in progress the newest period is exempt because it may have just started.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 CLAIM_TYPE = "WAIVER"
 FREE_AGENT_TYPE = "FREE_AGENT"
@@ -77,7 +77,7 @@ def build_season(model: Dict[str, Any]) -> Dict[str, Any]:
     return entry
 
 
-def build_all_time(seasons: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> List[Dict[str, Any]]:
     """Per-manager totals over available seasons (the in-progress one included, as a running total).
 
     Season leader counts and the single-season record use finished seasons only, so a
@@ -89,6 +89,8 @@ def build_all_time(seasons: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
             continue
         final = s["status"] == "final"
         for t in s["teams"]:
+            if qualifying is not None and t["manager"] not in qualifying:
+                continue
             r = rows.setdefault(t["manager"], {
                 "manager": t["manager"], "claims": 0, "free_agent_adds": 0, "total": 0,
                 "seasons_counted": 0, "seasons_led": 0, "best_total": 0, "best_year": None})

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { allTimeNoteText } from "./AllTimeNote";
 import { Card } from "./Card";
 import { formatMoney } from "@/lib/format";
 import { PAYOUT_LABELS } from "@/lib/views";
@@ -298,6 +299,16 @@ export function Constitution({
                 rules, including flex and combination slots, and compares it with the lineup started. Players
                 with an unknown position are left out of the best lineup, so the best lineup is a lower bound for those
                 weeks. Seasons without bench data are marked not available.
+              </p>
+            </Rule>
+            <Rule title="Who counts in all-time stats">
+              <p>
+                A manager counts in all-time and rivalry stats after {rules.all_time.min_seasons} seasons with a team,
+                counting the season in progress. Merged accounts count as one manager.{" "}
+                {allTimeNoteText(rules.all_time.min_seasons)} That covers the All-Time page and its head-to-head
+                comparison, nemesis and favorite victim, all-time luck, lineup efficiency, waiver moves and median
+                tables, draft tendencies and the managers ranking. Single-season results, trophies, weekly awards, the
+                record book and draft boards still include everyone, and every manager keeps a profile page.
               </p>
             </Rule>
             <Rule title="Head-to-head">

@@ -353,6 +353,8 @@ export interface Manager {
   id: ManagerId;
   display_name: string;
   seasons_played: number[];
+  /** False when the manager played fewer than rules.all_time.min_seasons seasons. */
+  all_time_eligible: boolean;
   career: ManagerCareer;
   by_season: ManagerSeasonLine[];
   h2h: Record<ManagerId, H2HRecord>;
@@ -734,6 +736,8 @@ export interface RulesFile {
     n_playoff: number;
   };
   power_rankings: { weights: Record<string, number>; form_weeks: number; normalization: string };
+  /** A manager needs this many seasons (the one in progress counts) to appear in all-time and rivalry stats. */
+  all_time: { min_seasons: number };
   head_to_head: { min_games: number };
   records: { top_n: number; fee_start_year: number };
   draft_order: { bracket_first_year: number; non_money_pick_first_year: number };

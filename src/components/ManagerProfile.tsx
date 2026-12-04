@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatMoney, formatPct, formatRecord, formatScore, ordinal } from "@/lib/format";
 import type { ManagerProfile as Profile, ProfileOpponent, ProfileSeason } from "@/lib/managerProfile";
+import { AllTimeNote } from "./AllTimeNote";
 import { Badge } from "./Badge";
 import { Card, EmptyState } from "./Card";
 import { ManagerLink } from "./ManagerLink";
@@ -122,6 +123,7 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
     pf: o.pf,
     pa: o.pa,
   }));
+  const missing = p.all_time_eligible ? "Not available" : "Not included";
   const seasonLine = (s: ProfileSeason | null) =>
     s ? `${s.year}: ${s.record}, ${formatScore(s.pf)} PF` : "No finished seasons";
   return (
@@ -204,7 +206,7 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
           />
           <Stat
             label="Waiver moves"
-            value={p.waiver ? String(p.waiver.total) : "Not available"}
+            value={p.waiver ? String(p.waiver.total) : missing}
             note={p.waiver ? `${p.waiver.claims} claims, ${p.waiver.free_agent_adds} free agent adds, led the league ${p.waiver.seasons_led} times` : undefined}
           />
         </dl>
@@ -219,12 +221,12 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
         <dl className="grid gap-3 sm:grid-cols-2">
           <Stat
             label="Luck index"
-            value={p.luck ? signed(p.luck.luck) : "Not available"}
+            value={p.luck ? signed(p.luck.luck) : missing}
             note={p.luck ? `${p.luck.actual_wins} wins, ${p.luck.expected_wins.toFixed(2)} expected over ${p.luck.seasons} seasons` : undefined}
           />
           <Stat
             label="Lineup efficiency"
-            value={p.lineup ? `${p.lineup.efficiency.toFixed(1)}%` : "Not available"}
+            value={p.lineup ? `${p.lineup.efficiency.toFixed(1)}%` : missing}
             note={p.lineup ? `${formatScore(p.lineup.bench_left)} points left on the bench over ${p.lineup.weeks} weeks` : undefined}
           />
         </dl>
@@ -234,14 +236,19 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
         <h2 id="h2h-heading" className="text-lg font-semibold text-slate-100">
           Head-to-head
         </h2>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <OpponentCard title="Nemesis" o={p.nemesis} min={p.min_games} />
-          <OpponentCard title="Favorite victim" o={p.favorite_victim} min={p.min_games} />
-        </div>
-        <p className="text-sm text-slate-300">
-          Nemesis is the opponent with the worst record against this manager, favorite victim the best. Only opponents met at
-          least {p.min_games} times count. Playoff games are included.
-        </p>
+        {p.all_time_eligible ? (
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <OpponentCard title="Nemesis" o={p.nemesis} min={p.min_games} />
+              <OpponentCard title="Favorite victim" o={p.favorite_victim} min={p.min_games} />
+            </div>
+            <p className="text-sm text-slate-300">
+              Nemesis is the opponent with the worst record against this manager, favorite victim the best. Only opponents met
+              at least {p.min_games} times count. Playoff games are included.
+            </p>
+          </>
+        ) : null}
+        <AllTimeNote minSeasons={p.min_seasons} />
         <Card>
           <SortableTable
             caption={`${p.name} all-time head-to-head`}

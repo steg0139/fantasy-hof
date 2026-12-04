@@ -5,7 +5,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from .brackets import build_bracket
 from .draft_awards import build_draft_awards
-from . import draft_board, lineup
+from . import draft_board, eligibility, lineup
 from .head_to_head import build_head_to_head
 from .rules import build_rules
 from .luck import build_luck
@@ -203,7 +203,8 @@ def build_outputs(
                             ("median", median_seasons)):
             if year_s in carried.get(key, {}):
                 target[year_s] = carried[key][year_s]
-    all_time, totals = all_time_from(median_seasons)
+    qualifying = eligibility.qualifying_managers(all_models)
+    all_time, totals = all_time_from(median_seasons, qualifying)
     prize = overrides.get("seasons", {}).get(str(current_year), {}).get("rules", {}).get(
         "highest_week", DEFAULT_CURRENT_PRIZE)
     # Rows for rebuilt years come from this run only, so fixed mappings drop out.
@@ -219,18 +220,18 @@ def build_outputs(
     m = meta(generated_at, current_year)
     outputs = {
         "seasons": {"meta": m, "seasons": [entries[y] for y in sorted(entries)]},
-        "managers": {"meta": m, "managers": build_managers(all_models, owners_map, totals)},
+        "managers": {"meta": m, "managers": build_managers(all_models, owners_map, totals, qualifying)},
         "records": {"meta": m, "records": build_records(all_models, current_year, prize)},
         "draft_awards": {"meta": m, "seasons": draft},
         "waiver_gems": {"meta": m, "seasons": waivers},
         "waiver_activity": {"meta": m, "seasons": dict(sorted(activity.items())),
-                            "all_time": build_waiver_totals(activity)},
+                            "all_time": build_waiver_totals(activity, qualifying)},
         "median_standings": {"meta": m, "seasons": median_seasons, "all_time": all_time},
-        "lineup_efficiency": {"meta": m, "seasons": dict(sorted(lineups.items())), **lineup.build_all_time(lineups)},
+        "lineup_efficiency": {"meta": m, "seasons": dict(sorted(lineups.items())), **lineup.build_all_time(lineups, qualifying)},
         "draft_board": {"meta": m, "seasons": dict(sorted(boards.items())),
-                        "tendencies": draft_board.build_tendencies(boards)},
-        "luck": {"meta": m, **build_luck(all_models)},
-        "head_to_head": {"meta": m, **build_head_to_head(all_models)},
+                        "tendencies": draft_board.build_tendencies(boards, qualifying)},
+        "luck": {"meta": m, **build_luck(all_models, qualifying)},
+        "head_to_head": {"meta": m, **build_head_to_head(all_models, qualifying)},
         "rules": {"meta": m, **build_rules()},
         "weekly_awards": {"meta": m, "seasons": build_weekly_awards(all_models)},
         "brackets": {"meta": m, "brackets": brackets},

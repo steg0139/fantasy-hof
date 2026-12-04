@@ -4,7 +4,7 @@ import copy
 import pytest
 
 from fixtures import OWNERS_MAP, make_raw
-from hof import fetch, lineup, pipeline, writer
+from hof import eligibility, fetch, lineup, pipeline, writer
 from hof.normalize import OwnerMatcher, normalize_season
 
 QB, RB, WR, TE, K, DST, OP, FLEX, RBWR, WRTE, BENCH, IR = 0, 2, 4, 6, 17, 16, 7, 23, 3, 5, 20, 21
@@ -195,7 +195,8 @@ def test_all_time_sums_available_seasons_and_finds_the_biggest_blunder():
     assert out["biggest_blunder"]["year"] == 2025 and out["biggest_blunder"]["bench_left"] == 15.0
 
 
-def test_carried_past_year_survives_a_current_only_run_and_all_time_is_recomputed():
+def test_carried_past_year_survives_a_current_only_run_and_all_time_is_recomputed(monkeypatch):
+    monkeypatch.setattr(eligibility, "MIN_SEASONS_ALL_TIME", 2)  # these tests span two seasons
     past = model_with({1: {1: [row(1, RB, 10, "RB"), row(2, BENCH, 30, "RB")]}}, year=2025)
     first, _ = pipeline.build_outputs({2025: past}, OWNERS_MAP, {"seasons": {}}, 2026, "T", [])
     carried = {"seasons": {str(e["year"]): e for e in first["seasons"]["seasons"]},

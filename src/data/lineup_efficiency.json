@@ -197,34 +197,6 @@
       "worst_year": 2023
     },
     {
-      "actual": 1868.0,
-      "bench_left": 283.6,
-      "best_efficiency": 86.82,
-      "best_year": 2018,
-      "efficiency": 86.82,
-      "manager": "alyssa-roder",
-      "optimal": 2151.6,
-      "perfect_weeks": 0,
-      "seasons": 1,
-      "weeks": 13,
-      "worst_efficiency": 86.82,
-      "worst_year": 2018
-    },
-    {
-      "actual": 1684.45,
-      "bench_left": 259.65,
-      "best_efficiency": 86.64,
-      "best_year": 2018,
-      "efficiency": 86.64,
-      "manager": "anna-scherber",
-      "optimal": 1944.1,
-      "perfect_weeks": 0,
-      "seasons": 1,
-      "weeks": 13,
-      "worst_efficiency": 86.64,
-      "worst_year": 2018
-    },
-    {
       "actual": 1672.7,
       "bench_left": 272.8,
       "best_efficiency": 85.98,
@@ -237,34 +209,6 @@
       "weeks": 13,
       "worst_efficiency": 85.98,
       "worst_year": 2018
-    },
-    {
-      "actual": 1733.45,
-      "bench_left": 294.75,
-      "best_efficiency": 85.47,
-      "best_year": 2018,
-      "efficiency": 85.47,
-      "manager": "cami-anderson",
-      "optimal": 2028.2,
-      "perfect_weeks": 0,
-      "seasons": 1,
-      "weeks": 13,
-      "worst_efficiency": 85.47,
-      "worst_year": 2018
-    },
-    {
-      "actual": 1515.45,
-      "bench_left": 419.75,
-      "best_efficiency": 78.31,
-      "best_year": 2019,
-      "efficiency": 78.31,
-      "manager": "matthew-kruc",
-      "optimal": 1935.2,
-      "perfect_weeks": 0,
-      "seasons": 1,
-      "weeks": 13,
-      "worst_efficiency": 78.31,
-      "worst_year": 2019
     }
   ],
   "biggest_blunder": {

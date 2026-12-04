@@ -7,7 +7,7 @@ import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
 import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
 import type { DraftBoardSeasonView, DraftDayViewData } from "@/components/DraftDayView";
-import { displayName, getBracketsFile, getDraftBoardFile, getLineupEfficiencyFile, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
+import { displayName, getBracketsFile, getDraftBoardFile, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
 import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
@@ -146,7 +146,13 @@ export function waiverActivityView(): WaiverActivityView {
     record: r.best_year === null ? "–" : `${r.best_total} (${r.best_year})`,
     record_total: r.best_year === null ? null : r.best_total,
   }));
-  return { seasons, allTime, asOf: file.meta.generated_at, currentYear: file.meta.current_year };
+  return {
+    seasons,
+    allTime,
+    asOf: file.meta.generated_at,
+    currentYear: file.meta.current_year,
+    minSeasons: getMinSeasonsAllTime(),
+  };
 }
 
 /** Resolve manager ids to display names for the weekly awards components. */
@@ -216,6 +222,18 @@ export function lineupSeasonViews(): LineupSeasonView[] {
 const DRAFT_POSITIONS = ["QB", "RB", "WR", "TE", "K", "D/ST"] as const;
 const posKey = (p: string) => (p === "D/ST" ? "DST" : p);
 
+/** Rounds 1 and 2 position counts per manager for one season, from its own picks (every manager, not only all-time qualifiers). */
+function earlyByManager(picks: { round: number; manager: string; position: string | null }[]): [string, Record<string, number>][] {
+  const out = new Map<string, Record<string, number>>();
+  for (const p of picks) {
+    if (!p.manager || p.round > 2 || !p.position || !(DRAFT_POSITIONS as readonly string[]).includes(p.position)) continue;
+    const c = out.get(p.manager) ?? {};
+    c[p.position] = (c[p.position] ?? 0) + 1;
+    out.set(p.manager, c);
+  }
+  return [...out.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+}
+
 /** Draft Day page data: the next order (when its draft has not happened yet), boards and tendencies. */
 export function draftDayView(): DraftDayViewData {
   const brackets = getBracketsFile().brackets;
@@ -249,20 +267,19 @@ export function draftDayView(): DraftDayViewData {
         position: p.position ?? "Unknown",
         price: p.price,
       })),
-      early: file.tendencies
-        .filter((t) => t.rounds_1_2.by_year[year])
-        .map((t) => ({
-          id: `${year}-${t.manager}`,
-          manager: displayName(t.manager),
-          mid: t.manager,
-          ...counts(t.rounds_1_2.by_year[year]),
-        })),
+      early: earlyByManager(s.picks).map(([mid, c]) => ({
+        id: `${year}-${mid}`,
+        manager: displayName(mid),
+        mid,
+        ...counts(c),
+      })),
     }))
     .sort((a, b) => a.year - b.year);
   return {
     next_year: upcoming ? upcoming + 1 : null,
     next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), mid: d.manager, confirmed: d.confirmed })),
     seasons,
+    minSeasons: getMinSeasonsAllTime(),
     tendencies: file.tendencies.map((t) => ({
       id: t.manager,
       manager: displayName(t.manager),

@@ -6,7 +6,7 @@ ties against every other team that played) divided by the number of opponents. L
 regular-season games, so luck sums to zero within a season. Byes are not opponents.
 """
 from __future__ import annotations
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 from .normalize import UNMAPPED_PREFIX, decided
 
 DECIMALS = 3
@@ -65,8 +65,9 @@ def _pick(rows: List[Dict[str, Any]], sign: int) -> Optional[Dict[str, Any]]:
     return {k: best[k] for k in ("year", "manager", "team_name", "actual_wins", "expected_wins", "luck")}
 
 
-def build_luck(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
-    """{seasons, all_time, luckiest, unluckiest}. Luckiest and unluckiest only look at finished seasons."""
+def build_luck(seasons: Dict[int, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> Dict[str, Any]:
+    """{seasons, all_time, luckiest, unluckiest}. Luckiest and unluckiest are single-season picks over finished
+    seasons and include every manager. The all-time table only has `qualifying` managers (None means all)."""
     out_seasons: Dict[str, Any] = {}
     totals: Dict[str, Dict[str, Any]] = {}
     final_rows: List[Dict[str, Any]] = []
@@ -86,7 +87,7 @@ def build_luck(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
     all_time = [{
         "manager": m, "seasons": t["seasons"], "games": t["games"], "actual_wins": t["actual"],
         "expected_wins": round(t["expected"], DECIMALS), "luck": round(t["actual"] - t["expected"], DECIMALS),
-    } for m, t in totals.items()]
+    } for m, t in totals.items() if qualifying is None or m in qualifying]
     all_time.sort(key=lambda r: (-r["luck"], r["manager"]))
     return {"seasons": out_seasons, "all_time": all_time,
             "luckiest": _pick(final_rows, 1), "unluckiest": _pick(final_rows, -1)}

@@ -74,12 +74,13 @@ describe("LuckView", () => {
   const pick = { year: 2024, name: "Ann", team_name: "A FC", actual: 10, expected: 7.5, luck: 2.5 };
   it("renders the picks, a captioned season table and the all-time table", () => {
     query = "";
-    const out = html(<LuckView seasons={luckSeasons} allTime={allTime} luckiest={pick} unluckiest={null} />);
+    const out = html(<LuckView seasons={luckSeasons} allTime={allTime} minSeasons={3} luckiest={pick} unluckiest={null} />);
     expect(out).toContain("Luckiest season ever");
     expect(out).toContain("+2.50");
     expect(out).toContain("No finished seasons yet.");
     expect(out).toContain("<caption");
     expect(out).toContain("All-time luck by manager");
+    expect(out).toContain("Managers with fewer than 3 seasons are not included.");
     expect(out).toMatch(/<h2[^>]*>2024 luck by team<\/h2>/);
   });
 });

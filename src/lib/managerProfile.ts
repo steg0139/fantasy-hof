@@ -33,6 +33,8 @@ export interface ProfileSources {
   lineup: LineupEfficiencyFile;
   headToHead: HeadToHeadFile;
   power: PowerRankingsFile | null;
+  /** Seasons a manager needs to appear in all-time and rivalry stats. */
+  minSeasons: number;
 }
 
 export interface ProfileSeason {
@@ -72,6 +74,9 @@ export interface ManagerProfile {
   nemesis: ProfileOpponent | null;
   favorite_victim: ProfileOpponent | null;
   min_games: number;
+  /** False when the manager has too few seasons for all-time stats, nemesis and favorite victim. */
+  all_time_eligible: boolean;
+  min_seasons: number;
   power: PowerRankingRow | null;
 }
 
@@ -121,6 +126,7 @@ export function buildManagerProfile(src: ProfileSources, id: ManagerId): Manager
   const steals = Object.fromEntries(Object.entries(src.draftAwards.seasons).map(([y, d]) => [y, d.steals]));
   const busts = Object.fromEntries(Object.entries(src.draftAwards.seasons).map(([y, d]) => [y, d.busts]));
   const h2h = src.headToHead.managers[id];
+  const eligible = manager?.all_time_eligible ?? true;
   const withName = (l: HeadToHeadLine | null | undefined): ProfileOpponent | null =>
     l ? { ...l, name: name(l.opponent) } : null;
   return {
@@ -141,9 +147,11 @@ export function buildManagerProfile(src: ProfileSources, id: ManagerId): Manager
     h2h: (h2h?.opponents ?? [])
       .map((o) => ({ ...o, name: name(o.opponent) }))
       .sort((a, b) => b.games - a.games || a.name.localeCompare(b.name)),
-    nemesis: withName(h2h?.nemesis),
-    favorite_victim: withName(h2h?.favorite_victim),
+    nemesis: eligible ? withName(h2h?.nemesis) : null,
+    favorite_victim: eligible ? withName(h2h?.favorite_victim) : null,
     min_games: src.headToHead.min_games,
+    all_time_eligible: eligible,
+    min_seasons: src.minSeasons,
     power: src.power?.rankings.find((r) => r.manager === id) ?? null,
   };
 }

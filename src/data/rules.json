@@ -1,4 +1,7 @@
 {
+  "all_time": {
+    "min_seasons": 3
+  },
   "draft_awards": {
     "bust_price": 35,
     "bust_round": 3,

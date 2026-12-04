@@ -12,7 +12,7 @@ Tendencies (all seasons with a draft, per manager, merged owners already applied
 A season without a draft is listed as not available with a reason.
 """
 from __future__ import annotations
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 from .lineup import infer_positions, resolve_position
 from .normalize import UNMAPPED_PREFIX
 
@@ -75,7 +75,7 @@ def build_season(model: Dict[str, Any]) -> Dict[str, Any]:
     return entry
 
 
-def build_tendencies(seasons: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+def build_tendencies(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> List[Dict[str, Any]]:
     mgrs: Dict[str, Dict[str, Any]] = {}
     for year_s in sorted(seasons):
         s = seasons[year_s]
@@ -84,7 +84,7 @@ def build_tendencies(seasons: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]
         first: Dict[str, Dict[str, int]] = {}  # manager -> position -> lowest overall this season
         for r in s["picks"]:
             m = r["manager"]
-            if not m or m.startswith(UNMAPPED_PREFIX):
+            if not m or m.startswith(UNMAPPED_PREFIX) or (qualifying is not None and m not in qualifying):
                 continue
             t = mgrs.setdefault(m, {
                 "manager": m, "seasons": 0, "unknown_positions": 0,

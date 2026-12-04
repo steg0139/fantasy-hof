@@ -3,7 +3,7 @@ import copy
 
 import pytest
 from fixtures import OWNERS_MAP, make_raw
-from hof import draft_board, fetch, pipeline, writer
+from hof import draft_board, eligibility, fetch, pipeline, writer
 from hof.normalize import OwnerMatcher, normalize_season
 
 
@@ -105,7 +105,8 @@ def season_model(year, n_picks, status="final"):
     return m
 
 
-def test_carried_past_year_survives_a_current_only_run_and_tendencies_are_recomputed():
+def test_carried_past_year_survives_a_current_only_run_and_tendencies_are_recomputed(monkeypatch):
+    monkeypatch.setattr(eligibility, "MIN_SEASONS_ALL_TIME", 2)  # these tests span two seasons
     past = season_model(2025, 24)
     first, _ = pipeline.build_outputs({2025: past}, OWNERS_MAP, {"seasons": {}}, 2026, "T", [])
     carried = {"seasons": {str(e["year"]): e for e in first["seasons"]["seasons"]},

@@ -141,26 +141,6 @@
       "total": 23
     },
     {
-      "best_total": 9,
-      "best_year": 2018,
-      "claims": 0,
-      "free_agent_adds": 9,
-      "manager": "cami-anderson",
-      "seasons_counted": 1,
-      "seasons_led": 0,
-      "total": 9
-    },
-    {
-      "best_total": 7,
-      "best_year": 2018,
-      "claims": 0,
-      "free_agent_adds": 7,
-      "manager": "anna-scherber",
-      "seasons_counted": 1,
-      "seasons_led": 0,
-      "total": 7
-    },
-    {
       "best_total": 6,
       "best_year": 2018,
       "claims": 1,
@@ -169,26 +149,6 @@
       "seasons_counted": 1,
       "seasons_led": 0,
       "total": 6
-    },
-    {
-      "best_total": 4,
-      "best_year": 2019,
-      "claims": 2,
-      "free_agent_adds": 2,
-      "manager": "matthew-kruc",
-      "seasons_counted": 1,
-      "seasons_led": 0,
-      "total": 4
-    },
-    {
-      "best_total": 1,
-      "best_year": 2018,
-      "claims": 1,
-      "free_agent_adds": 0,
-      "manager": "alyssa-roder",
-      "seasons_counted": 1,
-      "seasons_led": 0,
-      "total": 1
     }
   ],
   "meta": {

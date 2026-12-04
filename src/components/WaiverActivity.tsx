@@ -4,6 +4,7 @@ import { ManagerLink } from "./ManagerLink";
 import { useState } from "react";
 import { formatCentral } from "@/lib/format";
 import { Badge } from "./Badge";
+import { AllTimeNote } from "./AllTimeNote";
 import { Card, EmptyState } from "./Card";
 import { SortableTable, type Column, type Row } from "./SortableTable";
 
@@ -35,6 +36,8 @@ export interface WaiverActivityView {
   /** ISO time of the last data refresh. */
   asOf: string;
   currentYear: number;
+  /** Seasons a manager needs to be in the all-time tally. */
+  minSeasons: number;
 }
 
 const ALL_TIME_COLUMNS: Column[] = [
@@ -193,6 +196,7 @@ export function WaiverActivity({ view }: { view: WaiverActivityView }) {
       </Card>
 
       <Card title="All-time tally">
+        <AllTimeNote minSeasons={view.minSeasons} className="mb-3" />
         <p className="mb-3 text-sm text-slate-300">
           Totals add up every season with data. Seasons led and the best season count finished seasons only, so
           {` ${view.currentYear}`} adds to the totals but not to those two. Ties credit every tied manager.

@@ -1,8 +1,9 @@
 import { Suspense } from "react";
+import { AllTimeNote } from "@/components/AllTimeNote";
 import { Card, PageHeading } from "@/components/Card";
 import { MedianView, type MedianSeasonView } from "@/components/MedianView";
 import { SortableTable, type Column, type Row } from "@/components/SortableTable";
-import { displayName, getMedianStandingsFile } from "@/lib/data";
+import { displayName, getMedianStandingsFile, getMinSeasonsAllTime } from "@/lib/data";
 
 export const metadata = { title: "Median Lab | Fantasy Football Hall of Fame" };
 
@@ -53,6 +54,7 @@ export default function MedianPage() {
         </Suspense>
       ) : null}
       <Card title="All-time median leaderboard">
+        <AllTimeNote minSeasons={getMinSeasonsAllTime()} className="mb-3" />
         <SortableTable
           caption="All-time median leaderboard"
           columns={COLUMNS}

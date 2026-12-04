@@ -7,7 +7,7 @@ loss. The extra record is added to the actual record. Median rank orders by wins
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from .normalize import decided
 
@@ -86,8 +86,11 @@ def median_seasons_out(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
     return out
 
 
-def all_time_from(seasons_out: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Dict[str, float]]]:
-    """All-time median leaderboard and per-manager totals from per-season output."""
+def all_time_from(
+    seasons_out: Dict[str, Any], qualifying: Optional[Set[str]] = None
+) -> Tuple[List[Dict[str, Any]], Dict[str, Dict[str, float]]]:
+    """All-time median leaderboard (`qualifying` managers only, None means all) and the totals of every
+    manager, which profiles use for their own career line."""
     totals: Dict[str, Dict[str, float]] = {}
     for _year, season in sorted(seasons_out.items()):
         for t in season["teams"]:
@@ -96,6 +99,8 @@ def all_time_from(seasons_out: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Di
             tot["mw"] += t["median"]["w"]; tot["ml"] += t["median"]["l"]
     all_time = []
     for manager, t in sorted(totals.items()):
+        if qualifying is not None and manager not in qualifying:
+            continue
         a_games = t["aw"] + t["al"] + t["at"]
         m_games = t["mw"] + t["ml"] + t["at"]
         a_pct = (t["aw"] + 0.5 * t["at"]) / a_games if a_games else 0.0

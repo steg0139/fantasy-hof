@@ -59,11 +59,12 @@ describe("LineupAllTimeView", () => {
       { id: "ann", name: "Ann", seasons: 2, weeks: 28, bench_left: 120.5, efficiency: 91.2, perfect_weeks: 3, best: "2024 (93.0%)", worst: "2025 (89.0%)" },
     ];
     const biggest = { year: 2024, id: "x", week: 5, name: "Ann", team_name: "A FC", bench_left: 82.5, actual: 100, optimal: 182.5, top_bench: null };
-    const out = html(<LineupAllTimeView rows={rows} biggest={biggest} notAvailable={[{ year: 2016, reason: "No bench rows." }]} />);
+    const out = html(<LineupAllTimeView rows={rows} biggest={biggest} notAvailable={[{ year: 2016, reason: "No bench rows." }]} minSeasons={3} />);
     expect(out).toContain("Biggest bench blunder ever");
     expect(out).toContain("82.5 pts");
     expect(out).toContain("All-time lineup efficiency by manager");
     expect(out).toContain("No bench rows.");
+    expect(out).toContain("Managers with fewer than 3 seasons are not included.");
   });
 });
 

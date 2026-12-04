@@ -1,22 +1,6 @@
 {
   "all_time": [
     {
-      "actual_win_pct": 0.6154,
-      "diff": 0.0385,
-      "manager": "kenny-erickson",
-      "median_losses": 9.0,
-      "median_win_pct": 0.6538,
-      "median_wins": 17.0
-    },
-    {
-      "actual_win_pct": 0.6923,
-      "diff": -0.0769,
-      "manager": "megan-stegman",
-      "median_losses": 10.0,
-      "median_win_pct": 0.6154,
-      "median_wins": 16.0
-    },
-    {
       "actual_win_pct": 0.6087,
       "diff": -0.0036,
       "manager": "josh-s",
@@ -41,14 +25,6 @@
       "median_wins": 131.0
     },
     {
-      "actual_win_pct": 0.6923,
-      "diff": -0.1154,
-      "manager": "cami-anderson",
-      "median_losses": 11.0,
-      "median_win_pct": 0.5769,
-      "median_wins": 15.0
-    },
-    {
       "actual_win_pct": 0.5253,
       "diff": 0.0354,
       "manager": "john-b",
@@ -71,30 +47,6 @@
       "median_losses": 127.0,
       "median_win_pct": 0.5399,
       "median_wins": 149.0
-    },
-    {
-      "actual_win_pct": 0.6923,
-      "diff": -0.1538,
-      "manager": "ben-flaig",
-      "median_losses": 12.0,
-      "median_win_pct": 0.5385,
-      "median_wins": 14.0
-    },
-    {
-      "actual_win_pct": 0.6923,
-      "diff": -0.1538,
-      "manager": "jordan-hayes",
-      "median_losses": 12.0,
-      "median_win_pct": 0.5385,
-      "median_wins": 14.0
-    },
-    {
-      "actual_win_pct": 0.4615,
-      "diff": 0.0385,
-      "manager": "billy-connell",
-      "median_losses": 13.0,
-      "median_win_pct": 0.5,
-      "median_wins": 13.0
     },
     {
       "actual_win_pct": 0.4565,
@@ -129,22 +81,6 @@
       "median_wins": 128.0
     },
     {
-      "actual_win_pct": 0.5,
-      "diff": -0.0385,
-      "manager": "alyssa-roder",
-      "median_losses": 28.0,
-      "median_win_pct": 0.4615,
-      "median_wins": 24.0
-    },
-    {
-      "actual_win_pct": 0.4615,
-      "diff": 0.0,
-      "manager": "andrew-hanson",
-      "median_losses": 14.0,
-      "median_win_pct": 0.4615,
-      "median_wins": 12.0
-    },
-    {
       "actual_win_pct": 0.5051,
       "diff": -0.0455,
       "manager": "john-i",
@@ -177,44 +113,12 @@
       "median_wins": 55.0
     },
     {
-      "actual_win_pct": 0.4615,
-      "diff": -0.0769,
-      "manager": "austin-ahner",
-      "median_losses": 16.0,
-      "median_win_pct": 0.3846,
-      "median_wins": 10.0
-    },
-    {
-      "actual_win_pct": 0.3462,
-      "diff": -0.0192,
-      "manager": "anna-scherber",
-      "median_losses": 35.0,
-      "median_win_pct": 0.3269,
-      "median_wins": 17.0
-    },
-    {
       "actual_win_pct": 0.2821,
       "diff": 0.0256,
       "manager": "kelli-bukwra",
       "median_losses": 54.0,
       "median_win_pct": 0.3077,
       "median_wins": 24.0
-    },
-    {
-      "actual_win_pct": 0.3077,
-      "diff": -0.0385,
-      "manager": "danna-hayes",
-      "median_losses": 19.0,
-      "median_win_pct": 0.2692,
-      "median_wins": 7.0
-    },
-    {
-      "actual_win_pct": 0.1538,
-      "diff": 0.0,
-      "manager": "matthew-kruc",
-      "median_losses": 22.0,
-      "median_win_pct": 0.1538,
-      "median_wins": 4.0
     }
   ],
   "meta": {

@@ -15,7 +15,7 @@ Only regular-season weeks with a decided game count. A season is "not available"
 bench rows (2016 and 2017 hold starters only), because points left on the bench cannot be known then.
 """
 from __future__ import annotations
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 from .normalize import BENCH_SLOTS, UNMAPPED_PREFIX, decided
 IR_SLOT = 21
 BENCH_SLOT = 20
@@ -227,7 +227,7 @@ def _blunder(week: int, r: Dict[str, Any]) -> Dict[str, Any]:
     return {"week": week, "team_id": r["team_id"], "manager": r["manager"], "team_name": r["team_name"],
             "actual": r["actual"], "optimal": r["optimal"], "bench_left": r["bench_left"],
             "top_bench": r["top_bench"]}
-def build_all_time(seasons: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
+def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> Dict[str, Any]:
     """Per manager over available seasons (a season in progress counts as a running total), plus the
     single biggest bench blunder ever (finished and current seasons alike; ties list the earliest first)."""
     totals: Dict[str, Dict[str, Any]] = {}
@@ -237,7 +237,7 @@ def build_all_time(seasons: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
         if not s["available"]:
             continue
         for t in s["teams"]:
-            if t["manager"].startswith(UNMAPPED_PREFIX):
+            if t["manager"].startswith(UNMAPPED_PREFIX) or (qualifying is not None and t["manager"] not in qualifying):
                 continue
             a = totals.setdefault(t["manager"], {
                 "manager": t["manager"], "seasons": 0, "weeks": 0, "actual": 0.0, "optimal": 0.0,

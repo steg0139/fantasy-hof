@@ -38,6 +38,7 @@ const real = (): ProfileSources => ({
   lineup: getLineupEfficiencyFile(),
   headToHead: getHeadToHeadFile(),
   power: getPowerRankingsFile(),
+  minSeasons: 3,
 });
 
 describe("ManagerLink", () => {

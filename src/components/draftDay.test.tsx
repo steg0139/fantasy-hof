@@ -38,6 +38,7 @@ const data = (over: Partial<DraftDayViewData> = {}): DraftDayViewData => ({
   ],
   seasons: [season(2016, false), season(2025, true), season(2026, true)],
   tendencies: [{ id: "ann", manager: "Ann", QB: 2, RB: 1, WR: 0, TE: 0, K: 0, DST: 0, avg_QB: 12.5, avg_TE: null, avg_K: null, avg_DST: null, unknown: 3 }],
+  minSeasons: 3,
   ...over,
 });
 

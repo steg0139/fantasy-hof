@@ -5,7 +5,7 @@ holds the top 5. Season PF records use regular-season points of finished seasons
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from .normalize import UNMAPPED_PREFIX, decided, game_periods
 
@@ -113,8 +113,11 @@ def build_records(
 
 
 def build_managers(
-    seasons: Dict[int, Dict[str, Any]], owners_map: Dict[str, Any], median_totals: Dict[str, Dict[str, float]]
+    seasons: Dict[int, Dict[str, Any]], owners_map: Dict[str, Any], median_totals: Dict[str, Dict[str, float]],
+    qualifying: Optional[Set[str]] = None,
 ) -> List[Dict[str, Any]]:
+    """Every manager with a career line. `all_time_eligible` is False for managers outside `qualifying`
+    (None means everyone qualifies); they keep their own career totals but are not listed as rivals."""
     out = []
     for mid in sorted(owners_map.get("managers", {})):
         info = owners_map["managers"][mid]
@@ -147,7 +150,7 @@ def build_managers(
                 home = g["home"] == t["team_id"]
                 me, opp = (g["home_score"], g["away_score"]) if home else (g["away_score"], g["home_score"])
                 oid = names[g["away"] if home else g["home"]]
-                if oid.startswith(UNMAPPED_PREFIX) or oid == mid:
+                if oid.startswith(UNMAPPED_PREFIX) or oid == mid or (qualifying is not None and oid not in qualifying):
                     continue
                 r = h2h.setdefault(oid, {"wins": 0, "losses": 0, "ties": 0, "pf": 0.0, "pa": 0.0, "games": []})
                 r["wins"] += me > opp; r["losses"] += me < opp; r["ties"] += me == opp
@@ -169,6 +172,7 @@ def build_managers(
         out.append({
             "id": mid, "display_name": info["display_name"],
             "seasons_played": [b["year"] for b in by_season],
+            "all_time_eligible": qualifying is None or mid in qualifying,
             "career": career, "by_season": by_season, "h2h": h2h,
         })
     return out

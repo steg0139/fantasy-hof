@@ -6,10 +6,13 @@ two accounts) count as one manager, and unmapped owners and a manager playing th
 Nemesis is the opponent with the worst win percentage and favorite victim the one with the best, among
 opponents met at least MIN_GAMES times. Ties on percentage go to the opponent with more games, then to the
 lower slug. A tie in a game counts as half a win.
+Managers who played fewer than MIN_SEASONS_ALL_TIME seasons are not rivals: they never appear as an
+opponent row, nemesis or favorite victim, and their own entries have no nemesis or victim. Games between two
+qualifying managers still count in every season, including seasons a non-qualifying manager played in.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from .normalize import UNMAPPED_PREFIX, decided
 
@@ -29,8 +32,8 @@ def _pick(rows: List[Dict[str, Any]], worst: bool) -> Optional[Dict[str, Any]]:
     return sorted(eligible, key=lambda r: (sign * r["win_pct"], -r["games"], r["opponent"]))[0]
 
 
-def build_head_to_head(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
-    """{min_games, managers: {slug: {opponents, nemesis, favorite_victim}}}."""
+def build_head_to_head(seasons: Dict[int, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> Dict[str, Any]:
+    """{min_games, managers: {slug: {opponents, nemesis, favorite_victim}}}. `qualifying` None means everyone."""
     tally: Dict[str, Dict[str, Dict[str, float]]] = {}
 
     def add(me: str, opp: str, mine: float, theirs: float) -> None:
@@ -55,9 +58,13 @@ def build_head_to_head(seasons: Dict[int, Dict[str, Any]]) -> Dict[str, Any]:
     for me in sorted(tally):
         rows = []
         for opp in sorted(tally[me]):
+            if qualifying is not None and opp not in qualifying:
+                continue
             r = tally[me][opp]
             w, l, t = int(r["wins"]), int(r["losses"]), int(r["ties"])
             rows.append({"opponent": opp, "games": w + l + t, "wins": w, "losses": l, "ties": t,
                          "win_pct": _pct(w, l, t), "pf": round(r["pf"], 2), "pa": round(r["pa"], 2)})
-        managers[me] = {"opponents": rows, "nemesis": _pick(rows, True), "favorite_victim": _pick(rows, False)}
+        rival = qualifying is None or me in qualifying
+        managers[me] = {"opponents": rows, "nemesis": _pick(rows, True) if rival else None,
+                        "favorite_victim": _pick(rows, False) if rival else None}
     return {"min_games": MIN_GAMES, "managers": managers}

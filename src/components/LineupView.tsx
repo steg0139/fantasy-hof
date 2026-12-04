@@ -1,5 +1,6 @@
 "use client";
 import { ManagerLink } from "./ManagerLink";
+import { AllTimeNote } from "./AllTimeNote";
 import { Card, EmptyState } from "./Card";
 import { SeasonSelect, yearOptions } from "./SeasonSelect";
 import { SortableTable, type Column, type Row } from "./SortableTable";
@@ -213,15 +214,18 @@ export function LineupAllTimeView({
   rows,
   biggest,
   notAvailable,
+  minSeasons,
 }: {
   rows: LineupAllTimeRowView[];
   biggest: LineupBiggestBlunderView | null;
   notAvailable: { year: number; reason: string | null }[];
+  minSeasons: number;
 }) {
   return (
     <div className="space-y-6">
       <BlunderCard title="Biggest bench blunder ever" blunder={biggest} />
       <Card title="All-time lineup efficiency by manager">
+        <AllTimeNote minSeasons={minSeasons} className="mb-3" />
         <SortableTable
           caption="All-time lineup efficiency by manager"
           columns={ALL_TIME_COLUMNS}
