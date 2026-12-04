@@ -62,3 +62,53 @@ def test_unmapped_and_self_games_are_skipped():
     s = season(games, ["a", "unmapped-77", "a"])
     out = build_head_to_head({2024: s})
     assert out["managers"] == {}
+
+
+def _league():
+    # Only a and b play in 2024. a vs old: 6-0, a vs c: 0-5, a vs b: 2-3 (2-0 in 2023, 0-3 in 2024).
+    s23 = season(rep(6, 1, 4, 9, 1) + rep(5, 3, 1, 9, 1, start=7) + rep(2, 1, 2, 9, 1, start=12),
+                 ["a", "b", "c", "old"])
+    s24 = season(rep(3, 2, 1, 9, 1), ["a", "b"])
+    return {2023: s23, 2024: s24}
+
+
+def test_active_manager_picks_only_from_current_members_but_table_keeps_everyone():
+    a = build_head_to_head(_league(), None, 2024)["managers"]["a"]
+    assert a["rival_pool"] == "current_members"
+    # old (6-0) and c (0-5) are former members, so b at 2-3 is both nemesis and favorite victim.
+    assert a["nemesis"]["opponent"] == "b" and a["favorite_victim"]["opponent"] == "b"
+    assert (a["nemesis"]["wins"], a["nemesis"]["losses"], a["nemesis"]["games"]) == (2, 3, 5)
+    assert {r["opponent"] for r in a["opponents"]} == {"b", "c", "old"}
+
+
+def test_former_manager_keeps_picking_from_every_opponent():
+    out = build_head_to_head(_league(), None, 2024)["managers"]
+    assert out["old"]["rival_pool"] == "all" and out["old"]["nemesis"]["opponent"] == "a"
+    assert out["c"]["rival_pool"] == "all" and out["c"]["favorite_victim"]["opponent"] == "a"
+
+
+def test_active_manager_whose_only_rival_is_a_former_member_has_none():
+    seasons = {2023: season(rep(5, 1, 2, 9, 1), ["a", "old"]), 2024: season([], ["a", "b"])}
+    a = build_head_to_head(seasons, None, 2024)["managers"]["a"]
+    assert a["nemesis"] is None and a["favorite_victim"] is None
+    assert [r["opponent"] for r in a["opponents"]] == ["old"]
+
+
+def test_rollover_recomputes_active_members_from_the_current_season():
+    league = _league()
+    # In 2023 everyone is active: old is a's victim and c the nemesis.
+    pre = build_head_to_head({2023: league[2023]}, None, 2023)["managers"]["a"]
+    assert pre["favorite_victim"]["opponent"] == "old" and pre["nemesis"]["opponent"] == "c"
+    # In 2025 old and c return and b is gone, so b drops out and old and c are candidates again.
+    league[2025] = season([], ["a", "old", "c"])
+    post = build_head_to_head(league, None, 2025)["managers"]["a"]
+    assert post["favorite_victim"]["opponent"] == "old" and post["nemesis"]["opponent"] == "c"
+    # A current year with no season yet makes nobody active, so the former-manager rule applies.
+    none = build_head_to_head(league, None, 2026)["managers"]["a"]
+    assert none["rival_pool"] == "all" and none["favorite_victim"]["opponent"] == "old"
+
+
+def test_qualifying_filter_still_applies_for_active_managers():
+    # b is active but not qualifying, so the active manager a falls back to nothing (old is former).
+    a = build_head_to_head(_league(), {"a", "c", "old"}, 2024)["managers"]["a"]
+    assert a["nemesis"] is None and a["favorite_victim"] is None

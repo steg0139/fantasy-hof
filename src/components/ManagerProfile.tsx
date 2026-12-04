@@ -80,9 +80,9 @@ function FinishTrend({ seasons }: { seasons: ProfileSeason[] }) {
   );
 }
 
-function OpponentCard({ title, o, min }: { title: string; o: ProfileOpponent | null; min: number }) {
+function OpponentCard({ title, o, min, current }: { title: string; o: ProfileOpponent | null; min: number; current: boolean }) {
   return (
-    <Card title={title}>
+    <Card title={current ? `${title} (among current members)` : title}>
       {o ? (
         <>
           <p className="text-xl font-bold text-slate-100">
@@ -93,7 +93,7 @@ function OpponentCard({ title, o, min }: { title: string; o: ProfileOpponent | n
           </p>
         </>
       ) : (
-        <EmptyState>No opponent met at least {min} times yet.</EmptyState>
+        <EmptyState>{current ? `No current member met at least ${min} times yet.` : `No opponent met at least ${min} times yet.`}</EmptyState>
       )}
     </Card>
   );
@@ -239,12 +239,16 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
         {p.all_time_eligible ? (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <OpponentCard title="Nemesis" o={p.nemesis} min={p.min_games} />
-              <OpponentCard title="Favorite victim" o={p.favorite_victim} min={p.min_games} />
+              <OpponentCard title="Nemesis" o={p.nemesis} min={p.min_games} current={p.rival_pool === "current_members"} />
+              <OpponentCard title="Favorite victim" o={p.favorite_victim} min={p.min_games} current={p.rival_pool === "current_members"} />
             </div>
             <p className="text-sm text-slate-300">
               Nemesis is the opponent with the worst record against this manager, favorite victim the best. Only opponents met
-              at least {p.min_games} times, who themselves have {p.min_seasons} or more seasons, count. Playoff games are included.
+              at least {p.min_games} times, who themselves have {p.min_seasons} or more seasons, count.
+              {p.rival_pool === "current_members"
+                ? " Because this manager has a team this season, only opponents who also have a team this season are considered."
+                : ""}{" "}
+              Playoff games are included. The table below lists every opponent.
             </p>
           </>
         ) : null}

@@ -74,6 +74,8 @@ export interface ManagerProfile {
   nemesis: ProfileOpponent | null;
   favorite_victim: ProfileOpponent | null;
   min_games: number;
+  /** "current_members" for a manager with a team this season: nemesis and victim come only from current members. */
+  rival_pool: "current_members" | "all";
   /** False when the manager has too few seasons for all-time stats, nemesis and favorite victim. */
   all_time_eligible: boolean;
   min_seasons: number;
@@ -150,6 +152,7 @@ export function buildManagerProfile(src: ProfileSources, id: ManagerId): Manager
     nemesis: eligible ? withName(h2h?.nemesis) : null,
     favorite_victim: eligible ? withName(h2h?.favorite_victim) : null,
     min_games: src.headToHead.min_games,
+    rival_pool: h2h?.rival_pool ?? "all",
     all_time_eligible: eligible,
     min_seasons: src.minSeasons,
     power: src.power?.rankings.find((r) => r.manager === id) ?? null,

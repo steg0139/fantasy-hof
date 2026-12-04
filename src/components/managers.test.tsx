@@ -99,6 +99,26 @@ describe("manager profile pages", () => {
     }
   });
 
+  it("picks an active manager's nemesis and victim only from current members and labels them", async () => {
+    const h2h = getHeadToHeadFile();
+    const current = getSeasons().find((s) => s.year === h2h.meta.current_year);
+    const active = new Set((current?.teams ?? []).map((t) => t.manager));
+    expect(active.size).toBeGreaterThan(0);
+    for (const [id, h] of Object.entries(h2h.managers)) {
+      expect(h.rival_pool).toBe(active.has(id) ? "current_members" : "all");
+      if (!active.has(id)) continue;
+      for (const o of [h.nemesis, h.favorite_victim]) if (o) expect(active.has(o.opponent)).toBe(true);
+    }
+    const id = [...active].find((m) => h2h.managers[m]?.nemesis)!;
+    const out = html(await ManagerPage({ params: Promise.resolve({ slug: id }) }));
+    expect(out).toContain("Nemesis (among current members)");
+    expect(out).toContain("Favorite victim (among current members)");
+    const former = Object.entries(h2h.managers).find(([m, h]) => !active.has(m) && h.nemesis)?.[0];
+    if (former) {
+      const page = html(await ManagerPage({ params: Promise.resolve({ slug: former }) }));
+      expect(page).not.toContain("(among current members)");
+    }
+  });
   it("renders a manager with no data without crashing", () => {
     const src = real();
     const empty: ProfileSources = {

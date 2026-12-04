@@ -57,7 +57,9 @@
       }
     },
     "all_time": {"type": "object", "required": ["min_seasons"], "properties": {"min_seasons": {"type": "integer"}}},
-    "head_to_head": {"type": "object", "required": ["min_games"], "properties": {"min_games": {"type": "integer"}}},
+    "head_to_head": {"type": "object", "required": ["min_games", "active_managers_use_current_members"],
+                     "properties": {"min_games": {"type": "integer"},
+                                    "active_managers_use_current_members": {"type": "boolean"}}},
     "records": {
       "type": "object",
       "required": ["top_n", "fee_start_year"],

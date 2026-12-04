@@ -316,7 +316,10 @@ export function Constitution({
                 Every decided game counts, regular season and playoffs. A manager&apos;s nemesis is the opponent with the
                 worst record against them and the favorite victim the one with the best, among opponents met at least{" "}
                 {rules.head_to_head.min_games} times who also have {rules.all_time.min_seasons} or more seasons. A manager with
-                no such opponent has no nemesis or favorite victim.
+                a team this season only gets a nemesis or favorite victim from opponents who also have a team this season
+                (even a .500 record can be the nemesis), so these change as members come and go. A former manager picks
+                from every qualifying opponent. A manager with no such opponent has no nemesis or favorite victim. The
+                head-to-head table on each profile still lists every opponent.
               </p>
             </Rule>
             <Rule title="Power rankings">

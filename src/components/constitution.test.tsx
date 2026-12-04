@@ -34,6 +34,8 @@ describe("Constitution page", () => {
     expect(out).toContain("10,000 simulated seasons");
     expect(getRulesFile().head_to_head.min_games).toBe(5);
     expect(out).toContain("at least 5 times");
+    expect(getRulesFile().head_to_head.active_managers_use_current_members).toBe(true);
+    expect(out).toContain("opponents who also have a team this season");
   });
 
   it("states the all-time qualification rule from rules.json", () => {

@@ -704,6 +704,8 @@ export interface HeadToHeadManager {
   nemesis: HeadToHeadLine | null;
   /** Best win percentage against an opponent met at least min_games times. */
   favorite_victim: HeadToHeadLine | null;
+  /** "current_members" when the manager has a team this season (rivals come only from current members), else "all". */
+  rival_pool: "current_members" | "all";
 }
 export interface HeadToHeadFile {
   meta: Meta;
@@ -738,7 +740,7 @@ export interface RulesFile {
   power_rankings: { weights: Record<string, number>; form_weeks: number; normalization: string };
   /** A manager needs this many seasons (the one in progress counts) to appear in all-time and rivalry stats. */
   all_time: { min_seasons: number };
-  head_to_head: { min_games: number };
+  head_to_head: { min_games: number; active_managers_use_current_members: boolean };
   records: { top_n: number; fee_start_year: number };
   draft_order: { bracket_first_year: number; non_money_pick_first_year: number };
 }

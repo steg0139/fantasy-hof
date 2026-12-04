@@ -23,6 +23,7 @@
     "non_money_pick_first_year": 2026
   },
   "head_to_head": {
+    "active_managers_use_current_members": true,
     "min_games": 5
   },
   "meta": {

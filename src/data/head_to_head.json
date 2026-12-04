@@ -142,7 +142,8 @@
           "win_pct": 0.2222,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "alyssa-roder": {
       "favorite_victim": null,
@@ -238,7 +239,8 @@
           "win_pct": 0.0,
           "wins": 0
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "andrew-hanson": {
       "favorite_victim": null,
@@ -304,7 +306,8 @@
           "win_pct": 0.0,
           "wins": 0
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "anna-scherber": {
       "favorite_victim": null,
@@ -400,7 +403,8 @@
           "win_pct": 0.3333,
           "wins": 1
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "austin-ahner": {
       "favorite_victim": null,
@@ -486,7 +490,8 @@
           "win_pct": 1.0,
           "wins": 1
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "ben-flaig": {
       "favorite_victim": null,
@@ -552,7 +557,8 @@
           "win_pct": 1.0,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "billy-connell": {
       "favorite_victim": null,
@@ -618,7 +624,8 @@
           "win_pct": 1.0,
           "wins": 1
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "bob": {
       "favorite_victim": {
@@ -782,7 +789,8 @@
           "win_pct": 0.7143,
           "wins": 10
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "cami-anderson": {
       "favorite_victim": null,
@@ -878,7 +886,8 @@
           "win_pct": 1.0,
           "wins": 1
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "danna-hayes": {
       "favorite_victim": null,
@@ -944,7 +953,8 @@
           "win_pct": 0.5,
           "wins": 1
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "elliut-fonseca": {
       "favorite_victim": {
@@ -1078,7 +1088,8 @@
           "win_pct": 0.2857,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "gabby": {
       "favorite_victim": {
@@ -1232,7 +1243,8 @@
           "win_pct": 0.6667,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "jacob-stegman": {
       "favorite_victim": {
@@ -1246,14 +1258,14 @@
         "wins": 6
       },
       "nemesis": {
-        "games": 5,
-        "losses": 4,
-        "opponent": "elliut-fonseca",
-        "pa": 1076.3,
-        "pf": 944.65,
+        "games": 15,
+        "losses": 9,
+        "opponent": "john-i",
+        "pa": 3106.85,
+        "pf": 3000.35,
         "ties": 0,
-        "win_pct": 0.2,
-        "wins": 1
+        "win_pct": 0.4,
+        "wins": 6
       },
       "opponents": [
         {
@@ -1396,7 +1408,8 @@
           "win_pct": 0.5,
           "wins": 5
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "john-b": {
       "favorite_victim": {
@@ -1550,7 +1563,8 @@
           "win_pct": 0.3636,
           "wins": 4
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "john-i": {
       "favorite_victim": {
@@ -1704,7 +1718,8 @@
           "win_pct": 0.4615,
           "wins": 6
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "jon-stegman": {
       "favorite_victim": {
@@ -1848,7 +1863,8 @@
           "win_pct": 0.0,
           "wins": 0
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "jordan-hayes": {
       "favorite_victim": null,
@@ -1914,18 +1930,19 @@
           "win_pct": 0.0,
           "wins": 0
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "josh-s": {
       "favorite_victim": {
-        "games": 5,
-        "losses": 1,
-        "opponent": "elliut-fonseca",
-        "pa": 992.0,
-        "pf": 1123.3,
+        "games": 11,
+        "losses": 3,
+        "opponent": "zach",
+        "pa": 1806.7,
+        "pf": 2083.8,
         "ties": 0,
-        "win_pct": 0.8,
-        "wins": 4
+        "win_pct": 0.7273,
+        "wins": 8
       },
       "nemesis": {
         "games": 10,
@@ -2078,7 +2095,8 @@
           "win_pct": 0.7273,
           "wins": 8
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "kathleen": {
       "favorite_victim": {
@@ -2242,7 +2260,8 @@
           "win_pct": 0.2857,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "kelli-bukwra": {
       "favorite_victim": {
@@ -2346,7 +2365,8 @@
           "win_pct": 0.5,
           "wins": 3
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "kenny-erickson": {
       "favorite_victim": null,
@@ -2412,7 +2432,8 @@
           "win_pct": 1.0,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "matthew-kruc": {
       "favorite_victim": null,
@@ -2528,7 +2549,8 @@
           "win_pct": 0.0,
           "wins": 0
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "megan-stegman": {
       "favorite_victim": null,
@@ -2614,7 +2636,8 @@
           "win_pct": 1.0,
           "wins": 2
         }
-      ]
+      ],
+      "rival_pool": "all"
     },
     "nick-stegman": {
       "favorite_victim": {
@@ -2778,7 +2801,8 @@
           "win_pct": 0.5,
           "wins": 7
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "nicole": {
       "favorite_victim": {
@@ -2912,7 +2936,8 @@
           "win_pct": 0.6,
           "wins": 3
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "ryan-b": {
       "favorite_victim": {
@@ -3076,7 +3101,8 @@
           "win_pct": 0.4167,
           "wins": 5
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     },
     "zach": {
       "favorite_victim": {
@@ -3230,7 +3256,8 @@
           "win_pct": 0.5833,
           "wins": 7
         }
-      ]
+      ],
+      "rival_pool": "current_members"
     }
   },
   "meta": {

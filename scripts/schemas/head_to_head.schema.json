@@ -35,11 +35,12 @@
       "type": "object",
       "additionalProperties": {
         "type": "object",
-        "required": ["opponents", "nemesis", "favorite_victim"],
+        "required": ["opponents", "nemesis", "favorite_victim", "rival_pool"],
         "properties": {
           "opponents": {"type": "array", "items": {"$ref": "#/definitions/line"}},
           "nemesis": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/line"}]},
-          "favorite_victim": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/line"}]}
+          "favorite_victim": {"anyOf": [{"type": "null"}, {"$ref": "#/definitions/line"}]},
+          "rival_pool": {"enum": ["current_members", "all"]}
         }
       }
     }

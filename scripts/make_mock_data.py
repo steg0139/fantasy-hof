@@ -496,7 +496,7 @@ def build_all() -> Dict[str, Any]:
         "brackets": {"meta": meta(), "brackets": brackets_out},
         "median_standings": medians["file"],
         "luck": {"meta": meta(), **build_luck(models)},
-        "head_to_head": {"meta": meta(), **build_head_to_head(models)},
+        "head_to_head": {"meta": meta(), **build_head_to_head(models, None, CURRENT_YEAR)},
         "rules": {"meta": meta(), **build_rules()},
         "weekly_awards": {"meta": meta(), "seasons": build_weekly_awards(models)},
         "lineup_efficiency": {"meta": meta(), "seasons": {}, "all_time": [], "biggest_blunder": None},

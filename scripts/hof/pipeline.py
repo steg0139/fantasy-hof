@@ -231,7 +231,7 @@ def build_outputs(
         "draft_board": {"meta": m, "seasons": dict(sorted(boards.items())),
                         "tendencies": draft_board.build_tendencies(boards, qualifying)},
         "luck": {"meta": m, **build_luck(all_models, qualifying)},
-        "head_to_head": {"meta": m, **build_head_to_head(all_models, qualifying)},
+        "head_to_head": {"meta": m, **build_head_to_head(all_models, qualifying, current_year)},
         "rules": {"meta": m, **build_rules()},
         "weekly_awards": {"meta": m, "seasons": build_weekly_awards(all_models)},
         "brackets": {"meta": m, "brackets": brackets},
