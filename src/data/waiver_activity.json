@@ -3,22 +3,22 @@
     {
       "best_total": 73,
       "best_year": 2024,
-      "claims": 303,
+      "claims": 304,
       "free_agent_adds": 192,
       "manager": "josh-s",
       "seasons_counted": 9,
       "seasons_led": 8,
-      "total": 495
+      "total": 496
     },
     {
       "best_total": 43,
       "best_year": 2024,
       "claims": 127,
-      "free_agent_adds": 111,
+      "free_agent_adds": 112,
       "manager": "bob",
       "seasons_counted": 9,
       "seasons_led": 0,
-      "total": 238
+      "total": 239
     },
     {
       "best_total": 25,
@@ -53,12 +53,12 @@
     {
       "best_total": 23,
       "best_year": 2025,
-      "claims": 33,
+      "claims": 35,
       "free_agent_adds": 88,
       "manager": "jacob-stegman",
       "seasons_counted": 9,
       "seasons_led": 0,
-      "total": 121
+      "total": 123
     },
     {
       "best_total": 23,
@@ -73,42 +73,42 @@
     {
       "best_total": 30,
       "best_year": 2021,
-      "claims": 56,
+      "claims": 57,
       "free_agent_adds": 56,
       "manager": "john-b",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 112
+      "total": 113
     },
     {
       "best_total": 26,
       "best_year": 2018,
       "claims": 58,
-      "free_agent_adds": 34,
+      "free_agent_adds": 39,
       "manager": "kathleen",
       "seasons_counted": 5,
       "seasons_led": 0,
-      "total": 92
+      "total": 97
     },
     {
       "best_total": 11,
       "best_year": 2024,
       "claims": 10,
-      "free_agent_adds": 37,
+      "free_agent_adds": 39,
       "manager": "aidan",
       "seasons_counted": 7,
       "seasons_led": 0,
-      "total": 47
+      "total": 49
     },
     {
       "best_total": 12,
       "best_year": 2018,
       "claims": 4,
-      "free_agent_adds": 41,
+      "free_agent_adds": 45,
       "manager": "gabby",
       "seasons_counted": 4,
       "seasons_led": 0,
-      "total": 45
+      "total": 49
     },
     {
       "best_total": 23,
@@ -862,7 +862,7 @@
     },
     "2026": {
       "available": true,
-      "leader_total": 37,
+      "leader_total": 38,
       "leaders": [
         "josh-s"
       ],
@@ -872,10 +872,22 @@
       "status": "in_progress",
       "teams": [
         {
-          "claims": 23,
+          "claims": 24,
           "free_agent_adds": 14,
           "manager": "josh-s",
-          "total": 37
+          "total": 38
+        },
+        {
+          "claims": 0,
+          "free_agent_adds": 18,
+          "manager": "gabby",
+          "total": 18
+        },
+        {
+          "claims": 4,
+          "free_agent_adds": 13,
+          "manager": "kathleen",
+          "total": 17
         },
         {
           "claims": 3,
@@ -890,9 +902,9 @@
           "total": 15
         },
         {
-          "claims": 0,
-          "free_agent_adds": 14,
-          "manager": "gabby",
+          "claims": 6,
+          "free_agent_adds": 8,
+          "manager": "jacob-stegman",
           "total": 14
         },
         {
@@ -902,27 +914,21 @@
           "total": 13
         },
         {
-          "claims": 4,
-          "free_agent_adds": 8,
-          "manager": "jacob-stegman",
-          "total": 12
-        },
-        {
           "claims": 3,
           "free_agent_adds": 9,
           "manager": "john-i",
           "total": 12
         },
         {
-          "claims": 4,
-          "free_agent_adds": 8,
-          "manager": "kathleen",
-          "total": 12
-        },
-        {
-          "claims": 5,
+          "claims": 6,
           "free_agent_adds": 4,
           "manager": "john-b",
+          "total": 10
+        },
+        {
+          "claims": 1,
+          "free_agent_adds": 8,
+          "manager": "aidan",
           "total": 9
         },
         {
@@ -932,19 +938,13 @@
           "total": 8
         },
         {
-          "claims": 1,
-          "free_agent_adds": 6,
-          "manager": "aidan",
-          "total": 7
-        },
-        {
           "claims": 0,
-          "free_agent_adds": 4,
+          "free_agent_adds": 5,
           "manager": "bob",
-          "total": 4
+          "total": 5
         }
       ],
-      "total_moves": 158
+      "total_moves": 174
     }
   }
 }

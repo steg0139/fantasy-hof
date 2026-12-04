@@ -1183,80 +1183,69 @@
           "pick": 19,
           "player": "A.J. Brown",
           "points": 29.9,
-          "pos_finish": 58,
+          "pos_finish": 57,
           "position": "WR",
           "price": null,
           "round": 2,
-          "score": 51.0
+          "score": 50.0
         },
         {
           "manager": "nicole",
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 45,
+          "pos_finish": 46,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 37.0
+          "score": 38.0
         },
         {
           "manager": "kathleen",
           "pick": 29,
           "player": "Rashee Rice",
-          "points": 109.0,
-          "pos_finish": 46,
+          "points": 120.4,
+          "pos_finish": 42,
           "position": "WR",
           "price": null,
           "round": 3,
-          "score": 35.0
+          "score": 31.0
         },
         {
           "manager": "nick-stegman",
           "pick": 14,
           "player": "Saquon Barkley",
           "points": 92.1,
-          "pos_finish": 36,
+          "pos_finish": 37,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 29.0
+          "score": 30.0
         },
         {
           "manager": "gabby",
           "pick": 31,
           "player": "Travis Etienne Jr.",
           "points": 73.9,
-          "pos_finish": 43,
+          "pos_finish": 44,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 28.0
+          "score": 29.0
         }
       ],
       "draft_type": "snake",
       "steals": [
         {
-          "manager": "nicole",
-          "pick": 159,
-          "player": "Cam Little",
-          "points": 145.5,
-          "pos_finish": 1,
-          "position": "K",
+          "manager": "kathleen",
+          "pick": 164,
+          "player": "Chiefs D/ST",
+          "points": 205.8,
+          "pos_finish": 4,
+          "position": "D/ST",
           "price": null,
           "round": 14,
-          "score": 13.99
-        },
-        {
-          "manager": "jacob-stegman",
-          "pick": 160,
-          "player": "Tyler Shough",
-          "points": 259.6,
-          "pos_finish": 11,
-          "position": "QB",
-          "price": null,
-          "round": 14,
-          "score": 13.89
+          "score": 13.96
         },
         {
           "manager": "john-b",
@@ -1290,6 +1279,17 @@
           "price": null,
           "round": 12,
           "score": 11.93
+        },
+        {
+          "manager": "aidan",
+          "pick": 132,
+          "player": "Trevor Lawrence",
+          "points": 298.1,
+          "pos_finish": 8,
+          "position": "QB",
+          "price": null,
+          "round": 11,
+          "score": 10.92
         }
       ]
     }
