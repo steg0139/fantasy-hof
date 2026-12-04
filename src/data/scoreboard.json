@@ -9,28 +9,28 @@
       },
       "home": {
         "manager": "josh-s",
-        "score": 0.0,
+        "score": 7.6,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "zach",
-        "score": 0.0,
+        "score": 22.45,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 0.0,
+        "score": 20.1,
         "team_id": 3,
         "team_name": "MN Killers"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -41,17 +41,17 @@
       },
       "home": {
         "manager": "john-b",
-        "score": 0.0,
+        "score": 24.3,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "ryan-b",
-        "score": 0.0,
+        "score": 10.15,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
@@ -62,7 +62,7 @@
         "team_name": "Minnesota Ugly Babies"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -89,12 +89,12 @@
       },
       "home": {
         "manager": "kathleen",
-        "score": 0.0,
+        "score": 30.0,
         "team_id": 17,
         "team_name": "Injury Report "
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     }
   ],
   "meta": {
