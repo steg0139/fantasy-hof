@@ -1205,11 +1205,11 @@
           "pick": 29,
           "player": "Rashee Rice",
           "points": 120.4,
-          "pos_finish": 43,
+          "pos_finish": 44,
           "position": "WR",
           "price": null,
           "round": 3,
-          "score": 32.0
+          "score": 33.0
         },
         {
           "manager": "nick-stegman",
@@ -1227,11 +1227,11 @@
           "pick": 31,
           "player": "Travis Etienne Jr.",
           "points": 94.6,
-          "pos_finish": 37,
+          "pos_finish": 38,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 22.0
+          "score": 23.0
         }
       ],
       "draft_type": "snake",
@@ -1251,7 +1251,7 @@
           "manager": "jacob-stegman",
           "pick": 136,
           "player": "Steelers D/ST",
-          "points": 235.3,
+          "points": 227.0,
           "pos_finish": 2,
           "position": "D/ST",
           "price": null,
@@ -1274,11 +1274,11 @@
           "pick": 130,
           "player": "Dalton Kincaid",
           "points": 128.6,
-          "pos_finish": 9,
+          "pos_finish": 10,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.91
+          "score": 10.9
         },
         {
           "manager": "aidan",

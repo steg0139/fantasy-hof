@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "john-i",
-        "score": 82.3,
+        "score": 101.3,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
       "home": {
         "manager": "josh-s",
-        "score": 131.65,
+        "score": 136.85,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
@@ -19,13 +19,13 @@
     {
       "away": {
         "manager": "zach",
-        "score": 109.75,
+        "score": 104.75,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 189.8,
+        "score": 191.5,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -35,7 +35,7 @@
     {
       "away": {
         "manager": "nicole",
-        "score": 107.1,
+        "score": 112.5,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
@@ -51,7 +51,7 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 73.15,
+        "score": 78.75,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
@@ -67,7 +67,7 @@
     {
       "away": {
         "manager": "jacob-stegman",
-        "score": 98.95,
+        "score": 90.6,
         "team_id": 7,
         "team_name": "Life Support"
       },
@@ -83,7 +83,7 @@
     {
       "away": {
         "manager": "aidan",
-        "score": 70.2,
+        "score": 79.4,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
