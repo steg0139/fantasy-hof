@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "john-i",
-        "score": 0.0,
+        "score": 82.3,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
       "home": {
         "manager": "josh-s",
-        "score": 7.6,
+        "score": 131.65,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
@@ -19,13 +19,13 @@
     {
       "away": {
         "manager": "zach",
-        "score": 22.45,
+        "score": 109.75,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 20.1,
+        "score": 189.8,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -35,13 +35,13 @@
     {
       "away": {
         "manager": "nicole",
-        "score": 0.0,
+        "score": 107.1,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "home": {
         "manager": "john-b",
-        "score": 24.3,
+        "score": 172.55,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
@@ -51,13 +51,13 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 10.15,
+        "score": 73.15,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
       "home": {
         "manager": "bob",
-        "score": 0.0,
+        "score": 171.55,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
@@ -67,29 +67,29 @@
     {
       "away": {
         "manager": "jacob-stegman",
-        "score": 0.0,
+        "score": 98.95,
         "team_id": 7,
         "team_name": "Life Support"
       },
       "home": {
         "manager": "gabby",
-        "score": 0.0,
+        "score": 161.45,
         "team_id": 16,
         "team_name": "Gill"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "aidan",
-        "score": 0.0,
+        "score": 70.2,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
       "home": {
         "manager": "kathleen",
-        "score": 30.0,
+        "score": 106.35,
         "team_id": 17,
         "team_name": "Injury Report "
       },

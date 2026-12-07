@@ -4,11 +4,11 @@
       "best_total": 73,
       "best_year": 2024,
       "claims": 304,
-      "free_agent_adds": 192,
+      "free_agent_adds": 193,
       "manager": "josh-s",
       "seasons_counted": 9,
       "seasons_led": 8,
-      "total": 496
+      "total": 497
     },
     {
       "best_total": 43,
@@ -34,11 +34,11 @@
       "best_total": 24,
       "best_year": 2025,
       "claims": 49,
-      "free_agent_adds": 91,
+      "free_agent_adds": 92,
       "manager": "zach",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 140
+      "total": 141
     },
     {
       "best_total": 21,
@@ -822,7 +822,7 @@
     },
     "2026": {
       "available": true,
-      "leader_total": 38,
+      "leader_total": 39,
       "leaders": [
         "josh-s"
       ],
@@ -833,9 +833,9 @@
       "teams": [
         {
           "claims": 24,
-          "free_agent_adds": 14,
+          "free_agent_adds": 15,
           "manager": "josh-s",
-          "total": 38
+          "total": 39
         },
         {
           "claims": 0,
@@ -851,14 +851,14 @@
         },
         {
           "claims": 3,
-          "free_agent_adds": 12,
-          "manager": "nick-stegman",
-          "total": 15
+          "free_agent_adds": 13,
+          "manager": "zach",
+          "total": 16
         },
         {
           "claims": 3,
           "free_agent_adds": 12,
-          "manager": "zach",
+          "manager": "nick-stegman",
           "total": 15
         },
         {
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 174
+      "total_moves": 176
     }
   }
 }

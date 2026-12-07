@@ -1194,75 +1194,64 @@
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 46,
+          "pos_finish": 47,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 38.0
+          "score": 39.0
         },
         {
           "manager": "kathleen",
           "pick": 29,
           "player": "Rashee Rice",
           "points": 120.4,
-          "pos_finish": 42,
+          "pos_finish": 43,
           "position": "WR",
           "price": null,
           "round": 3,
-          "score": 31.0
+          "score": 32.0
         },
         {
           "manager": "nick-stegman",
           "pick": 14,
           "player": "Saquon Barkley",
-          "points": 92.1,
-          "pos_finish": 37,
+          "points": 124.3,
+          "pos_finish": 30,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 30.0
+          "score": 23.0
         },
         {
           "manager": "gabby",
           "pick": 31,
           "player": "Travis Etienne Jr.",
-          "points": 73.9,
-          "pos_finish": 44,
+          "points": 94.6,
+          "pos_finish": 37,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 29.0
+          "score": 22.0
         }
       ],
       "draft_type": "snake",
       "steals": [
         {
-          "manager": "kathleen",
-          "pick": 164,
-          "player": "Chiefs D/ST",
-          "points": 205.8,
-          "pos_finish": 4,
-          "position": "D/ST",
-          "price": null,
-          "round": 14,
-          "score": 13.96
-        },
-        {
           "manager": "john-b",
           "pick": 146,
           "player": "T.J. Hockenson",
-          "points": 137.8,
-          "pos_finish": 8,
+          "points": 150.5,
+          "pos_finish": 7,
           "position": "TE",
           "price": null,
           "round": 13,
-          "score": 12.92
+          "score": 12.93
         },
         {
           "manager": "jacob-stegman",
           "pick": 136,
           "player": "Steelers D/ST",
-          "points": 210.0,
+          "points": 235.3,
           "pos_finish": 2,
           "position": "D/ST",
           "price": null,
@@ -1273,23 +1262,34 @@
           "manager": "nicole",
           "pick": 135,
           "player": "Jared Goff",
-          "points": 299.6,
-          "pos_finish": 7,
+          "points": 320.1,
+          "pos_finish": 9,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.93
+          "score": 11.91
+        },
+        {
+          "manager": "nicole",
+          "pick": 130,
+          "player": "Dalton Kincaid",
+          "points": 128.6,
+          "pos_finish": 9,
+          "position": "TE",
+          "price": null,
+          "round": 11,
+          "score": 10.91
         },
         {
           "manager": "aidan",
           "pick": 132,
           "player": "Trevor Lawrence",
-          "points": 298.1,
-          "pos_finish": 8,
+          "points": 312.1,
+          "pos_finish": 10,
           "position": "QB",
           "price": null,
           "round": 11,
-          "score": 10.92
+          "score": 10.9
         }
       ]
     }

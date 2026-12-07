@@ -350,7 +350,15 @@
         "acquisition": "FA",
         "manager": "john-i",
         "player": "C.J. Stroud",
-        "points_for_team": 288.6,
+        "points_for_team": 293.1,
+        "position": "QB"
+      },
+      {
+        "acquired_week": 6,
+        "acquisition": "FA",
+        "manager": "gabby",
+        "player": "Kirk Cousins",
+        "points_for_team": 167.1,
         "position": "QB"
       },
       {
@@ -362,12 +370,12 @@
         "position": "RB"
       },
       {
-        "acquired_week": 6,
+        "acquired_week": 4,
         "acquisition": "FA",
-        "manager": "gabby",
-        "player": "Kirk Cousins",
-        "points_for_team": 130.5,
-        "position": "QB"
+        "manager": "ryan-b",
+        "player": "Ollie Gordon II",
+        "points_for_team": 109.3,
+        "position": "RB"
       },
       {
         "acquired_week": 10,
@@ -375,14 +383,6 @@
         "manager": "josh-s",
         "player": "Emmett Johnson",
         "points_for_team": 104.2,
-        "position": "RB"
-      },
-      {
-        "acquired_week": 4,
-        "acquisition": "FA",
-        "manager": "ryan-b",
-        "player": "Ollie Gordon II",
-        "points_for_team": 102.3,
         "position": "RB"
       }
     ]
