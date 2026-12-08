@@ -9364,23 +9364,23 @@
           "losses": 3,
           "made_winners_bracket": false,
           "manager": "josh-s",
-          "pa": 1842.6,
-          "pf": 2110.7,
+          "pa": 1951.2,
+          "pf": 2283.0,
           "regular_season_rank": 3,
           "team_id": 1,
           "team_name": "Boring Dad",
           "ties": 0,
-          "wins": 9
+          "wins": 10
         },
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 7,
+          "losses": 8,
           "made_winners_bracket": false,
           "manager": "aidan",
-          "pa": 1940.8,
-          "pf": 1689.6,
-          "regular_season_rank": 9,
+          "pa": 2056.2,
+          "pf": 1772.9,
+          "regular_season_rank": 10,
           "team_id": 2,
           "team_name": "Punishing Penguins",
           "ties": 0,
@@ -9392,23 +9392,23 @@
           "losses": 11,
           "made_winners_bracket": false,
           "manager": "nick-stegman",
-          "pa": 1981.9,
-          "pf": 1546.8,
+          "pa": 2093.1,
+          "pf": 1738.2,
           "regular_season_rank": 12,
           "team_id": 3,
           "team_name": "MN Killers",
           "ties": 0,
-          "wins": 1
+          "wins": 2
         },
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 2,
+          "losses": 3,
           "made_winners_bracket": false,
           "manager": "john-i",
-          "pa": 1957.4,
-          "pf": 2309.4,
-          "regular_season_rank": 1,
+          "pa": 2129.8,
+          "pf": 2418.0,
+          "regular_season_rank": 2,
           "team_id": 4,
           "team_name": "Hydronym**",
           "ties": 0,
@@ -9420,23 +9420,23 @@
           "losses": 2,
           "made_winners_bracket": false,
           "manager": "john-b",
-          "pa": 1744.0,
-          "pf": 2185.5,
-          "regular_season_rank": 2,
+          "pa": 1883.3,
+          "pf": 2358.0,
+          "regular_season_rank": 1,
           "team_id": 6,
           "team_name": "Boyle's Ballers",
           "ties": 0,
-          "wins": 10
+          "wins": 11
         },
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 7,
+          "losses": 8,
           "made_winners_bracket": false,
           "manager": "jacob-stegman",
-          "pa": 1909.3,
-          "pf": 1780.9,
-          "regular_season_rank": 7,
+          "pa": 2089.4,
+          "pf": 1879.2,
+          "regular_season_rank": 9,
           "team_id": 7,
           "team_name": "Life Support",
           "ties": 0,
@@ -9445,12 +9445,12 @@
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 5,
+          "losses": 6,
           "made_winners_bracket": false,
           "manager": "ryan-b",
-          "pa": 1848.7,
-          "pf": 2013.0,
-          "regular_season_rank": 4,
+          "pa": 2020.3,
+          "pf": 2116.7,
+          "regular_season_rank": 5,
           "team_id": 11,
           "team_name": "The Female's Dude",
           "ties": 0,
@@ -9462,22 +9462,22 @@
           "losses": 7,
           "made_winners_bracket": false,
           "manager": "bob",
-          "pa": 1835.0,
-          "pf": 1766.6,
-          "regular_season_rank": 8,
+          "pa": 1938.7,
+          "pf": 1938.2,
+          "regular_season_rank": 6,
           "team_id": 13,
           "team_name": "Minnesota Ugly Babies",
           "ties": 0,
-          "wins": 5
+          "wins": 6
         },
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 9,
+          "losses": 10,
           "made_winners_bracket": false,
           "manager": "nicole",
-          "pa": 1836.8,
-          "pf": 1591.8,
+          "pa": 2009.3,
+          "pf": 1731.1,
           "regular_season_rank": 11,
           "team_id": 14,
           "team_name": "No Punt Intended",
@@ -9487,12 +9487,12 @@
         {
           "final_rank": null,
           "losers_bracket_rank": null,
-          "losses": 7,
+          "losses": 8,
           "made_winners_bracket": false,
           "manager": "zach",
-          "pa": 1878.7,
-          "pf": 1967.2,
-          "regular_season_rank": 6,
+          "pa": 2070.2,
+          "pf": 2078.4,
+          "regular_season_rank": 8,
           "team_id": 15,
           "team_name": "Essential Oils Are Dumb ",
           "ties": 0,
@@ -9504,13 +9504,13 @@
           "losses": 7,
           "made_winners_bracket": false,
           "manager": "gabby",
-          "pa": 1803.6,
-          "pf": 1680.7,
-          "regular_season_rank": 10,
+          "pa": 1902.0,
+          "pf": 1860.8,
+          "regular_season_rank": 7,
           "team_id": 16,
           "team_name": "Gill",
           "ties": 0,
-          "wins": 5
+          "wins": 6
         },
         {
           "final_rank": null,
@@ -9518,13 +9518,13 @@
           "losses": 5,
           "made_winners_bracket": false,
           "manager": "kathleen",
-          "pa": 1779.4,
-          "pf": 1716.3,
-          "regular_season_rank": 5,
+          "pa": 1862.7,
+          "pf": 1831.6,
+          "regular_season_rank": 4,
           "team_id": 17,
           "team_name": "Injury Report ",
           "ties": 0,
-          "wins": 7
+          "wins": 8
         }
       ],
       "weeks": [
@@ -10091,9 +10091,56 @@
             }
           ],
           "week": 12
+        },
+        {
+          "games": [
+            {
+              "away": 4,
+              "away_score": 108.6,
+              "home": 1,
+              "home_score": 172.35,
+              "is_playoff": false
+            },
+            {
+              "away": 15,
+              "away_score": 111.25,
+              "home": 3,
+              "home_score": 191.5,
+              "is_playoff": false
+            },
+            {
+              "away": 14,
+              "away_score": 139.3,
+              "home": 6,
+              "home_score": 172.55,
+              "is_playoff": false
+            },
+            {
+              "away": 11,
+              "away_score": 103.7,
+              "home": 13,
+              "home_score": 171.55,
+              "is_playoff": false
+            },
+            {
+              "away": 7,
+              "away_score": 98.35,
+              "home": 16,
+              "home_score": 180.05,
+              "is_playoff": false
+            },
+            {
+              "away": 2,
+              "away_score": 83.3,
+              "home": 17,
+              "home_score": 115.35,
+              "is_playoff": false
+            }
+          ],
+          "week": 13
         }
       ],
-      "weeks_played": 12,
+      "weeks_played": 13,
       "year": 2026
     }
   ]

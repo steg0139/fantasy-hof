@@ -248,8 +248,8 @@
           "loser": "aidan",
           "loser_score": 121.5,
           "margin": 147.8,
-          "pct": 95.2,
-          "season_avg": 155.27,
+          "pct": 96.0,
+          "season_avg": 153.89,
           "week": 1,
           "winner": "john-b",
           "winner_score": 269.3,
@@ -272,8 +272,8 @@
           "loser": "nicole",
           "loser_score": 100.15,
           "margin": 126.6,
-          "pct": 81.5,
-          "season_avg": 155.27,
+          "pct": 82.3,
+          "season_avg": 153.89,
           "week": 5,
           "winner": "zach",
           "winner_score": 226.75,
@@ -346,11 +346,22 @@
           "is_playoff": false,
           "manager": "john-b",
           "opponent": "aidan",
-          "pct": 173.4,
+          "pct": 175.0,
           "score": 269.3,
-          "season_avg": 155.27,
+          "season_avg": 153.89,
           "team_name": "Boyle's Ballers",
           "week": 1,
+          "year": 2026
+        },
+        {
+          "is_playoff": false,
+          "manager": "john-i",
+          "opponent": "zach",
+          "pct": 169.9,
+          "score": 261.5,
+          "season_avg": 153.89,
+          "team_name": "Hydronym**",
+          "week": 12,
           "year": 2026
         },
         {
@@ -367,21 +378,10 @@
         {
           "is_playoff": false,
           "manager": "john-i",
-          "opponent": "zach",
-          "pct": 168.4,
-          "score": 261.5,
-          "season_avg": 155.27,
-          "team_name": "Hydronym**",
-          "week": 12,
-          "year": 2026
-        },
-        {
-          "is_playoff": false,
-          "manager": "john-i",
           "opponent": "jacob-stegman",
-          "pct": 160.9,
+          "pct": 162.4,
           "score": 249.9,
-          "season_avg": 155.27,
+          "season_avg": 153.89,
           "team_name": "Hydronym**",
           "week": 5,
           "year": 2026
@@ -498,7 +498,7 @@
         "year": 2025
       },
       {
-        "avg_weekly_score": 155.27,
+        "avg_weekly_score": 153.89,
         "year": 2026
       }
     ]

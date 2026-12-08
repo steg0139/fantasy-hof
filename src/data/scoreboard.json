@@ -2,99 +2,99 @@
   "matchups": [
     {
       "away": {
-        "manager": "john-i",
-        "score": 101.3,
-        "team_id": 4,
-        "team_name": "Hydronym**"
-      },
-      "home": {
-        "manager": "josh-s",
-        "score": 136.85,
-        "team_id": 1,
-        "team_name": "Boring Dad"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "zach",
-        "score": 104.75,
-        "team_id": 15,
-        "team_name": "Essential Oils Are Dumb "
-      },
-      "home": {
-        "manager": "nick-stegman",
-        "score": 191.5,
-        "team_id": 3,
-        "team_name": "MN Killers"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
         "manager": "nicole",
-        "score": 112.5,
+        "score": 0.0,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "home": {
-        "manager": "john-b",
-        "score": 172.55,
-        "team_id": 6,
-        "team_name": "Boyle's Ballers"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "ryan-b",
-        "score": 78.75,
-        "team_id": 11,
-        "team_name": "The Female's Dude"
-      },
-      "home": {
-        "manager": "bob",
-        "score": 171.55,
-        "team_id": 13,
-        "team_name": "Minnesota Ugly Babies"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "jacob-stegman",
-        "score": 90.6,
-        "team_id": 7,
-        "team_name": "Life Support"
-      },
-      "home": {
-        "manager": "gabby",
-        "score": 161.45,
-        "team_id": 16,
-        "team_name": "Gill"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
         "manager": "aidan",
-        "score": 79.4,
+        "score": 0.0,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "josh-s",
+        "score": 0.0,
+        "team_id": 1,
+        "team_name": "Boring Dad"
+      },
       "home": {
+        "manager": "nick-stegman",
+        "score": 0.0,
+        "team_id": 3,
+        "team_name": "MN Killers"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "gabby",
+        "score": 0.0,
+        "team_id": 16,
+        "team_name": "Gill"
+      },
+      "home": {
+        "manager": "john-i",
+        "score": 0.0,
+        "team_id": 4,
+        "team_name": "Hydronym**"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
         "manager": "kathleen",
-        "score": 106.35,
+        "score": 0.0,
         "team_id": 17,
         "team_name": "Injury Report "
       },
+      "home": {
+        "manager": "jacob-stegman",
+        "score": 0.0,
+        "team_id": 7,
+        "team_name": "Life Support"
+      },
       "is_playoff": false,
-      "status": "in_progress"
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "john-b",
+        "score": 0.0,
+        "team_id": 6,
+        "team_name": "Boyle's Ballers"
+      },
+      "home": {
+        "manager": "ryan-b",
+        "score": 0.0,
+        "team_id": 11,
+        "team_name": "The Female's Dude"
+      },
+      "is_playoff": false,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "bob",
+        "score": 0.0,
+        "team_id": 13,
+        "team_name": "Minnesota Ugly Babies"
+      },
+      "home": {
+        "manager": "zach",
+        "score": 0.0,
+        "team_id": 15,
+        "team_name": "Essential Oils Are Dumb "
+      },
+      "is_playoff": false,
+      "status": "scheduled"
     }
   ],
   "meta": {
@@ -104,5 +104,5 @@
     "source": "espn"
   },
   "season": 2026,
-  "week": 13
+  "week": 14
 }

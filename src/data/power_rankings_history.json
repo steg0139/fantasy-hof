@@ -83,6 +83,83 @@
           }
         ],
         "week": 12
+      },
+      {
+        "teams": [
+          {
+            "manager": "john-i",
+            "rank": 1,
+            "score": 97.55,
+            "team_id": 4
+          },
+          {
+            "manager": "john-b",
+            "rank": 2,
+            "score": 88.67,
+            "team_id": 6
+          },
+          {
+            "manager": "josh-s",
+            "rank": 3,
+            "score": 86.32,
+            "team_id": 1
+          },
+          {
+            "manager": "ryan-b",
+            "rank": 4,
+            "score": 56.88,
+            "team_id": 11
+          },
+          {
+            "manager": "zach",
+            "rank": 5,
+            "score": 49.31,
+            "team_id": 15
+          },
+          {
+            "manager": "bob",
+            "rank": 6,
+            "score": 38.1,
+            "team_id": 13
+          },
+          {
+            "manager": "gabby",
+            "rank": 7,
+            "score": 25.67,
+            "team_id": 16
+          },
+          {
+            "manager": "jacob-stegman",
+            "rank": 8,
+            "score": 24.44,
+            "team_id": 7
+          },
+          {
+            "manager": "kathleen",
+            "rank": 9,
+            "score": 22.84,
+            "team_id": 17
+          },
+          {
+            "manager": "nicole",
+            "rank": 10,
+            "score": 10.15,
+            "team_id": 14
+          },
+          {
+            "manager": "nick-stegman",
+            "rank": 11,
+            "score": 8.55,
+            "team_id": 3
+          },
+          {
+            "manager": "aidan",
+            "rank": 12,
+            "score": 6.66,
+            "team_id": 2
+          }
+        ],
+        "week": 13
       }
     ]
   }

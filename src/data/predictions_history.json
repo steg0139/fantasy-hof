@@ -83,6 +83,83 @@
           }
         ],
         "week": 12
+      },
+      {
+        "teams": [
+          {
+            "manager": "josh-s",
+            "playoff_odds": 1.0,
+            "team_id": 1,
+            "title_odds": 0.2353
+          },
+          {
+            "manager": "aidan",
+            "playoff_odds": 0.0,
+            "team_id": 2,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "nick-stegman",
+            "playoff_odds": 0.0,
+            "team_id": 3,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "john-i",
+            "playoff_odds": 1.0,
+            "team_id": 4,
+            "title_odds": 0.3436
+          },
+          {
+            "manager": "john-b",
+            "playoff_odds": 1.0,
+            "team_id": 6,
+            "title_odds": 0.2479
+          },
+          {
+            "manager": "jacob-stegman",
+            "playoff_odds": 0.0,
+            "team_id": 7,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "ryan-b",
+            "playoff_odds": 1.0,
+            "team_id": 11,
+            "title_odds": 0.1459
+          },
+          {
+            "manager": "bob",
+            "playoff_odds": 0.3848,
+            "team_id": 13,
+            "title_odds": 0.0064
+          },
+          {
+            "manager": "nicole",
+            "playoff_odds": 0.0,
+            "team_id": 14,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "zach",
+            "playoff_odds": 0.4625,
+            "team_id": 15,
+            "title_odds": 0.0152
+          },
+          {
+            "manager": "gabby",
+            "playoff_odds": 0.1527,
+            "team_id": 16,
+            "title_odds": 0.0018
+          },
+          {
+            "manager": "kathleen",
+            "playoff_odds": 1.0,
+            "team_id": 17,
+            "title_odds": 0.0039
+          }
+        ],
+        "week": 13
       }
     ]
   }

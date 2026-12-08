@@ -93,11 +93,11 @@
           "wins": 5
         },
         {
-          "games": 3,
-          "losses": 3,
+          "games": 4,
+          "losses": 4,
           "opponent": "kathleen",
-          "pa": 528.6,
-          "pf": 422.05,
+          "pa": 643.95,
+          "pf": 505.35,
           "ties": 0,
           "win_pct": 0.0,
           "wins": 0
@@ -770,14 +770,14 @@
           "wins": 5
         },
         {
-          "games": 13,
+          "games": 14,
           "losses": 5,
           "opponent": "ryan-b",
-          "pa": 2333.95,
-          "pf": 2462.3,
+          "pa": 2437.65,
+          "pf": 2633.85,
           "ties": 0,
-          "win_pct": 0.6154,
-          "wins": 8
+          "win_pct": 0.6429,
+          "wins": 9
         },
         {
           "games": 14,
@@ -1134,14 +1134,14 @@
           "wins": 1
         },
         {
-          "games": 9,
+          "games": 10,
           "losses": 6,
           "opponent": "jacob-stegman",
-          "pa": 1479.3,
-          "pf": 1342.8,
+          "pa": 1577.65,
+          "pf": 1522.85,
           "ties": 0,
-          "win_pct": 0.3333,
-          "wins": 3
+          "win_pct": 0.4,
+          "wins": 4
         },
         {
           "games": 3,
@@ -1299,13 +1299,13 @@
           "wins": 1
         },
         {
-          "games": 9,
-          "losses": 3,
+          "games": 10,
+          "losses": 4,
           "opponent": "gabby",
-          "pa": 1342.8,
-          "pf": 1479.3,
+          "pa": 1522.85,
+          "pf": 1577.65,
           "ties": 0,
-          "win_pct": 0.6667,
+          "win_pct": 0.6,
           "wins": 6
         },
         {
@@ -1534,14 +1534,14 @@
           "wins": 5
         },
         {
-          "games": 8,
+          "games": 9,
           "losses": 3,
           "opponent": "nicole",
-          "pa": 1781.9,
-          "pf": 1919.35,
+          "pa": 1921.2,
+          "pf": 2091.9,
           "ties": 0,
-          "win_pct": 0.625,
-          "wins": 5
+          "win_pct": 0.6667,
+          "wins": 6
         },
         {
           "games": 13,
@@ -1659,13 +1659,13 @@
           "wins": 0
         },
         {
-          "games": 16,
-          "losses": 10,
+          "games": 17,
+          "losses": 11,
           "opponent": "josh-s",
-          "pa": 3049.8,
-          "pf": 2519.9,
+          "pa": 3222.15,
+          "pf": 2628.5,
           "ties": 0,
-          "win_pct": 0.375,
+          "win_pct": 0.3529,
           "wins": 6
         },
         {
@@ -2016,14 +2016,14 @@
           "wins": 5
         },
         {
-          "games": 16,
+          "games": 17,
           "losses": 6,
           "opponent": "john-i",
-          "pa": 2519.9,
-          "pf": 3049.8,
+          "pa": 2628.5,
+          "pf": 3222.15,
           "ties": 0,
-          "win_pct": 0.625,
-          "wins": 10
+          "win_pct": 0.6471,
+          "wins": 11
         },
         {
           "games": 5,
@@ -2121,14 +2121,14 @@
       },
       "opponents": [
         {
-          "games": 3,
+          "games": 4,
           "losses": 0,
           "opponent": "aidan",
-          "pa": 422.05,
-          "pf": 528.6,
+          "pa": 505.35,
+          "pf": 643.95,
           "ties": 0,
           "win_pct": 1.0,
-          "wins": 3
+          "wins": 4
         },
         {
           "games": 8,
@@ -2792,14 +2792,14 @@
           "wins": 10
         },
         {
-          "games": 14,
+          "games": 15,
           "losses": 7,
           "opponent": "zach",
-          "pa": 2489.95,
-          "pf": 2671.05,
+          "pa": 2601.2,
+          "pf": 2862.55,
           "ties": 0,
-          "win_pct": 0.5,
-          "wins": 7
+          "win_pct": 0.5333,
+          "wins": 8
         }
       ],
       "rival_pool": "current_members"
@@ -2867,13 +2867,13 @@
           "wins": 2
         },
         {
-          "games": 8,
-          "losses": 5,
+          "games": 9,
+          "losses": 6,
           "opponent": "john-b",
-          "pa": 1919.35,
-          "pf": 1781.9,
+          "pa": 2091.9,
+          "pf": 1921.2,
           "ties": 0,
-          "win_pct": 0.375,
+          "win_pct": 0.3333,
           "wins": 3
         },
         {
@@ -2972,13 +2972,13 @@
           "wins": 3
         },
         {
-          "games": 13,
-          "losses": 8,
+          "games": 14,
+          "losses": 9,
           "opponent": "bob",
-          "pa": 2462.3,
-          "pf": 2333.95,
+          "pa": 2633.85,
+          "pf": 2437.65,
           "ties": 0,
-          "win_pct": 0.3846,
+          "win_pct": 0.3571,
           "wins": 5
         },
         {
@@ -3227,13 +3227,13 @@
           "wins": 5
         },
         {
-          "games": 14,
-          "losses": 7,
+          "games": 15,
+          "losses": 8,
           "opponent": "nick-stegman",
-          "pa": 2671.05,
-          "pf": 2489.95,
+          "pa": 2862.55,
+          "pf": 2601.2,
           "ties": 0,
-          "win_pct": 0.5,
+          "win_pct": 0.4667,
           "wins": 7
         },
         {

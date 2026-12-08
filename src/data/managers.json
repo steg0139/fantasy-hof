@@ -73,9 +73,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 7,
-          "pa": 1940.8,
-          "pf": 1689.6,
+          "losses": 8,
+          "pa": 2056.2,
+          "pf": 1772.9,
           "team_name": "Punishing Penguins",
           "wins": 5,
           "year": 2026
@@ -85,16 +85,16 @@
         "entry_fees_paid": 205,
         "gross_earnings": 185,
         "losers_bracket_titles": 0,
-        "losses": 45,
-        "median_losses": 99.0,
+        "losses": 46,
+        "median_losses": 101.0,
         "median_wins": 73.0,
         "net_profit": -20,
-        "pa": 15267.1,
-        "pf": 14499.7,
+        "pa": 15382.5,
+        "pf": 14583.0,
         "playoff_berths": 4,
         "rings": 1,
         "ties": 0,
-        "win_pct": 0.4767,
+        "win_pct": 0.4713,
         "wins": 41
       },
       "display_name": "Aidan",
@@ -639,11 +639,18 @@
               "score": 147.7,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 115.35,
+              "playoff": false,
+              "score": 83.3,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 3,
-          "pa": 528.6,
-          "pf": 422.1,
+          "losses": 4,
+          "pa": 644.0,
+          "pf": 505.4,
           "ties": 0,
           "wins": 0
         },
@@ -2264,10 +2271,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 7,
-          "pa": 1835.0,
-          "pf": 1766.6,
+          "pa": 1938.7,
+          "pf": 1938.2,
           "team_name": "Minnesota Ugly Babies",
-          "wins": 5,
+          "wins": 6,
           "year": 2026
         }
       ],
@@ -2277,15 +2284,15 @@
         "losers_bracket_titles": 0,
         "losses": 47,
         "median_losses": 93.0,
-        "median_wins": 131.0,
+        "median_wins": 133.0,
         "net_profit": -20,
-        "pa": 18475.9,
-        "pf": 19263.7,
+        "pa": 18579.6,
+        "pf": 19435.3,
         "playoff_berths": 7,
         "rings": 1,
         "ties": 0,
-        "win_pct": 0.5804,
-        "wins": 65
+        "win_pct": 0.5841,
+        "wins": 66
       },
       "display_name": "Bob",
       "h2h": {
@@ -3196,13 +3203,20 @@
               "score": 166.8,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 103.7,
+              "playoff": false,
+              "score": 171.55,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 5,
-          "pa": 2333.9,
-          "pf": 2462.3,
+          "pa": 2437.6,
+          "pf": 2633.9,
           "ties": 0,
-          "wins": 8
+          "wins": 9
         },
         "zach": {
           "games": [
@@ -4345,10 +4359,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 7,
-          "pa": 1803.6,
-          "pf": 1680.7,
+          "pa": 1902.0,
+          "pf": 1860.8,
           "team_name": "Gill",
-          "wins": 5,
+          "wins": 6,
           "year": 2026
         }
       ],
@@ -4358,15 +4372,15 @@
         "losers_bracket_titles": 1,
         "losses": 41,
         "median_losses": 77.0,
-        "median_wins": 55.0,
+        "median_wins": 57.0,
         "net_profit": -100,
-        "pa": 10234.7,
-        "pf": 9718.5,
+        "pa": 10333.1,
+        "pf": 9898.6,
         "playoff_berths": 2,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.3788,
-        "wins": 25
+        "win_pct": 0.3881,
+        "wins": 26
       },
       "display_name": "Gabby",
       "h2h": {
@@ -4515,13 +4529,20 @@
               "score": 161.3,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 98.35,
+              "playoff": false,
+              "score": 180.05,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 6,
-          "pa": 1479.3,
-          "pf": 1342.8,
+          "pa": 1577.7,
+          "pf": 1522.8,
           "ties": 0,
-          "wins": 3
+          "wins": 4
         },
         "john-b": {
           "games": [
@@ -5083,9 +5104,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 7,
-          "pa": 1909.3,
-          "pf": 1780.9,
+          "losses": 8,
+          "pa": 2089.4,
+          "pf": 1879.2,
           "team_name": "Life Support",
           "wins": 5,
           "year": 2026
@@ -5095,16 +5116,16 @@
         "entry_fees_paid": 205,
         "gross_earnings": 140,
         "losers_bracket_titles": 0,
-        "losses": 64,
-        "median_losses": 127.0,
+        "losses": 65,
+        "median_losses": 129.0,
         "median_wins": 149.0,
         "net_profit": -65,
-        "pa": 21292.8,
-        "pf": 21983.8,
+        "pa": 21472.9,
+        "pf": 22082.1,
         "playoff_berths": 8,
         "rings": 1,
         "ties": 0,
-        "win_pct": 0.5362,
+        "win_pct": 0.5324,
         "wins": 74
       },
       "display_name": "Jacob Stegman",
@@ -5403,11 +5424,18 @@
               "score": 133.45,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 180.05,
+              "playoff": false,
+              "score": 98.35,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 3,
-          "pa": 1342.8,
-          "pf": 1479.3,
+          "losses": 4,
+          "pa": 1522.8,
+          "pf": 1577.7,
           "ties": 0,
           "wins": 6
         },
@@ -6372,10 +6400,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 2,
-          "pa": 1744.0,
-          "pf": 2185.5,
+          "pa": 1883.3,
+          "pf": 2358.0,
           "team_name": "Boyle's Ballers",
-          "wins": 10,
+          "wins": 11,
           "year": 2026
         }
       ],
@@ -6385,15 +6413,15 @@
         "losers_bracket_titles": 0,
         "losses": 47,
         "median_losses": 87.0,
-        "median_wins": 111.0,
+        "median_wins": 113.0,
         "net_profit": 5,
-        "pa": 17312.3,
-        "pf": 17835.1,
+        "pa": 17451.6,
+        "pf": 18007.6,
         "playoff_berths": 4,
         "rings": 1,
         "ties": 0,
-        "win_pct": 0.5253,
-        "wins": 52
+        "win_pct": 0.53,
+        "wins": 53
       },
       "display_name": "John B",
       "h2h": {
@@ -7153,13 +7181,20 @@
               "score": 176.25,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 139.3,
+              "playoff": false,
+              "score": 172.55,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 3,
-          "pa": 1781.9,
-          "pf": 1919.3,
+          "pa": 1921.2,
+          "pf": 2091.9,
           "ties": 0,
-          "wins": 5
+          "wins": 6
         },
         "ryan-b": {
           "games": [
@@ -7444,9 +7479,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 2,
-          "pa": 1957.4,
-          "pf": 2309.4,
+          "losses": 3,
+          "pa": 2129.8,
+          "pf": 2418.0,
           "team_name": "Hydronym**",
           "wins": 10,
           "year": 2026
@@ -7456,16 +7491,16 @@
         "entry_fees_paid": 205,
         "gross_earnings": 130,
         "losers_bracket_titles": 2,
-        "losses": 49,
-        "median_losses": 107.0,
+        "losses": 50,
+        "median_losses": 109.0,
         "median_wins": 91.0,
         "net_profit": -75,
-        "pa": 17082.6,
-        "pf": 16876.2,
+        "pa": 17255.0,
+        "pf": 16984.8,
         "playoff_berths": 5,
         "rings": 2,
         "ties": 0,
-        "win_pct": 0.5051,
+        "win_pct": 0.5,
         "wins": 50
       },
       "display_name": "John I",
@@ -8073,11 +8108,18 @@
               "score": 134.0,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 172.35,
+              "playoff": false,
+              "score": 108.6,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 10,
-          "pa": 3049.8,
-          "pf": 2519.9,
+          "losses": 11,
+          "pa": 3222.1,
+          "pf": 2628.5,
           "ties": 0,
           "wins": 6
         },
@@ -9205,10 +9247,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 3,
-          "pa": 1842.6,
-          "pf": 2110.7,
+          "pa": 1951.2,
+          "pf": 2283.0,
           "team_name": "Boring Dad",
-          "wins": 9,
+          "wins": 10,
           "year": 2026
         }
       ],
@@ -9218,15 +9260,15 @@
         "losers_bracket_titles": 2,
         "losses": 54,
         "median_losses": 109.0,
-        "median_wins": 167.0,
+        "median_wins": 169.0,
         "net_profit": -150,
-        "pa": 21393.4,
-        "pf": 22442.5,
+        "pa": 21502.0,
+        "pf": 22614.8,
         "playoff_berths": 7,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.6087,
-        "wins": 84
+        "win_pct": 0.6115,
+        "wins": 85
       },
       "display_name": "Josh S",
       "h2h": {
@@ -9824,13 +9866,20 @@
               "score": 218.85,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 108.6,
+              "playoff": false,
+              "score": 172.35,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 6,
-          "pa": 2519.9,
-          "pf": 3049.8,
+          "pa": 2628.5,
+          "pf": 3222.1,
           "ties": 0,
-          "wins": 10
+          "wins": 11
         },
         "jon-stegman": {
           "games": [
@@ -10450,10 +10499,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 5,
-          "pa": 1779.4,
-          "pf": 1716.3,
+          "pa": 1862.7,
+          "pf": 1831.6,
           "team_name": "Injury Report ",
-          "wins": 7,
+          "wins": 8,
           "year": 2026
         }
       ],
@@ -10462,16 +10511,16 @@
         "gross_earnings": 45,
         "losers_bracket_titles": 0,
         "losses": 42,
-        "median_losses": 82.0,
-        "median_wins": 76.0,
+        "median_losses": 83.0,
+        "median_wins": 77.0,
         "net_profit": -55,
-        "pa": 12179.1,
-        "pf": 11747.7,
+        "pa": 12262.4,
+        "pf": 11863.0,
         "playoff_berths": 3,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.4684,
-        "wins": 37
+        "win_pct": 0.475,
+        "wins": 38
       },
       "display_name": "Kathleen",
       "h2h": {
@@ -10497,13 +10546,20 @@
               "score": 156.55,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 83.3,
+              "playoff": false,
+              "score": 115.35,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 0,
-          "pa": 422.1,
-          "pf": 528.6,
+          "pa": 505.4,
+          "pf": 644.0,
           "ties": 0,
-          "wins": 3
+          "wins": 4
         },
         "bob": {
           "games": [
@@ -12264,10 +12320,10 @@
           "fee": 40,
           "final_rank": null,
           "losses": 11,
-          "pa": 1981.9,
-          "pf": 1546.8,
+          "pa": 2093.1,
+          "pf": 1738.2,
           "team_name": "MN Killers",
-          "wins": 1,
+          "wins": 2,
           "year": 2026
         }
       ],
@@ -12277,15 +12333,15 @@
         "losers_bracket_titles": 2,
         "losses": 76,
         "median_losses": 148.0,
-        "median_wins": 128.0,
+        "median_wins": 130.0,
         "net_profit": 165,
-        "pa": 22004.9,
-        "pf": 21498.2,
+        "pa": 22116.1,
+        "pf": 21689.6,
         "playoff_berths": 7,
         "rings": 2,
         "ties": 0,
-        "win_pct": 0.4493,
-        "wins": 62
+        "win_pct": 0.4532,
+        "wins": 63
       },
       "display_name": "Nick Stegman",
       "h2h": {
@@ -13429,13 +13485,20 @@
               "score": 121.35,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 111.25,
+              "playoff": false,
+              "score": 191.5,
+              "week": 13,
+              "year": 2026
             }
           ],
           "losses": 7,
-          "pa": 2489.9,
-          "pf": 2671.0,
+          "pa": 2601.2,
+          "pf": 2862.5,
           "ties": 0,
-          "wins": 7
+          "wins": 8
         }
       },
       "id": "nick-stegman",
@@ -13493,9 +13556,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 9,
-          "pa": 1836.8,
-          "pf": 1591.8,
+          "losses": 10,
+          "pa": 2009.3,
+          "pf": 1731.1,
           "team_name": "No Punt Intended",
           "wins": 3,
           "year": 2026
@@ -13505,16 +13568,16 @@
         "entry_fees_paid": 130,
         "gross_earnings": 45,
         "losers_bracket_titles": 0,
-        "losses": 29,
-        "median_losses": 59.0,
-        "median_wins": 43.0,
+        "losses": 30,
+        "median_losses": 60.0,
+        "median_wins": 44.0,
         "net_profit": -85,
-        "pa": 8747.1,
-        "pf": 8498.8,
+        "pa": 8919.6,
+        "pf": 8638.1,
         "playoff_berths": 2,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.4314,
+        "win_pct": 0.4231,
         "wins": 22
       },
       "display_name": "Nicole",
@@ -13766,11 +13829,18 @@
               "score": 168.25,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 172.55,
+              "playoff": false,
+              "score": 139.3,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 5,
-          "pa": 1919.3,
-          "pf": 1781.9,
+          "losses": 6,
+          "pa": 2091.9,
+          "pf": 1921.2,
           "ties": 0,
           "wins": 3
         },
@@ -14164,9 +14234,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 5,
-          "pa": 1848.7,
-          "pf": 2013.0,
+          "losses": 6,
+          "pa": 2020.3,
+          "pf": 2116.7,
           "team_name": "The Female's Dude",
           "wins": 7,
           "year": 2026
@@ -14176,16 +14246,16 @@
         "entry_fees_paid": 205,
         "gross_earnings": 125,
         "losers_bracket_titles": 1,
-        "losses": 75,
-        "median_losses": 139.0,
+        "losses": 76,
+        "median_losses": 141.0,
         "median_wins": 137.0,
         "net_profit": -80,
-        "pa": 21721.2,
-        "pf": 21917.8,
+        "pa": 21892.8,
+        "pf": 22021.5,
         "playoff_berths": 5,
         "rings": 1,
         "ties": 0,
-        "win_pct": 0.4565,
+        "win_pct": 0.4532,
         "wins": 63
       },
       "display_name": "Ryan B",
@@ -14354,11 +14424,18 @@
               "score": 119.2,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 171.55,
+              "playoff": false,
+              "score": 103.7,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 8,
-          "pa": 2462.3,
-          "pf": 2333.9,
+          "losses": 9,
+          "pa": 2633.9,
+          "pf": 2437.6,
           "ties": 0,
           "wins": 5
         },
@@ -15452,9 +15529,9 @@
           "earnings": 0,
           "fee": 40,
           "final_rank": null,
-          "losses": 7,
-          "pa": 1878.7,
-          "pf": 1967.2,
+          "losses": 8,
+          "pa": 2070.2,
+          "pf": 2078.4,
           "team_name": "Essential Oils Are Dumb ",
           "wins": 5,
           "year": 2026
@@ -15464,16 +15541,16 @@
         "entry_fees_paid": 205,
         "gross_earnings": 270,
         "losers_bracket_titles": 0,
-        "losses": 44,
-        "median_losses": 90.0,
+        "losses": 45,
+        "median_losses": 92.0,
         "median_wins": 108.0,
         "net_profit": 65,
-        "pa": 16596.5,
-        "pf": 17138.5,
+        "pa": 16788.0,
+        "pf": 17249.7,
         "playoff_berths": 5,
         "rings": 0,
         "ties": 0,
-        "win_pct": 0.5556,
+        "win_pct": 0.55,
         "wins": 55
       },
       "display_name": "Zach",
@@ -16269,11 +16346,18 @@
               "score": 167.9,
               "week": 2,
               "year": 2026
+            },
+            {
+              "opp_score": 191.5,
+              "playoff": false,
+              "score": 111.25,
+              "week": 13,
+              "year": 2026
             }
           ],
-          "losses": 7,
-          "pa": 2671.0,
-          "pf": 2489.9,
+          "losses": 8,
+          "pa": 2862.5,
+          "pf": 2601.2,
           "ties": 0,
           "wins": 7
         },

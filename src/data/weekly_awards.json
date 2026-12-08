@@ -11413,6 +11413,72 @@
           },
           "is_playoff": false,
           "week": 12
+        },
+        {
+          "awards": {
+            "biggest_blowout": [
+              {
+                "manager": "gabby",
+                "opponent": "jacob-stegman",
+                "opponent_score": 98.35,
+                "opponent_team_name": "Life Support",
+                "score": 180.05,
+                "team_name": "Gill"
+              }
+            ],
+            "closest_game": [
+              {
+                "manager": "kathleen",
+                "opponent": "aidan",
+                "opponent_score": 83.3,
+                "opponent_team_name": "Punishing Penguins",
+                "score": 115.35,
+                "team_name": "Injury Report "
+              }
+            ],
+            "fewest_points_in_win": [
+              {
+                "manager": "kathleen",
+                "opponent": "aidan",
+                "opponent_score": 83.3,
+                "opponent_team_name": "Punishing Penguins",
+                "score": 115.35,
+                "team_name": "Injury Report "
+              }
+            ],
+            "high_score": [
+              {
+                "manager": "nick-stegman",
+                "opponent": "zach",
+                "opponent_score": 111.25,
+                "opponent_team_name": "Essential Oils Are Dumb ",
+                "score": 191.5,
+                "team_name": "MN Killers"
+              }
+            ],
+            "low_score": [
+              {
+                "manager": "aidan",
+                "opponent": "kathleen",
+                "opponent_score": 115.35,
+                "opponent_team_name": "Injury Report ",
+                "score": 83.3,
+                "team_name": "Punishing Penguins"
+              }
+            ],
+            "most_points_in_loss": [
+              {
+                "manager": "nicole",
+                "opponent": "john-b",
+                "opponent_score": 172.55,
+                "opponent_team_name": "Boyle's Ballers",
+                "score": 139.3,
+                "team_name": "No Punt Intended"
+              }
+            ]
+          },
+          "is_playoff": false,
+          "week": 13
         }
       ]
     }

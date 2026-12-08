@@ -1,42 +1,42 @@
 {
   "all_time": [
     {
-      "actual_wins": 84.0,
-      "expected_wins": 77.929,
-      "games": 138,
-      "luck": 6.071,
+      "actual_wins": 85.0,
+      "expected_wins": 78.656,
+      "games": 139,
+      "luck": 6.344,
       "manager": "josh-s",
       "seasons": 11
     },
     {
       "actual_wins": 55.0,
-      "expected_wins": 50.429,
-      "games": 99,
-      "luck": 4.571,
+      "expected_wins": 50.793,
+      "games": 100,
+      "luck": 4.207,
       "manager": "zach",
       "seasons": 8
     },
     {
       "actual_wins": 41.0,
       "expected_wins": 37.395,
-      "games": 86,
+      "games": 87,
       "luck": 3.605,
       "manager": "aidan",
       "seasons": 7
     },
     {
-      "actual_wins": 65.0,
-      "expected_wins": 62.101,
-      "games": 112,
-      "luck": 2.899,
+      "actual_wins": 66.0,
+      "expected_wins": 62.737,
+      "games": 113,
+      "luck": 3.263,
       "manager": "bob",
       "seasons": 9
     },
     {
       "actual_wins": 50.0,
-      "expected_wins": 47.364,
-      "games": 99,
-      "luck": 2.636,
+      "expected_wins": 47.636,
+      "games": 100,
+      "luck": 2.364,
       "manager": "john-i",
       "seasons": 8
     },
@@ -49,28 +49,36 @@
       "seasons": 4
     },
     {
-      "actual_wins": 37.0,
-      "expected_wins": 37.545,
-      "games": 79,
-      "luck": -0.545,
+      "actual_wins": 38.0,
+      "expected_wins": 38.0,
+      "games": 80,
+      "luck": 0.0,
       "manager": "kathleen",
       "seasons": 6
     },
     {
       "actual_wins": 74.0,
-      "expected_wins": 74.823,
-      "games": 138,
-      "luck": -0.823,
+      "expected_wins": 74.914,
+      "games": 139,
+      "luck": -0.914,
       "manager": "jacob-stegman",
       "seasons": 11
     },
     {
       "actual_wins": 22.0,
-      "expected_wins": 22.995,
-      "games": 51,
-      "luck": -0.995,
+      "expected_wins": 23.541,
+      "games": 52,
+      "luck": -1.541,
       "manager": "nicole",
       "seasons": 4
+    },
+    {
+      "actual_wins": 26.0,
+      "expected_wins": 29.774,
+      "games": 67,
+      "luck": -3.774,
+      "manager": "gabby",
+      "seasons": 5
     },
     {
       "actual_wins": 11.0,
@@ -81,14 +89,6 @@
       "seasons": 3
     },
     {
-      "actual_wins": 25.0,
-      "expected_wins": 28.865,
-      "games": 66,
-      "luck": -3.865,
-      "manager": "gabby",
-      "seasons": 5
-    },
-    {
       "actual_wins": 27.0,
       "expected_wins": 31.454,
       "games": 52,
@@ -97,26 +97,26 @@
       "seasons": 4
     },
     {
-      "actual_wins": 62.0,
-      "expected_wins": 66.907,
-      "games": 138,
+      "actual_wins": 63.0,
+      "expected_wins": 67.907,
+      "games": 139,
       "luck": -4.907,
       "manager": "nick-stegman",
       "seasons": 11
     },
     {
-      "actual_wins": 52.0,
-      "expected_wins": 57.653,
-      "games": 99,
-      "luck": -5.653,
+      "actual_wins": 53.0,
+      "expected_wins": 58.471,
+      "games": 100,
+      "luck": -5.471,
       "manager": "john-b",
       "seasons": 8
     },
     {
       "actual_wins": 63.0,
-      "expected_wins": 71.414,
-      "games": 138,
-      "luck": -8.414,
+      "expected_wins": 71.596,
+      "games": 139,
+      "luck": -8.596,
       "manager": "ryan-b",
       "seasons": 11
     }
@@ -1187,10 +1187,10 @@
     "2026": {
       "teams": [
         {
-          "actual_wins": 9.0,
-          "expected_wins": 8.364,
-          "games": 12,
-          "luck": 0.636,
+          "actual_wins": 10.0,
+          "expected_wins": 9.091,
+          "games": 13,
+          "luck": 0.909,
           "manager": "josh-s",
           "team_id": 1,
           "team_name": "Boring Dad"
@@ -1198,16 +1198,16 @@
         {
           "actual_wins": 5.0,
           "expected_wins": 4.0,
-          "games": 12,
+          "games": 13,
           "luck": 1.0,
           "manager": "aidan",
           "team_id": 2,
           "team_name": "Punishing Penguins"
         },
         {
-          "actual_wins": 1.0,
-          "expected_wins": 2.818,
-          "games": 12,
+          "actual_wins": 2.0,
+          "expected_wins": 3.818,
+          "games": 13,
           "luck": -1.818,
           "manager": "nick-stegman",
           "team_id": 3,
@@ -1215,81 +1215,81 @@
         },
         {
           "actual_wins": 10.0,
-          "expected_wins": 9.364,
-          "games": 12,
-          "luck": 0.636,
+          "expected_wins": 9.636,
+          "games": 13,
+          "luck": 0.364,
           "manager": "john-i",
           "team_id": 4,
           "team_name": "Hydronym**"
         },
         {
-          "actual_wins": 10.0,
-          "expected_wins": 9.091,
-          "games": 12,
-          "luck": 0.909,
+          "actual_wins": 11.0,
+          "expected_wins": 9.909,
+          "games": 13,
+          "luck": 1.091,
           "manager": "john-b",
           "team_id": 6,
           "team_name": "Boyle's Ballers"
         },
         {
           "actual_wins": 5.0,
-          "expected_wins": 5.636,
-          "games": 12,
-          "luck": -0.636,
+          "expected_wins": 5.727,
+          "games": 13,
+          "luck": -0.727,
           "manager": "jacob-stegman",
           "team_id": 7,
           "team_name": "Life Support"
         },
         {
           "actual_wins": 7.0,
-          "expected_wins": 6.818,
-          "games": 12,
-          "luck": 0.182,
+          "expected_wins": 7.0,
+          "games": 13,
+          "luck": 0.0,
           "manager": "ryan-b",
           "team_id": 11,
           "team_name": "The Female's Dude"
         },
         {
-          "actual_wins": 5.0,
-          "expected_wins": 6.0,
-          "games": 12,
-          "luck": -1.0,
+          "actual_wins": 6.0,
+          "expected_wins": 6.636,
+          "games": 13,
+          "luck": -0.636,
           "manager": "bob",
           "team_id": 13,
           "team_name": "Minnesota Ugly Babies"
         },
         {
           "actual_wins": 3.0,
-          "expected_wins": 3.909,
-          "games": 12,
-          "luck": -0.909,
+          "expected_wins": 4.455,
+          "games": 13,
+          "luck": -1.455,
           "manager": "nicole",
           "team_id": 14,
           "team_name": "No Punt Intended"
         },
         {
           "actual_wins": 5.0,
-          "expected_wins": 6.727,
-          "games": 12,
-          "luck": -1.727,
+          "expected_wins": 7.091,
+          "games": 13,
+          "luck": -2.091,
           "manager": "zach",
           "team_id": 15,
           "team_name": "Essential Oils Are Dumb "
         },
         {
-          "actual_wins": 5.0,
-          "expected_wins": 4.273,
-          "games": 12,
-          "luck": 0.727,
+          "actual_wins": 6.0,
+          "expected_wins": 5.182,
+          "games": 13,
+          "luck": 0.818,
           "manager": "gabby",
           "team_id": 16,
           "team_name": "Gill"
         },
         {
-          "actual_wins": 7.0,
-          "expected_wins": 5.0,
-          "games": 12,
-          "luck": 2.0,
+          "actual_wins": 8.0,
+          "expected_wins": 5.455,
+          "games": 13,
+          "luck": 2.545,
           "manager": "kathleen",
           "team_id": 17,
           "team_name": "Injury Report "
