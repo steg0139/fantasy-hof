@@ -62,7 +62,13 @@ def _strip_generated_at(obj: Any) -> Any:
 
 
 def stabilize_timestamps(outputs: Dict[str, Any], data_dir: Path = DATA_DIR) -> None:
-    """Reuse the old generated_at when nothing else in a file changed, so reruns give no diff."""
+    """Reuse the old generated_at when nothing else in a file changed, so reruns give no diff.
+
+    Every file starts with the same meta dict, so each gets its own copy first. Otherwise reusing an
+    old timestamp in one unchanged file would also rewind it in the files that did change."""
+    for obj in outputs.values():
+        if isinstance(obj.get("meta"), dict):
+            obj["meta"] = dict(obj["meta"])
     for name, obj in outputs.items():
         old = read_json(data_dir / (name + ".json"))
         if isinstance(old, dict) and isinstance(old.get("meta"), dict) \

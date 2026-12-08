@@ -23,6 +23,10 @@ on:
     #   Tuesday 7:00 AM Central = 12:00 UTC (CDT) / 13:00 UTC (CST); overnight stat corrections
     - cron: "7 12,13 * 9-12,1 2"
     - cron: "37 12,13,14 * 9-12,1 2"
+    # Hourly fallback: GitHub drops many scheduled runs, so any firing in season catches up the
+    # latest slot if it is not recorded yet. Otherwise the guard exits in seconds, before Python or
+    # pip are set up.
+    - cron: "17 * * 9-12,1 *"
   workflow_dispatch:
 
 permissions:

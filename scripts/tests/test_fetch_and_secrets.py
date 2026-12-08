@@ -208,3 +208,18 @@ def test_main_logs_redact_secrets_from_errors(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert code == 1  # nothing loaded, nothing written
     assert SENTINEL_S2 not in captured.err and "[REDACTED]" in captured.err
+
+
+def test_unchanged_file_timestamp_does_not_rewind_changed_files(tmp_path):
+    """All outputs share one meta dict; stabilizing an unchanged file must not touch changed ones."""
+    shared = {"generated_at": "T2", "is_mock": False, "current_year": 2026, "source": "espn"}
+    old = dict(shared, generated_at="T1")
+    outputs = {"unmapped_owners": {"meta": shared, "unmapped": []},
+               "scoreboard": {"meta": shared, "season": 2026, "week": 13, "matchups": []}}
+    (tmp_path / "unmapped_owners.json").write_text(writer.dumps({"meta": old, "unmapped": []}))
+    (tmp_path / "scoreboard.json").write_text(
+        writer.dumps({"meta": old, "season": 2026, "week": 12, "matchups": []}))
+    writer.stabilize_timestamps(outputs, tmp_path)
+    assert outputs["unmapped_owners"]["meta"]["generated_at"] == "T1"
+    assert outputs["scoreboard"]["meta"]["generated_at"] == "T2"
+

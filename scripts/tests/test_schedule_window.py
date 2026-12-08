@@ -11,6 +11,7 @@ REFRESH = ROOT / ".github" / "workflows" / "refresh-data.yml"
 KEEPALIVE = ROOT / ".github" / "workflows" / "keepalive.yml"
 # 2026-09-13 is a Sunday in CDT (UTC-5); 2026-12-06 is a Sunday in CST (UTC-6).
 SUNDAYS = [datetime(2026, 9, 13), datetime(2026, 12, 6)]
+HOURLY = "17 * * 9-12,1 *"
 @lru_cache(maxsize=None)
 def crons():
     return tuple(c["cron"] for c in yaml.safe_load(REFRESH.read_text())[True]["schedule"])
@@ -55,8 +56,9 @@ def simulate(start, end, dropped=()):
 def test_workflow_yaml_parses_and_keeps_dispatch():
     triggers = yaml.safe_load(REFRESH.read_text())[True]
     assert "workflow_dispatch" in triggers
-    assert len(crons()) == 8
-    assert all(c.split()[0] in ("7", "37") for c in crons())  # never the top of the hour
+    assert len(crons()) == 9
+    assert all(c.split()[0] in ("7", "17", "37") for c in crons())  # never the top of the hour
+    assert HOURLY in crons()
     yaml.safe_load(KEEPALIVE.read_text())
 @pytest.mark.parametrize("sunday", SUNDAYS)
 def test_each_slot_refreshes_exactly_once_and_promptly(sunday):
@@ -71,7 +73,7 @@ def test_dropped_first_firing_is_retried(sunday):
     slot = local_to_utc(sunday + timedelta(days=4), 23, 0)  # Thursday 11 PM
     first = slot + timedelta(minutes=7)
     done = simulate(slot - timedelta(hours=1), slot + timedelta(hours=4), dropped={first})
-    assert done[slot] == [slot + timedelta(minutes=37)]
+    assert done[slot] == [slot + timedelta(minutes=17)]  # the hourly fallback is next
 def test_late_start_still_refreshes():
     """2026-12-04: a run started 13:50Z, 8h50m after Thursday's 05:00Z slot, with the slot unrecorded."""
     now = utc(2026, 12, 4, 13, 50, 58)
@@ -128,3 +130,44 @@ def test_main_prints_step_output(monkeypatch, capsys, tmp_path):
     lines = capsys.readouterr().out.strip().splitlines()
     assert lines[0] == "run=true"
     assert lines[1].startswith("slot=")
+
+
+def test_hourly_fallback_catches_up_dropped_slots_once():
+    """Every slot firing dropped for Monday 11 PM CST (05:00Z) and Tuesday 7 AM CST (13:00Z)."""
+    start = utc(2026, 12, 8, 4, 0)
+    dropped = {t for t in (start + timedelta(minutes=m) for m in range(24 * 60))
+               if cron_fires(t) and t.minute != 17}
+    done = simulate(start, utc(2026, 12, 9, 4, 0), dropped=dropped)
+    done.pop(utc(2026, 12, 7, 5, 0), None)  # the guard has no state at the window start
+    assert done == {utc(2026, 12, 8, 5, 0): [utc(2026, 12, 8, 5, 17)],
+                    utc(2026, 12, 8, 13, 0): [utc(2026, 12, 8, 13, 17)]}
+
+
+def test_hourly_run_hours_after_dropped_slot_refreshes_once():
+    slot = utc(2026, 12, 8, 13, 0)  # Tuesday 7 AM CST; everything until 16:17Z was dropped
+    assert should_run("schedule", utc(2026, 12, 8, 16, 17), utc(2026, 12, 8, 5, 0))
+    for hour in range(17, 24):
+        assert not should_run("schedule", utc(2026, 12, 8, hour, 17), slot)
+    assert not should_run("schedule", utc(2026, 12, 9, 3, 17), slot)
+
+
+@pytest.mark.parametrize("sunday", SUNDAYS)
+def test_slots_across_midnight_utc_are_caught_up_by_hourly_runs(sunday):
+    """Sunday 11 PM Central is already Monday in UTC; an hourly run two hours later catches it up."""
+    slot = local_to_utc(sunday, 23, 0)
+    assert slot.date() > sunday.date()
+    late = slot + timedelta(hours=2, minutes=17)
+    assert latest_slot(slot - timedelta(minutes=1)) != slot
+    assert latest_slot(late) == slot
+    assert should_run("schedule", late, local_to_utc(sunday, 19, 0))
+    assert not should_run("schedule", late, slot)
+
+
+@pytest.mark.parametrize("sunday", SUNDAYS)
+def test_hourly_runs_refresh_each_slot_once_per_week(sunday):
+    start = sunday.replace(tzinfo=timezone.utc) - timedelta(hours=12)
+    done = simulate(start, start + timedelta(days=7))
+    done = {slot: runs for slot, runs in done.items() if slot >= start}  # drop the catch-up at the window start
+    assert len(done) == len(SLOTS) and all(len(v) == 1 for v in done.values())
+
+

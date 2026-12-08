@@ -13,7 +13,7 @@ def load():
 def test_cron_lines_and_central_time_guard():
     triggers = load()[True]  # PyYAML reads the bare key `on` as boolean True
     crons = [c["cron"] for c in triggers["schedule"]]
-    assert len(crons) == 8 and all(c.split()[0] in ("7", "37") for c in crons)
+    assert len(crons) == 9 and all(c.split()[0] in ("7", "17", "37") for c in crons)
     assert "workflow_dispatch" in triggers
     steps = load()["jobs"]["refresh"]["steps"]
     assert steps[1]["id"] == "guard"
