@@ -61,6 +61,6 @@ def test_current_only_preserves_and_appends_history(data_dir, monkeypatch, capsy
     hist = json.loads(path.read_text())["seasons"]
     assert [e["week"] for e in hist[str(CURRENT)]] == [5, 6] and hist[str(CURRENT)][0] == first
     assert hist["2025"] == old["2025"]
-    before = {p.name: p.read_bytes() for p in data_dir.glob("*.json")}
+    before = {p.name: p.read_bytes() for p in data_dir.glob("*.json") if p.name != "last_refresh.json"}
     assert run(capsys)[0] == 0  # same data again: no new entry, no diff
-    assert {p.name: p.read_bytes() for p in data_dir.glob("*.json")} == before
+    assert {p.name: p.read_bytes() for p in data_dir.glob("*.json") if p.name != "last_refresh.json"} == before

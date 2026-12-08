@@ -1,6 +1,6 @@
 import { ManagerLink } from "./ManagerLink";
 import { displayName } from "@/lib/data";
-import { formatCentral, formatScore } from "@/lib/format";
+import { formatScore, formatUpdated } from "@/lib/format";
 import type { ScoreboardFile, ScoreboardMatchup, ScoreboardSide } from "@/lib/types";
 import { Badge } from "./Badge";
 import { Card } from "./Card";
@@ -32,11 +32,11 @@ function sideStates(m: ScoreboardMatchup): ["leading" | "won" | "tied" | "none",
   return m.home.score > m.away.score ? [lead, "none"] : ["none", lead];
 }
 
-export function MatchupsCard({ board }: { board: ScoreboardFile }) {
+export function MatchupsCard({ board, updatedAt }: { board: ScoreboardFile; updatedAt: string }) {
   return (
     <Card title="This week's matchups">
       <p className="mb-3 text-sm text-slate-300">
-        Week {board.week} · as of <time dateTime={board.meta.generated_at}>{formatCentral(board.meta.generated_at)}</time>
+        Week {board.week} · Updated <time dateTime={updatedAt}>{formatUpdated(updatedAt)}</time>
       </p>
       <ul className="divide-y divide-slate-800">
         {board.matchups.map((m) => {

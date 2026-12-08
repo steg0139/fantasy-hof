@@ -3,6 +3,7 @@ import { OddsChart } from "@/components/OddsChart";
 import { FormulaCard, PredictionsSection, RankingsList, RankMovement } from "@/components/PowerRankings";
 import {
   displayName,
+  getLastRefresh,
   getPowerRankingsFile,
   getPowerRankingsHistoryFile,
   getPredictionsFile,
@@ -18,6 +19,7 @@ import {
 export const metadata = { title: "Power Rankings | Fantasy Football Hall of Fame" };
 export default function PowerRankingsPage() {
   const currentYear = getRecordsFile().meta.current_year;
+  const updatedAt = getLastRefresh();
   const rankings = visiblePowerRankings(getPowerRankingsFile(), currentYear);
   const predictions = visiblePredictions(getPredictionsFile(), currentYear);
   const history = seasonPowerHistory(getPowerRankingsHistoryFile(), currentYear);
@@ -32,14 +34,14 @@ export default function PowerRankingsPage() {
       />
       {rankings ? (
         <>
-          <RankingsList file={rankings} />
+          <RankingsList file={rankings} updatedAt={updatedAt} />
           <RankMovement file={rankings} history={history} />
           <FormulaCard file={rankings} />
         </>
       ) : (
         <EmptyState>No power rankings yet: the {currentYear} season has no completed week.</EmptyState>
       )}
-      {rankings || predictions ? <PredictionsSection file={predictions} /> : null}
+      {rankings || predictions ? <PredictionsSection file={predictions} updatedAt={updatedAt} /> : null}
       {predictions && oddsHistory.length > 0 ? <OddsChart entries={oddsHistory} names={names} /> : null}
     </div>
   );

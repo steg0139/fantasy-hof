@@ -2,7 +2,7 @@
 import { ManagerLink } from "./ManagerLink";
 
 import { useState } from "react";
-import { formatCentral } from "@/lib/format";
+import { formatUpdated } from "@/lib/format";
 import { Badge } from "./Badge";
 import { AllTimeNote } from "./AllTimeNote";
 import { Card, EmptyState } from "./Card";
@@ -53,7 +53,7 @@ const ALL_TIME_COLUMNS: Column[] = [
 function AsOf({ iso }: { iso: string }) {
   return (
     <>
-      as of <time dateTime={iso}>{formatCentral(iso)}</time>
+      updated <time dateTime={iso}>{formatUpdated(iso)}</time>
     </>
   );
 }

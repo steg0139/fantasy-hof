@@ -1,6 +1,7 @@
 """--current-only: refresh CURRENT_YEAR, take every other season from the committed data."""
 import copy
 import json
+from datetime import datetime
 
 import pytest
 import requests
@@ -80,7 +81,8 @@ def data_dir(tmp_path, monkeypatch):
 
 
 def snapshot(d):
-    return {p.name: p.read_bytes() for p in sorted(d.glob("*.json"))}
+    """Every data file except last_refresh.json, which a live run always rewrites with the clock."""
+    return {p.name: p.read_bytes() for p in sorted(d.glob("*.json")) if p.name != "last_refresh.json"}
 
 
 def mock_espn(monkeypatch, season_raw, weekly_status=200):
@@ -280,3 +282,30 @@ def test_current_only_recounts_the_current_season_and_recomputes_the_all_time_ta
     assert (rows["bravo-b"]["claims"], rows["bravo-b"]["free_agent_adds"], rows["bravo-b"]["total"]) == (2, 3, 5)
     assert rows["alpha-a"]["total"] == 9 and rows["alpha-a"]["seasons_led"] == 1
     assert rows["bravo-b"]["seasons_led"] == 0  # the running season gives no leader credit
+
+
+def test_live_refresh_writes_last_refresh_even_when_data_is_unchanged(data_dir, monkeypatch, capsys):
+    """The 'Updated' label shows the last real fetch, so a run that finds the same ESPN data still moves it."""
+    def stamp():
+        return json.loads((data_dir / "last_refresh.json").read_text())["fetched_at"]
+    (data_dir / "last_refresh.json").write_text(writer.dumps({"fetched_at": "2026-12-08T14:43:07Z"}))
+    mock_espn(monkeypatch, in_progress_raw(4))  # same week the data already holds
+    assert run(capsys)[0] == 0
+    assert stamp() > "2026-12-08T14:43:07Z"
+    before = snapshot(data_dir)
+
+    class FakeDatetime:
+        @staticmethod
+        def now(tz=None):
+            return datetime(2030, 1, 2, 3, 4, 5, tzinfo=tz)
+    monkeypatch.setattr(fetch_espn_history, "datetime", FakeDatetime)
+    assert run(capsys)[0] == 0
+    assert stamp() == "2030-01-02T03:04:05Z"
+    after = snapshot(data_dir)
+    assert after == before  # every other file is deterministic across live runs with unchanged data
+
+
+def test_dry_run_does_not_write_last_refresh(data_dir, monkeypatch, capsys):
+    mock_espn(monkeypatch, in_progress_raw(4))
+    assert fetch_espn_history.main(["--current-only", "--dry-run"]) == 0
+    assert not (data_dir / "last_refresh.json").exists()

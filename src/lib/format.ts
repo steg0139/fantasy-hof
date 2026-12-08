@@ -30,6 +30,17 @@ export function ordinal(n: number): string {
   return `${n}${n % 10 > 3 ? "th" : suffix}`;
 }
 
+/** "Dec 8, 8:43 AM CST" for an ISO timestamp, always in US Central. Used by the "Updated" labels. */
+export function formatUpdated(iso: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  }).format(new Date(iso));
+}
 /** "Dec 1, 2026, 2:58 PM CST" for an ISO timestamp, always in US Central. */
 export function formatCentral(iso: string): string {
   return new Intl.DateTimeFormat("en-US", {

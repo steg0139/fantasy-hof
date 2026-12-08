@@ -134,6 +134,15 @@ def write_outputs(outputs: Dict[str, Any], data_dir: Path = DATA_DIR) -> List[st
     return written
 
 
+def write_last_refresh(fetched_at: str, data_dir: Optional[Path] = None) -> bool:
+    """Record when ESPN was last fetched by a real refresh run. Called only after a live fetch, never for
+    --from-cache or --dry-run, so rebuilding from the cache cannot change it. Returns True if the file changed."""
+    path = (data_dir or DATA_DIR) / "last_refresh.json"
+    text = dumps({"fetched_at": fetched_at})
+    if path.exists() and path.read_text() == text:
+        return False
+    path.write_text(text)
+    return True
 def write_owners_map(updated: Dict[str, Any], data_dir: Path = DATA_DIR) -> bool:
     """Write owners_map.json only when espn_owner_ids were appended."""
     path = data_dir / "owners_map.json"

@@ -42,7 +42,7 @@ The script loads `.env` itself. Options:
 
 Responses are cached in `scripts/.cache/` (gitignored): `{year}.json` holds the season and `{year}_weekly.json` holds the per-week lineups and transactions used for waiver pickups (one request per NFL week). Past seasons never change, so normal reruns only refetch `CURRENT_YEAR`. Cookie values are redacted from responses before caching; ESPN returns the SWID as the cookie owner's member id.
 
-During the season the GitHub workflow does this for you (see Automatic updates). To do it by hand, rerun the script and commit the changed `src/data/*.json` files. Files whose content did not change keep their `generated_at` timestamp, so a rerun with no new data leaves no git diff.
+During the season the GitHub workflow does this for you (see Automatic updates). To do it by hand, rerun the script and commit the changed `src/data/*.json` files. Files whose content did not change keep their `generated_at` timestamp, so a rerun with no new data leaves no git diff. The one exception is `src/data/last_refresh.json` (see Update time below), which every live fetch rewrites.
 
 To check that no cookie value has leaked into the repository (prints file names only):
 
@@ -92,7 +92,7 @@ GitHub starts scheduled runs late (sometimes hours late) or drops them, most oft
 
 **What `--current-only` does:** it refetches only `CURRENT_YEAR` (the season plus its per-week lineups and transactions) and takes every other season from the committed `src/data/*.json`. It then rebuilds all generated files, so the all-time files (managers, records, median all-time, draft awards, waiver gems) include the refreshed season. Past seasons stay byte-identical. `src/data/period_scores.json` holds the per-week points of two-week playoff games, so single-week records come out the same as in a full run; do not delete it. The mode never touches `owners_map.json` or the discrepancy report.
 
-**This week's matchups.** Every run (and the full script) also writes `src/data/scoreboard.json`: the current matchup week with both teams' scores and a status of final, in progress or not started. While a matchup is undecided ESPN keeps `totalPoints` at 0 and sends the running score in `totalPointsLive`, so undecided games use the live score and decided games use `totalPoints`. Every stat page counts only decided games, so a week in progress is never treated as completed. The Trophy Room card "This week's matchups" shows it with an "as of" time in US Central taken from the file's `generated_at`. The file is empty (and the card hidden) when the season is final or ESPN reports no current week. Scores change during games, so a run on game days commits a new file; with unchanged ESPN data there is no diff. The weekly high-score card reads the same run's `seasons.json`.
+**This week's matchups.** Every run (and the full script) also writes `src/data/scoreboard.json`: the current matchup week with both teams' scores and a status of final, in progress or not started. While a matchup is undecided ESPN keeps `totalPoints` at 0 and sends the running score in `totalPointsLive`, so undecided games use the live score and decided games use `totalPoints`. Every stat page counts only decided games, so a week in progress is never treated as completed. The Trophy Room card "This week's matchups" shows it with an "Updated" time in US Central taken from `last_refresh.json`. The file is empty (and the card hidden) when the season is final or ESPN reports no current week. Scores change during games, so a run on game days commits a new file; with unchanged ESPN data there is no diff. The weekly high-score card reads the same run's `seasons.json`.
 
 **Cookies are not needed.** ESPN serves the current season of this public league without `ESPN_S2` or `SWID`, so the workflow works without secrets. The cookies are only for past seasons, which the workflow never fetches.
 
@@ -138,7 +138,7 @@ The Draft & Waivers page has a "Waiver wire activity" section: a season selector
 - A move is a successful pickup: an executed waiver claim or free-agent add. The drop in the same add is not counted separately. Standalone drops, trades, lineup changes and failed, cancelled or pending claims do not count. A player dropped and re-added is counted each time.
 - Managers use `owners_map.json`, so merged owners count as one manager.
 - A season is shown as "not available" (not zeros) when ESPN returned no transaction record for one or more weeks. 2016 and 2017 are not available. The detection rule is in `design.md` (Waiver wire activity).
-- `--current-only` refetches the current season's weeks and recounts it, takes past seasons from the committed `waiver_activity.json` and recomputes the all-time tally. The current season is a running total with an "as of" time (the file's `generated_at`). It adds to the all-time totals but does not count toward seasons led or the best-season record until it is final.
+- `--current-only` refetches the current season's weeks and recounts it, takes past seasons from the committed `waiver_activity.json` and recomputes the all-time tally. The current season is a running total with an "updated" time (`last_refresh.json`). It adds to the all-time totals but does not count toward seasons led or the best-season record until it is final.
 
 ## Who counts in all-time stats
 A manager counts in all-time and rivalry stats only with at least `MIN_SEASONS_ALL_TIME = 3` seasons (`scripts/hof/eligibility.py`, exported as `all_time.min_seasons` in `rules.json`). A season counts when the manager had a team in it, the season in progress included. Merged accounts are one manager, so Kathleen's count includes the merged Thomas George seasons.
@@ -215,7 +215,7 @@ Five top-level sections, each with sub-tabs. Existing routes did not change and 
 | League | Managers (`/managers`, profiles at `/managers/<slug>`), Constitution (`/constitution`) |
 On a phone the five sections are a fixed bottom bar (tap targets of at least 44px) and the sub-tabs are a swipeable pill row under the header with the active pill scrolled into view. From the `sm` breakpoint up the sections and sub-tabs are two rows in the header. The active section and sub-tab carry `aria-current="page"`. The footer links to the Constitution.
 ## Features built from the data
-Every file below lives in `src/data/`, is written by `scripts/fetch_espn_history.py` (also `--from-cache`, with no network), has a JSON Schema in `scripts/schemas/`, and is listed in `writer.GENERATED`. `make_mock_data.py` writes a mock version of each. Two `--from-cache` runs in a row leave no git diff.
+Every file below lives in `src/data/`, is written by `scripts/fetch_espn_history.py` (also `--from-cache`, with no network), has a JSON Schema in `scripts/schemas/`, and is listed in `writer.GENERATED`. `make_mock_data.py` writes a mock version of each. Two `--from-cache` runs in a row leave no git diff. `last_refresh.json` is not in that list: it is written only by a live fetch.
 | File | Page | Built by | What `--current-only` does |
 | --- | --- | --- | --- |
 | `luck.json` | `/luck`, profiles | `scripts/hof/luck.py` | Recomputed for every season from the games, so all-time stays current |
@@ -257,3 +257,11 @@ npx tsc --noEmit && npm run lint && npx vitest run && npm run build
 ## Deploying to Vercel
 
 Import the repository in Vercel with the Next.js preset. No environment variables are needed, because the build reads only the committed `src/data/*.json`. Do not add the ESPN cookies to Vercel. New results publish when `src/data` changes on `main`: the weekly workflow commits it, or you rerun the script locally, commit and push.
+
+## Update time
+
+Every "Updated Dec 8, 8:43 AM CST" label on the site (Trophy Room matchups card and power rankings snippet, the Power Rankings page and its Predictions section, the waiver "running total") shows when a real refresh last fetched ESPN, in US Central. The time comes from `src/data/last_refresh.json` (`{"fetched_at": "<UTC ISO>"}`), read by `getLastRefresh()` in `src/lib/data.ts` and formatted by `formatUpdated()`. Power rankings and predictions keep "after week N" next to it.
+
+- Written only by a live ESPN fetch: `--current-only`, or the full script without `--from-cache`. Never by `--from-cache` or `--dry-run`, so two `--from-cache` runs still leave no diff.
+- Each file's `meta.generated_at` is kept only so unchanged files stay byte-identical. It is the time that file's content last changed, not the time of the last fetch, and no page shows it. A refresh that finds the same ESPN data leaves it alone, which is why it cannot drive the labels.
+- Because the file changes on every real run, each refresh makes one small commit (`chore(data): record refresh time` when nothing else changed) and a Vercel deploy. Runs skipped by the hourly guard do not fetch, write nothing and commit nothing.

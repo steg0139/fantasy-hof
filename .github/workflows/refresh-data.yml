@@ -87,7 +87,9 @@ jobs:
           SLOT: ${{ steps.guard.outputs.slot }}
         run: |
           # Record the slot as covered even when ESPN data is unchanged. The file changes at most
-          # once per slot, so there is no commit loop.
+          # once per slot, so there is no commit loop. A real fetch also rewrites
+          # src/data/last_refresh.json (the "Updated" time on the site), so each real run commits.
+          # A skipped guard never reaches this step.
           echo "$SLOT" > .github/last-refresh
           git add src/data .github/last-refresh
           if git diff --cached --quiet; then
@@ -96,6 +98,8 @@ jobs:
           fi
           if git diff --cached --quiet -- src/data; then
             message="chore: record refresh slot $SLOT [skip ci]"
+          elif [ "$(git diff --cached --name-only -- src/data)" = "src/data/last_refresh.json" ]; then
+            message="chore(data): record refresh time"
           else
             message="chore(data): refresh current season data"
           fi

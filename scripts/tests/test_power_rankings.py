@@ -135,9 +135,9 @@ def test_current_only_reads_and_preserves_history(data_dir, monkeypatch, capsys)
     assert [e["week"] for e in hist[str(CURRENT)]] == [5, 6] and hist["2025"] == old["2025"]
     ranks = json.loads((data_dir / "power_rankings.json").read_text())
     assert ranks["week"] == 6 and all(r["change"] == 0 for r in ranks["rankings"])
-    before = {p.name: p.read_bytes() for p in data_dir.glob("*.json")}
+    before = {p.name: p.read_bytes() for p in data_dir.glob("*.json") if p.name != "last_refresh.json"}
     assert run(capsys)[0] == 0  # same ESPN data again: no file changes, no duplicate week
-    assert {p.name: p.read_bytes() for p in data_dir.glob("*.json")} == before
+    assert {p.name: p.read_bytes() for p in data_dir.glob("*.json") if p.name != "last_refresh.json"} == before
 
 
 # ---------------------------------------------------------------- simulation

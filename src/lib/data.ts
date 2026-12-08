@@ -3,6 +3,7 @@ import brackets from "@/data/brackets.json";
 import draftAwards from "@/data/draft_awards.json";
 import draftBoard from "@/data/draft_board.json";
 import headToHead from "@/data/head_to_head.json";
+import lastRefresh from "@/data/last_refresh.json";
 import legacyOverrides from "@/data/legacy_overrides.json";
 import lore from "@/data/lore.json";
 import lineupEfficiency from "@/data/lineup_efficiency.json";
@@ -69,6 +70,8 @@ export const getLineupEfficiencyFile = (): LineupEfficiencyFile =>
   lineupEfficiency as unknown as LineupEfficiencyFile;
 export const getWeeklyAwardsFile = (): WeeklyAwardsFile =>
   weeklyAwards as unknown as WeeklyAwardsFile;
+/** When a real refresh run last fetched ESPN (ISO, UTC). Every "Updated" label reads this. */
+export const getLastRefresh = (): string => (lastRefresh as { fetched_at: string }).fetched_at;
 export const getScoreboardFile = (): ScoreboardFile => scoreboard as unknown as ScoreboardFile;
 export const getPowerRankingsFile = (): PowerRankingsFile => powerRankings as unknown as PowerRankingsFile;
 export const getPowerRankingsHistoryFile = (): PowerRankingsHistoryFile =>

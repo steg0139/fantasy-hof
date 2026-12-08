@@ -140,7 +140,10 @@ def test_from_cache_makes_no_network_call(monkeypatch, tmp_path):
 
     monkeypatch.setattr(requests, "Session", no_network)
     monkeypatch.setattr(requests, "get", no_network)
+    seeded = writer.dumps({"fetched_at": "2026-12-08T14:43:07Z"})
+    (out / "last_refresh.json").write_text(seeded)
     assert fetch_espn_history.main(["--from-cache"]) == 0
+    assert (out / "last_refresh.json").read_text() == seeded  # rebuilding from the cache is not a fetch
     seasons = writer.read_json(out / "seasons.json")["seasons"]
     assert [s["scoring"] for s in seasons] == [{"53": 1.0}, {"53": 1.0}]
 

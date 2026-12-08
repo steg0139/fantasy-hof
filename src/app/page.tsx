@@ -8,6 +8,7 @@ import { PowerRankingsSnippet } from "@/components/PowerRankings";
 import {
   displayName,
   getBracketsFile,
+  getLastRefresh,
   getPowerRankingsFile,
   getRecordsFile,
   getScoreboardFile,
@@ -54,7 +55,7 @@ export default function HomePage() {
         <EmptyState>No champion has been crowned yet.</EmptyState>
       )}
 
-      {board ? <MatchupsCard board={board} /> : null}
+      {board ? <MatchupsCard board={board} updatedAt={getLastRefresh()} /> : null}
       {awards ? (
         <Card title={`Week ${awards.week} awards`}>
           <AwardsList awards={awardsRows(awards)} />
@@ -65,7 +66,7 @@ export default function HomePage() {
           </p>
         </Card>
       ) : null}
-      {power ? <PowerRankingsSnippet file={power} /> : null}
+      {power ? <PowerRankingsSnippet file={power} updatedAt={getLastRefresh()} /> : null}
       <Card title={`${currentYear} weekly high-score prize`}>
         {high ? (
           <div className="flex flex-wrap items-center justify-between gap-3">

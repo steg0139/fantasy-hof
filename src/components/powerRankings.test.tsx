@@ -22,6 +22,7 @@ vi.mock("next/navigation", () => ({
 }));
 
 const html = (el: React.ReactElement) => renderToStaticMarkup(el);
+const UPDATED = "2026-12-08T14:43:07Z";
 const meta = { generated_at: "2026-12-01T20:58:11Z", is_mock: false, current_year: 2026, source: "espn" };
 const rankings = (): PowerRankingsFile => structuredClone(getPowerRankingsFile());
 const predictions = (): PredictionsFile => structuredClone(getPredictionsFile());
@@ -72,14 +73,17 @@ describe("power rankings page", () => {
     ]) {
       expect(out).toContain(text);
     }
-    expect(out).toMatch(/as of <time[^>]*>[^<]*(CST|CDT)/);
+    expect(out).toContain('dateTime="2026-12-08T14:43:07Z"');
+    expect(out).toMatch(/updated <time[^>]*>Dec 8, 8:43 AM CST<\/time>/);
+    expect(out).toMatch(/Updated <time[^>]*>Dec 8, 8:43 AM CST<\/time>, after week/);
+    expect(out).not.toContain("as of");
     expect(out).toContain('role="region"');
   });
   it("shows the change badge, or a dash when there is no earlier week", () => {
     const file = rankings();
     file.rankings[0].change = 2;
     file.rankings[1].change = null;
-    const out = html(<RankingsList file={file} />);
+    const out = html(<RankingsList file={file} updatedAt={UPDATED} />);
     expect(out).toContain("moved up");
     expect(out).toContain("no earlier ranking");
     expect(out).toContain(file.rankings[0].reason);
@@ -104,7 +108,7 @@ describe("power rankings page", () => {
       most_likely: null,
       final: [{ team_id: 1, manager: "josh-s", team_name: "X", wins: 9, losses: 5, ties: 0, points_for: 1, final_rank: 1, draft_choice: 12 }],
     };
-    const out = html(<PredictionsSection file={file} />);
+    const out = html(<PredictionsSection file={file} updatedAt={UPDATED} />);
     expect(out).toContain("final results");
     expect(out).not.toContain("Playoff and title odds");
   });
@@ -112,7 +116,7 @@ describe("power rankings page", () => {
 
 describe("home snippet", () => {
   it("shows the top 3 and links to the page", () => {
-    const out = html(<PowerRankingsSnippet file={rankings()} />);
+    const out = html(<PowerRankingsSnippet file={rankings()} updatedAt={UPDATED} />);
     expect(out.match(/<li /g)?.length).toBe(3);
     expect(out).toContain('href="/power-rankings"');
   });

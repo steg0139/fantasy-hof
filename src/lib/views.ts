@@ -7,7 +7,7 @@ import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
 import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
 import type { DraftBoardSeasonView, DraftDayViewData } from "@/components/DraftDayView";
-import { displayName, getBracketsFile, getDraftBoardFile, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
+import { displayName, getBracketsFile, getDraftBoardFile, getLastRefresh, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
 import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
@@ -149,7 +149,7 @@ export function waiverActivityView(): WaiverActivityView {
   return {
     seasons,
     allTime,
-    asOf: file.meta.generated_at,
+    asOf: getLastRefresh(),
     currentYear: file.meta.current_year,
     minSeasons: getMinSeasonsAllTime(),
   };

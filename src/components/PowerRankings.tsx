@@ -2,7 +2,7 @@ import { ManagerLink } from "./ManagerLink";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { displayName } from "@/lib/data";
-import { formatCentral, formatPct, formatRecord, formatScore, ordinal } from "@/lib/format";
+import { formatPct, formatRecord, formatScore, formatUpdated, ordinal } from "@/lib/format";
 import { formatOdds } from "@/lib/selectors";
 import type {
   PowerHistoryEntry,
@@ -41,15 +41,15 @@ const pct = (n: number) => `${Math.round(n * 100)}%`;
 export function AsOf({ iso, season, week }: { iso: string; season: number; week: number }) {
   return (
     <p className="text-sm text-slate-300">
-      {season} · after week {week} · as of <time dateTime={iso}>{formatCentral(iso)}</time>
+      {season} · after week {week} · updated <time dateTime={iso}>{formatUpdated(iso)}</time>
     </p>
   );
 }
 
-export function RankingsList({ file }: { file: PowerRankingsFile }) {
+export function RankingsList({ file, updatedAt }: { file: PowerRankingsFile; updatedAt: string }) {
   return (
     <Card title={`Power rankings after week ${file.week}`}>
-      <AsOf iso={file.meta.generated_at} season={file.season!} week={file.week!} />
+      <AsOf iso={updatedAt} season={file.season!} week={file.week!} />
       <ol className="mt-3 divide-y divide-slate-800" aria-label="Power rankings">
         {file.rankings.map((r) => (
           <li key={r.team_id} className="py-3 first:pt-0 last:pb-0">
@@ -165,10 +165,10 @@ export function FormulaCard({ file }: { file: PowerRankingsFile }) {
   );
 }
 
-export function PowerRankingsSnippet({ file }: { file: PowerRankingsFile }) {
+export function PowerRankingsSnippet({ file, updatedAt }: { file: PowerRankingsFile; updatedAt: string }) {
   return (
     <Card title="Power rankings">
-      <AsOf iso={file.meta.generated_at} season={file.season!} week={file.week!} />
+      <AsOf iso={updatedAt} season={file.season!} week={file.week!} />
       <ol className="mt-3 space-y-2" aria-label="Top 3 power rankings">
         {file.rankings.slice(0, 3).map((r) => (
           <li key={r.team_id} className="flex items-start gap-3 rounded-lg bg-slate-950/50 p-3">
@@ -410,7 +410,7 @@ function FinalResults({ file }: { file: PredictionsFile }) {
   );
 }
 
-export function PredictionsSection({ file }: { file: PredictionsFile | null }) {
+export function PredictionsSection({ file, updatedAt }: { file: PredictionsFile | null; updatedAt: string }) {
   if (!file) return <EmptyState>No predictions yet for this season.</EmptyState>;
   if (file.status === "final") return <FinalResults file={file} />;
   const order = file.most_likely!.seeds;
@@ -418,7 +418,7 @@ export function PredictionsSection({ file }: { file: PredictionsFile | null }) {
     <>
       <h2 className="text-xl font-bold text-amber-400">Predictions</h2>
       <p className="text-sm text-slate-300">
-        As of <time dateTime={file.meta.generated_at}>{formatCentral(file.meta.generated_at)}</time>, after week {file.week}.
+        Updated <time dateTime={updatedAt}>{formatUpdated(updatedAt)}</time>, after week {file.week}.
       </p>
       <OddsTable file={file} />
       <GridTable

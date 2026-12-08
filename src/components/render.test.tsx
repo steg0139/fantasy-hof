@@ -40,8 +40,7 @@ describe("pages", () => {
   it("renders this week's matchups with week number and Central timestamp", () => {
     const out = html(<HomePage />);
     expect(out).toContain("This week&#x27;s matchups");
-    expect(out).toMatch(/Week \d+ · as of/);
-    expect(out).toMatch(/CST|CDT/);
+    expect(out).toMatch(/Week \d+ · Updated <time dateTime="2026-12-08T14:43:07Z">Dec 8, 8:43 AM CST<\/time>/);
   });
   it("renders all-time table including Elliut Fonseca and the H2H comparator", () => {
     const out = html(<AllTimePage />);
@@ -199,7 +198,7 @@ describe("waiver wire activity", () => {
   const allTime = [
     { manager: "Ann", total: 9, claims: 4, free_agent_adds: 5, seasons_counted: 1, seasons_led: 1, record: "9 (2025)", record_total: 9 },
   ];
-  const view = (seasons: WaiverSeasonView[]) => ({ seasons, allTime, asOf: "2026-12-01T20:58:11Z", currentYear: 2026, minSeasons: 3 });
+  const view = (seasons: WaiverSeasonView[]) => ({ seasons, allTime, asOf: "2026-12-08T14:43:07Z", currentYear: 2026, minSeasons: 3 });
 
   it("states the definition, highlights the leader and shows claims, FA adds and total", () => {
     const out = html(<WaiverActivity view={view([season(2025)])} />);
@@ -227,8 +226,8 @@ describe("waiver wire activity", () => {
     expect(out).toContain("Tied for most moves");
     expect(out).toContain("Tied leader");
     expect(out).toContain("Ann &amp; Bo (2)");
-    expect(out).toMatch(/Running total[\s\S]*as of[\s\S]*Dec 1, 2026/);
-    expect(out).toContain('dateTime="2026-12-01T20:58:11Z"');
+    expect(out).toMatch(/Running total[\s\S]*updated[\s\S]*Dec 8, 8:43 AM CST/);
+    expect(out).toContain('dateTime="2026-12-08T14:43:07Z"');
   });
 
   it("marks seasons without ESPN data as not available instead of zeros", () => {

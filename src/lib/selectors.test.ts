@@ -10,7 +10,7 @@ import {
   visibleScoreboard,
   winPct,
 } from "./selectors";
-import { formatCentral, formatMoney, formatPct, formatRecord, formatShift, ordinal } from "./format";
+import { formatCentral, formatUpdated, formatMoney, formatPct, formatRecord, formatShift, ordinal } from "./format";
 import type { BracketsFile, OwnersMap, ScoreboardFile, Season, TeamSeason } from "./types";
 
 const owners: OwnersMap = {
@@ -215,5 +215,9 @@ describe("scoreboard", () => {
   it("formats timestamps in US Central for both CST and CDT", () => {
     expect(formatCentral("2026-12-01T20:58:11Z")).toContain("2:58 PM CST");
     expect(formatCentral("2026-09-14T01:00:00Z")).toContain("8:00 PM CDT");
+  });
+  it("formats the refresh time as month, day and Central time", () => {
+    expect(formatUpdated("2026-12-08T14:43:07Z")).toBe("Dec 8, 8:43 AM CST");
+    expect(formatUpdated("2026-09-14T01:00:00Z")).toBe("Sep 13, 8:00 PM CDT");
   });
 });

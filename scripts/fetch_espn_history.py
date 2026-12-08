@@ -101,7 +101,9 @@ def run_current_only(args: argparse.Namespace, config: Any, log: Any) -> int:
     # owners_map.json and the discrepancy report are left alone. Without the SWID cookie the
     # owner's own member id would be learned as an alias match and committed.
     written = writer.write_outputs(outputs)
+    writer.write_last_refresh(generated_at)  # a live ESPN fetch just happened
     log("wrote: %s" % (", ".join(n + ".json" for n in written) or "no changes"))
+    log("last_refresh.json: fetched_at %s" % generated_at)
     return 0
 
 
@@ -189,6 +191,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         log("dry run: would write %s" % ", ".join(n + ".json" for n in writer.GENERATED))
         return 0
     written = writer.write_outputs(outputs)
+    if not args.from_cache:
+        writer.write_last_refresh(generated_at)  # a live ESPN fetch just happened
     if writer.write_owners_map(matcher.updated_owners_map(owners_map)):
         log("owners_map.json: appended espn_owner_ids for alias matches")
     report_exists = DISCREPANCY_PATH.exists()
