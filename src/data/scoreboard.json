@@ -25,17 +25,17 @@
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 0.0,
+        "score": 65.0,
         "team_id": 3,
         "team_name": "MN Killers"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "gabby",
-        "score": 0.0,
+        "score": 7.4,
         "team_id": 16,
         "team_name": "Gill"
       },
@@ -46,7 +46,7 @@
         "team_name": "Hydronym**"
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -83,7 +83,7 @@
     {
       "away": {
         "manager": "bob",
-        "score": 0.0,
+        "score": 13.3,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
@@ -94,12 +94,12 @@
         "team_name": "Essential Oils Are Dumb "
       },
       "is_playoff": false,
-      "status": "scheduled"
+      "status": "in_progress"
     }
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-11T04:30:21Z",
     "is_mock": false,
     "source": "espn"
   },

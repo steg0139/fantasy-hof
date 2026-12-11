@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-11T04:30:21Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -358,7 +358,7 @@
         "acquisition": "FA",
         "manager": "gabby",
         "player": "Kirk Cousins",
-        "points_for_team": 167.1,
+        "points_for_team": 174.5,
         "position": "QB"
       },
       {

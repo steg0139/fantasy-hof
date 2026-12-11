@@ -3,12 +3,12 @@
     {
       "best_total": 73,
       "best_year": 2024,
-      "claims": 304,
-      "free_agent_adds": 193,
+      "claims": 305,
+      "free_agent_adds": 194,
       "manager": "josh-s",
       "seasons_counted": 9,
       "seasons_led": 8,
-      "total": 497
+      "total": 499
     },
     {
       "best_total": 43,
@@ -23,12 +23,12 @@
     {
       "best_total": 25,
       "best_year": 2022,
-      "claims": 89,
+      "claims": 91,
       "free_agent_adds": 89,
       "manager": "ryan-b",
       "seasons_counted": 9,
       "seasons_led": 0,
-      "total": 178
+      "total": 180
     },
     {
       "best_total": 24,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-11T04:30:21Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -822,7 +822,7 @@
     },
     "2026": {
       "available": true,
-      "leader_total": 39,
+      "leader_total": 41,
       "leaders": [
         "josh-s"
       ],
@@ -832,10 +832,10 @@
       "status": "in_progress",
       "teams": [
         {
-          "claims": 24,
-          "free_agent_adds": 15,
+          "claims": 25,
+          "free_agent_adds": 16,
           "manager": "josh-s",
-          "total": 39
+          "total": 41
         },
         {
           "claims": 0,
@@ -862,16 +862,16 @@
           "total": 15
         },
         {
+          "claims": 7,
+          "free_agent_adds": 8,
+          "manager": "ryan-b",
+          "total": 15
+        },
+        {
           "claims": 6,
           "free_agent_adds": 8,
           "manager": "jacob-stegman",
           "total": 14
-        },
-        {
-          "claims": 5,
-          "free_agent_adds": 8,
-          "manager": "ryan-b",
-          "total": 13
         },
         {
           "claims": 3,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 176
+      "total_moves": 180
     }
   }
 }
