@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-11T04:30:21Z",
+    "generated_at": "2026-12-13T21:30:21Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -350,7 +350,7 @@
         "acquisition": "FA",
         "manager": "john-i",
         "player": "C.J. Stroud",
-        "points_for_team": 305.0,
+        "points_for_team": 323.5,
         "position": "QB"
       },
       {
@@ -366,7 +366,7 @@
         "acquisition": "WAIVER",
         "manager": "aidan",
         "player": "Braelon Allen",
-        "points_for_team": 151.3,
+        "points_for_team": 164.0,
         "position": "RB"
       },
       {
@@ -378,11 +378,11 @@
         "position": "RB"
       },
       {
-        "acquired_week": 10,
+        "acquired_week": 6,
         "acquisition": "FA",
-        "manager": "josh-s",
-        "player": "Emmett Johnson",
-        "points_for_team": 104.2,
+        "manager": "nicole",
+        "player": "Alvin Kamara",
+        "points_for_team": 63.0,
         "position": "RB"
       }
     ]

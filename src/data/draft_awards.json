@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-11T04:30:21Z",
+    "generated_at": "2026-12-13T21:30:21Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1183,28 +1183,28 @@
           "pick": 19,
           "player": "A.J. Brown",
           "points": 29.9,
-          "pos_finish": 57,
+          "pos_finish": 56,
           "position": "WR",
           "price": null,
           "round": 2,
-          "score": 50.0
+          "score": 49.0
         },
         {
           "manager": "nicole",
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 48,
+          "pos_finish": 49,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 40.0
+          "score": 41.0
         },
         {
           "manager": "kathleen",
           "pick": 29,
           "player": "Rashee Rice",
-          "points": 120.4,
+          "points": 126.8,
           "pos_finish": 44,
           "position": "WR",
           "price": null,
@@ -1212,26 +1212,26 @@
           "score": 33.0
         },
         {
-          "manager": "gabby",
-          "pick": 31,
-          "player": "Travis Etienne Jr.",
-          "points": 94.6,
-          "pos_finish": 39,
-          "position": "RB",
-          "price": null,
-          "round": 3,
-          "score": 24.0
-        },
-        {
           "manager": "nick-stegman",
           "pick": 14,
           "player": "Saquon Barkley",
-          "points": 124.3,
-          "pos_finish": 30,
+          "points": 132.5,
+          "pos_finish": 33,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 23.0
+          "score": 26.0
+        },
+        {
+          "manager": "gabby",
+          "pick": 31,
+          "player": "Travis Etienne Jr.",
+          "points": 112.8,
+          "pos_finish": 37,
+          "position": "RB",
+          "price": null,
+          "round": 3,
+          "score": 22.0
         }
       ],
       "draft_type": "snake",
@@ -1252,44 +1252,44 @@
           "pick": 136,
           "player": "Steelers D/ST",
           "points": 227.0,
-          "pos_finish": 3,
+          "pos_finish": 5,
           "position": "D/ST",
           "price": null,
           "round": 12,
-          "score": 11.97
+          "score": 11.95
         },
         {
           "manager": "nicole",
           "pick": 135,
           "player": "Jared Goff",
-          "points": 320.1,
-          "pos_finish": 9,
+          "points": 354.9,
+          "pos_finish": 6,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.91
+          "score": 11.94
         },
         {
           "manager": "nicole",
           "pick": 130,
           "player": "Dalton Kincaid",
           "points": 128.6,
-          "pos_finish": 9,
+          "pos_finish": 10,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.91
+          "score": 10.9
         },
         {
           "manager": "aidan",
           "pick": 132,
           "player": "Trevor Lawrence",
           "points": 312.1,
-          "pos_finish": 10,
+          "pos_finish": 11,
           "position": "QB",
           "price": null,
           "round": 11,
-          "score": 10.9
+          "score": 10.89
         }
       ]
     }
