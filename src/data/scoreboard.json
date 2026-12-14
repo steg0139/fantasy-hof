@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "nicole",
-        "score": 80.75,
+        "score": 90.05,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "home": {
         "manager": "aidan",
-        "score": 89.65,
+        "score": 100.25,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
@@ -19,13 +19,13 @@
     {
       "away": {
         "manager": "josh-s",
-        "score": 166.35,
+        "score": 197.75,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 95.8,
+        "score": 134.6,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -35,13 +35,13 @@
     {
       "away": {
         "manager": "gabby",
-        "score": 116.5,
+        "score": 123.05,
         "team_id": 16,
         "team_name": "Gill"
       },
       "home": {
         "manager": "john-i",
-        "score": 93.5,
+        "score": 125.5,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
@@ -57,7 +57,7 @@
       },
       "home": {
         "manager": "jacob-stegman",
-        "score": 149.1,
+        "score": 172.9,
         "team_id": 7,
         "team_name": "Life Support"
       },
@@ -67,13 +67,13 @@
     {
       "away": {
         "manager": "john-b",
-        "score": 88.1,
+        "score": 180.6,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
       "home": {
         "manager": "ryan-b",
-        "score": 148.15,
+        "score": 174.45,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-14T01:00:25Z",
+    "generated_at": "2026-12-14T05:00:24Z",
     "is_mock": false,
     "source": "espn"
   },

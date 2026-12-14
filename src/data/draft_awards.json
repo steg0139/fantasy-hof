@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-13T21:30:21Z",
+    "generated_at": "2026-12-14T05:00:24Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1194,11 +1194,11 @@
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 49,
+          "pos_finish": 50,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 41.0
+          "score": 42.0
         },
         {
           "manager": "kathleen",
@@ -1263,22 +1263,22 @@
           "pick": 135,
           "player": "Jared Goff",
           "points": 354.9,
-          "pos_finish": 6,
+          "pos_finish": 7,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.94
+          "score": 11.93
         },
         {
           "manager": "nicole",
           "pick": 130,
           "player": "Dalton Kincaid",
-          "points": 128.6,
-          "pos_finish": 10,
+          "points": 137.9,
+          "pos_finish": 9,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.9
+          "score": 10.91
         },
         {
           "manager": "aidan",
