@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "nicole",
-        "score": 72.25,
+        "score": 80.75,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "home": {
         "manager": "aidan",
-        "score": 83.55,
+        "score": 89.65,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
@@ -19,13 +19,13 @@
     {
       "away": {
         "manager": "josh-s",
-        "score": 109.7,
+        "score": 166.35,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 82.1,
+        "score": 95.8,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -35,7 +35,7 @@
     {
       "away": {
         "manager": "gabby",
-        "score": 96.7,
+        "score": 116.5,
         "team_id": 16,
         "team_name": "Gill"
       },
@@ -51,13 +51,13 @@
     {
       "away": {
         "manager": "kathleen",
-        "score": 95.3,
+        "score": 122.35,
         "team_id": 17,
         "team_name": "Injury Report "
       },
       "home": {
         "manager": "jacob-stegman",
-        "score": 101.9,
+        "score": 149.1,
         "team_id": 7,
         "team_name": "Life Support"
       },
@@ -67,7 +67,7 @@
     {
       "away": {
         "manager": "john-b",
-        "score": 75.2,
+        "score": 88.1,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
@@ -83,13 +83,13 @@
     {
       "away": {
         "manager": "bob",
-        "score": 129.5,
+        "score": 162.6,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
       "home": {
         "manager": "zach",
-        "score": 111.5,
+        "score": 172.7,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-13T21:30:21Z",
+    "generated_at": "2026-12-14T01:00:25Z",
     "is_mock": false,
     "source": "espn"
   },
