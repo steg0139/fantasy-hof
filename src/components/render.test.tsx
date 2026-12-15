@@ -14,6 +14,8 @@ import { RecordBook } from "./RecordBook";
 import { SortableTable } from "./SortableTable";
 import { WaiverActivity, type WaiverSeasonView } from "./WaiverActivity";
 import { bracketSeasonViews } from "@/lib/views";
+import lastRefresh from "@/data/last_refresh.json";
+import { formatUpdated } from "@/lib/format";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -40,7 +42,9 @@ describe("pages", () => {
   it("renders this week's matchups with week number and Central timestamp", () => {
     const out = html(<HomePage />);
     expect(out).toContain("This week&#x27;s matchups");
-    expect(out).toMatch(/Week \d+ · Updated <time dateTime="2026-12-08T14:43:07Z">Dec 8, 8:43 AM CST<\/time>/);
+    // The committed last refresh changes with every scheduled data refresh.
+    const at = lastRefresh.fetched_at;
+    expect(out).toMatch(new RegExp(`Week \\d+ · Updated <time dateTime="${at}">${formatUpdated(at)}</time>`));
   });
   it("renders all-time table including Elliut Fonseca and the H2H comparator", () => {
     const out = html(<AllTimePage />);
@@ -143,6 +147,58 @@ describe("brackets", () => {
     expect(out).toContain("No matching ESPN game");
     expect(out).toContain("no matching ESPN game: Losers Bracket 5th place game");
     expect(out).toContain("(7th overall)");
+  });
+  it("renders an in-progress Winners Bracket with byes, TBD slots, live scores and every game", () => {
+    const side = (seed: number, id: number, score: number | null = null) => ({ seed, team_id: id, score });
+    const tbd = (id: string, week: number, top: ReturnType<typeof side> | null = null) => ({
+      id, top, bottom: null, winner_team_id: null, week, no_espn_game: false,
+    });
+    const tree = {
+      seeds: [1, 2, 3, 4, 5, 6].map((s) => ({ seed: s, team_id: s, bye: s <= 2 })),
+      rounds: [
+        {
+          round: 1,
+          name: "Quarterfinal",
+          matchups: [
+            { id: "W-R1-BYE1", top: side(1, 1), bottom: null, winner_team_id: null, bye: true, week: null },
+            { id: "W-R1-M1", top: side(3, 3, 61.5), bottom: side(6, 6, 48.3), winner_team_id: null, week: 15 },
+            { id: "W-R1-M2", top: side(4, 4), bottom: side(5, 5), winner_team_id: null, week: 15 },
+            { id: "W-R1-BYE2", top: side(2, 2), bottom: null, winner_team_id: null, bye: true, week: null },
+          ],
+        },
+        { round: 2, name: "Semifinal", matchups: [tbd("W-R2-M1", 16, side(1, 1)), tbd("W-R2-M2", 16, side(2, 2))] },
+        { round: 3, name: "Final", matchups: [tbd("W-R3-M1", 17)] },
+      ],
+      placement_games: [
+        { ...tbd("W-PLACE-3", 17), label: "3rd place game", overall_places: [3, 4] },
+        { ...tbd("W-PLACE-5", 16), label: "5th place game", overall_places: [5, 6] },
+      ],
+      notes: [],
+      placements: [],
+    };
+    const labels = Object.fromEntries(
+      [1, 2, 3, 4, 5, 6].map((i) => [i, { name: `Team ${i}`, manager: `Manager ${i}` }]),
+    );
+    const out = html(<BracketTree tree={tree} labels={labels} title="2026 Winners" />);
+    for (const name of ["Quarterfinal", "Semifinal", "Final", "3rd place game", "5th place game"]) {
+      expect(out).toContain(name);
+    }
+    expect(out).toContain('aria-label="Seed 1, Manager 1, bye to the next round"');
+    expect(out).toContain('aria-label="Seed 2, Manager 2, bye to the next round"');
+    for (const i of [3, 4, 5, 6]) expect(out).toContain(`Manager ${i}`);
+    expect(out).toContain("61.5");
+    expect(out).toContain("48.3");
+    expect(out).toContain("–");
+    expect(out.match(/TBD/g)?.length).toBe(8);
+    expect(out).toContain("Decides 3rd and 4th overall");
+    expect(out).toContain("Decides 5th and 6th overall");
+  });
+  it("says the draft order is set after the playoffs while a season is in progress", () => {
+    const base = views.find((v) => v.format === "dual6" && v.year >= 2026)!;
+    const out = html(<DraftOrderCard season={{ ...base, status: "in_progress", draft_order: null }} />);
+    expect(out).toContain("2027 draft order");
+    expect(out).toContain("Set after the playoffs");
+    expect(out).toContain('href="/power-rankings"');
   });
   it("handles a season with no bracket", () => {
     const none = views.find((v) => v.format === "none");

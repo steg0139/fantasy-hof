@@ -2,7 +2,9 @@ import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import HomePage from "@/app/page";
 import PowerRankingsPage from "@/app/power-rankings/page";
+import lastRefresh from "@/data/last_refresh.json";
 import { getPowerRankingsFile, getPredictionsFile } from "@/lib/data";
+import { formatUpdated } from "@/lib/format";
 import {
   formatOdds,
   seasonPowerHistory,
@@ -73,9 +75,10 @@ describe("power rankings page", () => {
     ]) {
       expect(out).toContain(text);
     }
-    expect(out).toContain('dateTime="2026-12-08T14:43:07Z"');
-    expect(out).toMatch(/updated <time[^>]*>Dec 8, 8:43 AM CST<\/time>/);
-    expect(out).toMatch(/Updated <time[^>]*>Dec 8, 8:43 AM CST<\/time>, after week/);
+    // The page shows the committed last refresh, which every scheduled data refresh changes.
+    const at = lastRefresh.fetched_at;
+    expect(out).toContain(`updated <time dateTime="${at}">${formatUpdated(at)}</time>`);
+    expect(out).toContain(`Updated <time dateTime="${at}">${formatUpdated(at)}</time>, after week`);
     expect(out).not.toContain("as of");
     expect(out).toContain('role="region"');
   });

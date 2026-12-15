@@ -147,3 +147,73 @@ def test_rule_based_losers_feed_draft_order_and_ranks():
     assign_ranks(m, info)
     assert [t["losers_bracket_rank"] for t in m["teams"] if t["team_id"] >= 7] == [1, 2, 3, 4, 5, 6]
     assert {t["team_id"]: t["final_rank"] for t in m["teams"]}[12] == 12  # last place is Losers 6th
+
+
+WB = "WINNERS_BRACKET"
+
+
+def _playoffs_so_far(year, playoff_games):
+    """dual6 fixture whose ESPN schedule has only the playoff games listed (ESPN adds rounds as they come)."""
+    raw = make_raw(12, 11, 6, "dual6")
+    raw["schedule"] = [g for g in raw["schedule"] if g["matchupPeriodId"] <= 11] + list(playoff_games)
+    model, _ = normalize_season(raw, year, OwnerMatcher(OWNERS_MAP), 2026)
+    return model
+
+
+def _round_one(decided):
+    return [game(12, 3, 6, WB, decided), game(12, 4, 5, WB, decided),
+            game(12, 1, None, WB), game(12, 2, None, WB),
+            game(12, 9, 12, LOSERS, decided), game(12, 10, 11, LOSERS, decided)]
+
+
+def test_in_progress_winners_before_round_one_shows_the_whole_bracket():
+    # Regression: with only round 1 on ESPN, 3 v 6 was taken as the "Final" and 4 v 5 was dropped.
+    model = _playoffs_so_far(2026, _round_one(False))
+    assert model["status"] == "in_progress"
+    info = build_bracket(model)
+    w = info["bracket"]["winners"]
+    assert [r["name"] for r in w["rounds"]] == ["Quarterfinal", "Semifinal", "Final"]
+    assert [m.get("bye", False) for m in w["rounds"][0]["matchups"]] == [True, False, False, True]
+    assert _round(w, 0) == [("W-R1-BYE1", 1, None, None), ("W-R1-M1", 3, 6, None),
+                            ("W-R1-M2", 4, 5, None), ("W-R1-BYE2", 2, None, None)]
+    assert [m["week"] for m in w["rounds"][0]["matchups"]] == [None, 12, 12, None]
+    assert _round(w, 1) == [("W-R2-M1", 1, None, None), ("W-R2-M2", 2, None, None)]
+    assert _round(w, 2) == [("W-R3-M1", None, None, None)]
+    third, fifth = w["placement_games"]
+    assert (third["label"], third["overall_places"], third["week"], third["top"]) == ("3rd place game", [3, 4], 14, None)
+    assert (fifth["label"], fifth["overall_places"], fifth["week"], fifth["top"]) == ("5th place game", [5, 6], 13, None)
+    for m in w["rounds"][0]["matchups"][1:3]:
+        assert m["top"]["score"] is None and m["bottom"]["score"] is None and not m["no_espn_game"]
+    assert [s["bye"] for s in w["seeds"]] == [True, True, False, False, False, False]
+    assert w["placements"] == [] and w["notes"] == [] and info["notes"] == []
+    assert info["bracket"]["draft_order_next"] is None
+    assert [r["name"] for r in info["bracket"]["losers"]["rounds"]] == ["Round 1", "Semifinal", "Final"]
+
+
+def test_in_progress_round_one_shows_live_scores():
+    games = _round_one(False)
+    games[0]["home"]["totalPointsLive"], games[0]["away"]["totalPointsLive"] = 61.5, 48.25
+    w = build_bracket(_playoffs_so_far(2026, games))["bracket"]["winners"]
+    g36 = w["rounds"][0]["matchups"][1]
+    assert (g36["top"]["score"], g36["bottom"]["score"], g36["winner_team_id"]) == (61.5, 48.25, None)
+
+
+def test_in_progress_winners_mid_playoffs_reseeds_and_fills_known_games():
+    # Round 1 is final (3 beats 6, 5 beats 4); ESPN has the semifinals and the 5th place pair, undecided.
+    games = _round_one(True)
+    games[1] = _flip(games[1])
+    games += [game(13, 1, 5, WB, False), game(13, 2, 3, WB, False), game(13, 4, 6, WCL, False),
+              game(14, 4, 6, WCL, False)]
+    info = build_bracket(_playoffs_so_far(2026, games))
+    w = info["bracket"]["winners"]
+    # 5 is the lowest remaining seed and meets seed 1, so the 4 v 5 game is drawn first.
+    assert _round(w, 0) == [("W-R1-BYE1", 1, None, None), ("W-R1-M2", 4, 5, 5),
+                            ("W-R1-M1", 3, 6, 3), ("W-R1-BYE2", 2, None, None)]
+    assert _round(w, 1) == [("W-R2-M1", 1, 5, None), ("W-R2-M2", 2, 3, None)]
+    assert _round(w, 2) == [("W-R3-M1", None, None, None)]
+    third, fifth = w["placement_games"]
+    assert third["top"] is None and third["bottom"] is None
+    assert (fifth["week"], fifth["top"]["seed"], fifth["bottom"]["seed"], fifth["no_espn_game"]) == (13, 4, 6, False)
+    assert fifth["top"]["score"] is None and fifth["winner_team_id"] is None
+    assert w["rounds"][0]["matchups"][1]["top"]["score"] is not None
+    assert w["placements"] == [] and info["notes"] == []

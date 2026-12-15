@@ -216,6 +216,9 @@ class _Rules:
             m["top"]["score"], m["bottom"]["score"] = scores[a], scores[b]
             wl = _winner_loser(found)
             m["winner_team_id"] = wl[0] if wl else None
+        elif found["home_score"] > 0 or found["away_score"] > 0:  # in progress: ESPN's running score
+            scores = {found["home"]: found["home_score"], found["away"]: found["away_score"]}
+            m["top"]["score"], m["bottom"]["score"] = scores[a], scores[b]
         return m
 
     @staticmethod
@@ -276,6 +279,49 @@ def add_winners_rules(tree: Dict[str, Any], season: Dict[str, Any], winner_games
     return ctx.notes
 
 
+def build_winners_skeleton(season: Dict[str, Any], seeds: Dict[int, int], first_week: int) -> Optional[Dict[str, Any]]:
+    """The whole Winners Bracket from the seeds, however much of it ESPN has scheduled, laid out like the
+    Losers Bracket: round 1 (3 v 6 and 4 v 5, seeds 1 and 2 on a bye), semifinals (seed 1 v the lowest
+    remaining seed, seed 2 v the other winner), final and 3rd place game, and the 5th place game between
+    the round 1 losers in the semifinal week (the first week of ESPN's two-week pair). Teams not known
+    yet stay empty (TBD). Returns None unless the seeds are exactly 1-6."""
+    team = {sd: t for t, sd in seeds.items()}
+    if sorted(team) != [1, 2, 3, 4, 5, 6]:
+        return None
+    ctx = _Rules(season, seeds)
+    w1, w2, w3 = first_week, first_week + 1, first_week + 2
+    g36 = ctx.game("W-R1-M1", team[3], team[6], w1)
+    g45 = ctx.game("W-R1-M2", team[4], team[5], w1)
+    o36, o45 = ctx.outcome(g36), ctx.outcome(g45)
+    feeders = [g36, g45]
+    opp1: Optional[int] = None
+    opp2: Optional[int] = None
+    if o36 and o45:
+        opp1, opp2 = sorted((o36[0], o45[0]), key=lambda t: seeds[t], reverse=True)
+        feeders = [g36, g45] if opp1 == o36[0] else [g45, g36]
+    r2a = ctx.game("W-R2-M1", team[1], opp1, w2)
+    r2b = ctx.game("W-R2-M2", team[2], opp2, w2)
+    oa, ob = ctx.outcome(r2a), ctx.outcome(r2b)
+    final = ctx.game("W-R3-M1", oa[0] if oa else None, ob[0] if ob else None, w3)
+    third = ctx.game("W-PLACE-3", oa[1] if oa else None, ob[1] if ob else None, w3, "3rd place game", [3, 4])
+    fifth = ctx.game("W-PLACE-5", o36[1] if o36 else None, o45[1] if o45 else None, w2,
+                     "5th place game", [5, 6])
+    ctx.report_missing([(g36, "Winners Bracket round 1"), (g45, "Winners Bracket round 1"),
+                        (r2a, "Winners Bracket semifinal"), (r2b, "Winners Bracket semifinal"),
+                        (final, "Winners Bracket final"), (third, "Winners Bracket 3rd place game"),
+                        (fifth, "Winners Bracket 5th place game")])
+    return {
+        "seeds": [{"seed": sd, "team_id": team[sd], "bye": sd in (1, 2)} for sd in range(1, 7)],
+        "rounds": [
+            {"round": 1, "name": "Quarterfinal",
+             "matchups": [ctx.bye("W-R1-BYE1", team[1]), feeders[0], feeders[1], ctx.bye("W-R1-BYE2", team[2])]},
+            {"round": 2, "name": "Semifinal", "matchups": [r2a, r2b]},
+            {"round": 3, "name": "Final", "matchups": [final]},
+        ],
+        "placement_games": [third, fifth],
+        "placements": [],
+        "notes": ctx.notes,
+    }
 def build_losers_rules(season: Dict[str, Any], teams: List[int], first_week: int,
                        mgr_of: Dict[int, str]) -> Dict[str, Any]:
     """The league's 6-team single-elimination Losers Bracket. `teams` are seeds 7-12 in order."""
@@ -425,7 +471,15 @@ def build_bracket(
         l_seeds = {t: i + 1 for i, t in enumerate(l_parts)}
         losers = _build_tree(loser_games, "L", l_seeds, mgr_of)
         if rules and winners:
-            notes += ["%d: %s" % (season["year"], n) for n in add_winners_rules(winners, season, winner_games, w_seeds)]
+            skeleton = build_winners_skeleton(season, w_seeds, min(g["week"] for g in winner_games))
+            if skeleton and skeleton["rounds"][2]["matchups"][0]["winner_team_id"] is None:
+                # The final is not decided yet. ESPN only schedules the rounds reached so far, so build the
+                # whole bracket from the seeds instead of from the ESPN games.
+                winners = skeleton
+                notes += ["%d: %s" % (season["year"], n) for n in skeleton["notes"]]
+            else:
+                notes += ["%d: %s" % (season["year"], n)
+                          for n in add_winners_rules(winners, season, winner_games, w_seeds)]
             rest = sorted((t for t in teams if t not in w_seeds), key=lambda t: (reg_rank[t], t))
             if len(rest) == 6:
                 losers = build_losers_rules(season, rest, min(g["week"] for g in winner_games), mgr_of)

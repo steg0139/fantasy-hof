@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { ManagerLink } from "./ManagerLink";
 
 import { Badge } from "./Badge";
@@ -47,7 +48,19 @@ export function DraftOrderCard({ season }: { season: BracketSeasonView }) {
       </Card>
     );
   }
-  if (!season.draft_order) return null;
+  if (!season.draft_order) {
+    if (season.status !== "in_progress") return null;
+    return (
+      <Card title={`${season.year + 1} draft order`}>
+        <p className="text-sm text-slate-300">
+          Set after the playoffs: Losers Bracket 1st to 6th get picks 1 to 6, Winners Bracket 6th to champion get
+          picks 7 to 12
+          {season.year >= 2026 ? " (the Winners 5th/6th place game is not played for money, so its winner picks 7th)" : ""}
+          . Projected odds are on <Link href="/power-rankings" className="text-amber-300 underline">Power Rankings</Link>.
+        </p>
+      </Card>
+    );
+  }
   return (
     <Card title={`${season.year + 1} draft order`}>
       {season.year >= 2026 ? (
