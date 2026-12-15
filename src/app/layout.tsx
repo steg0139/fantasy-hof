@@ -53,6 +53,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Link href="/constitution" className="inline-flex min-h-11 items-center underline hover:text-slate-100">
             League Constitution
           </Link>
+          {" · "}
+          <Link href="/commissioner" className="inline-flex min-h-11 items-center underline hover:text-slate-100">
+            Commissioner
+          </Link>
         </footer>
       </body>
     </html>

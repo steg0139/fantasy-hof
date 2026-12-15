@@ -47,6 +47,11 @@ describe("Nav", () => {
     expect(out).toMatch(/aria-current="page"[^>]*>History</);
     expect(out.match(/aria-current="page"/g)?.length).toBe(2);
   });
+  it("lists Draft Slots after Draft Day under Draft & Waivers", () => {
+    const draft = NAV_SECTIONS.find((s) => s.id === "draft");
+    expect(draft?.tabs.map((t) => t.href)).toEqual(["/draft-day", "/draft-slots", "/draft-waivers"]);
+    expect(render("/draft-slots")).toMatch(/aria-current="page"[^>]*>Draft Slots</);
+  });
   it("selects League for a manager profile", () => {
     const out = render("/managers/josh-s");
     expect(out).toMatch(/aria-current="page"[^>]*>League</);
