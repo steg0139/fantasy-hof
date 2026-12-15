@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T04:30:22Z",
+    "generated_at": "2026-12-15T14:17:20Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1183,11 +1183,11 @@
           "pick": 19,
           "player": "A.J. Brown",
           "points": 29.9,
-          "pos_finish": 56,
+          "pos_finish": 55,
           "position": "WR",
           "price": null,
           "round": 2,
-          "score": 49.0
+          "score": 48.0
         },
         {
           "manager": "nicole",

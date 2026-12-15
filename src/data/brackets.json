@@ -3666,6 +3666,19 @@
         "placement_games": [
           {
             "bottom": null,
+            "id": "W-PLACE-3",
+            "label": "3rd place game",
+            "no_espn_game": false,
+            "overall_places": [
+              3,
+              4
+            ],
+            "top": null,
+            "week": 17,
+            "winner_team_id": null
+          },
+          {
+            "bottom": null,
             "id": "W-PLACE-5",
             "label": "5th place game",
             "no_espn_game": false,
@@ -3683,22 +3696,110 @@
           {
             "matchups": [
               {
+                "bottom": null,
+                "bye": true,
+                "id": "W-R1-BYE1",
+                "no_espn_game": false,
+                "top": {
+                  "score": null,
+                  "seed": 1,
+                  "team_id": 6
+                },
+                "week": null,
+                "winner_team_id": null
+              },
+              {
                 "bottom": {
                   "score": null,
                   "seed": 6,
                   "team_id": 15
                 },
                 "id": "W-R1-M1",
+                "no_espn_game": false,
                 "top": {
                   "score": null,
                   "seed": 3,
                   "team_id": 1
                 },
+                "week": 15,
+                "winner_team_id": null
+              },
+              {
+                "bottom": {
+                  "score": null,
+                  "seed": 5,
+                  "team_id": 11
+                },
+                "id": "W-R1-M2",
+                "no_espn_game": false,
+                "top": {
+                  "score": null,
+                  "seed": 4,
+                  "team_id": 17
+                },
+                "week": 15,
+                "winner_team_id": null
+              },
+              {
+                "bottom": null,
+                "bye": true,
+                "id": "W-R1-BYE2",
+                "no_espn_game": false,
+                "top": {
+                  "score": null,
+                  "seed": 2,
+                  "team_id": 4
+                },
+                "week": null,
+                "winner_team_id": null
+              }
+            ],
+            "name": "Quarterfinal",
+            "round": 1
+          },
+          {
+            "matchups": [
+              {
+                "bottom": null,
+                "id": "W-R2-M1",
+                "no_espn_game": false,
+                "top": {
+                  "score": null,
+                  "seed": 1,
+                  "team_id": 6
+                },
+                "week": 16,
+                "winner_team_id": null
+              },
+              {
+                "bottom": null,
+                "id": "W-R2-M2",
+                "no_espn_game": false,
+                "top": {
+                  "score": null,
+                  "seed": 2,
+                  "team_id": 4
+                },
+                "week": 16,
+                "winner_team_id": null
+              }
+            ],
+            "name": "Semifinal",
+            "round": 2
+          },
+          {
+            "matchups": [
+              {
+                "bottom": null,
+                "id": "W-R3-M1",
+                "no_espn_game": false,
+                "top": null,
+                "week": 17,
                 "winner_team_id": null
               }
             ],
             "name": "Final",
-            "round": 1
+            "round": 3
           }
         ],
         "seeds": [
@@ -3738,7 +3839,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T11:00:23Z",
+    "generated_at": "2026-12-15T14:17:20Z",
     "is_mock": false,
     "source": "espn"
   }
