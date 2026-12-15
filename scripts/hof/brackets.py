@@ -26,6 +26,7 @@ DRAFT_ORDER_FIRST_YEAR = 2024  # next-year draft order is built only for dual6 s
 NON_MONEY_PICK_FIRST_YEAR = 2026  # from this season a playoff game not played for money gives its winner the better pick
 # Winners Bracket places each payout category pays. A Winners game over places nobody is paid for is not for money.
 PAID_WINNERS_PLACES = {"first": (1,), "second": (2,), "third": (3,)}
+STAKES_FIRST_SEASON = 2026  # bracket games show what they are played for only from this season on
 RULES_FIRST_YEAR = 2024  # the league-rules display: 5th place game and the rule-based Losers Bracket
 WINNERS_TIER = "WINNERS_BRACKET"
 LOSERS_TIER = "LOSERS_CONSOLATION_LADDER"
@@ -410,6 +411,78 @@ def compute_draft_order(
     ]
 
 
+def bracket_prizes(override: Optional[Dict[str, Any]]) -> Dict[str, int]:
+    """Amounts of the prizes decided by the playoff result (first/second/third) from a season's
+    legacy_overrides entry. Explicit payouts win over rules, like payouts.py."""
+    override = override or {}
+    out: Dict[str, int] = {}
+    payouts = override.get("payouts") or []
+    for key in PAID_WINNERS_PLACES:
+        if payouts:
+            amounts = [p["amount"] for p in payouts if p["category"] == key]
+        else:
+            amounts = [override.get("rules", {}).get(key)]
+        if amounts and amounts[0] is not None:
+            out[key] = amounts[0]
+    return out
+
+
+def compute_stakes(year: int, matchup_id: str, prizes: Dict[str, int],
+                   paid_categories: Optional[Set[str]] = None) -> Optional[Dict[str, str]]:
+    """What a rule-based bracket game is played for: {"winner": text, "loser": text}, or None.
+    Only seasons >= STAKES_FIRST_SEASON have stakes. The Championship and Winners 3rd place game show
+    money (only the first/second/third prizes, which depend on the result). Every other placement game
+    shows draft choices (same rules as compute_draft_order). Elimination games show the next game."""
+    if year < STAKES_FIRST_SEASON:
+        return None
+    paid_places = {pl for c in (paid_categories or set()) for pl in PAID_WINNERS_PLACES.get(c, ())}
+    w56 = (7, 8) if year >= NON_MONEY_PICK_FIRST_YEAR and not paid_places & {5, 6} else (8, 7)
+    first, second, third = prizes.get("first"), prizes.get("second"), prizes.get("third")
+    if matchup_id == "W-R3-M1":
+        return {"winner": "$%d" % first, "loser": "$%d" % second} if first is not None and second is not None else None
+    if matchup_id == "W-PLACE-3":
+        return {"winner": "$%d" % third, "loser": "$0"} if third is not None else None
+    champ = "Championship"
+    if first is not None and second is not None:
+        champ += " ($%d / $%d)" % (first, second)
+    third_game = "3rd place game"
+    if third is not None:
+        third_game += " ($%d / $0)" % third
+    w5 = "5th place game (pick #%d / #%d)" % w56
+    table: Dict[str, Tuple[str, str]] = {
+        "W-PLACE-5": ("pick #%d" % w56[0], "pick #%d" % w56[1]),
+        "W-R1-M1": ("Semifinal", w5),
+        "W-R1-M2": ("Semifinal", w5),
+        "W-R2-M1": (champ, third_game),
+        "W-R2-M2": (champ, third_game),
+        "L-R3-M1": ("pick #1", "pick #2"),
+        "L-PLACE-3": ("pick #3", "pick #4"),
+        "L-PLACE-5": ("pick #5", "pick #6"),
+        "L-R1-9v12": ("Semifinal (picks #1-#4)", "5th place game (pick #5 / #6)"),
+        "L-R1-10v11": ("Semifinal (picks #1-#4)", "5th place game (pick #5 / #6)"),
+        "L-R2-M1": ("Final (pick #1 / #2)", "3rd place game (pick #3 / #4)"),
+        "L-R2-M2": ("Final (pick #1 / #2)", "3rd place game (pick #3 / #4)"),
+    }
+    if matchup_id not in table:
+        return None
+    return {"winner": table[matchup_id][0], "loser": table[matchup_id][1]}
+
+
+def attach_stakes(year: int, trees: List[Optional[Dict[str, Any]]], prizes: Dict[str, int],
+                  paid_categories: Optional[Set[str]] = None) -> None:
+    """Add `stakes` to the games of the rule-based trees (no-op before STAKES_FIRST_SEASON)."""
+    if year < STAKES_FIRST_SEASON:
+        return
+    for tree in trees:
+        if not tree:
+            continue
+        games = [m for r in tree["rounds"] for m in r["matchups"]] + tree.get("placement_games", [])
+        for m in games:
+            stakes = None if m.get("bye") else compute_stakes(year, m["id"], prizes, paid_categories)
+            if stakes:
+                m["stakes"] = stakes
+
+
 def apply_draft_override(
     computed: Optional[List[Dict[str, Any]]], override: Optional[List[Dict[str, Any]]], size: int
 ) -> Optional[List[Dict[str, Any]]]:
@@ -445,7 +518,7 @@ def _rules_placement_games(placement_games: List[Dict[str, Any]],
 
 def build_bracket(
     season: Dict[str, Any], override_order: Optional[List[Dict[str, Any]]] = None,
-    paid_categories: Optional[Set[str]] = None,
+    paid_categories: Optional[Set[str]] = None, prizes: Optional[Dict[str, int]] = None,
 ) -> Dict[str, Any]:
     """Return {bracket, winners_places, losers_places, winner_teams, notes}."""
     teams = {t["team_id"]: t for t in season["teams"]}
@@ -489,6 +562,8 @@ def build_bracket(
     if fmt != "none" and complete:
         draft = compute_draft_order(fmt, season["year"], winners, losers, paid_categories)
     draft = apply_draft_override(draft, override_order, len(season["teams"]))
+    if fmt == "dual6" and season["year"] >= RULES_FIRST_YEAR:
+        attach_stakes(season["year"], [winners, losers], prizes or {}, paid_categories)
     bracket = {
         "format": fmt,
         "winners": winners,

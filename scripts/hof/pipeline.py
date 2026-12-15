@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Optional, Tuple
 
-from .brackets import build_bracket
+from .brackets import bracket_prizes, build_bracket
 from .draft_awards import build_draft_awards
 from . import draft_board, eligibility, lineup
 from .head_to_head import build_head_to_head
@@ -168,7 +168,7 @@ def build_outputs(
         override = overrides.get("seasons", {}).get(str(year))
         paid = {p["category"] for p in (override or {}).get("payouts", [])} | set(
             (override or {}).get("rules", {}))
-        info = build_bracket(model, (override or {}).get("draft_order_next"), paid)
+        info = build_bracket(model, (override or {}).get("draft_order_next"), paid, bracket_prizes(override))
         if year == current_year:
             sim_inputs = {"paid": paid, "draft_order": info["bracket"]["draft_order_next"]}
         problems += info["notes"]

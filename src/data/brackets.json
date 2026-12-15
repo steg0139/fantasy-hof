@@ -3499,6 +3499,10 @@
               9,
               10
             ],
+            "stakes": {
+              "loser": "pick #4",
+              "winner": "pick #3"
+            },
             "top": null,
             "week": 17,
             "winner_team_id": null
@@ -3512,6 +3516,10 @@
               11,
               12
             ],
+            "stakes": {
+              "loser": "pick #6",
+              "winner": "pick #5"
+            },
             "top": null,
             "week": 16,
             "winner_team_id": null
@@ -3542,6 +3550,10 @@
                 },
                 "id": "L-R1-9v12",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "5th place game (pick #5 / #6)",
+                  "winner": "Semifinal (picks #1-#4)"
+                },
                 "top": {
                   "score": null,
                   "seed": 9,
@@ -3558,6 +3570,10 @@
                 },
                 "id": "L-R1-10v11",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "5th place game (pick #5 / #6)",
+                  "winner": "Semifinal (picks #1-#4)"
+                },
                 "top": {
                   "score": null,
                   "seed": 10,
@@ -3589,6 +3605,10 @@
                 "bottom": null,
                 "id": "L-R2-M1",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "3rd place game (pick #3 / #4)",
+                  "winner": "Final (pick #1 / #2)"
+                },
                 "top": {
                   "score": null,
                   "seed": 7,
@@ -3601,6 +3621,10 @@
                 "bottom": null,
                 "id": "L-R2-M2",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "3rd place game (pick #3 / #4)",
+                  "winner": "Final (pick #1 / #2)"
+                },
                 "top": {
                   "score": null,
                   "seed": 8,
@@ -3619,6 +3643,10 @@
                 "bottom": null,
                 "id": "L-R3-M1",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "pick #2",
+                  "winner": "pick #1"
+                },
                 "top": null,
                 "week": 17,
                 "winner_team_id": null
@@ -3673,6 +3701,10 @@
               3,
               4
             ],
+            "stakes": {
+              "loser": "$0",
+              "winner": "$60"
+            },
             "top": null,
             "week": 17,
             "winner_team_id": null
@@ -3686,6 +3718,10 @@
               5,
               6
             ],
+            "stakes": {
+              "loser": "pick #8",
+              "winner": "pick #7"
+            },
             "top": null,
             "week": 16,
             "winner_team_id": null
@@ -3716,6 +3752,10 @@
                 },
                 "id": "W-R1-M1",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "5th place game (pick #7 / #8)",
+                  "winner": "Semifinal"
+                },
                 "top": {
                   "score": null,
                   "seed": 3,
@@ -3732,6 +3772,10 @@
                 },
                 "id": "W-R1-M2",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "5th place game (pick #7 / #8)",
+                  "winner": "Semifinal"
+                },
                 "top": {
                   "score": null,
                   "seed": 4,
@@ -3763,6 +3807,10 @@
                 "bottom": null,
                 "id": "W-R2-M1",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "3rd place game ($60 / $0)",
+                  "winner": "Championship ($175 / $125)"
+                },
                 "top": {
                   "score": null,
                   "seed": 1,
@@ -3775,6 +3823,10 @@
                 "bottom": null,
                 "id": "W-R2-M2",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "3rd place game ($60 / $0)",
+                  "winner": "Championship ($175 / $125)"
+                },
                 "top": {
                   "score": null,
                   "seed": 2,
@@ -3793,6 +3845,10 @@
                 "bottom": null,
                 "id": "W-R3-M1",
                 "no_espn_game": false,
+                "stakes": {
+                  "loser": "$125",
+                  "winner": "$175"
+                },
                 "top": null,
                 "week": 17,
                 "winner_team_id": null

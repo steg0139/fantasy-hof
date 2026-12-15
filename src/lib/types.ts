@@ -268,6 +268,8 @@ export interface BracketMatchup {
   label?: string;
   /** Overall league places the game decides, e.g. [11, 12]. */
   overall_places?: number[];
+  /** What the game is played for (2026 on): money, draft choices, or the next game. */
+  stakes?: { winner: string; loser: string };
 }
 export interface BracketRound {
   round: number;

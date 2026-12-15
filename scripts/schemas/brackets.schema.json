@@ -13,7 +13,13 @@
         "week": {"type": ["integer", "null"]},
         "no_espn_game": {"type": "boolean"},
         "label": {"type": "string"},
-        "overall_places": {"type": "array", "items": {"type": "integer"}}
+        "overall_places": {"type": "array", "items": {"type": "integer"}},
+        "stakes": {
+          "type": "object",
+          "required": ["winner", "loser"],
+          "properties": {"winner": {"type": "string"}, "loser": {"type": "string"}},
+          "additionalProperties": false
+        }
       }
     },
     "meta": {
