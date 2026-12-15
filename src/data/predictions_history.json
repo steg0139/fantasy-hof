@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -160,6 +160,83 @@
           }
         ],
         "week": 13
+      },
+      {
+        "teams": [
+          {
+            "manager": "josh-s",
+            "playoff_odds": 1.0,
+            "team_id": 1,
+            "title_odds": 0.2282
+          },
+          {
+            "manager": "aidan",
+            "playoff_odds": 0.0,
+            "team_id": 2,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "nick-stegman",
+            "playoff_odds": 0.0,
+            "team_id": 3,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "john-i",
+            "playoff_odds": 1.0,
+            "team_id": 4,
+            "title_odds": 0.2859
+          },
+          {
+            "manager": "john-b",
+            "playoff_odds": 1.0,
+            "team_id": 6,
+            "title_odds": 0.2778
+          },
+          {
+            "manager": "jacob-stegman",
+            "playoff_odds": 0.0,
+            "team_id": 7,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "ryan-b",
+            "playoff_odds": 1.0,
+            "team_id": 11,
+            "title_odds": 0.1564
+          },
+          {
+            "manager": "bob",
+            "playoff_odds": 0.0,
+            "team_id": 13,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "nicole",
+            "playoff_odds": 0.0,
+            "team_id": 14,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "zach",
+            "playoff_odds": 1.0,
+            "team_id": 15,
+            "title_odds": 0.0469
+          },
+          {
+            "manager": "gabby",
+            "playoff_odds": 0.0,
+            "team_id": 16,
+            "title_odds": 0.0
+          },
+          {
+            "manager": "kathleen",
+            "playoff_odds": 1.0,
+            "team_id": 17,
+            "title_odds": 0.0048
+          }
+        ],
+        "week": 14
       }
     ]
   }

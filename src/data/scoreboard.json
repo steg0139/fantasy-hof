@@ -2,107 +2,91 @@
   "matchups": [
     {
       "away": {
-        "manager": "nicole",
-        "score": 125.35,
-        "team_id": 14,
-        "team_name": "No Punt Intended"
-      },
-      "home": {
-        "manager": "aidan",
-        "score": 100.25,
-        "team_id": 2,
-        "team_name": "Punishing Penguins"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "josh-s",
-        "score": 197.75,
-        "team_id": 1,
-        "team_name": "Boring Dad"
-      },
-      "home": {
-        "manager": "nick-stegman",
-        "score": 162.6,
-        "team_id": 3,
-        "team_name": "MN Killers"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "gabby",
-        "score": 123.05,
-        "team_id": 16,
-        "team_name": "Gill"
-      },
-      "home": {
-        "manager": "john-i",
-        "score": 139.2,
-        "team_id": 4,
-        "team_name": "Hydronym**"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "kathleen",
-        "score": 134.35,
-        "team_id": 17,
-        "team_name": "Injury Report "
-      },
-      "home": {
-        "manager": "jacob-stegman",
-        "score": 185.15,
-        "team_id": 7,
-        "team_name": "Life Support"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "john-b",
-        "score": 180.6,
-        "team_id": 6,
-        "team_name": "Boyle's Ballers"
-      },
-      "home": {
-        "manager": "ryan-b",
-        "score": 174.45,
-        "team_id": 11,
-        "team_name": "The Female's Dude"
-      },
-      "is_playoff": false,
-      "status": "in_progress"
-    },
-    {
-      "away": {
-        "manager": "bob",
-        "score": 162.6,
-        "team_id": 13,
-        "team_name": "Minnesota Ugly Babies"
-      },
-      "home": {
         "manager": "zach",
-        "score": 184.9,
+        "score": 0.0,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
-      "is_playoff": false,
-      "status": "in_progress"
+      "home": {
+        "manager": "josh-s",
+        "score": 0.0,
+        "team_id": 1,
+        "team_name": "Boring Dad"
+      },
+      "is_playoff": true,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "jacob-stegman",
+        "score": 0.0,
+        "team_id": 7,
+        "team_name": "Life Support"
+      },
+      "home": {
+        "manager": "bob",
+        "score": 0.0,
+        "team_id": 13,
+        "team_name": "Minnesota Ugly Babies"
+      },
+      "is_playoff": true,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "nick-stegman",
+        "score": 0.0,
+        "team_id": 3,
+        "team_name": "MN Killers"
+      },
+      "home": {
+        "manager": "nicole",
+        "score": 0.0,
+        "team_id": 14,
+        "team_name": "No Punt Intended"
+      },
+      "is_playoff": true,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "aidan",
+        "score": 0.0,
+        "team_id": 2,
+        "team_name": "Punishing Penguins"
+      },
+      "home": {
+        "manager": "gabby",
+        "score": 0.0,
+        "team_id": 16,
+        "team_name": "Gill"
+      },
+      "is_playoff": true,
+      "status": "scheduled"
+    },
+    {
+      "away": {
+        "manager": "ryan-b",
+        "score": 0.0,
+        "team_id": 11,
+        "team_name": "The Female's Dude"
+      },
+      "home": {
+        "manager": "kathleen",
+        "score": 0.0,
+        "team_id": 17,
+        "team_name": "Injury Report "
+      },
+      "is_playoff": true,
+      "status": "scheduled"
     }
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T04:30:22Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
   "season": 2026,
-  "week": 14
+  "week": 15
 }

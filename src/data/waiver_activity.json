@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-13T21:30:21Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -826,8 +826,8 @@
       "leaders": [
         "josh-s"
       ],
-      "periods_checked": 13,
-      "periods_with_records": 13,
+      "periods_checked": 14,
+      "periods_with_records": 14,
       "reason": null,
       "status": "in_progress",
       "teams": [

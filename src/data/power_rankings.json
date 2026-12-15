@@ -11,7 +11,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -19,448 +19,448 @@
     {
       "all_play": {
         "losses": 37,
-        "pct": 0.7413,
+        "pct": 0.7597,
         "ties": 0,
-        "wins": 106
-      },
-      "change": 0,
-      "manager": "john-i",
-      "normalized": {
-        "all_play": 0.9552,
-        "points_for": 1.0,
-        "recent_form": 1.0,
-        "win_pct": 0.8889
-      },
-      "points_for": 2418.05,
-      "previous_rank": 1,
-      "rank": 1,
-      "reason": "1st in points, 106-37 all-play, hottest last 3",
-      "recent_form": {
-        "average": 194.72,
-        "scores": [
-          214.05,
-          261.5,
-          108.6
-        ]
-      },
-      "record": {
-        "losses": 3,
-        "ties": 0,
-        "wins": 10
-      },
-      "score": 97.55,
-      "team_id": 4,
-      "team_name": "Hydronym**",
-      "win_pct": 0.7692
-    },
-    {
-      "all_play": {
-        "losses": 34,
-        "pct": 0.7622,
-        "ties": 0,
-        "wins": 109
+        "wins": 117
       },
       "change": 1,
       "manager": "john-b",
       "normalized": {
         "all_play": 1.0,
-        "points_for": 0.9126,
-        "recent_form": 0.6085,
+        "points_for": 0.9734,
+        "recent_form": 0.7085,
         "win_pct": 1.0
       },
-      "points_for": 2358.0,
-      "previous_rank": 3,
-      "rank": 2,
-      "reason": "2nd in points, 109-34 all-play, 4th in last 3 weeks",
+      "points_for": 2538.6,
+      "previous_rank": 2,
+      "rank": 1,
+      "reason": "2nd in points, 117-37 all-play, 2nd in last 3 weeks",
       "recent_form": {
-        "average": 161.8,
+        "average": 171.03,
         "scores": [
-          152.9,
           159.95,
-          172.55
+          172.55,
+          180.6
         ]
       },
       "record": {
         "losses": 2,
         "ties": 0,
-        "wins": 11
+        "wins": 12
       },
-      "score": 88.67,
+      "score": 93.1,
       "team_id": 6,
       "team_name": "Boyle's Ballers",
-      "win_pct": 0.8462
+      "win_pct": 0.8571
     },
     {
       "all_play": {
         "losses": 43,
-        "pct": 0.6993,
+        "pct": 0.7208,
         "ties": 0,
-        "wins": 100
+        "wins": 111
       },
-      "change": -1,
+      "change": 1,
       "manager": "josh-s",
       "normalized": {
-        "all_play": 0.8657,
-        "points_for": 0.8034,
-        "recent_form": 0.9661,
-        "win_pct": 0.8889
+        "all_play": 0.9178,
+        "points_for": 0.8908,
+        "recent_form": 1.0,
+        "win_pct": 0.9
       },
-      "points_for": 2283.0,
-      "previous_rank": 2,
-      "rank": 3,
-      "reason": "3rd in points, 100-43 all-play, 2nd in last 3 weeks",
+      "points_for": 2480.75,
+      "previous_rank": 3,
+      "rank": 2,
+      "reason": "3rd in points, 111-43 all-play, hottest last 3",
       "recent_form": {
-        "average": 191.87,
+        "average": 199.72,
         "scores": [
-          174.2,
           229.05,
-          172.35
+          172.35,
+          197.75
         ]
       },
       "record": {
         "losses": 3,
         "ties": 0,
-        "wins": 10
+        "wins": 11
       },
-      "score": 86.32,
+      "score": 92.17,
       "team_id": 1,
       "team_name": "Boring Dad",
-      "win_pct": 0.7692
+      "win_pct": 0.7857
     },
     {
       "all_play": {
-        "losses": 66,
-        "pct": 0.5385,
+        "losses": 44,
+        "pct": 0.7143,
         "ties": 0,
-        "wins": 77
+        "wins": 110
+      },
+      "change": -2,
+      "manager": "john-i",
+      "normalized": {
+        "all_play": 0.9041,
+        "points_for": 1.0,
+        "recent_form": 0.6956,
+        "win_pct": 0.9
+      },
+      "points_for": 2557.25,
+      "previous_rank": 1,
+      "rank": 3,
+      "reason": "1st in points, 110-44 all-play, 3rd in last 3 weeks",
+      "recent_form": {
+        "average": 169.77,
+        "scores": [
+          261.5,
+          108.6,
+          139.2
+        ]
+      },
+      "record": {
+        "losses": 3,
+        "ties": 0,
+        "wins": 11
+      },
+      "score": 90.03,
+      "team_id": 4,
+      "team_name": "Hydronym**",
+      "win_pct": 0.7857
+    },
+    {
+      "all_play": {
+        "losses": 70,
+        "pct": 0.5455,
+        "ties": 0,
+        "wins": 84
       },
       "change": 0,
       "manager": "ryan-b",
       "normalized": {
-        "all_play": 0.5224,
-        "points_for": 0.5612,
-        "recent_form": 0.6603,
-        "win_pct": 0.5556
+        "all_play": 0.5479,
+        "points_for": 0.6202,
+        "recent_form": 0.6422,
+        "win_pct": 0.5
       },
-      "points_for": 2116.65,
+      "points_for": 2291.1,
       "previous_rank": 4,
       "rank": 4,
-      "reason": "4th in points, 77-66 all-play, 3rd in last 3 weeks",
+      "reason": "4th in points, 84-70 all-play, 5th in last 3 weeks",
       "recent_form": {
-        "average": 166.15,
+        "average": 164.52,
         "scores": [
-          179.35,
           215.4,
-          103.7
+          103.7,
+          174.45
+        ]
+      },
+      "record": {
+        "losses": 7,
+        "ties": 0,
+        "wins": 7
+      },
+      "score": 59.09,
+      "team_id": 11,
+      "team_name": "The Female's Dude",
+      "win_pct": 0.5
+    },
+    {
+      "all_play": {
+        "losses": 67,
+        "pct": 0.5649,
+        "ties": 0,
+        "wins": 87
+      },
+      "change": 0,
+      "manager": "zach",
+      "normalized": {
+        "all_play": 0.589,
+        "points_for": 0.5805,
+        "recent_form": 0.6871,
+        "win_pct": 0.4
+      },
+      "points_for": 2263.3,
+      "previous_rank": 5,
+      "rank": 5,
+      "reason": "5th in points, 87-67 all-play, 4th in last 3 weeks",
+      "recent_form": {
+        "average": 168.93,
+        "scores": [
+          210.65,
+          111.25,
+          184.9
+        ]
+      },
+      "record": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 6
+      },
+      "score": 58.63,
+      "team_id": 15,
+      "team_name": "Essential Oils Are Dumb ",
+      "win_pct": 0.4286
+    },
+    {
+      "all_play": {
+        "losses": 75,
+        "pct": 0.5097,
+        "ties": 1,
+        "wins": 78
+      },
+      "change": 0,
+      "manager": "bob",
+      "normalized": {
+        "all_play": 0.4726,
+        "points_for": 0.3486,
+        "recent_form": 0.5462,
+        "win_pct": 0.4
+      },
+      "points_for": 2100.8,
+      "previous_rank": 6,
+      "rank": 6,
+      "reason": "6th in points, 78-76 all-play, 7th in last 3 weeks",
+      "recent_form": {
+        "average": 155.07,
+        "scores": [
+          131.05,
+          171.55,
+          162.6
+        ]
+      },
+      "record": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 6
+      },
+      "score": 43.05,
+      "team_id": 13,
+      "team_name": "Minnesota Ugly Babies",
+      "win_pct": 0.4286
+    },
+    {
+      "all_play": {
+        "losses": 81,
+        "pct": 0.474,
+        "ties": 0,
+        "wins": 73
+      },
+      "change": 1,
+      "manager": "jacob-stegman",
+      "normalized": {
+        "all_play": 0.3973,
+        "points_for": 0.2967,
+        "recent_form": 0.4,
+        "win_pct": 0.4
+      },
+      "points_for": 2064.4,
+      "previous_rank": 8,
+      "rank": 7,
+      "reason": "7th in points, 73-81 all-play, 9th in last 3 weeks",
+      "recent_form": {
+        "average": 140.68,
+        "scores": [
+          138.55,
+          98.35,
+          185.15
+        ]
+      },
+      "record": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 6
+      },
+      "score": 35.78,
+      "team_id": 7,
+      "team_name": "Life Support",
+      "win_pct": 0.4286
+    },
+    {
+      "all_play": {
+        "losses": 96,
+        "pct": 0.3766,
+        "ties": 0,
+        "wins": 58
+      },
+      "change": -1,
+      "manager": "gabby",
+      "normalized": {
+        "all_play": 0.1918,
+        "points_for": 0.1817,
+        "recent_form": 0.4518,
+        "win_pct": 0.4
+      },
+      "points_for": 1983.85,
+      "previous_rank": 7,
+      "rank": 8,
+      "reason": "8th in points, 58-96 all-play, 8th in last 3 weeks",
+      "recent_form": {
+        "average": 145.78,
+        "scores": [
+          134.25,
+          180.05,
+          123.05
+        ]
+      },
+      "record": {
+        "losses": 8,
+        "ties": 0,
+        "wins": 6
+      },
+      "score": 26.06,
+      "team_id": 16,
+      "team_name": "Gill",
+      "win_pct": 0.4286
+    },
+    {
+      "all_play": {
+        "losses": 91,
+        "pct": 0.4091,
+        "ties": 0,
+        "wins": 63
+      },
+      "change": 0,
+      "manager": "kathleen",
+      "normalized": {
+        "all_play": 0.2603,
+        "points_for": 0.1562,
+        "recent_form": 0.2387,
+        "win_pct": 0.6
+      },
+      "points_for": 1965.95,
+      "previous_rank": 9,
+      "rank": 9,
+      "reason": "9th in points, 63-91 all-play, 11th in last 3 weeks",
+      "recent_form": {
+        "average": 124.82,
+        "scores": [
+          124.75,
+          115.35,
+          134.35
         ]
       },
       "record": {
         "losses": 6,
         "ties": 0,
-        "wins": 7
-      },
-      "score": 56.88,
-      "team_id": 11,
-      "team_name": "The Female's Dude",
-      "win_pct": 0.5385
-    },
-    {
-      "all_play": {
-        "losses": 65,
-        "pct": 0.5455,
-        "ties": 0,
-        "wins": 78
-      },
-      "change": 0,
-      "manager": "zach",
-      "normalized": {
-        "all_play": 0.5373,
-        "points_for": 0.5055,
-        "recent_form": 0.4819,
-        "win_pct": 0.3333
-      },
-      "points_for": 2078.4,
-      "previous_rank": 5,
-      "rank": 5,
-      "reason": "5th in points, 78-65 all-play, 5th in last 3 weeks",
-      "recent_form": {
-        "average": 151.15,
-        "scores": [
-          131.55,
-          210.65,
-          111.25
-        ]
-      },
-      "record": {
-        "losses": 8,
-        "ties": 0,
-        "wins": 5
-      },
-      "score": 49.31,
-      "team_id": 15,
-      "team_name": "Essential Oils Are Dumb ",
-      "win_pct": 0.3846
-    },
-    {
-      "all_play": {
-        "losses": 70,
-        "pct": 0.5105,
-        "ties": 0,
-        "wins": 73
-      },
-      "change": 0,
-      "manager": "bob",
-      "normalized": {
-        "all_play": 0.4627,
-        "points_for": 0.3014,
-        "recent_form": 0.3857,
-        "win_pct": 0.4444
-      },
-      "points_for": 1938.2,
-      "previous_rank": 6,
-      "rank": 6,
-      "reason": "6th in points, 73-70 all-play, 7th in last 3 weeks",
-      "recent_form": {
-        "average": 143.07,
-        "scores": [
-          126.6,
-          131.05,
-          171.55
-        ]
-      },
-      "record": {
-        "losses": 7,
-        "ties": 0,
-        "wins": 6
-      },
-      "score": 38.1,
-      "team_id": 13,
-      "team_name": "Minnesota Ugly Babies",
-      "win_pct": 0.4615
-    },
-    {
-      "all_play": {
-        "losses": 86,
-        "pct": 0.3986,
-        "ties": 0,
-        "wins": 57
-      },
-      "change": 2,
-      "manager": "gabby",
-      "normalized": {
-        "all_play": 0.2239,
-        "points_for": 0.1887,
-        "recent_form": 0.3479,
-        "win_pct": 0.4444
-      },
-      "points_for": 1860.8,
-      "previous_rank": 9,
-      "rank": 7,
-      "reason": "8th in points, 57-86 all-play, 8th in last 3 weeks",
-      "recent_form": {
-        "average": 139.88,
-        "scores": [
-          105.35,
-          134.25,
-          180.05
-        ]
-      },
-      "record": {
-        "losses": 7,
-        "ties": 0,
-        "wins": 6
-      },
-      "score": 25.67,
-      "team_id": 16,
-      "team_name": "Gill",
-      "win_pct": 0.4615
-    },
-    {
-      "all_play": {
-        "losses": 80,
-        "pct": 0.4406,
-        "ties": 0,
-        "wins": 63
-      },
-      "change": -1,
-      "manager": "jacob-stegman",
-      "normalized": {
-        "all_play": 0.3134,
-        "points_for": 0.2156,
-        "recent_form": 0.154,
-        "win_pct": 0.3333
-      },
-      "points_for": 1879.25,
-      "previous_rank": 7,
-      "rank": 8,
-      "reason": "7th in points, 63-80 all-play, 10th in last 3 weeks",
-      "recent_form": {
-        "average": 123.58,
-        "scores": [
-          133.85,
-          138.55,
-          98.35
-        ]
-      },
-      "record": {
-        "losses": 8,
-        "ties": 0,
-        "wins": 5
-      },
-      "score": 24.44,
-      "team_id": 7,
-      "team_name": "Life Support",
-      "win_pct": 0.3846
-    },
-    {
-      "all_play": {
-        "losses": 83,
-        "pct": 0.4196,
-        "ties": 0,
-        "wins": 60
-      },
-      "change": -1,
-      "manager": "kathleen",
-      "normalized": {
-        "all_play": 0.2687,
-        "points_for": 0.1462,
-        "recent_form": 0.113,
-        "win_pct": 0.6667
-      },
-      "points_for": 1831.6,
-      "previous_rank": 8,
-      "rank": 9,
-      "reason": "9th in points, 60-83 all-play, 11th in last 3 weeks",
-      "recent_form": {
-        "average": 120.13,
-        "scores": [
-          120.3,
-          124.75,
-          115.35
-        ]
-      },
-      "record": {
-        "losses": 5,
-        "ties": 0,
         "wins": 8
       },
-      "score": 22.84,
+      "score": 24.83,
       "team_id": 17,
       "team_name": "Injury Report ",
-      "win_pct": 0.6154
+      "win_pct": 0.5714
     },
     {
       "all_play": {
-        "losses": 94,
-        "pct": 0.3427,
-        "ties": 0,
-        "wins": 49
+        "losses": 106,
+        "pct": 0.3084,
+        "ties": 1,
+        "wins": 47
       },
       "change": 1,
-      "manager": "nicole",
+      "manager": "nick-stegman",
       "normalized": {
-        "all_play": 0.1045,
-        "points_for": 0.0,
-        "recent_form": 0.2951,
-        "win_pct": 0.1111
+        "all_play": 0.0479,
+        "points_for": 0.0633,
+        "recent_form": 0.6249,
+        "win_pct": 0.0
       },
-      "points_for": 1731.15,
+      "points_for": 1900.85,
       "previous_rank": 11,
       "rank": 10,
-      "reason": "12th in points, 49-94 all-play, 9th in last 3 weeks",
+      "reason": "10th in points, 47-107 all-play, 6th in last 3 weeks",
       "recent_form": {
-        "average": 135.45,
+        "average": 162.82,
         "scores": [
-          128.8,
+          134.35,
+          191.5,
+          162.6
+        ]
+      },
+      "record": {
+        "losses": 12,
+        "ties": 0,
+        "wins": 2
+      },
+      "score": 16.47,
+      "team_id": 3,
+      "team_name": "MN Killers",
+      "win_pct": 0.1429
+    },
+    {
+      "all_play": {
+        "losses": 103,
+        "pct": 0.3312,
+        "ties": 0,
+        "wins": 51
+      },
+      "change": -1,
+      "manager": "nicole",
+      "normalized": {
+        "all_play": 0.0959,
+        "points_for": 0.0,
+        "recent_form": 0.3351,
+        "win_pct": 0.2
+      },
+      "points_for": 1856.5,
+      "previous_rank": 10,
+      "rank": 11,
+      "reason": "12th in points, 51-103 all-play, 10th in last 3 weeks",
+      "recent_form": {
+        "average": 134.3,
+        "scores": [
           138.25,
-          139.3
+          139.3,
+          125.35
         ]
       },
       "record": {
         "losses": 10,
         "ties": 0,
-        "wins": 3
+        "wins": 4
       },
-      "score": 10.15,
+      "score": 11.58,
       "team_id": 14,
       "team_name": "No Punt Intended",
-      "win_pct": 0.2308
+      "win_pct": 0.2857
     },
     {
       "all_play": {
-        "losses": 101,
-        "pct": 0.2937,
-        "ties": 0,
-        "wins": 42
-      },
-      "change": 1,
-      "manager": "nick-stegman",
-      "normalized": {
-        "all_play": 0.0,
-        "points_for": 0.0103,
-        "recent_form": 0.4067,
-        "win_pct": 0.0
-      },
-      "points_for": 1738.25,
-      "previous_rank": 12,
-      "rank": 11,
-      "reason": "11th in points, 42-101 all-play, 6th in last 3 weeks",
-      "recent_form": {
-        "average": 144.83,
-        "scores": [
-          108.65,
-          134.35,
-          191.5
-        ]
-      },
-      "record": {
-        "losses": 11,
-        "ties": 0,
-        "wins": 2
-      },
-      "score": 8.55,
-      "team_id": 3,
-      "team_name": "MN Killers",
-      "win_pct": 0.1538
-    },
-    {
-      "all_play": {
-        "losses": 99,
-        "pct": 0.3077,
+        "losses": 110,
+        "pct": 0.2857,
         "ties": 0,
         "wins": 44
       },
-      "change": -2,
+      "change": 0,
       "manager": "aidan",
       "normalized": {
-        "all_play": 0.0299,
-        "points_for": 0.0607,
+        "all_play": 0.0,
+        "points_for": 0.0237,
         "recent_form": 0.0,
-        "win_pct": 0.3333
+        "win_pct": 0.3
       },
-      "points_for": 1772.85,
-      "previous_rank": 10,
+      "points_for": 1873.1,
+      "previous_rank": 12,
       "rank": 12,
-      "reason": "10th in points, 44-99 all-play, coldest last 3",
+      "reason": "11th in points, 44-110 all-play, coldest last 3",
       "recent_form": {
-        "average": 110.63,
+        "average": 101.33,
         "scores": [
-          128.15,
           120.45,
-          83.3
+          83.3,
+          100.25
         ]
       },
       "record": {
-        "losses": 8,
+        "losses": 9,
         "ties": 0,
         "wins": 5
       },
-      "score": 6.66,
+      "score": 3.95,
       "team_id": 2,
       "team_name": "Punishing Penguins",
-      "win_pct": 0.3846
+      "win_pct": 0.3571
     }
   ],
   "season": 2026,
-  "week": 13
+  "week": 14
 }

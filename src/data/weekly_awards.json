@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -11479,6 +11479,72 @@
           },
           "is_playoff": false,
           "week": 13
+        },
+        {
+          "awards": {
+            "biggest_blowout": [
+              {
+                "manager": "jacob-stegman",
+                "opponent": "kathleen",
+                "opponent_score": 134.35,
+                "opponent_team_name": "Injury Report ",
+                "score": 185.15,
+                "team_name": "Life Support"
+              }
+            ],
+            "closest_game": [
+              {
+                "manager": "john-b",
+                "opponent": "ryan-b",
+                "opponent_score": 174.45,
+                "opponent_team_name": "The Female's Dude",
+                "score": 180.6,
+                "team_name": "Boyle's Ballers"
+              }
+            ],
+            "fewest_points_in_win": [
+              {
+                "manager": "nicole",
+                "opponent": "aidan",
+                "opponent_score": 100.25,
+                "opponent_team_name": "Punishing Penguins",
+                "score": 125.35,
+                "team_name": "No Punt Intended"
+              }
+            ],
+            "high_score": [
+              {
+                "manager": "josh-s",
+                "opponent": "nick-stegman",
+                "opponent_score": 162.6,
+                "opponent_team_name": "MN Killers",
+                "score": 197.75,
+                "team_name": "Boring Dad"
+              }
+            ],
+            "low_score": [
+              {
+                "manager": "aidan",
+                "opponent": "nicole",
+                "opponent_score": 125.35,
+                "opponent_team_name": "No Punt Intended",
+                "score": 100.25,
+                "team_name": "Punishing Penguins"
+              }
+            ],
+            "most_points_in_loss": [
+              {
+                "manager": "ryan-b",
+                "opponent": "john-b",
+                "opponent_score": 180.6,
+                "opponent_team_name": "Boyle's Ballers",
+                "score": 174.45,
+                "team_name": "The Female's Dude"
+              }
+            ]
+          },
+          "is_playoff": false,
+          "week": 14
         }
       ]
     }

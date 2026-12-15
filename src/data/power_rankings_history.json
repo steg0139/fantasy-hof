@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-15T11:00:23Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -160,6 +160,83 @@
           }
         ],
         "week": 13
+      },
+      {
+        "teams": [
+          {
+            "manager": "john-b",
+            "rank": 1,
+            "score": 93.1,
+            "team_id": 6
+          },
+          {
+            "manager": "josh-s",
+            "rank": 2,
+            "score": 92.17,
+            "team_id": 1
+          },
+          {
+            "manager": "john-i",
+            "rank": 3,
+            "score": 90.03,
+            "team_id": 4
+          },
+          {
+            "manager": "ryan-b",
+            "rank": 4,
+            "score": 59.09,
+            "team_id": 11
+          },
+          {
+            "manager": "zach",
+            "rank": 5,
+            "score": 58.63,
+            "team_id": 15
+          },
+          {
+            "manager": "bob",
+            "rank": 6,
+            "score": 43.05,
+            "team_id": 13
+          },
+          {
+            "manager": "jacob-stegman",
+            "rank": 7,
+            "score": 35.78,
+            "team_id": 7
+          },
+          {
+            "manager": "gabby",
+            "rank": 8,
+            "score": 26.06,
+            "team_id": 16
+          },
+          {
+            "manager": "kathleen",
+            "rank": 9,
+            "score": 24.83,
+            "team_id": 17
+          },
+          {
+            "manager": "nick-stegman",
+            "rank": 10,
+            "score": 16.47,
+            "team_id": 3
+          },
+          {
+            "manager": "nicole",
+            "rank": 11,
+            "score": 11.58,
+            "team_id": 14
+          },
+          {
+            "manager": "aidan",
+            "rank": 12,
+            "score": 3.95,
+            "team_id": 2
+          }
+        ],
+        "week": 14
       }
     ]
   }
