@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["seasons"],
+  "additionalProperties": false,
+  "properties": {
+    "seasons": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[0-9]{4}$"},
+      "additionalProperties": {
+        "type": "object",
+        "required": ["picks"],
+        "additionalProperties": false,
+        "properties": {
+          "picks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["choice", "manager", "slot", "picked_at"],
+              "additionalProperties": false,
+              "properties": {
+                "choice": {"type": "integer", "minimum": 1, "maximum": 12},
+                "manager": {"type": "string"},
+                "slot": {"type": "integer", "minimum": 1, "maximum": 12},
+                "picked_at": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

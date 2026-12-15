@@ -746,3 +746,13 @@ export interface RulesFile {
   records: { top_n: number; fee_start_year: number };
   draft_order: { bracket_first_year: number; non_money_pick_first_year: number };
 }
+
+export interface DraftPick {
+  choice: number;
+  manager: ManagerId;
+  slot: number;
+  picked_at: string;
+}
+export interface DraftSelectionsFile {
+  seasons: Record<string, { picks: DraftPick[] }>;
+}

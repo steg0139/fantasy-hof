@@ -2,6 +2,7 @@
 import brackets from "@/data/brackets.json";
 import draftAwards from "@/data/draft_awards.json";
 import draftBoard from "@/data/draft_board.json";
+import draftSelections from "@/data/draft_selections.json";
 import headToHead from "@/data/head_to_head.json";
 import lastRefresh from "@/data/last_refresh.json";
 import legacyOverrides from "@/data/legacy_overrides.json";
@@ -27,6 +28,7 @@ import type {
   BracketsFile,
   DraftAwardsFile,
   DraftBoardFile,
+  DraftSelectionsFile,
   HeadToHeadFile,
   LegacyOverrides,
   LineupEfficiencyFile,
@@ -58,6 +60,8 @@ export const getManagersFile = (): ManagersFile => managers as unknown as Manage
 export const getRecordsFile = (): RecordsFile => records as unknown as RecordsFile;
 export const getDraftAwardsFile = (): DraftAwardsFile => draftAwards as unknown as DraftAwardsFile;
 export const getDraftBoardFile = (): DraftBoardFile => draftBoard as unknown as DraftBoardFile;
+export const getDraftSelections = (): DraftSelectionsFile =>
+  draftSelections as unknown as DraftSelectionsFile;
 export const getWaiverGemsFile = (): WaiverGemsFile => waiverGems as unknown as WaiverGemsFile;
 export const getWaiverActivityFile = (): WaiverActivityFile =>
   waiverActivity as unknown as WaiverActivityFile;

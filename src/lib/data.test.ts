@@ -30,6 +30,7 @@ const DATA_FILES = [
   "predictions",
   "predictions_history",
   "brackets",
+  "draft_selections",
   "unmapped_owners",
 ];
 const readJson = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
