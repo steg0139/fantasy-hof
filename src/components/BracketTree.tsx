@@ -95,7 +95,19 @@ function Matchup({
       <Side side={m.top} winnerId={m.winner_team_id} labels={labels} bye={!!m.top && byes.has(m.top.team_id)} />
       <Side side={m.bottom} winnerId={m.winner_team_id} labels={labels} bye={!!m.bottom && byes.has(m.bottom.team_id)} />
       {m.no_espn_game ? <p className="px-2 py-1 text-xs italic text-amber-300/80">No matching ESPN game</p> : null}
+      {m.stakes ? <Stakes stakes={m.stakes} /> : null}
     </div>
+  );
+}
+/** What the game is played for (2026 on). A next-game destination gets a colon: "Winner: Semifinal". */
+function Stakes({ stakes }: { stakes: NonNullable<BracketMatchup["stakes"]> }) {
+  const part = (who: string, what: string) => (!/^(\$|pick )/.test(what) ? `${who}: ${what}` : `${who} ${what}`);
+  return (
+    <p className="flex flex-wrap gap-x-1 px-2 py-1 text-xs text-amber-200/90">
+      <span>{part("Winner", stakes.winner)}</span>
+      <span aria-hidden="true">·</span>
+      <span>{part("Loser", stakes.loser)}</span>
+    </p>
   );
 }
 /** Games outside the tree (3rd and 5th place), each labeled with the overall places it decides. */

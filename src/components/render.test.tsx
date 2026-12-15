@@ -148,6 +148,27 @@ describe("brackets", () => {
     expect(out).toContain("no matching ESPN game: Losers Bracket 5th place game");
     expect(out).toContain("(7th overall)");
   });
+  it("shows game stakes for 2026 and none before 2026", () => {
+    const out2026 = html(<SeasonBracket season={views.find((v) => v.year === 2026)!} />);
+    expect(out2026).toContain("Winner $175</span>");
+    expect(out2026).toContain("Loser $125</span>");
+    expect(out2026).toContain("Winner $60</span>");
+    expect(out2026).toContain("Winner pick #7</span>");
+    expect(out2026).toContain("Loser pick #8</span>");
+    expect(out2026).toContain("Winner pick #1</span>");
+    expect(out2026).toContain("Winner: Championship ($175 / $125)</span>");
+    expect(out2026).toContain("Loser: 3rd place game ($60 / $0)</span>");
+    expect(out2026).toContain("Winner: Semifinal (picks #1-#4)</span>");
+    expect(out2026).toContain("Loser: 5th place game (pick #5 / #6)</span>");
+    for (const year of [2018, 2023, 2024, 2025]) {
+      const season = views.find((v) => v.year === year);
+      if (!season) continue;
+      const out = html(<SeasonBracket season={season} />);
+      expect(out).not.toContain("Winner $");
+      expect(out).not.toContain("Winner pick");
+      expect(out).not.toContain("Winner: ");
+    }
+  });
   it("renders an in-progress Winners Bracket with byes, TBD slots, live scores and every game", () => {
     const side = (seed: number, id: number, score: number | null = null) => ({ seed, team_id: id, score });
     const tbd = (id: string, week: number, top: ReturnType<typeof side> | null = null) => ({
