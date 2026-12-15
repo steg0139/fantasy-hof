@@ -211,9 +211,9 @@ Five top-level sections, each with sub-tabs. Existing routes did not change and 
 | Home | Trophy Room (`/`) |
 | This Season | Power Rankings (`/power-rankings`), Standings (`/standings`), Brackets (`/brackets`), Weekly Awards (`/awards`), Lineup Efficiency (`/lineup-efficiency`) |
 | History | Records (`/records`), All-Time (`/all-time`), Median Lab (`/median`), Luck Index (`/luck`), Lineup (All-Time) (`/lineup-efficiency/all-time`) |
-| Draft & Waivers | Draft Day (`/draft-day`), Hall of Fame (`/draft-waivers`) |
+| Draft & Waivers | Draft Day (`/draft-day`), Draft Slots (`/draft-slots`), Hall of Fame (`/draft-waivers`) |
 | League | Managers (`/managers`, profiles at `/managers/<slug>`), Constitution (`/constitution`) |
-On a phone the five sections are a fixed bottom bar (tap targets of at least 44px) and the sub-tabs are a swipeable pill row under the header with the active pill scrolled into view. From the `sm` breakpoint up the sections and sub-tabs are two rows in the header. The active section and sub-tab carry `aria-current="page"`. The footer links to the Constitution.
+On a phone the five sections are a fixed bottom bar (tap targets of at least 44px) and the sub-tabs are a swipeable pill row under the header with the active pill scrolled into view. From the `sm` breakpoint up the sections and sub-tabs are two rows in the header. The active section and sub-tab carry `aria-current="page"`. The footer links to the Constitution and the Commissioner page (`/commissioner`, not in the nav).
 ## Features built from the data
 Every file below lives in `src/data/`, is written by `scripts/fetch_espn_history.py` (also `--from-cache`, with no network), has a JSON Schema in `scripts/schemas/`, and is listed in `writer.GENERATED`. `make_mock_data.py` writes a mock version of each. Two `--from-cache` runs in a row leave no git diff. `last_refresh.json` is not in that list: it is written only by a live fetch.
 | File | Page | Built by | What `--current-only` does |
@@ -252,11 +252,30 @@ npx tsc --noEmit && npm run lint && npx vitest run && npm run build
 .venv/bin/python -m pytest scripts/tests
 ```
 
-`npm run build` writes a static export to `out/`.
+`npm run build` makes a normal Next.js build (no static export). Pages are prerendered static (○) and `/api/draft-slots*` are serverless functions (ƒ), so the site needs a host that runs them, such as Vercel.
 
 ## Deploying to Vercel
+Import the repository in Vercel with the Next.js preset. The site reads the committed `src/data/*.json`, so the stats pages need no environment variables. Do not add the ESPN cookies to Vercel. New results publish when `src/data` changes on `main`: the weekly workflow commits it, or you rerun the script locally, commit and push.
 
-Import the repository in Vercel with the Next.js preset. No environment variables are needed, because the build reads only the committed `src/data/*.json`. Do not add the ESPN cookies to Vercel. New results publish when `src/data` changes on `main`: the weekly workflow commits it, or you rerun the script locally, commit and push.
+### Draft slot selection (`/draft-slots` and `/commissioner`)
+After the playoffs, managers choose their draft position (slot 1 to 12) in the order set by the bracket finish (Losers Bracket champion first, through the Winners Bracket champion last). Everyone watches `/draft-slots`, which refreshes every 5 seconds and pauses while the tab is hidden. The commissioner enters each pick on `/commissioner` after the manager texts it.
+
+Each pick is saved by committing `src/data/draft_selections.json` to `main` through the GitHub Contents API, so the record lives in git and every pick redeploys the site. "Undo" is a commit that removes the last pick. The draft year is the latest bracket season plus one, and the page only opens once that season's 12-entry draft order is final.
+
+Vercel environment variables (Project, Settings, Environment Variables, Production; redeploy afterwards because variables apply to new deployments only):
+
+| Name | Value |
+| --- | --- |
+| `COMMISSIONER_PASSWORD` | The password you type on `/commissioner` |
+| `SESSION_SECRET` | A random string from `openssl rand -base64 32`; signs the login cookie |
+| `GITHUB_CONTENTS_TOKEN` | Fine-grained GitHub token, below |
+| `GITHUB_REPO`, `GITHUB_BRANCH` | Optional. Default `steg0139/fantasy-hof` and `main` |
+
+Create the token: GitHub, Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token. Name it `hof-draft-slots`, set an expiry (and a calendar reminder), Resource owner is the account that owns the repo, Repository access is "Only select repositories" and pick `steg0139/fantasy-hof`. Under Repository permissions set **Contents** to Read and write and leave everything else at No access. Generate and paste the value into Vercel. Without the token, `/draft-slots` shows the data from the last build and picks cannot be saved. Without the password and secret, `/commissioner` says it is not configured.
+
+The login cookie lasts 12 hours. After 5 wrong passwords from one IP in 15 minutes the login returns 429; this counter is per serverless instance, so it is best effort.
+
+**Practice draft.** Open `/commissioner` and tap "Practice mode". It runs a made-up 12-manager draft with the same rules entirely in your browser: nothing is sent or saved, and reloading starts over. It works even when login is not configured.
 
 ## Update time
 

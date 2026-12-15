@@ -25,6 +25,13 @@ Do this once per year, before or soon after the NFL season starts. The weekly re
 - [ ] Refresh the ESPN cookies if the script reports HTTP 401: copy new `espn_s2` and `SWID` values from a logged-in browser into `.env`. If you use the optional GitHub secrets `ESPN_S2` and `SWID`, update them too (Settings, Secrets and variables, Actions). Never paste the values into a file that is committed.
 - [ ] Check the Vercel deploy. The bot commit from the workflow triggers it. Open the Deployments tab and confirm it succeeded, then look at the live pages (Trophy Room, Power Rankings, Standings, Records, Draft & Waivers).
 
+## Draft slot selection (after the playoffs)
+- [ ] Check `/brackets` shows the final draft order for next year (12 managers), and `/draft-day` matches it. The slot pages only open once it is final.
+- [ ] Confirm the Vercel env vars `COMMISSIONER_PASSWORD`, `SESSION_SECRET` and `GITHUB_CONTENTS_TOKEN` are set and that the token has not expired (see "Draft slot selection" in the [README](README.md#draft-slot-selection-draft-slots-and-commissioner)).
+- [ ] Run a practice draft on `/commissioner` (Practice mode) to check login and the flow. Nothing is saved.
+- [ ] Run the live draft on `/commissioner`; share `/draft-slots` with the league. The draft year comes from the data, so there is nothing to edit.
+- [ ] Afterwards confirm `src/data/draft_selections.json` on `main` has 12 picks for the draft year. Keep the file; the bot never touches it.
+
 ## `.env` overrides
 
 `CURRENT_YEAR` and `END_YEAR` in `.env` are optional. Set them only to force a different season; an explicit value wins over the date.

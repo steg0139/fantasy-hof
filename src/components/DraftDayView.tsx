@@ -13,6 +13,8 @@ export interface DraftOrderRowView {
   manager: string;
   mid?: string | null;
   confirmed: boolean;
+  /** Draft slot (1-12) the manager chose, once chosen. */
+  slot?: number | null;
 }
 export interface DraftBoardSeasonView {
   year: number;
@@ -90,7 +92,10 @@ function NextOrder({ year, order }: { year: number | null; order: DraftOrderRowV
               <span className="w-6 shrink-0 text-right font-bold tabular-nums text-amber-300">{o.choice}</span>
               <span className="truncate font-semibold text-slate-100"><ManagerLink id={o.mid} name={o.manager} /></span>
             </span>
-            {o.confirmed ? <Badge tone="up">✓ Confirmed</Badge> : <Badge tone="info">Computed</Badge>}
+            <span className="flex shrink-0 items-center gap-2">
+              {o.slot ? <Badge tone="gold">Slot {o.slot} ✓ Confirmed</Badge> : null}
+              {o.confirmed ? <Badge tone="up">✓ Confirmed</Badge> : <Badge tone="info">Computed</Badge>}
+            </span>
           </li>
         ))}
       </ol>

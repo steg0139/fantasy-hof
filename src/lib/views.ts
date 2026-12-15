@@ -7,7 +7,8 @@ import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
 import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
 import type { DraftBoardSeasonView, DraftDayViewData } from "@/components/DraftDayView";
-import { displayName, getBracketsFile, getDraftBoardFile, getLastRefresh, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
+import { picksFor } from "./draftSlots/storage";
+import { displayName, getBracketsFile, getDraftBoardFile, getDraftSelections, getLastRefresh, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
 import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
@@ -38,10 +39,16 @@ export function teamLabels(season: Season): Record<number, TeamLabel> {
   );
 }
 
+/** Chosen draft slot per choice number for one draft year (empty when nothing is chosen yet). */
+function slotsByChoice(draftYear: number): Map<number, number> {
+  return new Map(picksFor(getDraftSelections(), draftYear).map((p) => [p.choice, p.slot]));
+}
+
 export function bracketSeasonViews(): BracketSeasonView[] {
   const brackets = getBracketsFile().brackets;
   return getSeasons().map((s) => {
     const b = brackets[String(s.year)];
+    const slots = slotsByChoice(s.year + 1);
     return {
       year: s.year,
       status: s.status,
@@ -55,6 +62,7 @@ export function bracketSeasonViews(): BracketSeasonView[] {
           mid: d.manager,
           source: d.source.replace(/_/g, " "),
           confirmed: d.confirmed,
+          slot: slots.get(d.choice) ?? null,
         })) ?? null,
       labels: teamLabels(s),
       pot: s.finances.pot,
@@ -245,6 +253,7 @@ export function draftDayView(): DraftDayViewData {
   // An order whose draft already happened is history, not the next draft.
   const upcoming = orderYear && !file.seasons[String(orderYear + 1)]?.available ? orderYear : 0;
   const order = upcoming ? (brackets[String(upcoming)].draft_order_next ?? []) : [];
+  const slots = upcoming ? slotsByChoice(upcoming + 1) : new Map<number, number>();
   const counts = (c: Record<string, number> | undefined) =>
     Object.fromEntries(DRAFT_POSITIONS.map((p) => [posKey(p), c?.[p] ?? 0]));
   const seasons: DraftBoardSeasonView[] = Object.entries(file.seasons)
@@ -277,7 +286,7 @@ export function draftDayView(): DraftDayViewData {
     .sort((a, b) => a.year - b.year);
   return {
     next_year: upcoming ? upcoming + 1 : null,
-    next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), mid: d.manager, confirmed: d.confirmed })),
+    next_order: order.map((d) => ({ choice: d.choice, manager: displayName(d.manager), mid: d.manager, confirmed: d.confirmed, slot: slots.get(d.choice) ?? null })),
     seasons,
     minSeasons: getMinSeasonsAllTime(),
     tendencies: file.tendencies.map((t) => ({

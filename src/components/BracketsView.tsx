@@ -19,6 +19,8 @@ export interface DraftOrderRow {
   mid?: string | null;
   source: string;
   confirmed: boolean;
+  /** Draft slot (1-12) the manager chose, once chosen. */
+  slot?: number | null;
 }
 
 export interface BracketSeasonView {
@@ -77,6 +79,7 @@ export function DraftOrderCard({ season }: { season: BracketSeasonView }) {
             </span>
             <span className="flex items-center gap-2 text-sm text-slate-300">
               {d.source}
+              {d.slot ? <Badge tone="gold">Slot {d.slot} ✓ Confirmed</Badge> : null}
               {d.confirmed ? <Badge tone="gold">✓ Confirmed</Badge> : <Badge tone="flat">Computed</Badge>}
             </span>
           </li>
