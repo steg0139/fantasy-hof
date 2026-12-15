@@ -3,7 +3,7 @@
     {
       "away": {
         "manager": "nicole",
-        "score": 90.05,
+        "score": 125.35,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
@@ -25,7 +25,7 @@
       },
       "home": {
         "manager": "nick-stegman",
-        "score": 134.6,
+        "score": 162.6,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -41,7 +41,7 @@
       },
       "home": {
         "manager": "john-i",
-        "score": 125.5,
+        "score": 139.2,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
@@ -51,13 +51,13 @@
     {
       "away": {
         "manager": "kathleen",
-        "score": 122.35,
+        "score": 134.35,
         "team_id": 17,
         "team_name": "Injury Report "
       },
       "home": {
         "manager": "jacob-stegman",
-        "score": 172.9,
+        "score": 185.15,
         "team_id": 7,
         "team_name": "Life Support"
       },
@@ -89,7 +89,7 @@
       },
       "home": {
         "manager": "zach",
-        "score": 172.7,
+        "score": 184.9,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-14T05:00:24Z",
+    "generated_at": "2026-12-15T04:30:22Z",
     "is_mock": false,
     "source": "espn"
   },

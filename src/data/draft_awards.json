@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-14T05:00:24Z",
+    "generated_at": "2026-12-15T04:30:22Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1237,6 +1237,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "john-i",
+          "pick": 168,
+          "player": "Chris Boswell",
+          "points": 144.3,
+          "pos_finish": 5,
+          "position": "K",
+          "price": null,
+          "round": 14,
+          "score": 13.95
+        },
+        {
           "manager": "john-b",
           "pick": 146,
           "player": "T.J. Hockenson",
@@ -1251,12 +1262,12 @@
           "manager": "jacob-stegman",
           "pick": 136,
           "player": "Steelers D/ST",
-          "points": 227.0,
-          "pos_finish": 5,
+          "points": 239.2,
+          "pos_finish": 3,
           "position": "D/ST",
           "price": null,
           "round": 12,
-          "score": 11.95
+          "score": 11.97
         },
         {
           "manager": "nicole",
@@ -1279,17 +1290,6 @@
           "price": null,
           "round": 11,
           "score": 10.91
-        },
-        {
-          "manager": "aidan",
-          "pick": 132,
-          "player": "Trevor Lawrence",
-          "points": 312.1,
-          "pos_finish": 11,
-          "position": "QB",
-          "price": null,
-          "round": 11,
-          "score": 10.89
         }
       ]
     }
