@@ -3,18 +3,18 @@
     {
       "away": {
         "manager": "zach",
-        "score": 0.0,
+        "score": 21.8,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "josh-s",
-        "score": 0.0,
+        "score": 48.15,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -35,18 +35,18 @@
     {
       "away": {
         "manager": "aidan",
-        "score": 0.0,
+        "score": 23.2,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
       "home": {
         "manager": "nicole",
-        "score": 0.0,
+        "score": 5.2,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -57,12 +57,12 @@
       },
       "home": {
         "manager": "gabby",
-        "score": 0.0,
+        "score": 39.4,
         "team_id": 16,
         "team_name": "Gill"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -83,7 +83,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T14:17:20Z",
+    "generated_at": "2026-12-18T04:30:32Z",
     "is_mock": false,
     "source": "espn"
   },

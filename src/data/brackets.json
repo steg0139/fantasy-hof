@@ -3544,7 +3544,7 @@
               },
               {
                 "bottom": {
-                  "score": null,
+                  "score": 0.0,
                   "seed": 12,
                   "team_id": 3
                 },
@@ -3555,7 +3555,7 @@
                   "winner": "Semifinal (picks #1-#4)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 39.4,
                   "seed": 9,
                   "team_id": 16
                 },
@@ -3564,7 +3564,7 @@
               },
               {
                 "bottom": {
-                  "score": null,
+                  "score": 5.2,
                   "seed": 11,
                   "team_id": 14
                 },
@@ -3575,7 +3575,7 @@
                   "winner": "Semifinal (picks #1-#4)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 23.2,
                   "seed": 10,
                   "team_id": 2
                 },
@@ -3746,7 +3746,7 @@
               },
               {
                 "bottom": {
-                  "score": null,
+                  "score": 21.8,
                   "seed": 6,
                   "team_id": 15
                 },
@@ -3757,7 +3757,7 @@
                   "winner": "Semifinal"
                 },
                 "top": {
-                  "score": null,
+                  "score": 48.15,
                   "seed": 3,
                   "team_id": 1
                 },
@@ -3895,7 +3895,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T14:17:20Z",
+    "generated_at": "2026-12-18T04:30:32Z",
     "is_mock": false,
     "source": "espn"
   }

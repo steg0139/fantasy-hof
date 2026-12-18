@@ -23,22 +23,32 @@
     {
       "best_total": 25,
       "best_year": 2022,
-      "claims": 91,
+      "claims": 93,
       "free_agent_adds": 89,
       "manager": "ryan-b",
       "seasons_counted": 9,
       "seasons_led": 0,
-      "total": 180
+      "total": 182
     },
     {
       "best_total": 24,
       "best_year": 2025,
-      "claims": 49,
+      "claims": 50,
       "free_agent_adds": 92,
       "manager": "zach",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 141
+      "total": 142
+    },
+    {
+      "best_total": 23,
+      "best_year": 2025,
+      "claims": 36,
+      "free_agent_adds": 89,
+      "manager": "jacob-stegman",
+      "seasons_counted": 9,
+      "seasons_led": 0,
+      "total": 125
     },
     {
       "best_total": 21,
@@ -49,16 +59,6 @@
       "seasons_counted": 9,
       "seasons_led": 0,
       "total": 125
-    },
-    {
-      "best_total": 23,
-      "best_year": 2025,
-      "claims": 35,
-      "free_agent_adds": 88,
-      "manager": "jacob-stegman",
-      "seasons_counted": 9,
-      "seasons_led": 0,
-      "total": 123
     },
     {
       "best_total": 23,
@@ -83,12 +83,12 @@
     {
       "best_total": 26,
       "best_year": 2018,
-      "claims": 58,
+      "claims": 60,
       "free_agent_adds": 39,
       "manager": "kathleen",
       "seasons_counted": 5,
       "seasons_led": 0,
-      "total": 97
+      "total": 99
     },
     {
       "best_total": 11,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T11:00:23Z",
+    "generated_at": "2026-12-18T04:30:32Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -838,21 +838,33 @@
           "total": 43
         },
         {
+          "claims": 6,
+          "free_agent_adds": 13,
+          "manager": "kathleen",
+          "total": 19
+        },
+        {
           "claims": 0,
           "free_agent_adds": 18,
           "manager": "gabby",
           "total": 18
         },
         {
-          "claims": 4,
-          "free_agent_adds": 13,
-          "manager": "kathleen",
+          "claims": 9,
+          "free_agent_adds": 8,
+          "manager": "ryan-b",
           "total": 17
         },
         {
-          "claims": 3,
+          "claims": 4,
           "free_agent_adds": 13,
           "manager": "zach",
+          "total": 17
+        },
+        {
+          "claims": 7,
+          "free_agent_adds": 9,
+          "manager": "jacob-stegman",
           "total": 16
         },
         {
@@ -860,18 +872,6 @@
           "free_agent_adds": 12,
           "manager": "nick-stegman",
           "total": 15
-        },
-        {
-          "claims": 7,
-          "free_agent_adds": 8,
-          "manager": "ryan-b",
-          "total": 15
-        },
-        {
-          "claims": 6,
-          "free_agent_adds": 8,
-          "manager": "jacob-stegman",
-          "total": 14
         },
         {
           "claims": 3,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 183
+      "total_moves": 190
     }
   }
 }
