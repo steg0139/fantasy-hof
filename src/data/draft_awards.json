@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-18T04:30:32Z",
+    "generated_at": "2026-12-20T21:30:28Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1194,11 +1194,11 @@
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 50,
+          "pos_finish": 52,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 42.0
+          "score": 44.0
         },
         {
           "manager": "kathleen",
@@ -1215,23 +1215,23 @@
           "manager": "nick-stegman",
           "pick": 14,
           "player": "Saquon Barkley",
-          "points": 132.5,
-          "pos_finish": 33,
+          "points": 142.9,
+          "pos_finish": 31,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 26.0
+          "score": 24.0
         },
         {
           "manager": "gabby",
           "pick": 31,
           "player": "Travis Etienne Jr.",
-          "points": 112.8,
-          "pos_finish": 37,
+          "points": 131.4,
+          "pos_finish": 34,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 22.0
+          "score": 19.0
         }
       ],
       "draft_type": "snake",
@@ -1252,22 +1252,22 @@
           "pick": 135,
           "player": "Jared Goff",
           "points": 354.9,
-          "pos_finish": 7,
+          "pos_finish": 8,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.93
+          "score": 11.92
         },
         {
           "manager": "nicole",
           "pick": 130,
           "player": "Dalton Kincaid",
-          "points": 137.9,
-          "pos_finish": 9,
+          "points": 139.9,
+          "pos_finish": 11,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.91
+          "score": 10.89
         },
         {
           "manager": "aidan",
@@ -1284,7 +1284,7 @@
           "manager": "bob",
           "pick": 117,
           "player": "Isaiah Likely",
-          "points": 239.1,
+          "points": 244.1,
           "pos_finish": 2,
           "position": "TE",
           "price": null,

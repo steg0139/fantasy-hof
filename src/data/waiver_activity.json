@@ -84,11 +84,11 @@
       "best_total": 26,
       "best_year": 2018,
       "claims": 60,
-      "free_agent_adds": 39,
+      "free_agent_adds": 40,
       "manager": "kathleen",
       "seasons_counted": 5,
       "seasons_led": 0,
-      "total": 99
+      "total": 100
     },
     {
       "best_total": 11,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-18T04:30:32Z",
+    "generated_at": "2026-12-20T21:30:28Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -839,9 +839,9 @@
         },
         {
           "claims": 6,
-          "free_agent_adds": 13,
+          "free_agent_adds": 14,
           "manager": "kathleen",
-          "total": 19
+          "total": 20
         },
         {
           "claims": 0,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 190
+      "total_moves": 191
     }
   }
 }

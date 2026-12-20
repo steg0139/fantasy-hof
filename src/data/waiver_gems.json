@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-18T04:30:32Z",
+    "generated_at": "2026-12-20T21:30:28Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -350,7 +350,7 @@
         "acquisition": "FA",
         "manager": "john-i",
         "player": "C.J. Stroud",
-        "points_for_team": 323.5,
+        "points_for_team": 337.6,
         "position": "QB"
       },
       {
@@ -366,7 +366,7 @@
         "acquisition": "WAIVER",
         "manager": "aidan",
         "player": "Braelon Allen",
-        "points_for_team": 164.0,
+        "points_for_team": 165.4,
         "position": "RB"
       },
       {
