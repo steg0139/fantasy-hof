@@ -3,7 +3,7 @@
     {
       "away": {
         "manager": "zach",
-        "score": 117.6,
+        "score": 128.6,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
@@ -25,7 +25,7 @@
       },
       "home": {
         "manager": "bob",
-        "score": 85.5,
+        "score": 133.5,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
@@ -35,13 +35,13 @@
     {
       "away": {
         "manager": "aidan",
-        "score": 56.45,
+        "score": 109.25,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
       "home": {
         "manager": "nicole",
-        "score": 74.75,
+        "score": 76.75,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
@@ -51,7 +51,7 @@
     {
       "away": {
         "manager": "nick-stegman",
-        "score": 46.75,
+        "score": 81.25,
         "team_id": 3,
         "team_name": "MN Killers"
       },
@@ -67,13 +67,13 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 107.25,
+        "score": 160.2,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
       "home": {
         "manager": "kathleen",
-        "score": 99.95,
+        "score": 150.15,
         "team_id": 17,
         "team_name": "Injury Report "
       },
@@ -83,7 +83,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-20T21:30:28Z",
+    "generated_at": "2026-12-21T01:00:32Z",
     "is_mock": false,
     "source": "espn"
   },

@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-20T21:30:28Z",
+    "generated_at": "2026-12-21T01:00:32Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1216,22 +1216,22 @@
           "pick": 14,
           "player": "Saquon Barkley",
           "points": 142.9,
-          "pos_finish": 31,
+          "pos_finish": 33,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 24.0
+          "score": 26.0
         },
         {
           "manager": "gabby",
           "pick": 31,
           "player": "Travis Etienne Jr.",
           "points": 131.4,
-          "pos_finish": 34,
+          "pos_finish": 35,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 19.0
+          "score": 20.0
         }
       ],
       "draft_type": "snake",
