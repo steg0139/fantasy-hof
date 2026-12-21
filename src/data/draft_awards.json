@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-21T01:00:32Z",
+    "generated_at": "2026-12-21T05:00:28Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1240,7 +1240,7 @@
           "manager": "john-b",
           "pick": 146,
           "player": "T.J. Hockenson",
-          "points": 161.6,
+          "points": 178.6,
           "pos_finish": 7,
           "position": "TE",
           "price": null,
@@ -1251,12 +1251,12 @@
           "manager": "nicole",
           "pick": 135,
           "player": "Jared Goff",
-          "points": 354.9,
-          "pos_finish": 8,
+          "points": 363.2,
+          "pos_finish": 9,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.92
+          "score": 11.91
         },
         {
           "manager": "nicole",

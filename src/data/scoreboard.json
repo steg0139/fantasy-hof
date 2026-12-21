@@ -9,7 +9,7 @@
       },
       "home": {
         "manager": "josh-s",
-        "score": 117.5,
+        "score": 124.7,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
@@ -19,13 +19,13 @@
     {
       "away": {
         "manager": "jacob-stegman",
-        "score": 181.5,
+        "score": 189.1,
         "team_id": 7,
         "team_name": "Life Support"
       },
       "home": {
         "manager": "bob",
-        "score": 133.5,
+        "score": 139.2,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
@@ -41,7 +41,7 @@
       },
       "home": {
         "manager": "nicole",
-        "score": 76.75,
+        "score": 85.1,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
@@ -51,13 +51,13 @@
     {
       "away": {
         "manager": "nick-stegman",
-        "score": 81.25,
+        "score": 158.8,
         "team_id": 3,
         "team_name": "MN Killers"
       },
       "home": {
         "manager": "gabby",
-        "score": 113.45,
+        "score": 141.45,
         "team_id": 16,
         "team_name": "Gill"
       },
@@ -73,7 +73,7 @@
       },
       "home": {
         "manager": "kathleen",
-        "score": 150.15,
+        "score": 163.55,
         "team_id": 17,
         "team_name": "Injury Report "
       },
@@ -83,7 +83,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-21T01:00:32Z",
+    "generated_at": "2026-12-21T05:00:28Z",
     "is_mock": false,
     "source": "espn"
   },
