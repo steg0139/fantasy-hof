@@ -11,9 +11,31 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T11:00:23Z",
+    "generated_at": "2026-12-22T15:48:39Z",
     "is_mock": false,
     "source": "espn"
+  },
+  "playoffs": {
+    "complete": false,
+    "eliminated": [],
+    "formula": {
+      "all_play": "among the teams that played each week",
+      "form": "last played weeks",
+      "form_weeks": 3,
+      "normalization": "min-max",
+      "points": "per game",
+      "weights": {
+        "all_play": 0.3,
+        "points_for": 0.4,
+        "recent_form": 0.2,
+        "win_pct": 0.1
+      }
+    },
+    "next_week": null,
+    "rankings": [],
+    "round": null,
+    "started": false,
+    "week": null
   },
   "rankings": [
     {
@@ -461,6 +483,7 @@
       "win_pct": 0.3571
     }
   ],
+  "regular_season_final": true,
   "season": 2026,
   "week": 14
 }

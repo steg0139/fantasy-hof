@@ -28,9 +28,20 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-01T20:58:11Z",
+    "generated_at": "2026-12-22T15:53:13Z",
     "is_mock": false,
     "source": "espn"
+  },
+  "playoff_power_rankings": {
+    "form_weeks": 3,
+    "normalization": "min-max",
+    "points": "per game",
+    "weights": {
+      "all_play": 0.3,
+      "points_for": 0.4,
+      "recent_form": 0.2,
+      "win_pct": 0.1
+    }
   },
   "power_rankings": {
     "form_weeks": 3,
