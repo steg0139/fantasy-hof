@@ -37,7 +37,8 @@
     }
   },
   "type": "object",
-  "required": ["meta", "seasons", "all_time", "biggest_blunder"],
+  "required": ["meta", "seasons", "all_time", "biggest_blunder", "all_time_playoffs",
+               "biggest_playoff_blunder"],
   "properties": {
     "meta": {"$ref": "#/definitions/meta"},
     "seasons": {
@@ -45,8 +46,24 @@
       "additionalProperties": {
         "type": "object",
         "required": ["status", "available", "reason", "weeks", "teams", "rows", "weekly_blunders",
-                     "best_setters", "worst_setters", "score_mismatch_weeks"],
+                     "best_setters", "worst_setters", "score_mismatch_weeks", "playoffs"],
         "properties": {
+          "playoffs": {
+            "type": "object",
+            "required": ["available", "reason", "weeks", "teams", "rows", "weekly_blunders", "best_setters",
+                         "worst_setters", "score_mismatch_weeks"],
+            "properties": {
+              "available": {"type": "boolean"},
+              "reason": {"type": ["string", "null"]},
+              "weeks": {"$ref": "#/properties/seasons/additionalProperties/properties/weeks"},
+              "score_mismatch_weeks": {"type": "integer", "minimum": 0},
+              "teams": {"$ref": "#/properties/seasons/additionalProperties/properties/teams"},
+              "rows": {"$ref": "#/properties/seasons/additionalProperties/properties/rows"},
+              "weekly_blunders": {"$ref": "#/properties/seasons/additionalProperties/properties/weekly_blunders"},
+              "best_setters": {"$ref": "#/properties/seasons/additionalProperties/properties/best_setters"},
+              "worst_setters": {"$ref": "#/properties/seasons/additionalProperties/properties/worst_setters"}
+            }
+          },
           "status": {"enum": ["final", "in_progress"]},
           "available": {"type": "boolean"},
           "reason": {"type": ["string", "null"]},
@@ -119,6 +136,8 @@
         }
       }
     },
+    "all_time_playoffs": {"$ref": "#/properties/all_time"},
+    "biggest_playoff_blunder": {"$ref": "#/properties/biggest_blunder"},
     "biggest_blunder": {
       "oneOf": [
         {"type": "null"},

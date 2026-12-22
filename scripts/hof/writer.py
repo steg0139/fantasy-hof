@@ -86,7 +86,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
 
     out: Dict[str, Any] = {"seasons": {}, "brackets": {}, "draft_awards": {}, "waiver_gems": {}, "waiver_activity": {},
                            "lineup_efficiency": {}, "draft_board": {}, "median": {}, "unmapped": [], "period_scores": [], "scoreboard": None,
-                           "power_history": {}, "predictions_history": {}, "power_rankings": None, "predictions": None}
+                           "power_history": {}, "playoff_history": {}, "predictions_history": {}, "power_rankings": None, "predictions": None}
     seasons = real("seasons")
     if seasons:
         out["seasons"] = {str(s["year"]): s for s in seasons["seasons"]}
@@ -108,6 +108,7 @@ def load_carried(data_dir: Path = DATA_DIR) -> Dict[str, Any]:
     history = real("power_rankings_history")
     if history:
         out["power_history"] = history["seasons"]
+        out["playoff_history"] = history.get("playoff_seasons", {})
     pred_history = real("predictions_history")
     if pred_history:
         out["predictions_history"] = pred_history["seasons"]

@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "src" / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
-from hof import power_rankings, predictions  # noqa: E402
+from hof import playoff_power, power_rankings, predictions  # noqa: E402
 from hof.head_to_head import build_head_to_head  # noqa: E402
 from hof.rules import build_rules  # noqa: E402
 from hof.luck import build_luck  # noqa: E402
@@ -499,7 +499,8 @@ def build_all() -> Dict[str, Any]:
         "head_to_head": {"meta": meta(), **build_head_to_head(models, None, CURRENT_YEAR)},
         "rules": {"meta": meta(), **build_rules()},
         "weekly_awards": {"meta": meta(), "seasons": build_weekly_awards(models)},
-        "lineup_efficiency": {"meta": meta(), "seasons": {}, "all_time": [], "biggest_blunder": None},
+        "lineup_efficiency": {"meta": meta(), "seasons": {}, "all_time": [], "biggest_blunder": None,
+                              "all_time_playoffs": [], "biggest_playoff_blunder": None},
         "draft_board": {"meta": meta(), "seasons": {}, "tendencies": []},
         "managers": managers,
         "records": build_records(built),
@@ -509,8 +510,9 @@ def build_all() -> Dict[str, Any]:
         "unmapped_owners": {"meta": meta(), "unmapped": []},
         "scoreboard": build_scoreboard(seasons_out[-1]),
         # Power rankings and predictions are real-data features; mock data leaves them empty (sections hidden).
-        "power_rankings": {"meta": meta(), **power_rankings.empty(CURRENT_YEAR)},
-        "power_rankings_history": {"meta": meta(), "seasons": {}},
+        "power_rankings": {"meta": meta(), **power_rankings.empty(CURRENT_YEAR), "regular_season_final": False,
+                           "playoffs": playoff_power.empty()},
+        "power_rankings_history": {"meta": meta(), "seasons": {}, "playoff_seasons": {}},
         "predictions": {"meta": meta(), **predictions.empty(CURRENT_YEAR)},
         "predictions_history": {"meta": meta(), "seasons": {}},
     }

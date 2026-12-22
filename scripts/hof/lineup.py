@@ -11,12 +11,14 @@ he started in, so optimal is never below actual. Unknown players are counted per
 lower bound when that count is above zero.
 Starter points come from the weekly lineup rows; `score_mismatch_weeks` counts team-weeks where they differ
 from the official game score by more than MISMATCH (ESPN stat corrections, seen in 2018 and one week of 2021).
-Only regular-season weeks with a decided game count. A season is "not available" when ESPN's cache has no
+Only regular-season weeks with a decided game count in the top-level numbers. Playoff team-weeks are a
+separate `playoffs` section (playoffs.py: only games that count in the bracket, never mixed in). A season is "not available" when ESPN's cache has no
 bench rows (2016 and 2017 hold starters only), because points left on the bench cannot be known then.
 """
 from __future__ import annotations
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 from .normalize import BENCH_SLOTS, UNMAPPED_PREFIX, decided
+from .playoffs import counted_games, team_periods
 IR_SLOT = 21
 BENCH_SLOT = 20
 ELIGIBLE: Dict[int, Tuple[str, ...]] = {
@@ -26,6 +28,11 @@ ELIGIBLE: Dict[int, Tuple[str, ...]] = {
 SLOT_POSITION = {0: "QB", 2: "RB", 4: "WR", 6: "TE", 16: "D/ST", 17: "K"}
 DECIMALS = 2
 BIG = 1e9
+EMPTY_PLAYOFFS: Dict[str, Any] = {
+    "available": False, "reason": "No playoff game has been played yet.", "weeks": [], "teams": [],
+    "weekly_blunders": [], "best_setters": [], "worst_setters": [], "rows": [], "score_mismatch_weeks": 0}
+# A carried season from before playoff sections existed. The next rebuild of that season fills it in.
+NOT_COMPUTED = "Not available yet: playoff lineups for this season are added by the next data refresh."
 MISMATCH = 0.5  # starter points this far from the official game score count as a mismatch (stat corrections)
 def slot_list(lineup_slots: Dict[Any, int]) -> List[int]:
     """Starting slot ids, one entry per seat, in a fixed order."""
@@ -155,42 +162,13 @@ def availability(model: Dict[str, Any]) -> Tuple[bool, Optional[str]]:
     return True, None
 def _ids(model: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
     return {t["team_id"]: t for t in model["teams"]}
-def build_season(model: Dict[str, Any]) -> Dict[str, Any]:
-    ok, reason = availability(model)
-    entry: Dict[str, Any] = {
-        "status": model["status"], "available": ok, "reason": reason,
-        "weeks": [], "teams": [], "weekly_blunders": [], "best_setters": [], "worst_setters": [],
-        "rows": [], "score_mismatch_weeks": 0,
-    }
-    if not ok:
-        return entry
-    seats = slot_list(model["lineup_slots"])
-    teams = _ids(model)
-    players = model.get("players") or {}
-    inferred = infer_positions(model["weekly"])
-    played: Dict[int, set] = {}  # team -> scoring periods of decided regular-season games
-    official: Dict[Tuple[int, int], float] = {}
-    for g in model["games"]:
-        if g["is_playoff"] or not decided(g):
-            continue
-        official[(g["home"], g["week"])], official[(g["away"], g["week"])] = g["home_score"], g["away_score"]
-        played.setdefault(g["home"], set()).add(g["week"])
-        played.setdefault(g["away"], set()).add(g["week"])
-    rows: List[Dict[str, Any]] = []
-    for tid in sorted(model["weekly"]):
-        team = teams.get(tid)
-        if team is None:
-            continue
-        for week in sorted(model["weekly"][tid]):
-            if week not in played.get(tid, set()):
-                continue
-            m = team_week(seats, model["weekly"][tid][week], players, inferred)
-            rows.append({"team_id": tid, "manager": team["manager"], "team_name": team["team_name"],
-                         "week": week, **m})
-    rows.sort(key=lambda r: (r["week"], r["team_id"]))
-    entry["rows"] = [{k: v for k, v in r.items() if k != "top_bench"} for r in rows]  # top_bench only on blunders
-    entry["weeks"] = sorted({r["week"] for r in rows})
-    entry["score_mismatch_weeks"] = sum(1 for r in rows if abs(r["actual"] - official[(r["team_id"], r["week"])]) > MISMATCH)
+def _summarize(rows: List[Dict[str, Any]], official: Dict[Tuple[int, int], float]) -> Dict[str, Any]:
+    """Weeks, per-team totals, weekly blunders and best/worst setters for a list of team-week rows."""
+    out: Dict[str, Any] = {"weeks": [], "teams": [], "weekly_blunders": [], "best_setters": [],
+                           "worst_setters": [], "rows": [], "score_mismatch_weeks": 0}
+    out["rows"] = [{k: v for k, v in r.items() if k != "top_bench"} for r in rows]  # top_bench only on blunders
+    out["weeks"] = sorted({r["week"] for r in rows})
+    out["score_mismatch_weeks"] = sum(1 for r in rows if abs(r["actual"] - official[(r["team_id"], r["week"])]) > MISMATCH)
     # per-team season totals
     totals: Dict[int, Dict[str, Any]] = {}
     for r in rows:
@@ -208,12 +186,12 @@ def build_season(model: Dict[str, Any]) -> Dict[str, Any]:
         t["actual"], t["optimal"], t["bench_left"] = (round(t[k], DECIMALS) for k in ("actual", "optimal", "bench_left"))
         t["efficiency"] = round(100.0 * t["actual"] / t["optimal"], DECIMALS) if t["optimal"] > 0 else 100.0
         team_rows.append(t)
-    entry["teams"] = team_rows
+    out["teams"] = team_rows
     if team_rows:
         top = max(t["efficiency"] for t in team_rows)
         low = min(t["efficiency"] for t in team_rows)
-        entry["best_setters"] = sorted(t["manager"] for t in team_rows if t["efficiency"] == top)
-        entry["worst_setters"] = sorted(t["manager"] for t in team_rows if t["efficiency"] == low)
+        out["best_setters"] = sorted(t["manager"] for t in team_rows if t["efficiency"] == top)
+        out["worst_setters"] = sorted(t["manager"] for t in team_rows if t["efficiency"] == low)
     by_week: Dict[int, List[Dict[str, Any]]] = {}
     for r in rows:
         by_week.setdefault(r["week"], []).append(r)
@@ -221,22 +199,73 @@ def build_season(model: Dict[str, Any]) -> Dict[str, Any]:
         worst = max(r["bench_left"] for r in by_week[week])
         for r in by_week[week]:
             if r["bench_left"] == worst and worst > 0:
-                entry["weekly_blunders"].append(_blunder(week, r))
+                out["weekly_blunders"].append(_blunder(week, r))
+    return out
+def _rows(model: Dict[str, Any], wanted: Dict[int, Set[int]]) -> List[Dict[str, Any]]:
+    """Team-week rows for the (team, scoring period) pairs in `wanted` that have lineup rows."""
+    seats = slot_list(model["lineup_slots"])
+    teams = _ids(model)
+    players = model.get("players") or {}
+    inferred = infer_positions(model["weekly"])
+    rows: List[Dict[str, Any]] = []
+    for tid in sorted(model["weekly"]):
+        team = teams.get(tid)
+        if team is None:
+            continue
+        for week in sorted(model["weekly"][tid]):
+            if week not in wanted.get(tid, set()):
+                continue
+            m = team_week(seats, model["weekly"][tid][week], players, inferred)
+            rows.append({"team_id": tid, "manager": team["manager"], "team_name": team["team_name"],
+                         "week": week, **m})
+    rows.sort(key=lambda r: (r["week"], r["team_id"]))
+    return rows
+def _playoff_section(model: Dict[str, Any], bracket: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Playoff team-weeks: only decided games that count in the bracket, so byes and the ignored second
+    week of the 5th/6th place pair have none. Same lineup logic and caveats as the regular season."""
+    official = team_periods(counted_games(model, bracket))
+    rows = _rows(model, {tid: set(per) for tid, per in official.items()})
+    if not rows:
+        return dict(EMPTY_PLAYOFFS)
+    keyed = {(tid, p): pts for tid, per in official.items() for p, pts in per.items()}
+    return {"available": True, "reason": None, **_summarize(rows, keyed)}
+def build_season(model: Dict[str, Any], bracket: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Regular-season entry (top level) plus a separate `playoffs` section built from `bracket`."""
+    ok, reason = availability(model)
+    entry: Dict[str, Any] = {
+        "status": model["status"], "available": ok, "reason": reason,
+        "weeks": [], "teams": [], "weekly_blunders": [], "best_setters": [], "worst_setters": [],
+        "rows": [], "score_mismatch_weeks": 0,
+        "playoffs": dict(EMPTY_PLAYOFFS, reason=reason),
+    }
+    if not ok:
+        return entry
+    played: Dict[int, set] = {}  # team -> scoring periods of decided regular-season games
+    official: Dict[Tuple[int, int], float] = {}
+    for g in model["games"]:
+        if g["is_playoff"] or not decided(g):
+            continue
+        official[(g["home"], g["week"])], official[(g["away"], g["week"])] = g["home_score"], g["away_score"]
+        played.setdefault(g["home"], set()).add(g["week"])
+        played.setdefault(g["away"], set()).add(g["week"])
+    entry.update(_summarize(_rows(model, played), official))
+    entry["playoffs"] = _playoff_section(model, bracket)
     return entry
 def _blunder(week: int, r: Dict[str, Any]) -> Dict[str, Any]:
     return {"week": week, "team_id": r["team_id"], "manager": r["manager"], "team_name": r["team_name"],
             "actual": r["actual"], "optimal": r["optimal"], "bench_left": r["bench_left"],
             "top_bench": r["top_bench"]}
-def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> Dict[str, Any]:
-    """Per manager over available seasons (a season in progress counts as a running total), plus the
-    single biggest bench blunder ever (finished and current seasons alike; ties list the earliest first)."""
+def _all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]],
+              section: Callable[[Dict[str, Any]], Optional[Dict[str, Any]]]) -> Tuple[List[Dict[str, Any]], Optional[Dict[str, Any]]]:
+    """Per manager totals and the biggest bench blunder over the seasons whose `section` is available."""
     totals: Dict[str, Dict[str, Any]] = {}
     biggest: Optional[Dict[str, Any]] = None
     for year_s in sorted(seasons):
         s = seasons[year_s]
-        if not s["available"]:
+        sec = section(s)
+        if not s["available"] or not sec or not sec["available"]:
             continue
-        for t in s["teams"]:
+        for t in sec["teams"]:
             if t["manager"].startswith(UNMAPPED_PREFIX) or (qualifying is not None and t["manager"] not in qualifying):
                 continue
             a = totals.setdefault(t["manager"], {
@@ -254,7 +283,7 @@ def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[
                     a["best_year"], a["best_efficiency"] = int(year_s), t["efficiency"]
                 if a["worst_efficiency"] is None or t["efficiency"] < a["worst_efficiency"]:
                     a["worst_year"], a["worst_efficiency"] = int(year_s), t["efficiency"]
-        for b in s["weekly_blunders"]:
+        for b in sec["weekly_blunders"]:
             if biggest is None or b["bench_left"] > biggest["bench_left"]:
                 biggest = dict(b, year=int(year_s))
     managers = []
@@ -263,4 +292,13 @@ def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[
         a["efficiency"] = round(100.0 * a["actual"] / a["optimal"], DECIMALS) if a["optimal"] > 0 else 100.0
         managers.append(a)
     managers.sort(key=lambda a: (-a["efficiency"], a["manager"]))
-    return {"all_time": managers, "biggest_blunder": biggest}
+    return managers, biggest
+def build_all_time(seasons: Dict[str, Dict[str, Any]], qualifying: Optional[Set[str]] = None) -> Dict[str, Any]:
+    """Per manager over available seasons (a season in progress counts as a running total), plus the
+    single biggest bench blunder ever (finished and current seasons alike; ties list the earliest first).
+    The playoff table and the biggest playoff blunder are built the same way from each season's separate
+    `playoffs` section and never include regular-season weeks."""
+    managers, biggest = _all_time(seasons, qualifying, lambda s: s)
+    playoff_managers, playoff_biggest = _all_time(seasons, qualifying, lambda s: s.get("playoffs"))
+    return {"all_time": managers, "biggest_blunder": biggest,
+            "all_time_playoffs": playoff_managers, "biggest_playoff_blunder": playoff_biggest}

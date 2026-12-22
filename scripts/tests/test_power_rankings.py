@@ -6,7 +6,7 @@ import time
 import pytest
 
 from fixtures import OWNERS_MAP, make_raw
-from hof import pipeline, power_rankings as pr, predictions as pd, writer
+from hof import pipeline, playoff_power, power_rankings as pr, predictions as pd, writer
 from hof.normalize import OwnerMatcher, normalize_season
 from test_current_only import CURRENT, data_dir, mock_espn, run  # noqa: F401
 
@@ -264,5 +264,6 @@ def test_final_season_shows_results_not_odds():
 def test_power_files_keep_carried_when_current_season_absent():
     carried = {"power_history": {"2026": [{"week": 3, "teams": []}]}, "power_rankings": {"season": 2026, "week": 3},
                "predictions": {"season": 2026}}
-    r, h, p, _ph = pipeline.build_power_files(None, 2026, carried, {})
-    assert r == {"season": 2026, "week": 3} and h == carried["power_history"] and p == {"season": 2026}
+    r, h, _poh, p, _ph = pipeline.build_power_files(None, 2026, carried, {})
+    assert r == {"season": 2026, "week": 3, "regular_season_final": False, "playoffs": playoff_power.empty()}
+    assert h == carried["power_history"] and p == {"season": 2026}

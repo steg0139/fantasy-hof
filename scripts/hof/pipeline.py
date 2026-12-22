@@ -12,7 +12,7 @@ from .luck import build_luck
 from .median import all_time_from, median_seasons_out
 from .normalize import decided, game_periods
 from .payouts import resolve_finances
-from . import power_rankings, predictions
+from . import playoff_power, power_rankings, predictions
 from .scoreboard import build_scoreboard, empty as empty_scoreboard
 from .records import DEFAULT_CURRENT_PRIZE, build_managers, build_records
 from .waiver_activity import build_all_time as build_waiver_totals, build_season as build_waiver_season
@@ -121,28 +121,40 @@ def model_from_output(entry: Dict[str, Any], periods: Optional[List[Dict[str, An
 
 def build_power_files(
     model: Optional[Dict[str, Any]], current_year: int, carried: Dict[str, Any], sim_inputs: Dict[str, Any],
-) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
-    """(power rankings, ranking history, predictions, predictions history) for the current season.
-    History comes from the committed file, is only ever appended to, and keeps every season. When the
-    current season was not rebuilt this run, the last rankings and predictions are kept."""
+) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    """(power rankings, regular-season history, playoff history, predictions, predictions history) for the
+    current season. Both histories come from the committed file, are only ever appended to, and keep every
+    season. When the current season was not rebuilt this run, the last rankings (with their playoff section)
+    and predictions are kept."""
     history = {k: list(v) for k, v in (carried.get("power_history") or {}).items()}
+    playoff_history = {k: list(v) for k, v in (carried.get("playoff_history") or {}).items()}
     pred_history = {k: list(v) for k, v in (carried.get("predictions_history") or {}).items()}
     if model is None or model["year"] != current_year:
-        return (carried.get("power_rankings") or power_rankings.empty(current_year), dict(sorted(history.items())),
+        kept = dict(carried.get("power_rankings") or power_rankings.empty(current_year))
+        reg_weeks = (carried.get("seasons", {}).get(str(current_year)) or {}).get("regular_season_weeks") or 0
+        kept.setdefault("regular_season_final", reg_weeks > 0 and (kept.get("week") or 0) >= reg_weeks)
+        kept.setdefault("playoffs", playoff_power.empty())
+        return (kept, dict(sorted(history.items())), dict(sorted(playoff_history.items())),
                 carried.get("predictions") or predictions.empty(current_year), dict(sorted(pred_history.items())))
     ranking = power_rankings.compute_rankings(model)
     history = power_rankings.merge_history(history, current_year, ranking)
+    playoffs = playoff_power.compute_playoff_rankings(model, sim_inputs.get("bracket"))
+    if playoffs["rankings"]:
+        playoff_history = power_rankings.merge_history(playoff_history, current_year, playoffs)
+        playoff_power.apply_previous(playoffs, playoff_history.get(str(current_year), []),
+                                     history.get(str(current_year), []))
     if ranking is None:
-        return (power_rankings.empty(current_year), history, predictions.empty(current_year),
+        empty_rank = dict(power_rankings.empty(current_year), regular_season_final=False, playoffs=playoffs)
+        return (empty_rank, history, dict(sorted(playoff_history.items())), predictions.empty(current_year),
                 dict(sorted(pred_history.items())))
     power_rankings.apply_previous(ranking, history.get(str(current_year), []))
+    ranking["regular_season_final"] = ranking["week"] >= (model.get("regular_season_weeks") or 0) > 0
+    ranking["playoffs"] = playoffs
     scores = power_rankings.weekly_scores(model, ranking["week"])
     preds = predictions.build_predictions(model, scores, ranking["week"], sim_inputs.get("paid"),
                                           sim_inputs.get("draft_order"))
     pred_history = predictions.merge_history(pred_history, current_year, preds)
-    return ranking, history, preds, pred_history
-
-
+    return ranking, history, dict(sorted(playoff_history.items())), preds, pred_history
 def build_outputs(
     models: Dict[int, Dict[str, Any]],
     owners_map: Dict[str, Any],
@@ -170,7 +182,8 @@ def build_outputs(
             (override or {}).get("rules", {}))
         info = build_bracket(model, (override or {}).get("draft_order_next"), paid, bracket_prizes(override))
         if year == current_year:
-            sim_inputs = {"paid": paid, "draft_order": info["bracket"]["draft_order_next"]}
+            sim_inputs = {"paid": paid, "draft_order": info["bracket"]["draft_order_next"],
+                          "bracket": info["bracket"]}
         problems += info["notes"]
         assign_ranks(model, info)
         finances, issues = resolve_finances(year, model["status"], override, model["teams"], model["games"])
@@ -186,7 +199,7 @@ def build_outputs(
         if gems or model["weekly"]:
             waivers[str(year)] = gems
         activity[str(year)] = build_waiver_season(model)
-        lineups[str(year)] = lineup.build_season(model)
+        lineups[str(year)] = lineup.build_season(model, info["bracket"])
         boards[str(year)] = draft_board.build_season(model)
     all_models: Dict[int, Dict[str, Any]] = dict(models)
     median_seasons = median_seasons_out(models)
@@ -203,6 +216,9 @@ def build_outputs(
                             ("median", median_seasons)):
             if year_s in carried.get(key, {}):
                 target[year_s] = carried[key][year_s]
+                if key == "lineup_efficiency" and "playoffs" not in target[year_s]:  # file from before playoff sections
+                    target[year_s] = dict(target[year_s], playoffs=dict(
+                        lineup.EMPTY_PLAYOFFS, reason=lineup.NOT_COMPUTED))
     qualifying = eligibility.qualifying_managers(all_models)
     all_time, totals = all_time_from(median_seasons, qualifying)
     prize = overrides.get("seasons", {}).get(str(current_year), {}).get("rules", {}).get(
@@ -215,7 +231,7 @@ def build_outputs(
         board = build_scoreboard(models[current_year], current_year)
     else:  # the current season was not fetched this run: keep the last scoreboard
         board = carried.get("scoreboard") or empty_scoreboard(current_year)
-    rankings, history, preds, pred_history = build_power_files(
+    rankings, history, playoff_history, preds, pred_history = build_power_files(
         models.get(current_year), current_year, carried, sim_inputs)
     m = meta(generated_at, current_year)
     outputs = {
@@ -239,7 +255,7 @@ def build_outputs(
             period_games, key=lambda r: (r["year"], r["week"], r["home"], r["away"]))},
         "scoreboard": {"meta": m, **board},
         "power_rankings": {"meta": m, **rankings},
-        "power_rankings_history": {"meta": m, "seasons": history},
+        "power_rankings_history": {"meta": m, "seasons": history, "playoff_seasons": playoff_history},
         "predictions": {"meta": m, **preds},
         "predictions_history": {"meta": m, "seasons": pred_history},
         "unmapped_owners": {"meta": m, "unmapped": [
