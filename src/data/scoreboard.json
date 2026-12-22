@@ -18,6 +18,22 @@
     },
     {
       "away": {
+        "manager": "jacob-stegman",
+        "score": 0.0,
+        "team_id": 7,
+        "team_name": "Life Support"
+      },
+      "home": {
+        "manager": "aidan",
+        "score": 0.0,
+        "team_id": 2,
+        "team_name": "Punishing Penguins"
+      },
+      "is_playoff": true,
+      "status": "scheduled"
+    },
+    {
+      "away": {
         "manager": "kathleen",
         "score": 0.0,
         "team_id": 17,
@@ -56,22 +72,6 @@
         "team_name": "MN Killers"
       },
       "home": {
-        "manager": "jacob-stegman",
-        "score": 0.0,
-        "team_id": 7,
-        "team_name": "Life Support"
-      },
-      "is_playoff": true,
-      "status": "scheduled"
-    },
-    {
-      "away": {
-        "manager": "aidan",
-        "score": 0.0,
-        "team_id": 2,
-        "team_name": "Punishing Penguins"
-      },
-      "home": {
         "manager": "bob",
         "score": 0.0,
         "team_id": 13,
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T11:00:28Z",
+    "generated_at": "2026-12-22T19:09:59Z",
     "is_mock": false,
     "source": "espn"
   },

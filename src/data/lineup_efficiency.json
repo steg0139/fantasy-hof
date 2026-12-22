@@ -241,20 +241,6 @@
       "worst_year": 2020
     },
     {
-      "actual": 5727.35,
-      "bench_left": 669.45,
-      "best_efficiency": 96.8,
-      "best_year": 2024,
-      "efficiency": 89.53,
-      "manager": "ryan-b",
-      "optimal": 6396.8,
-      "perfect_weeks": 2,
-      "seasons": 8,
-      "weeks": 31,
-      "worst_efficiency": 83.06,
-      "worst_year": 2019
-    },
-    {
       "actual": 865.95,
       "bench_left": 101.6,
       "best_efficiency": 92.26,
@@ -269,16 +255,30 @@
       "worst_year": 2018
     },
     {
-      "actual": 3746.95,
-      "bench_left": 459.6,
+      "actual": 5887.55,
+      "bench_left": 693.4,
+      "best_efficiency": 96.8,
+      "best_year": 2024,
+      "efficiency": 89.46,
+      "manager": "ryan-b",
+      "optimal": 6580.95,
+      "perfect_weeks": 2,
+      "seasons": 9,
+      "weeks": 32,
+      "worst_efficiency": 83.06,
+      "worst_year": 2019
+    },
+    {
+      "actual": 3905.3,
+      "bench_left": 481.4,
       "best_efficiency": 98.21,
       "best_year": 2020,
-      "efficiency": 89.07,
+      "efficiency": 89.03,
       "manager": "zach",
-      "optimal": 4206.55,
+      "optimal": 4386.7,
       "perfect_weeks": 0,
-      "seasons": 7,
-      "weeks": 22,
+      "seasons": 8,
+      "weeks": 23,
       "worst_efficiency": 75.31,
       "worst_year": 2025
     },
@@ -311,31 +311,31 @@
       "worst_year": 2019
     },
     {
-      "actual": 4305.5,
-      "bench_left": 611.95,
-      "best_efficiency": 91.57,
-      "best_year": 2024,
-      "efficiency": 87.56,
-      "manager": "josh-s",
-      "optimal": 4917.45,
-      "perfect_weeks": 0,
-      "seasons": 8,
-      "weeks": 23,
-      "worst_efficiency": 80.79,
+      "actual": 4826.65,
+      "bench_left": 701.05,
+      "best_efficiency": 93.1,
+      "best_year": 2021,
+      "efficiency": 87.32,
+      "manager": "nick-stegman",
+      "optimal": 5527.7,
+      "perfect_weeks": 1,
+      "seasons": 9,
+      "weeks": 27,
+      "worst_efficiency": 81.82,
       "worst_year": 2018
     },
     {
-      "actual": 4667.85,
-      "bench_left": 691.15,
-      "best_efficiency": 93.1,
-      "best_year": 2021,
-      "efficiency": 87.1,
-      "manager": "nick-stegman",
-      "optimal": 5359.0,
-      "perfect_weeks": 1,
-      "seasons": 8,
-      "weeks": 26,
-      "worst_efficiency": 81.82,
+      "actual": 4443.7,
+      "bench_left": 650.1,
+      "best_efficiency": 91.57,
+      "best_year": 2024,
+      "efficiency": 87.24,
+      "manager": "josh-s",
+      "optimal": 5093.8,
+      "perfect_weeks": 0,
+      "seasons": 9,
+      "weeks": 24,
+      "worst_efficiency": 80.79,
       "worst_year": 2018
     },
     {
@@ -353,32 +353,32 @@
       "worst_year": 2019
     },
     {
-      "actual": 1254.2,
-      "bench_left": 203.45,
-      "best_efficiency": 89.38,
-      "best_year": 2023,
-      "efficiency": 86.04,
-      "manager": "nicole",
-      "optimal": 1457.65,
-      "perfect_weeks": 0,
-      "seasons": 3,
-      "weeks": 7,
-      "worst_efficiency": 81.91,
-      "worst_year": 2024
-    },
-    {
-      "actual": 2990.75,
-      "bench_left": 489.2,
+      "actual": 3100.0,
+      "bench_left": 496.5,
       "best_efficiency": 89.06,
       "best_year": 2020,
-      "efficiency": 85.94,
+      "efficiency": 86.19,
       "manager": "aidan",
-      "optimal": 3479.95,
+      "optimal": 3596.5,
       "perfect_weeks": 0,
-      "seasons": 6,
-      "weeks": 17,
+      "seasons": 7,
+      "weeks": 18,
       "worst_efficiency": 82.73,
       "worst_year": 2023
+    },
+    {
+      "actual": 1339.3,
+      "bench_left": 219.1,
+      "best_efficiency": 89.38,
+      "best_year": 2023,
+      "efficiency": 85.94,
+      "manager": "nicole",
+      "optimal": 1558.4,
+      "perfect_weeks": 0,
+      "seasons": 4,
+      "weeks": 8,
+      "worst_efficiency": 81.91,
+      "worst_year": 2024
     },
     {
       "actual": 430.15,
@@ -395,30 +395,30 @@
       "worst_year": 2018
     },
     {
-      "actual": 1443.3,
-      "bench_left": 287.9,
+      "actual": 1619.1,
+      "bench_left": 298.2,
       "best_efficiency": 94.97,
       "best_year": 2025,
-      "efficiency": 83.37,
+      "efficiency": 84.45,
       "manager": "kathleen",
-      "optimal": 1731.2,
+      "optimal": 1917.3,
       "perfect_weeks": 0,
-      "seasons": 4,
-      "weeks": 9,
+      "seasons": 5,
+      "weeks": 10,
       "worst_efficiency": 74.0,
       "worst_year": 2019
     },
     {
-      "actual": 1129.85,
-      "bench_left": 252.5,
+      "actual": 1271.3,
+      "bench_left": 265.3,
       "best_efficiency": 88.35,
       "best_year": 2018,
-      "efficiency": 81.73,
+      "efficiency": 82.73,
       "manager": "gabby",
-      "optimal": 1382.35,
+      "optimal": 1536.6,
       "perfect_weeks": 0,
-      "seasons": 3,
-      "weeks": 7,
+      "seasons": 4,
+      "weeks": 8,
       "worst_efficiency": 72.97,
       "worst_year": 2025
     }
@@ -457,7 +457,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T15:48:39Z",
+    "generated_at": "2026-12-22T19:09:59Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -20239,15 +20239,223 @@
         "john-i"
       ],
       "playoffs": {
-        "available": false,
-        "best_setters": [],
-        "reason": "Not available yet: playoff lineups for this season are added by the next data refresh.",
-        "rows": [],
+        "available": true,
+        "best_setters": [
+          "kathleen"
+        ],
+        "reason": null,
+        "rows": [
+          {
+            "actual": 138.2,
+            "bench_left": 38.15,
+            "efficiency": 78.37,
+            "manager": "josh-s",
+            "optimal": 176.35,
+            "team_id": 1,
+            "team_name": "Boring Dad",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 109.25,
+            "bench_left": 7.3,
+            "efficiency": 93.74,
+            "manager": "aidan",
+            "optimal": 116.55,
+            "team_id": 2,
+            "team_name": "Punishing Penguins",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 158.8,
+            "bench_left": 9.9,
+            "efficiency": 94.13,
+            "manager": "nick-stegman",
+            "optimal": 168.7,
+            "team_id": 3,
+            "team_name": "MN Killers",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 160.2,
+            "bench_left": 23.95,
+            "efficiency": 86.99,
+            "manager": "ryan-b",
+            "optimal": 184.15,
+            "team_id": 11,
+            "team_name": "The Female's Dude",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 85.1,
+            "bench_left": 15.65,
+            "efficiency": 84.47,
+            "manager": "nicole",
+            "optimal": 100.75,
+            "team_id": 14,
+            "team_name": "No Punt Intended",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 158.35,
+            "bench_left": 21.8,
+            "efficiency": 87.9,
+            "manager": "zach",
+            "optimal": 180.15,
+            "team_id": 15,
+            "team_name": "Essential Oils Are Dumb ",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 141.45,
+            "bench_left": 12.8,
+            "efficiency": 91.7,
+            "manager": "gabby",
+            "optimal": 154.25,
+            "team_id": 16,
+            "team_name": "Gill",
+            "unknown_players": 0,
+            "week": 15
+          },
+          {
+            "actual": 175.8,
+            "bench_left": 10.3,
+            "efficiency": 94.47,
+            "manager": "kathleen",
+            "optimal": 186.1,
+            "team_id": 17,
+            "team_name": "Injury Report ",
+            "unknown_players": 0,
+            "week": 15
+          }
+        ],
         "score_mismatch_weeks": 0,
-        "teams": [],
-        "weekly_blunders": [],
-        "weeks": [],
-        "worst_setters": []
+        "teams": [
+          {
+            "actual": 138.2,
+            "bench_left": 38.15,
+            "efficiency": 78.37,
+            "manager": "josh-s",
+            "optimal": 176.35,
+            "perfect_weeks": 0,
+            "team_id": 1,
+            "team_name": "Boring Dad",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 109.25,
+            "bench_left": 7.3,
+            "efficiency": 93.74,
+            "manager": "aidan",
+            "optimal": 116.55,
+            "perfect_weeks": 0,
+            "team_id": 2,
+            "team_name": "Punishing Penguins",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 158.8,
+            "bench_left": 9.9,
+            "efficiency": 94.13,
+            "manager": "nick-stegman",
+            "optimal": 168.7,
+            "perfect_weeks": 0,
+            "team_id": 3,
+            "team_name": "MN Killers",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 160.2,
+            "bench_left": 23.95,
+            "efficiency": 86.99,
+            "manager": "ryan-b",
+            "optimal": 184.15,
+            "perfect_weeks": 0,
+            "team_id": 11,
+            "team_name": "The Female's Dude",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 85.1,
+            "bench_left": 15.65,
+            "efficiency": 84.47,
+            "manager": "nicole",
+            "optimal": 100.75,
+            "perfect_weeks": 0,
+            "team_id": 14,
+            "team_name": "No Punt Intended",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 158.35,
+            "bench_left": 21.8,
+            "efficiency": 87.9,
+            "manager": "zach",
+            "optimal": 180.15,
+            "perfect_weeks": 0,
+            "team_id": 15,
+            "team_name": "Essential Oils Are Dumb ",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 141.45,
+            "bench_left": 12.8,
+            "efficiency": 91.7,
+            "manager": "gabby",
+            "optimal": 154.25,
+            "perfect_weeks": 0,
+            "team_id": 16,
+            "team_name": "Gill",
+            "unknown_players": 0,
+            "weeks": 1
+          },
+          {
+            "actual": 175.8,
+            "bench_left": 10.3,
+            "efficiency": 94.47,
+            "manager": "kathleen",
+            "optimal": 186.1,
+            "perfect_weeks": 0,
+            "team_id": 17,
+            "team_name": "Injury Report ",
+            "unknown_players": 0,
+            "weeks": 1
+          }
+        ],
+        "weekly_blunders": [
+          {
+            "actual": 138.2,
+            "bench_left": 38.15,
+            "manager": "josh-s",
+            "optimal": 176.35,
+            "team_id": 1,
+            "team_name": "Boring Dad",
+            "top_bench": {
+              "name": "DeVonta Smith",
+              "player_id": 4241478,
+              "points": 25.1,
+              "position": "WR"
+            },
+            "week": 15
+          }
+        ],
+        "weeks": [
+          15
+        ],
+        "worst_setters": [
+          "josh-s"
+        ]
       },
       "reason": null,
       "rows": [
