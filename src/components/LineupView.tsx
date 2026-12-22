@@ -19,9 +19,8 @@ export interface LineupBlunderView {
   top_bench: string | null;
 }
 
-export interface LineupSeasonView {
-  year: number;
-  status: "final" | "in_progress";
+/** One set of team-weeks: the regular season, or the playoff games that count. */
+export interface LineupSectionView {
   available: boolean;
   reason: string | null;
   /** Team-weeks where lineup points differ from the official score. */
@@ -45,7 +44,12 @@ export interface LineupSeasonView {
   best_ids?: string[];
   worst_ids?: string[];
 }
-
+/** Top-level fields are the regular season; `playoffs` is kept apart. */
+export interface LineupSeasonView extends LineupSectionView {
+  year: number;
+  status: "final" | "in_progress";
+  playoffs: LineupSectionView;
+}
 export type LineupAllTimeRowView = {
   id: string;
   name: string;
@@ -118,9 +122,9 @@ const BLUNDER_COLUMNS: Column[] = [
   { key: "top_bench", label: "Best benched player" },
 ];
 
-export function BlunderCard({ title, blunder }: { title: string; blunder: LineupBiggestBlunderView | null }) {
+export function BlunderCard({ title, blunder, level }: { title: string; blunder: LineupBiggestBlunderView | null; level?: 2 | 3 }) {
   return (
-    <Card title={title}>
+    <Card title={title} level={level}>
       {blunder ? (
         <>
           <p className="text-3xl font-bold tabular-nums text-rose-300">{f1(blunder.bench_left)} pts</p>
@@ -142,7 +146,7 @@ export function BlunderCard({ title, blunder }: { title: string; blunder: Lineup
 
 function SetterCard({ title, names, ids, tone }: { title: string; names: string[]; ids?: string[]; tone: string }) {
   return (
-    <Card title={title}>
+    <Card title={title} level={3}>
       <p className={`text-xl font-bold ${tone}`}>{names.length ? names.map((n, i) => (
           <span key={n}>
             {i > 0 ? ", " : ""}
@@ -153,43 +157,84 @@ function SetterCard({ title, names, ids, tone }: { title: string; names: string[
   );
 }
 
-/** This Season page: season picker (?season=), best and worst setters, team table, weekly bench blunders. */
+function SectionTables({ section, year, label, suffix }: {
+  section: LineupSectionView; year: number; label: string; suffix: string;
+}) {
+  const rows: Row[] = section.teams.map((t) => ({ ...t }));
+  const blunders: Row[] = section.blunders.map((b) => ({ ...b }));
+  return (
+    <>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <SetterCard title={`Best ${label}lineup setter${section.best.length > 1 ? "s" : ""}${suffix}`} names={section.best} ids={section.best_ids} tone="text-emerald-300" />
+        <SetterCard title={`Worst ${label}lineup setter${section.worst.length > 1 ? "s" : ""}${suffix}`} names={section.worst} ids={section.worst_ids} tone="text-rose-300" />
+      </div>
+      <Card title={`${year} ${label}lineup efficiency by team`} level={3}>
+        <SortableTable
+          caption={`${year} ${label}lineup efficiency by team`}
+          columns={TEAM_COLUMNS}
+          rows={rows}
+          rowKey="id"
+          defaultSort={{ key: "efficiency", dir: "desc" }}
+        />
+      </Card>
+      <Card title={`Biggest ${label}bench blunder each week`} level={3}>
+        {blunders.length > 0 ? (
+          <SortableTable
+            caption={`${year} biggest ${label}bench blunder each week`}
+            columns={BLUNDER_COLUMNS}
+            rows={blunders}
+            rowKey="id"
+            defaultSort={{ key: "week", dir: "asc" }}
+          />
+        ) : (
+          <EmptyState>Every lineup was perfect.</EmptyState>
+        )}
+      </Card>
+    </>
+  );
+}
+/** This Season page: season picker (?season=), best and worst setters, team table, weekly bench blunders,
+ * then the same for the playoffs in a separate section. */
 export function LineupSeasonPanel({ seasons }: { seasons: LineupSeasonView[] }) {
   const years = seasons.map((s) => s.year);
   const latest = String(Math.max(...years));
   const selected = useSeasonParam(years.map(String), latest);
   const season = seasons.find((s) => String(s.year) === selected) ?? seasons[0];
   const inProgress = season.status === "in_progress" ? " so far" : "";
-  const rows: Row[] = season.teams.map((t) => ({ ...t }));
-  const blunders: Row[] = season.blunders.map((b) => ({ ...b }));
+  const po = season.playoffs;
   return (
     <div className="space-y-6">
       <SeasonSelect options={yearOptions(years)} fallback={latest} />
       {season.available ? (
         <>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <SetterCard title={`Best lineup setter${season.best.length > 1 ? "s" : ""}${inProgress}`} names={season.best} ids={season.best_ids} tone="text-emerald-300" />
-            <SetterCard title={`Worst lineup setter${season.worst.length > 1 ? "s" : ""}${inProgress}`} names={season.worst} ids={season.worst_ids} tone="text-rose-300" />
-          </div>
-          <Card title={`${season.year} lineup efficiency by team`}>
-            <SortableTable
-              caption={`${season.year} lineup efficiency by team`}
-              columns={TEAM_COLUMNS}
-              rows={rows}
-              rowKey="id"
-              defaultSort={{ key: "efficiency", dir: "desc" }}
-            />
-          </Card>
-          <Card title="Biggest bench blunder each week">
-            <SortableTable
-              caption={`${season.year} biggest bench blunder each week`}
-              columns={BLUNDER_COLUMNS}
-              rows={blunders}
-              rowKey="id"
-              defaultSort={{ key: "week", dir: "asc" }}
-            />
-          </Card>
-          <LineupCaveat unknown={season.unknown_players} mismatch={season.mismatch} />
+          <section aria-labelledby="lineup-regular-heading" className="space-y-6">
+            <h2 id="lineup-regular-heading" className="text-xl font-bold text-amber-400">Regular season</h2>
+            <SectionTables section={season} year={season.year} label="" suffix={inProgress} />
+          </section>
+          <section aria-labelledby="lineup-playoff-heading" className="space-y-6">
+            <h2 id="lineup-playoff-heading" className="text-xl font-bold text-amber-400">Playoffs</h2>
+            {po.available ? (
+              <>
+                <p className="text-sm text-slate-300">
+                  Only playoff games that count in the league&apos;s brackets: a team on a bye has no playoff week, and
+                  ESPN&apos;s second week of a 5th/6th place pair is left out. These numbers are not part of the regular
+                  season above.
+                </p>
+                <SectionTables section={po} year={season.year} label="playoff " suffix={season.status === "in_progress" ? " so far" : ""} />
+                {po.mismatch > 0 ? (
+                  <p className="text-sm text-slate-300">
+                    Lineup points differ from the official score in {po.mismatch} playoff team-weeks, because ESPN corrected
+                    stats afterwards.
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <Card title={`${season.year} playoff lineups`} level={3}>
+                <p className="text-sm text-slate-300">Not available. {po.reason}</p>
+              </Card>
+            )}
+          </section>
+          <LineupCaveat unknown={season.unknown_players + po.unknown_players} mismatch={season.mismatch} />
         </>
       ) : (
         <NotAvailableList seasons={[{ year: season.year, reason: season.reason }]} />
@@ -197,7 +242,6 @@ export function LineupSeasonPanel({ seasons }: { seasons: LineupSeasonView[] }) 
     </div>
   );
 }
-
 const ALL_TIME_COLUMNS: Column[] = [
   { key: "name", label: "Manager", managerKey: "mid" },
   { key: "efficiency", label: "Efficiency %", format: "dec" },
@@ -213,27 +257,56 @@ const ALL_TIME_COLUMNS: Column[] = [
 export function LineupAllTimeView({
   rows,
   biggest,
+  playoffRows = [],
+  playoffBiggest = null,
   notAvailable,
   minSeasons,
 }: {
   rows: LineupAllTimeRowView[];
   biggest: LineupBiggestBlunderView | null;
+  playoffRows?: LineupAllTimeRowView[];
+  playoffBiggest?: LineupBiggestBlunderView | null;
   notAvailable: { year: number; reason: string | null }[];
   minSeasons: number;
 }) {
   return (
     <div className="space-y-6">
-      <BlunderCard title="Biggest bench blunder ever" blunder={biggest} />
-      <Card title="All-time lineup efficiency by manager">
-        <AllTimeNote minSeasons={minSeasons} className="mb-3" />
-        <SortableTable
-          caption="All-time lineup efficiency by manager"
-          columns={ALL_TIME_COLUMNS}
-          rows={rows}
-          rowKey="id"
-          defaultSort={{ key: "efficiency", dir: "desc" }}
-        />
-      </Card>
+      <section aria-labelledby="lineup-all-time-regular" className="space-y-6">
+        <h2 id="lineup-all-time-regular" className="text-xl font-bold text-amber-400">Regular season</h2>
+        <BlunderCard title="Biggest bench blunder ever" blunder={biggest} level={3} />
+        <Card title="All-time lineup efficiency by manager" level={3}>
+          <AllTimeNote minSeasons={minSeasons} className="mb-3" />
+          <SortableTable
+            caption="All-time lineup efficiency by manager"
+            columns={ALL_TIME_COLUMNS}
+            rows={rows}
+            rowKey="id"
+            defaultSort={{ key: "efficiency", dir: "desc" }}
+          />
+        </Card>
+      </section>
+      <section aria-labelledby="lineup-all-time-playoffs" className="space-y-6">
+        <h2 id="lineup-all-time-playoffs" className="text-xl font-bold text-amber-400">Playoffs</h2>
+        <p className="text-sm text-slate-300">
+          Playoff games that count in the league&apos;s brackets only (no byes, no second week of a 5th/6th place pair),
+          kept apart from the regular-season table above.
+        </p>
+        <BlunderCard title="Worst playoff bench blunder ever" blunder={playoffBiggest} level={3} />
+        <Card title="All-time playoff lineup efficiency by manager" level={3}>
+          <AllTimeNote minSeasons={minSeasons} className="mb-3" />
+          {playoffRows.length > 0 ? (
+            <SortableTable
+              caption="All-time playoff lineup efficiency by manager"
+              columns={ALL_TIME_COLUMNS}
+              rows={playoffRows}
+              rowKey="id"
+              defaultSort={{ key: "efficiency", dir: "desc" }}
+            />
+          ) : (
+            <EmptyState>Not available: no playoff lineup data yet.</EmptyState>
+          )}
+        </Card>
+      </section>
       <NotAvailableList seasons={notAvailable} />
       <LineupCaveat />
     </div>

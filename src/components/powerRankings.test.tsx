@@ -7,15 +7,26 @@ import { getPowerRankingsFile, getPredictionsFile } from "@/lib/data";
 import { formatUpdated } from "@/lib/format";
 import {
   formatOdds,
+  seasonPlayoffPowerHistory,
   seasonPowerHistory,
   seasonPredictionsHistory,
+  visiblePlayoffRankings,
   visiblePowerRankings,
   visiblePredictions,
 } from "@/lib/selectors";
-import type { PowerRankingsFile, PredictionsFile } from "@/lib/types";
+import type { PlayoffPowerRankings, PowerRankingsFile, PredictionsFile } from "@/lib/types";
 import { NAV_ITEMS } from "./Nav";
 import { OddsChart } from "./OddsChart";
-import { PowerRankingsSnippet, PredictionsSection, RankMovement, RankingsList } from "./PowerRankings";
+import {
+  PlayoffFormulaCard,
+  PlayoffRankingsList,
+  PlayoffRankingsPending,
+  PlayoffRankMovement,
+  PowerRankingsSnippet,
+  PredictionsSection,
+  RankMovement,
+  RankingsList,
+} from "./PowerRankings";
 
 vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
@@ -48,7 +59,7 @@ describe("power rankings selectors", () => {
     expect(formatOdds(1)).toBe("100%");
   });
   it("returns a season's history sorted by week and nothing for other seasons", () => {
-    const file = { meta, seasons: { "2026": [{ week: 13, teams: [] }, { week: 12, teams: [] }] } };
+    const file = { meta, seasons: { "2026": [{ week: 13, teams: [] }, { week: 12, teams: [] }] }, playoff_seasons: {} };
     expect(seasonPowerHistory(file, 2026).map((h) => h.week)).toEqual([12, 13]);
     expect(seasonPowerHistory(file, 2027)).toEqual([]);
   });
@@ -60,13 +71,18 @@ describe("power rankings page", () => {
   });
   it("renders rankings, movement, formula, odds, bracket, draft odds and model limits", () => {
     const out = html(<PowerRankingsPage />);
+    expect(out).toMatch(/Power rankings after week|Final regular-season power rankings \(week/);
+    const pr = getPowerRankingsFile();
+    if (pr.regular_season_final) {
+      expect(out).toContain("Frozen at the end of the regular season");
+      expect(out).toContain(pr.playoffs.started ? "Playoff power rankings after week" : "Playoff power rankings appear after the first playoff week");
+    }
     for (const text of [
-      "Power rankings after week",
-      "Rank movement",
+      "ank movement",
       "How the score works",
       "all-play",
       "Playoff and title odds",
-      "Projected final standings",
+      predictions().remaining_games === 0 ? "Final regular-season seeds" : "Projected final standings",
       "Most likely bracket",
       "Next season draft pick odds",
       "injuries",
@@ -125,7 +141,7 @@ describe("home snippet", () => {
   });
   it("is on the Trophy Room page", () => {
     const out = html(<HomePage />);
-    expect(out).toContain("Power rankings");
+    expect(out).toMatch(/[Pp]ower rankings/);
     expect(out).toContain('href="/power-rankings"');
   });
 });
@@ -162,5 +178,107 @@ describe("odds over time", () => {
     const file = { meta, seasons: { "2026": [entry(5, 0, 0), entry(4, 0, 0)] } };
     expect(seasonPredictionsHistory(file, 2026).map((e) => e.week)).toEqual([4, 5]);
     expect(seasonPredictionsHistory(file, 2027)).toEqual([]);
+  });
+});
+
+/** A week-16 playoff state built from the committed regular-season rows: 8 teams left, 4 eliminated. */
+function playoffFixture(): PowerRankingsFile {
+  const file = rankings();
+  const rows = file.rankings;
+  const field = rows.slice(0, 8).map((r, i) => ({
+    ...r, rank: i + 1, previous_rank: i === 0 ? 2 : i === 1 ? 1 : i + 1, change: i === 0 ? 1 : i === 1 ? -1 : 0,
+    points_per_game: 120 + i, games: 16, reason: `playoff reason ${i + 1}`,
+  }));
+  const eliminated = rows.slice(8).map((r, i) => ({
+    team_id: r.team_id, manager: r.manager, team_name: r.team_name, finish: [5, 6, 11, 12][i], eliminated_week: 16,
+    record: r.record, points_for: r.points_for, points_per_game: 100,
+  }));
+  const playoffs: PlayoffPowerRankings = {
+    started: true, complete: false, week: 16, round: 2, next_week: 17, formula: file.formula,
+    rankings: field, eliminated,
+  };
+  return { ...file, season: 2026, regular_season_final: true, playoffs };
+}
+
+describe("playoff power rankings", () => {
+  it("ranks only the teams still playing and lists the eliminated with their finish", () => {
+    const file = playoffFixture();
+    const out = html(<PlayoffRankingsList file={file.playoffs} season={2026} updatedAt={UPDATED} />);
+    expect(out).toContain("Playoff power rankings after week 16");
+    expect(out).toContain("After playoff round 2. Only the 8 teams still playing are ranked; the next update follows week 17");
+    expect(out.match(/aria-label="Playoff power rankings"[\s\S]*?<\/ol>/)![0].match(/<li /g)?.length).toBe(8);
+    expect(out).toContain("Points per game");
+    expect(out).toContain("<caption");
+    expect(out).toContain("Eliminated");
+    expect(out).toContain(">5th<");
+    expect(out).toContain(">12th<");
+    expect(out).toContain("moved up");
+  });
+  it("lists every team by finish once the playoffs are over", () => {
+    const file = playoffFixture();
+    const done = { ...file.playoffs, complete: true, next_week: null, rankings: [] };
+    const out = html(<PlayoffRankingsList file={done} season={2026} updatedAt={UPDATED} />);
+    expect(out).toContain("Playoffs over (week 16)");
+    expect(out).toContain("Final places");
+    expect(out).not.toContain('aria-label="Playoff power rankings"');
+  });
+  it("shows a pending note before the first playoff week is complete", () => {
+    const file = playoffFixture();
+    const pending = { ...file.playoffs, started: false, week: null, round: null, next_week: 15, rankings: [], eliminated: [] };
+    const out = html(<PlayoffRankingsPending file={pending} />);
+    expect(out).toContain("after the first playoff week (week 15) is complete");
+  });
+  it("draws the playoff rank history as its own table with an out column", () => {
+    const file = playoffFixture();
+    const history = [
+      { week: 15, teams: file.rankings.map((r) => ({ team_id: r.team_id, manager: r.manager, rank: r.rank, score: 0 })) },
+      { week: 16, teams: file.playoffs.rankings.map((r) => ({ team_id: r.team_id, manager: r.manager, rank: r.rank, score: 0 })) },
+    ];
+    const out = html(<PlayoffRankMovement file={file.playoffs} history={history} />);
+    expect(out).toContain("Playoff rank movement");
+    expect(out).toContain("Playoff power rank by week");
+    expect(out).toContain("Wk 15");
+    expect(out).toContain("Wk 16");
+    expect(out).toContain("wk 16");
+    expect(html(<PlayoffRankMovement file={file.playoffs} history={[]} />)).toBe("");
+  });
+  it("documents the method", () => {
+    const out = html(<PlayoffFormulaCard file={playoffFixture().playoffs} />);
+    for (const t of ["points per game", "bye", "every other team that played that week", "last 3 played weeks", "second week of a 5th/6th place pair"]) {
+      expect(out).toContain(t);
+    }
+  });
+  it("labels the regular-season ranking as final and frozen", () => {
+    const out = html(<RankingsList file={playoffFixture()} updatedAt={UPDATED} />);
+    expect(out).toContain("Final regular-season power rankings");
+    expect(out).toContain("Frozen at the end of the regular season");
+  });
+  it("puts the playoff top 3 on the home snippet during the playoffs", () => {
+    const file = playoffFixture();
+    const out = html(<PowerRankingsSnippet file={file} updatedAt={UPDATED} />);
+    expect(out).toContain("Playoff power rankings");
+    expect(out).toContain("after week 16");
+    expect(out).toContain("playoff reason 1");
+    expect(out).toContain('aria-label="Top 3 playoff power rankings"');
+    expect(out.match(/<li /g)?.length).toBe(3);
+    const regular = html(<PowerRankingsSnippet file={{ ...file, playoffs: { ...file.playoffs, started: false, rankings: [] } }} updatedAt={UPDATED} />);
+    expect(regular).toContain("Final regular-season power rankings");
+  });
+  it("selects the playoff section and its history", () => {
+    const file = playoffFixture();
+    expect(visiblePlayoffRankings(file, 2026)).toBe(file.playoffs);
+    expect(visiblePlayoffRankings(file, 2027)).toBeNull();
+    expect(visiblePlayoffRankings({ ...file, regular_season_final: false, playoffs: { ...file.playoffs, started: false } }, 2026)).toBeNull();
+    const hist = { meta, seasons: {}, playoff_seasons: { "2026": [{ week: 16, teams: [] }, { week: 15, teams: [] }] } };
+    expect(seasonPlayoffPowerHistory(hist, 2026).map((h) => h.week)).toEqual([15, 16]);
+    expect(seasonPlayoffPowerHistory(hist, 2025)).toEqual([]);
+  });
+  it("labels the bracket simulation as playoff predictions once the regular season is over", () => {
+    const file = predictions();
+    if (file.status !== "in_progress" || !file.most_likely) return;
+    const out = html(<PredictionsSection file={{ ...file, remaining_games: 0 }} updatedAt={UPDATED} />);
+    expect(out).toContain("Playoff predictions");
+    expect(out).toContain("separate from the playoff power rankings");
+    expect(out).toContain("Final regular-season seeds");
   });
 });

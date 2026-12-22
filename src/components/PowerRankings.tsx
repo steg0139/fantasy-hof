@@ -5,6 +5,7 @@ import { displayName } from "@/lib/data";
 import { formatPct, formatRecord, formatScore, formatUpdated, ordinal } from "@/lib/format";
 import { formatOdds } from "@/lib/selectors";
 import type {
+  PlayoffPowerRankings,
   PowerHistoryEntry,
   PowerRankingRow,
   PowerRankingsFile,
@@ -46,67 +47,229 @@ export function AsOf({ iso, season, week }: { iso: string; season: number; week:
   );
 }
 
-export function RankingsList({ file, updatedAt }: { file: PowerRankingsFile; updatedAt: string }) {
+function RankRows({ rows, formWeeks, label, perGame }: {
+  rows: (PowerRankingRow & { points_per_game?: number })[]; formWeeks: number; label: string; perGame?: boolean;
+}) {
   return (
-    <Card title={`Power rankings after week ${file.week}`}>
-      <AsOf iso={updatedAt} season={file.season!} week={file.week!} />
-      <ol className="mt-3 divide-y divide-slate-800" aria-label="Power rankings">
-        {file.rankings.map((r) => (
-          <li key={r.team_id} className="py-3 first:pt-0 last:pb-0">
-            <div className="flex items-start gap-3">
-              <span className="w-8 shrink-0 text-2xl font-bold tabular-nums text-amber-300" aria-hidden="true">
-                {r.rank}
-              </span>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-semibold text-slate-50">
-                  <span className="sr-only">Rank {r.rank}: </span>
-                  <ManagerLink id={r.manager} />
-                </h3>
-                <p className="break-words text-sm text-slate-300">{r.team_name}</p>
-              </div>
-              <div className="shrink-0 text-right">
-                <p className="text-lg font-bold tabular-nums text-slate-100">
-                  {formatScore(r.score)}
-                  <span className="sr-only"> points out of 100</span>
-                </p>
-                <Change row={r} />
-              </div>
+    <ol className="mt-3 divide-y divide-slate-800" aria-label={label}>
+      {rows.map((r) => (
+        <li key={r.team_id} className="py-3 first:pt-0 last:pb-0">
+          <div className="flex items-start gap-3">
+            <span className="w-8 shrink-0 text-2xl font-bold tabular-nums text-amber-300" aria-hidden="true">
+              {r.rank}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-semibold text-slate-50">
+                <span className="sr-only">Rank {r.rank}: </span>
+                <ManagerLink id={r.manager} />
+              </h3>
+              <p className="break-words text-sm text-slate-300">{r.team_name}</p>
             </div>
-            <p className="mt-1 text-sm text-slate-200 sm:ml-11">{r.reason}</p>
-            <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-300 sm:ml-11 sm:grid-cols-4">
-              <div className="flex justify-between gap-2 sm:block">
-                <dt>Points for</dt>
-                <dd className="tabular-nums text-slate-100">{formatScore(r.points_for)}</dd>
-              </div>
-              <div className="flex justify-between gap-2 sm:block">
-                <dt>All-play</dt>
-                <dd className="tabular-nums text-slate-100">
-                  {formatRecord(r.all_play.wins, r.all_play.losses, r.all_play.ties)} ({formatPct(r.all_play.pct)})
-                </dd>
-              </div>
-              <div className="flex justify-between gap-2 sm:block">
-                <dt>Last {file.formula.form_weeks} avg</dt>
-                <dd className="tabular-nums text-slate-100">{formatScore(r.recent_form.average)}</dd>
-              </div>
-              <div className="flex justify-between gap-2 sm:block">
-                <dt>Record</dt>
-                <dd className="tabular-nums text-slate-100">
-                  {formatRecord(r.record.wins, r.record.losses, r.record.ties)} ({formatPct(r.win_pct)})
-                </dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ol>
+            <div className="shrink-0 text-right">
+              <p className="text-lg font-bold tabular-nums text-slate-100">
+                {formatScore(r.score)}
+                <span className="sr-only"> points out of 100</span>
+              </p>
+              <Change row={r} />
+            </div>
+          </div>
+          <p className="mt-1 text-sm text-slate-200 sm:ml-11">{r.reason}</p>
+          <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-300 sm:ml-11 sm:grid-cols-4">
+            <div className="flex justify-between gap-2 sm:block">
+              <dt>{perGame ? "Points per game" : "Points for"}</dt>
+              <dd className="tabular-nums text-slate-100">
+                {formatScore(perGame && r.points_per_game != null ? r.points_per_game : r.points_for)}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2 sm:block">
+              <dt>All-play</dt>
+              <dd className="tabular-nums text-slate-100">
+                {formatRecord(r.all_play.wins, r.all_play.losses, r.all_play.ties)} ({formatPct(r.all_play.pct)})
+              </dd>
+            </div>
+            <div className="flex justify-between gap-2 sm:block">
+              <dt>Last {formWeeks} avg</dt>
+              <dd className="tabular-nums text-slate-100">{formatScore(r.recent_form.average)}</dd>
+            </div>
+            <div className="flex justify-between gap-2 sm:block">
+              <dt>Record</dt>
+              <dd className="tabular-nums text-slate-100">
+                {formatRecord(r.record.wins, r.record.losses, r.record.ties)} ({formatPct(r.win_pct)})
+              </dd>
+            </div>
+          </dl>
+        </li>
+      ))}
+    </ol>
+  );
+}
+/** The regular-season ranking. Once the regular season is over it is frozen and labelled as the final one. */
+export function RankingsList({ file, updatedAt }: { file: PowerRankingsFile; updatedAt: string }) {
+  const title = file.regular_season_final
+    ? `Final regular-season power rankings (week ${file.week})`
+    : `Power rankings after week ${file.week}`;
+  return (
+    <Card title={title}>
+      <AsOf iso={updatedAt} season={file.season!} week={file.week!} />
+      {file.regular_season_final ? (
+        <p className="mt-1 text-sm text-slate-300">
+          Frozen at the end of the regular season. Playoff games do not change this ranking.
+        </p>
+      ) : null}
+      <RankRows rows={file.rankings} formWeeks={file.formula.form_weeks} label="Power rankings" />
     </Card>
   );
 }
-
+// ---------------------------------------------------------------- playoff power rankings
+const roundName = (round: number | null) => (round ? `playoff round ${round}` : "the playoffs");
+/** Playoff power rankings for the teams still playing, with the eliminated teams and their finish. */
+export function PlayoffRankingsList({ file, season, updatedAt }: {
+  file: PlayoffPowerRankings; season: number; updatedAt: string;
+}) {
+  return (
+    <Card title={file.complete ? `Playoffs over (week ${file.week})` : `Playoff power rankings after week ${file.week}`}>
+      <AsOf iso={updatedAt} season={season} week={file.week!} />
+      {file.complete ? (
+        <p className="mt-1 text-sm text-slate-300">Every playoff game is final. Teams are listed by finish.</p>
+      ) : (
+        <>
+          <p className="mt-1 text-sm text-slate-300">
+            After {roundName(file.round)}. Only the {file.rankings.length} teams still playing are ranked
+            {file.next_week ? `; the next update follows week ${file.next_week}` : ""}.
+          </p>
+          <RankRows rows={file.rankings} formWeeks={file.formula.form_weeks} label="Playoff power rankings" perGame />
+        </>
+      )}
+      {file.eliminated.length > 0 ? (
+        <section aria-labelledby="eliminated-heading" className="mt-4">
+          <h3 id="eliminated-heading" className="mb-2 font-semibold text-slate-100">
+            {file.complete ? "Final places" : "Eliminated"}
+          </h3>
+          <ScrollTable label={file.complete ? "Final places" : "Eliminated teams"}>
+            <table className="w-full text-sm">
+              <caption className="sr-only">{file.complete ? "Final places" : "Eliminated teams and their finish"}</caption>
+              <thead className="text-left text-slate-300">
+                <tr>
+                  <th scope="col" className="py-1 pr-2">Finish</th>
+                  <th scope="col" className="py-1 pr-2">Manager</th>
+                  <th scope="col" className="px-2 py-1 text-right">Week</th>
+                  <th scope="col" className="py-1 pl-2 text-right">Record</th>
+                </tr>
+              </thead>
+              <tbody>
+                {file.eliminated.map((e) => (
+                  <tr key={e.team_id} className="border-t border-slate-800">
+                    <td className="py-1.5 pr-2 tabular-nums">{ordinal(e.finish)}</td>
+                    <th scope="row" className="py-1.5 pr-2 text-left font-medium text-slate-100">
+                      <ManagerLink id={e.manager} />
+                    </th>
+                    <td className="px-2 py-1.5 text-right tabular-nums">{e.eliminated_week}</td>
+                    <td className="py-1.5 pl-2 text-right tabular-nums">
+                      {formatRecord(e.record.wins, e.record.losses, e.record.ties)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </ScrollTable>
+          <p className="mt-2 text-xs text-slate-400">
+            Finish is the overall place: 1st-6th from the Winners Bracket, 7th-12th from the Losers Bracket.
+          </p>
+        </section>
+      ) : null}
+    </Card>
+  );
+}
+/** Playoff rank by week, next to the regular-season history. "out" marks a week after the team was eliminated. */
+export function PlayoffRankMovement({ file, history }: { file: PlayoffPowerRankings; history: PowerHistoryEntry[] }) {
+  const weeks = history.filter((h) => file.week == null || h.week <= file.week);
+  if (weeks.length === 0) return null;
+  const rankAt = new Map(weeks.map((h) => [h.week, new Map(h.teams.map((t) => [t.team_id, t.rank]))]));
+  const out = new Map(file.eliminated.map((e) => [e.team_id, e.eliminated_week]));
+  const order = [...file.rankings.map((r) => ({ team_id: r.team_id, manager: r.manager })),
+    ...file.eliminated.map((e) => ({ team_id: e.team_id, manager: e.manager }))];
+  return (
+    <Card title="Playoff rank movement">
+      <p className="mb-3 text-sm text-slate-300">
+        Rank among the teams still playing after each playoff week. A dash means the team was not ranked that week.
+      </p>
+      <ScrollTable label="Playoff power rank by week">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Playoff power rank by week</caption>
+          <thead className="text-left text-slate-300">
+            <tr>
+              <th scope="col" className="sticky left-0 bg-slate-900 py-1 pr-3">Manager</th>
+              {weeks.map((h) => (
+                <th key={h.week} scope="col" className="px-2 py-1 text-right tabular-nums">Wk {h.week}</th>
+              ))}
+              {file.eliminated.length > 0 ? <th scope="col" className="px-2 py-1 text-right">Out</th> : null}
+            </tr>
+          </thead>
+          <tbody>
+            {order.map((r) => (
+              <tr key={r.team_id} className="border-t border-slate-800">
+                <th scope="row" className="sticky left-0 bg-slate-900 py-1.5 pr-3 text-left font-medium text-slate-100">
+                  <ManagerLink id={r.manager} />
+                </th>
+                {weeks.map((h) => (
+                  <td key={h.week} className="px-2 py-1.5 text-right tabular-nums">
+                    {rankAt.get(h.week)?.get(r.team_id) ?? "–"}
+                  </td>
+                ))}
+                {file.eliminated.length > 0 ? (
+                  <td className="px-2 py-1.5 text-right tabular-nums">{out.has(r.team_id) ? `wk ${out.get(r.team_id)}` : ""}</td>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </ScrollTable>
+    </Card>
+  );
+}
+export function PlayoffFormulaCard({ file }: { file: PlayoffPowerRankings }) {
+  const w = file.formula.weights;
+  return (
+    <Card title="How the playoff score works">
+      <ul className="list-disc space-y-1 pl-5 text-sm text-slate-200">
+        <li>
+          {pct(w.points_for)} points per game, regular season and playoff games together. Per game, so a first-round bye
+          (seeds 1, 2, 7 and 8) does not count against a team.
+        </li>
+        <li>
+          {pct(w.all_play)} all-play record: every week each team is compared with every other team that played that week
+          (all 12 in the regular season, only the teams with a bracket game in a playoff week).
+        </li>
+        <li>{pct(w.recent_form)} recent form: average of the team&apos;s last {file.formula.form_weeks} played weeks (a bye is skipped).</li>
+        <li>{pct(w.win_pct)} win percentage, playoff games included.</li>
+      </ul>
+      <p className="mt-2 text-sm text-slate-300">
+        The weights match the regular-season ranking, so the two are comparable. Each part is scaled across the teams
+        still playing (min-max) before weighting, so the score runs from 0 to 100 within the field. Only games that count
+        in the league&apos;s brackets are used: byes are not games, and ESPN&apos;s second week of a 5th/6th place pair is
+        ignored. A team leaves the ranking once it has no bracket game left and is listed with its finish. The arrow
+        compares with the previous playoff week, or with the final regular-season ranking for the first playoff week,
+        among the teams still playing.
+      </p>
+    </Card>
+  );
+}
+/** Shown at the end of the regular season until the first playoff week is complete. */
+export function PlayoffRankingsPending({ file }: { file: PlayoffPowerRankings }) {
+  return (
+    <Card title="Playoff power rankings">
+      <p className="text-sm text-slate-300">
+        Playoff power rankings appear after the first playoff week{file.next_week ? ` (week ${file.next_week})` : ""} is
+        complete and update after each playoff week for the teams still playing.
+      </p>
+    </Card>
+  );
+}
 export function RankMovement({ file, history }: { file: PowerRankingsFile; history: PowerHistoryEntry[] }) {
   const weeks = history.filter((h) => h.week <= file.week!);
   const rankAt = new Map(weeks.map((h) => [h.week, new Map(h.teams.map((t) => [t.team_id, t.rank]))]));
   return (
-    <Card title="Rank movement">
+    <Card title={file.regular_season_final ? "Regular-season rank movement" : "Rank movement"}>
       {weeks.length < 2 ? (
         <p className="mb-3 text-sm text-slate-300">
           Rankings history starts with week {weeks[0]?.week ?? file.week}. Movement shows up after the next completed
@@ -165,12 +328,17 @@ export function FormulaCard({ file }: { file: PowerRankingsFile }) {
   );
 }
 
+/** Trophy Room top 3: the playoff ranking during the playoffs, otherwise the regular-season one. */
 export function PowerRankingsSnippet({ file, updatedAt }: { file: PowerRankingsFile; updatedAt: string }) {
+  const playoff = file.playoffs?.started && file.playoffs.rankings.length > 0 ? file.playoffs : null;
+  const rows = playoff ? playoff.rankings : file.rankings;
+  const title = playoff ? "Playoff power rankings" : file.regular_season_final ? "Final regular-season power rankings" : "Power rankings";
   return (
-    <Card title="Power rankings">
-      <AsOf iso={updatedAt} season={file.season!} week={file.week!} />
-      <ol className="mt-3 space-y-2" aria-label="Top 3 power rankings">
-        {file.rankings.slice(0, 3).map((r) => (
+    <Card title={title}>
+      <AsOf iso={updatedAt} season={file.season!} week={playoff ? playoff.week! : file.week!} />
+      {playoff ? <p className="mt-1 text-sm text-slate-300">Teams still in the playoffs.</p> : null}
+      <ol className="mt-3 space-y-2" aria-label={playoff ? "Top 3 playoff power rankings" : "Top 3 power rankings"}>
+        {rows.slice(0, 3).map((r) => (
           <li key={r.team_id} className="flex items-start gap-3 rounded-lg bg-slate-950/50 p-3">
             <span className="w-6 shrink-0 text-xl font-bold tabular-nums text-amber-300" aria-hidden="true">{r.rank}</span>
             <span className="min-w-0 flex-1">
@@ -188,12 +356,11 @@ export function PowerRankingsSnippet({ file, updatedAt }: { file: PowerRankingsF
         href="/power-rankings"
         className="mt-3 inline-flex min-h-11 items-center font-medium text-amber-300 underline underline-offset-4 hover:text-amber-200"
       >
-        Full power rankings and playoff odds
+        {playoff ? "Full playoff and regular-season power rankings" : "Full power rankings and playoff odds"}
       </Link>
     </Card>
   );
 }
-
 // ---------------------------------------------------------------- predictions
 
 const GAME_LABEL: Record<string, string> = {
@@ -414,17 +581,23 @@ export function PredictionsSection({ file, updatedAt }: { file: PredictionsFile 
   if (!file) return <EmptyState>No predictions yet for this season.</EmptyState>;
   if (file.status === "final") return <FinalResults file={file} />;
   const order = file.most_likely!.seeds;
+  const playoffs = file.remaining_games === 0;
   return (
     <>
-      <h2 className="text-xl font-bold text-amber-400">Predictions</h2>
+      <h2 className="text-xl font-bold text-amber-400">{playoffs ? "Playoff predictions" : "Predictions"}</h2>
       <p className="text-sm text-slate-300">
         Updated <time dateTime={updatedAt}>{formatUpdated(updatedAt)}</time>, after week {file.week}.
+        {playoffs
+          ? " A simulation of the brackets from regular-season scores: finished playoff games use the real result. These are odds, separate from the playoff power rankings above."
+          : ""}
       </p>
       <OddsTable file={file} />
       <GridTable
-        title="Projected final standings"
+        title={playoffs ? "Final regular-season seeds" : "Projected final standings"}
         label="Chance of each final regular-season seed, 1 to 12"
-        note="Chance of finishing the regular season at each seed (columns 1 to 12). Seeds 1-6 make the Winners Bracket."
+        note={playoffs
+          ? "The regular season is over, so every seed is settled (columns 1 to 12). Seeds 1-6 are in the Winners Bracket."
+          : "Chance of finishing the regular season at each seed (columns 1 to 12). Seeds 1-6 make the Winners Bracket."}
         teams={file.teams}
         values={(t) => t.seed_odds}
         order={order}

@@ -86,6 +86,12 @@ describe("manager profile pages", () => {
     expect(out).toContain("Favorite victim");
     expect(out).toContain("<caption");
     expect(out).toContain("Best season");
+    expect(out).toContain("Lineup efficiency (regular season)");
+    expect(out).toContain("Playoff lineup efficiency");
+    if (full.lineup_playoffs) {
+      expect(out).toContain(`${full.lineup_playoffs.efficiency.toFixed(1)}%`);
+      expect(out).toContain(`over ${full.lineup_playoffs.weeks} playoff weeks`);
+    }
     expect(full.seasons.length).toBeGreaterThan(3);
   });
 
@@ -129,7 +135,7 @@ describe("manager profile pages", () => {
       waiverGems: { ...src.waiverGems, seasons: {} },
       waiverActivity: { ...src.waiverActivity, seasons: {}, all_time: [] },
       luck: { ...src.luck, all_time: [] },
-      lineup: { ...src.lineup, all_time: [] },
+      lineup: { ...src.lineup, all_time: [], all_time_playoffs: [] },
       headToHead: { ...src.headToHead, managers: {} },
       power: null,
     };

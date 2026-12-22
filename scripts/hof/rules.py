@@ -3,7 +3,7 @@ The page shows these values instead of retyping them, so a change to a constant 
 """
 from __future__ import annotations
 from typing import Any, Dict
-from . import brackets, draft_awards, eligibility, head_to_head, power_rankings, predictions, records
+from . import brackets, draft_awards, eligibility, head_to_head, playoff_power, power_rankings, predictions, records
 def build_rules() -> Dict[str, Any]:
     return {
         "draft_awards": {
@@ -31,6 +31,12 @@ def build_rules() -> Dict[str, Any]:
             "weights": dict(power_rankings.WEIGHTS),
             "form_weeks": power_rankings.FORM_WEEKS,
             "normalization": power_rankings.NORMALIZATION,
+        },
+        "playoff_power_rankings": {
+            "weights": dict(playoff_power.PLAYOFF_FORMULA["weights"]),
+            "form_weeks": playoff_power.PLAYOFF_FORMULA["form_weeks"],
+            "normalization": playoff_power.PLAYOFF_FORMULA["normalization"],
+            "points": playoff_power.PLAYOFF_FORMULA["points"],
         },
         "all_time": {"min_seasons": eligibility.MIN_SEASONS_ALL_TIME},
         "head_to_head": {"min_games": head_to_head.MIN_GAMES_RIVALRY, "active_managers_use_current_members": True},

@@ -38,6 +38,14 @@ describe("Constitution page", () => {
     expect(out).toContain("opponents who also have a team this season");
   });
 
+  it("states the playoff rules for power rankings and lineup efficiency from rules.json", () => {
+    const ppr = getRulesFile().playoff_power_rankings;
+    expect(ppr.points).toBe("per game");
+    expect(out).toContain("Playoff power rankings update after each completed playoff week");
+    expect(out).toContain(`last ${ppr.form_weeks} weeks the team played`);
+    expect(out).toContain("points for 40%");
+    expect(out).toContain("only the first week counts");
+  });
   it("states the all-time qualification rule from rules.json", () => {
     expect(getRulesFile().all_time.min_seasons).toBe(3);
     expect(out).toContain("Who counts in all-time stats");

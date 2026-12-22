@@ -13,7 +13,7 @@
     }
   },
   "type": "object",
-  "required": ["meta", "draft_awards", "predictions", "power_rankings", "all_time", "head_to_head", "records", "draft_order"],
+  "required": ["meta", "draft_awards", "predictions", "power_rankings", "playoff_power_rankings", "all_time", "head_to_head", "records", "draft_order"],
   "properties": {
     "meta": {"$ref": "#/definitions/meta"},
     "draft_awards": {
@@ -54,6 +54,16 @@
         "weights": {"type": "object", "additionalProperties": {"type": "number"}},
         "form_weeks": {"type": "integer"},
         "normalization": {"type": "string"}
+      }
+    },
+    "playoff_power_rankings": {
+      "type": "object",
+      "required": ["weights", "form_weeks", "normalization", "points"],
+      "properties": {
+        "weights": {"type": "object", "additionalProperties": {"type": "number"}},
+        "form_weeks": {"type": "integer"},
+        "normalization": {"type": "string"},
+        "points": {"type": "string"}
       }
     },
     "all_time": {"type": "object", "required": ["min_seasons"], "properties": {"min_seasons": {"type": "integer"}}},

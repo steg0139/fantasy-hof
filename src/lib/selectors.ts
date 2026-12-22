@@ -3,6 +3,7 @@ import type {
   BracketsFile,
   ManagerId,
   OwnersMap,
+  PlayoffPowerRankings,
   PowerHistoryEntry,
   PowerRankingsFile,
   PowerRankingsHistoryFile,
@@ -290,6 +291,18 @@ export function visiblePredictions(file: PredictionsFile, currentYear: number): 
 /** The current season's stored weekly rankings, oldest first. */
 export function seasonPowerHistory(file: PowerRankingsHistoryFile, season: number): PowerHistoryEntry[] {
   return [...(file.seasons[String(season)] ?? [])].sort((a, b) => a.week - b.week);
+}
+
+/** Playoff ranking history for a season, sorted by week (a series separate from the regular season). */
+export function seasonPlayoffPowerHistory(file: PowerRankingsHistoryFile, season: number): PowerHistoryEntry[] {
+  return [...(file.playoff_seasons?.[String(season)] ?? [])].sort((a, b) => a.week - b.week);
+}
+
+/** The playoff section to show: null before the regular season is over or for another season. */
+export function visiblePlayoffRankings(file: PowerRankingsFile, currentYear: number): PlayoffPowerRankings | null {
+  if (file.season !== currentYear || !file.playoffs) return null;
+  if (!file.playoffs.started && !file.regular_season_final) return null;
+  return file.playoffs;
 }
 
 export function seasonPredictionsHistory(file: PredictionsHistoryFile, season: number): PredictionsHistoryEntry[] {

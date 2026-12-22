@@ -75,10 +75,12 @@ export function Constitution({
   const d = rules.draft_awards;
   const p = rules.predictions;
   const pr = rules.power_rankings;
+  const ppr = rules.playoff_power_rankings;
   const spans = formatSpans(formats);
-  const weights = Object.entries(pr.weights)
+  const weightText = (ws: Record<string, number>) => Object.entries(ws)
     .map(([k, w]) => `${k.replace(/_/g, " ")} ${Math.round(w * 100)}%`)
     .join(", ");
+  const weights = weightText(pr.weights);
   const special = d.special_positions.join(" and ");
   return (
     <div className="space-y-6">
@@ -300,6 +302,11 @@ export function Constitution({
                 with an unknown position are left out of the best lineup, so the best lineup is a lower bound for those
                 weeks. Seasons without bench data are marked not available.
               </p>
+              <p>
+                Playoff weeks are counted separately and never mixed into the regular-season numbers. Only games that
+                count in the league&apos;s brackets are used: a team on a bye has no playoff week, and of ESPN&apos;s
+                two-week 5th/6th place pair only the first week counts.
+              </p>
             </Rule>
             <Rule title="Who counts in all-time stats">
               <p>
@@ -326,7 +333,16 @@ export function Constitution({
               <p>
                 The power ranking blends {weights}. Each part is scaled from 0 to 100 across the league ({pr.normalization}).
                 Recent form is the last {pr.form_weeks} weeks. Rankings are kept for the current season only and each
-                week is saved once and never rewritten.
+                week is saved once and never rewritten. The regular-season ranking stops at the last regular-season week
+                and stays frozen.
+              </p>
+              <p>
+                Playoff power rankings update after each completed playoff week and rank only the teams still playing.
+                They blend {weightText(ppr.weights)} with the playoffs included: points are {ppr.points} (so a bye does
+                not count against a team), all-play compares each team with the teams that played that week, and recent
+                form is the last {ppr.form_weeks} weeks the team played. Each part is scaled across the teams still
+                playing ({ppr.normalization}). Eliminated teams are listed with their finish. The playoff history is
+                saved the same way, once per week and never rewritten.
               </p>
             </Rule>
             <Rule title="Predictions">

@@ -5,12 +5,12 @@ import type { PayoutLine } from "@/components/PayoutCard";
 import type { TeamLabel } from "@/components/BracketTree";
 import type { AwardsRows } from "@/components/AwardsList";
 import type { WaiverActivityView, WaiverSeasonView } from "@/components/WaiverActivity";
-import type { LineupBlunderView, LineupSeasonView } from "@/components/LineupView";
+import type { LineupBlunderView, LineupSeasonView, LineupSectionView } from "@/components/LineupView";
 import type { DraftBoardSeasonView, DraftDayViewData } from "@/components/DraftDayView";
 import { picksFor } from "./draftSlots/storage";
 import { displayName, getBracketsFile, getDraftBoardFile, getDraftSelections, getLastRefresh, getLineupEfficiencyFile, getMinSeasonsAllTime, getSeasonYears, getSeasons, getWaiverActivityFile } from "./data";
 import { formatPct, formatRecord, ordinal } from "./format";
-import { AWARD_KEYS, type LineupBlunder, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
+import { AWARD_KEYS, type LineupBlunder, type LineupSection, type PayoutCategory, type Season, type WeeklyAwardsWeek } from "./types";
 
 export const PAYOUT_LABELS: Record<PayoutCategory, string> = {
   first: "Champion",
@@ -196,33 +196,45 @@ export function lineupBlunderView(year: number, b: LineupBlunder): LineupBlunder
   };
 }
 
-/** Every season with lineup data, oldest first; seasons without data keep their reason. */
+const NO_PLAYOFFS: LineupSectionView = {
+  available: false, reason: null, mismatch: 0, unknown_players: 0, teams: [], blunders: [], best: [], worst: [],
+};
+
+function lineupSectionView(year: string, s: LineupSection): LineupSectionView {
+  return {
+    available: s.available,
+    reason: s.reason,
+    mismatch: s.score_mismatch_weeks,
+    unknown_players: s.teams.reduce((n, t) => n + t.unknown_players, 0),
+    teams: s.teams.map((t) => ({
+      id: year + "-" + t.team_id,
+      name: displayName(t.manager),
+      mid: t.manager,
+      team_name: t.team_name,
+      weeks: t.weeks,
+      actual: t.actual,
+      optimal: t.optimal,
+      bench_left: t.bench_left,
+      efficiency: t.efficiency,
+      perfect_weeks: t.perfect_weeks,
+    })),
+    blunders: s.weekly_blunders.map((b) => lineupBlunderView(Number(year), b)),
+    best: s.best_setters.map(displayName),
+    worst: s.worst_setters.map(displayName),
+    best_ids: s.best_setters,
+    worst_ids: s.worst_setters,
+  };
+}
+
+/** Every season with lineup data, oldest first; seasons without data keep their reason. The playoff
+ * team-weeks are a separate section and never part of the regular-season numbers. */
 export function lineupSeasonViews(): LineupSeasonView[] {
   return Object.entries(getLineupEfficiencyFile().seasons)
     .map(([year, s]) => ({
       year: Number(year),
       status: s.status,
-      available: s.available,
-      reason: s.reason,
-      mismatch: s.score_mismatch_weeks,
-      unknown_players: s.teams.reduce((n, t) => n + t.unknown_players, 0),
-      teams: s.teams.map((t) => ({
-        id: year + "-" + t.team_id,
-        name: displayName(t.manager),
-        mid: t.manager,
-        team_name: t.team_name,
-        weeks: t.weeks,
-        actual: t.actual,
-        optimal: t.optimal,
-        bench_left: t.bench_left,
-        efficiency: t.efficiency,
-        perfect_weeks: t.perfect_weeks,
-      })),
-      blunders: s.weekly_blunders.map((b) => lineupBlunderView(Number(year), b)),
-      best: s.best_setters.map(displayName),
-      worst: s.worst_setters.map(displayName),
-      best_ids: s.best_setters,
-      worst_ids: s.worst_setters,
+      ...lineupSectionView(year, s),
+      playoffs: s.playoffs ? lineupSectionView(year, s.playoffs) : NO_PLAYOFFS,
     }))
     .sort((a, b) => a.year - b.year);
 }

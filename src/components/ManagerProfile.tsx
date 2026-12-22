@@ -225,9 +225,16 @@ export function ManagerProfileView({ profile }: { profile: Profile }) {
             note={p.luck ? `${p.luck.actual_wins} wins, ${p.luck.expected_wins.toFixed(2)} expected over ${p.luck.seasons} seasons` : undefined}
           />
           <Stat
-            label="Lineup efficiency"
+            label="Lineup efficiency (regular season)"
             value={p.lineup ? `${p.lineup.efficiency.toFixed(1)}%` : missing}
             note={p.lineup ? `${formatScore(p.lineup.bench_left)} points left on the bench over ${p.lineup.weeks} weeks` : undefined}
+          />
+          <Stat
+            label="Playoff lineup efficiency"
+            value={p.lineup_playoffs ? `${p.lineup_playoffs.efficiency.toFixed(1)}%` : missing}
+            note={p.lineup_playoffs
+              ? `${formatScore(p.lineup_playoffs.bench_left)} points left on the bench over ${p.lineup_playoffs.weeks} playoff weeks`
+              : undefined}
           />
         </dl>
       </Card>

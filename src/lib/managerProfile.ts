@@ -70,6 +70,8 @@ export interface ManagerProfile {
   waiver: WaiverActivityAllTime | null;
   luck: LuckFile["all_time"][number] | null;
   lineup: LineupAllTime | null;
+  /** Playoff team-weeks only, separate from `lineup` (regular season). */
+  lineup_playoffs: LineupAllTime | null;
   h2h: ProfileOpponent[];
   nemesis: ProfileOpponent | null;
   favorite_victim: ProfileOpponent | null;
@@ -146,6 +148,7 @@ export function buildManagerProfile(src: ProfileSources, id: ManagerId): Manager
     waiver: src.waiverActivity.all_time.find((w) => w.manager === id) ?? null,
     luck: src.luck.all_time.find((l) => l.manager === id) ?? null,
     lineup: src.lineup.all_time.find((l) => l.manager === id) ?? null,
+    lineup_playoffs: (src.lineup.all_time_playoffs ?? []).find((l) => l.manager === id) ?? null,
     h2h: (h2h?.opponents ?? [])
       .map((o) => ({ ...o, name: name(o.opponent) }))
       .sort((a, b) => b.games - a.games || a.name.localeCompare(b.name)),

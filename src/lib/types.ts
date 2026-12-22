@@ -157,12 +157,44 @@ export interface PowerRankingRow {
   normalized: PowerComponents;
   reason: string;
 }
+export interface PlayoffPowerRow extends PowerRankingRow {
+  points_per_game: number;
+  /** Weeks played: regular-season weeks plus counting playoff scoring periods (a bye is not a game). */
+  games: number;
+}
+export interface PlayoffEliminated {
+  team_id: number;
+  manager: ManagerId;
+  team_name: string;
+  /** Overall place decided by the team's last game (1-6 Winners Bracket, 7-12 Losers Bracket). */
+  finish: number;
+  eliminated_week: number;
+  record: PowerRecord;
+  points_for: number;
+  points_per_game: number;
+}
+export interface PlayoffPowerRankings {
+  /** False until the first playoff week is complete. */
+  started: boolean;
+  /** True after the last playoff week: nobody is left to rank. */
+  complete: boolean;
+  week: number | null;
+  /** Playoff round of `week` (1 = first playoff week). */
+  round: number | null;
+  next_week: number | null;
+  formula: { weights: PowerComponents; form_weeks: number; normalization: string };
+  rankings: PlayoffPowerRow[];
+  eliminated: PlayoffEliminated[];
+}
 export interface PowerRankingsFile {
   meta: Meta;
   season: number | null;
   week: number | null;
   formula: { weights: PowerComponents; form_weeks: number; normalization: string };
   rankings: PowerRankingRow[];
+  /** True once `week` is the last regular-season week: the ranking above is frozen. */
+  regular_season_final: boolean;
+  playoffs: PlayoffPowerRankings;
 }
 export interface PowerHistoryEntry {
   week: number;
@@ -171,6 +203,8 @@ export interface PowerHistoryEntry {
 export interface PowerRankingsHistoryFile {
   meta: Meta;
   seasons: Record<string, PowerHistoryEntry[]>;
+  /** Playoff power rankings per completed playoff week, a separate append-only series. */
+  playoff_seasons: Record<string, PowerHistoryEntry[]>;
 }
 export interface PredictionsHistoryEntry {
   week: number;
@@ -593,8 +627,8 @@ export interface LineupWeekRow {
   efficiency: number;
   unknown_players: number;
 }
-export interface LineupSeason {
-  status: "final" | "in_progress";
+/** Lineup numbers for one set of team-weeks (the regular season, or the playoffs). */
+export interface LineupSection {
   available: boolean;
   reason: string | null;
   weeks: number[];
@@ -604,6 +638,11 @@ export interface LineupSeason {
   weekly_blunders: LineupBlunder[];
   best_setters: ManagerId[];
   worst_setters: ManagerId[];
+}
+/** Top-level fields are the regular season only; `playoffs` holds the counting playoff team-weeks separately. */
+export interface LineupSeason extends LineupSection {
+  status: "final" | "in_progress";
+  playoffs: LineupSection;
 }
 export interface LineupAllTime {
   manager: ManagerId;
@@ -624,6 +663,9 @@ export interface LineupEfficiencyFile {
   seasons: Record<string, LineupSeason>;
   all_time: LineupAllTime[];
   biggest_blunder: (LineupBlunder & { year: number }) | null;
+  /** Same table over playoff team-weeks only. */
+  all_time_playoffs: LineupAllTime[];
+  biggest_playoff_blunder: (LineupBlunder & { year: number }) | null;
 }
 export interface DraftBoardPick {
   overall: number;
@@ -740,6 +782,8 @@ export interface RulesFile {
     n_playoff: number;
   };
   power_rankings: { weights: Record<string, number>; form_weeks: number; normalization: string };
+  /** Playoff power rankings: same weights, points per game, scaled across the teams still playing. */
+  playoff_power_rankings: { weights: Record<string, number>; form_weeks: number; normalization: string; points: string };
   /** A manager needs this many seasons (the one in progress counts) to appear in all-time and rivalry stats. */
   all_time: { min_seasons: number };
   head_to_head: { min_games: number; active_managers_use_current_members: boolean };

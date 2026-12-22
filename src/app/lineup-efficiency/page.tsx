@@ -11,7 +11,7 @@ export default function LineupEfficiencyPage() {
     <div className="space-y-6">
       <PageHeading
         title="Lineup Efficiency"
-        subtitle="How many points each team started compared with the best lineup it could have started that week. The best and worst lineup setters and the biggest bench blunder of every week."
+        subtitle="How many points each team started compared with the best lineup it could have started that week. The best and worst lineup setters and the biggest bench blunder of every week, for the regular season and, separately, the playoffs."
       />
       {seasons.length > 0 ? (
         <Suspense fallback={<p className="text-slate-300">Loading lineup efficiency…</p>}>

@@ -5,19 +5,23 @@ export function Card({
   children,
   className = "",
   accent = false,
+  level = 2,
 }: {
   title?: ReactNode;
   children: ReactNode;
   className?: string;
   accent?: boolean;
+  /** Heading level of the title: 3 when the card sits under a section heading. */
+  level?: 2 | 3;
 }) {
+  const Heading = level === 3 ? "h3" : "h2";
   return (
     <section
       className={`rounded-xl border p-4 sm:p-5 ${
         accent ? "border-amber-400/60 bg-amber-400/5" : "border-slate-800 bg-slate-900"
       } ${className}`}
     >
-      {title ? <h2 className="mb-3 text-lg font-semibold text-slate-100">{title}</h2> : null}
+      {title ? <Heading className="mb-3 text-lg font-semibold text-slate-100">{title}</Heading> : null}
       {children}
     </section>
   );
