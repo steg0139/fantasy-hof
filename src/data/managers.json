@@ -790,13 +790,20 @@
               "score": 100.25,
               "week": 14,
               "year": 2026
+            },
+            {
+              "opp_score": 85.1,
+              "playoff": true,
+              "score": 109.25,
+              "week": 15,
+              "year": 2026
             }
           ],
           "losses": 5,
-          "pa": 1174.8,
-          "pf": 1072.8,
+          "pa": 1259.9,
+          "pf": 1182.1,
           "ties": 0,
-          "wins": 2
+          "wins": 3
         },
         "ryan-b": {
           "games": [
@@ -2576,11 +2583,18 @@
               "score": 152.95,
               "week": 7,
               "year": 2026
+            },
+            {
+              "opp_score": 189.1,
+              "playoff": true,
+              "score": 139.2,
+              "week": 15,
+              "year": 2026
             }
           ],
-          "losses": 7,
-          "pa": 1817.6,
-          "pf": 1657.2,
+          "losses": 8,
+          "pa": 2006.7,
+          "pf": 1796.5,
           "ties": 0,
           "wins": 4
         },
@@ -4865,11 +4879,18 @@
               "score": 120.2,
               "week": 4,
               "year": 2026
+            },
+            {
+              "opp_score": 158.8,
+              "playoff": true,
+              "score": 141.45,
+              "week": 15,
+              "year": 2026
             }
           ],
-          "losses": 6,
-          "pa": 1195.4,
-          "pf": 951.1,
+          "losses": 7,
+          "pa": 1354.2,
+          "pf": 1092.5,
           "ties": 0,
           "wins": 1
         },
@@ -5329,13 +5350,20 @@
               "score": 143.75,
               "week": 7,
               "year": 2026
+            },
+            {
+              "opp_score": 139.2,
+              "playoff": true,
+              "score": 189.1,
+              "week": 15,
+              "year": 2026
             }
           ],
           "losses": 4,
-          "pa": 1657.2,
-          "pf": 1817.6,
+          "pa": 1796.5,
+          "pf": 2006.7,
           "ties": 0,
-          "wins": 7
+          "wins": 8
         },
         "elliut-fonseca": {
           "games": [
@@ -10461,11 +10489,18 @@
               "score": 211.0,
               "week": 8,
               "year": 2026
+            },
+            {
+              "opp_score": 158.35,
+              "playoff": true,
+              "score": 138.2,
+              "week": 15,
+              "year": 2026
             }
           ],
-          "losses": 3,
-          "pa": 1806.7,
-          "pf": 2083.8,
+          "losses": 4,
+          "pa": 1965.1,
+          "pf": 2222.0,
           "ties": 0,
           "wins": 8
         }
@@ -11228,13 +11263,20 @@
               "score": 144.4,
               "week": 9,
               "year": 2026
+            },
+            {
+              "opp_score": 160.2,
+              "playoff": true,
+              "score": 175.8,
+              "week": 15,
+              "year": 2026
             }
           ],
           "losses": 3,
-          "pa": 1356.6,
-          "pf": 1336.9,
+          "pa": 1516.8,
+          "pf": 1512.7,
           "ties": 0,
-          "wins": 6
+          "wins": 7
         },
         "zach": {
           "games": [
@@ -12688,13 +12730,20 @@
               "score": 131.2,
               "week": 4,
               "year": 2026
+            },
+            {
+              "opp_score": 141.45,
+              "playoff": true,
+              "score": 158.8,
+              "week": 15,
+              "year": 2026
             }
           ],
           "losses": 1,
-          "pa": 951.1,
-          "pf": 1195.4,
+          "pa": 1092.5,
+          "pf": 1354.2,
           "ties": 0,
-          "wins": 6
+          "wins": 7
         },
         "jacob-stegman": {
           "games": [
@@ -13695,11 +13744,18 @@
               "score": 125.35,
               "week": 14,
               "year": 2026
+            },
+            {
+              "opp_score": 109.25,
+              "playoff": true,
+              "score": 85.1,
+              "week": 15,
+              "year": 2026
             }
           ],
-          "losses": 2,
-          "pa": 1072.8,
-          "pf": 1174.8,
+          "losses": 3,
+          "pa": 1182.1,
+          "pf": 1259.9,
           "ties": 0,
           "wins": 5
         },
@@ -15154,11 +15210,18 @@
               "score": 192.3,
               "week": 9,
               "year": 2026
+            },
+            {
+              "opp_score": 175.8,
+              "playoff": true,
+              "score": 160.2,
+              "week": 15,
+              "year": 2026
             }
           ],
-          "losses": 6,
-          "pa": 1336.9,
-          "pf": 1356.6,
+          "losses": 7,
+          "pa": 1512.7,
+          "pf": 1516.8,
           "ties": 0,
           "wins": 3
         },
@@ -16265,13 +16328,20 @@
               "score": 142.0,
               "week": 8,
               "year": 2026
+            },
+            {
+              "opp_score": 138.2,
+              "playoff": true,
+              "score": 158.35,
+              "week": 15,
+              "year": 2026
             }
           ],
           "losses": 8,
-          "pa": 2083.8,
-          "pf": 1806.7,
+          "pa": 2222.0,
+          "pf": 1965.1,
           "ties": 0,
-          "wins": 3
+          "wins": 4
         },
         "kathleen": {
           "games": [
@@ -16598,7 +16668,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T11:00:23Z",
+    "generated_at": "2026-12-22T11:00:28Z",
     "is_mock": false,
     "source": "espn"
   }

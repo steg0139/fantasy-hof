@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-15T11:00:23Z",
+    "generated_at": "2026-12-22T11:00:28Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -11545,6 +11545,72 @@
           },
           "is_playoff": false,
           "week": 14
+        },
+        {
+          "awards": {
+            "biggest_blowout": [
+              {
+                "manager": "jacob-stegman",
+                "opponent": "bob",
+                "opponent_score": 139.2,
+                "opponent_team_name": "Minnesota Ugly Babies",
+                "score": 189.1,
+                "team_name": "Life Support"
+              }
+            ],
+            "closest_game": [
+              {
+                "manager": "kathleen",
+                "opponent": "ryan-b",
+                "opponent_score": 160.2,
+                "opponent_team_name": "The Female's Dude",
+                "score": 175.8,
+                "team_name": "Injury Report "
+              }
+            ],
+            "fewest_points_in_win": [
+              {
+                "manager": "aidan",
+                "opponent": "nicole",
+                "opponent_score": 85.1,
+                "opponent_team_name": "No Punt Intended",
+                "score": 109.25,
+                "team_name": "Punishing Penguins"
+              }
+            ],
+            "high_score": [
+              {
+                "manager": "jacob-stegman",
+                "opponent": "bob",
+                "opponent_score": 139.2,
+                "opponent_team_name": "Minnesota Ugly Babies",
+                "score": 189.1,
+                "team_name": "Life Support"
+              }
+            ],
+            "low_score": [
+              {
+                "manager": "nicole",
+                "opponent": "aidan",
+                "opponent_score": 109.25,
+                "opponent_team_name": "Punishing Penguins",
+                "score": 85.1,
+                "team_name": "No Punt Intended"
+              }
+            ],
+            "most_points_in_loss": [
+              {
+                "manager": "ryan-b",
+                "opponent": "kathleen",
+                "opponent_score": 175.8,
+                "opponent_team_name": "Injury Report ",
+                "score": 160.2,
+                "team_name": "The Female's Dude"
+              }
+            ]
+          },
+          "is_playoff": true,
+          "week": 15
         }
       ]
     }

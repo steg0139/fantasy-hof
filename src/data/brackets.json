@@ -3508,7 +3508,11 @@
             "winner_team_id": null
           },
           {
-            "bottom": null,
+            "bottom": {
+              "score": null,
+              "seed": 11,
+              "team_id": 14
+            },
             "id": "L-PLACE-5",
             "label": "5th place game",
             "no_espn_game": false,
@@ -3520,7 +3524,11 @@
               "loser": "pick #6",
               "winner": "pick #5"
             },
-            "top": null,
+            "top": {
+              "score": null,
+              "seed": 9,
+              "team_id": 16
+            },
             "week": 16,
             "winner_team_id": null
           }
@@ -3560,7 +3568,7 @@
                   "team_id": 16
                 },
                 "week": 15,
-                "winner_team_id": null
+                "winner_team_id": 3
               },
               {
                 "bottom": {
@@ -3580,7 +3588,7 @@
                   "team_id": 2
                 },
                 "week": 15,
-                "winner_team_id": null
+                "winner_team_id": 2
               },
               {
                 "bottom": null,
@@ -3602,7 +3610,11 @@
           {
             "matchups": [
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 12,
+                  "team_id": 3
+                },
                 "id": "L-R2-M1",
                 "no_espn_game": false,
                 "stakes": {
@@ -3618,7 +3630,11 @@
                 "winner_team_id": null
               },
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 10,
+                  "team_id": 2
+                },
                 "id": "L-R2-M2",
                 "no_espn_game": false,
                 "stakes": {
@@ -3710,7 +3726,11 @@
             "winner_team_id": null
           },
           {
-            "bottom": null,
+            "bottom": {
+              "score": null,
+              "seed": 5,
+              "team_id": 11
+            },
             "id": "W-PLACE-5",
             "label": "5th place game",
             "no_espn_game": false,
@@ -3722,7 +3742,11 @@
               "loser": "pick #8",
               "winner": "pick #7"
             },
-            "top": null,
+            "top": {
+              "score": null,
+              "seed": 3,
+              "team_id": 1
+            },
             "week": 16,
             "winner_team_id": null
           }
@@ -3762,7 +3786,7 @@
                   "team_id": 1
                 },
                 "week": 15,
-                "winner_team_id": null
+                "winner_team_id": 15
               },
               {
                 "bottom": {
@@ -3782,7 +3806,7 @@
                   "team_id": 17
                 },
                 "week": 15,
-                "winner_team_id": null
+                "winner_team_id": 17
               },
               {
                 "bottom": null,
@@ -3804,7 +3828,11 @@
           {
             "matchups": [
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 6,
+                  "team_id": 15
+                },
                 "id": "W-R2-M1",
                 "no_espn_game": false,
                 "stakes": {
@@ -3820,7 +3848,11 @@
                 "winner_team_id": null
               },
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 4,
+                  "team_id": 17
+                },
                 "id": "W-R2-M2",
                 "no_espn_game": false,
                 "stakes": {
@@ -3895,7 +3927,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T04:30:30Z",
+    "generated_at": "2026-12-22T11:00:28Z",
     "is_mock": false,
     "source": "espn"
   }
