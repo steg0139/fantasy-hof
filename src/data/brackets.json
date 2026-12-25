@@ -3727,7 +3727,7 @@
           },
           {
             "bottom": {
-              "score": null,
+              "score": 5.4,
               "seed": 5,
               "team_id": 11
             },
@@ -3743,7 +3743,7 @@
               "winner": "pick #7"
             },
             "top": {
-              "score": null,
+              "score": 16.3,
               "seed": 3,
               "team_id": 1
             },
@@ -3829,7 +3829,7 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": null,
+                  "score": 24.05,
                   "seed": 6,
                   "team_id": 15
                 },
@@ -3840,7 +3840,7 @@
                   "winner": "Championship ($175 / $125)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 0.0,
                   "seed": 1,
                   "team_id": 6
                 },
@@ -3927,7 +3927,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T11:00:28Z",
+    "generated_at": "2026-12-25T04:30:26Z",
     "is_mock": false,
     "source": "espn"
   }

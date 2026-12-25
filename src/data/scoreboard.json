@@ -3,18 +3,18 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 0.0,
+        "score": 5.4,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
       "home": {
         "manager": "josh-s",
-        "score": 0.0,
+        "score": 16.3,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -51,7 +51,7 @@
     {
       "away": {
         "manager": "zach",
-        "score": 0.0,
+        "score": 24.05,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
@@ -62,7 +62,7 @@
         "team_name": "Boyle's Ballers"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T19:09:59Z",
+    "generated_at": "2026-12-25T04:30:26Z",
     "is_mock": false,
     "source": "espn"
   },

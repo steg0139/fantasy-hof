@@ -33,12 +33,12 @@
     {
       "best_total": 24,
       "best_year": 2025,
-      "claims": 50,
-      "free_agent_adds": 92,
+      "claims": 51,
+      "free_agent_adds": 93,
       "manager": "zach",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 142
+      "total": 144
     },
     {
       "best_total": 23,
@@ -64,31 +64,31 @@
       "best_total": 23,
       "best_year": 2023,
       "claims": 35,
-      "free_agent_adds": 85,
+      "free_agent_adds": 86,
       "manager": "john-i",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 120
+      "total": 121
     },
     {
       "best_total": 30,
       "best_year": 2021,
       "claims": 57,
-      "free_agent_adds": 56,
+      "free_agent_adds": 57,
       "manager": "john-b",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 113
+      "total": 114
     },
     {
       "best_total": 26,
       "best_year": 2018,
-      "claims": 60,
+      "claims": 61,
       "free_agent_adds": 40,
       "manager": "kathleen",
       "seasons_counted": 5,
       "seasons_led": 0,
-      "total": 100
+      "total": 101
     },
     {
       "best_total": 11,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T11:00:28Z",
+    "generated_at": "2026-12-25T04:30:26Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -838,10 +838,16 @@
           "total": 43
         },
         {
-          "claims": 6,
+          "claims": 7,
           "free_agent_adds": 14,
           "manager": "kathleen",
-          "total": 20
+          "total": 21
+        },
+        {
+          "claims": 5,
+          "free_agent_adds": 14,
+          "manager": "zach",
+          "total": 19
         },
         {
           "claims": 0,
@@ -853,12 +859,6 @@
           "claims": 9,
           "free_agent_adds": 8,
           "manager": "ryan-b",
-          "total": 17
-        },
-        {
-          "claims": 4,
-          "free_agent_adds": 13,
-          "manager": "zach",
           "total": 17
         },
         {
@@ -875,15 +875,15 @@
         },
         {
           "claims": 3,
-          "free_agent_adds": 10,
+          "free_agent_adds": 11,
           "manager": "john-i",
-          "total": 13
+          "total": 14
         },
         {
           "claims": 6,
-          "free_agent_adds": 4,
+          "free_agent_adds": 5,
           "manager": "john-b",
-          "total": 10
+          "total": 11
         },
         {
           "claims": 1,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 191
+      "total_moves": 196
     }
   }
 }

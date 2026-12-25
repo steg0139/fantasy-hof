@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T04:30:30Z",
+    "generated_at": "2026-12-25T04:30:26Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1194,11 +1194,11 @@
           "pick": 15,
           "player": "Jeremiyah Love",
           "points": 68.4,
-          "pos_finish": 52,
+          "pos_finish": 51,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 44.0
+          "score": 43.0
         },
         {
           "manager": "kathleen",
