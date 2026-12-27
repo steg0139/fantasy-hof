@@ -64,21 +64,21 @@
       "best_total": 23,
       "best_year": 2023,
       "claims": 35,
-      "free_agent_adds": 86,
+      "free_agent_adds": 88,
       "manager": "john-i",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 121
+      "total": 123
     },
     {
       "best_total": 30,
       "best_year": 2021,
       "claims": 57,
-      "free_agent_adds": 57,
+      "free_agent_adds": 59,
       "manager": "john-b",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 114
+      "total": 116
     },
     {
       "best_total": 26,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-25T04:30:26Z",
+    "generated_at": "2026-12-27T21:30:22Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -869,21 +869,21 @@
         },
         {
           "claims": 3,
+          "free_agent_adds": 13,
+          "manager": "john-i",
+          "total": 16
+        },
+        {
+          "claims": 3,
           "free_agent_adds": 12,
           "manager": "nick-stegman",
           "total": 15
         },
         {
-          "claims": 3,
-          "free_agent_adds": 11,
-          "manager": "john-i",
-          "total": 14
-        },
-        {
           "claims": 6,
-          "free_agent_adds": 5,
+          "free_agent_adds": 7,
           "manager": "john-b",
-          "total": 11
+          "total": 13
         },
         {
           "claims": 1,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 196
+      "total_moves": 200
     }
   }
 }

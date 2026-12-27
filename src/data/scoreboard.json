@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 5.4,
+        "score": 112.4,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
       "home": {
         "manager": "josh-s",
-        "score": 16.3,
+        "score": 77.5,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
@@ -19,45 +19,45 @@
     {
       "away": {
         "manager": "jacob-stegman",
-        "score": 0.0,
+        "score": 114.1,
         "team_id": 7,
         "team_name": "Life Support"
       },
       "home": {
         "manager": "aidan",
-        "score": 0.0,
+        "score": 143.95,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "kathleen",
-        "score": 0.0,
+        "score": 105.75,
         "team_id": 17,
         "team_name": "Injury Report "
       },
       "home": {
         "manager": "john-i",
-        "score": 0.0,
+        "score": 97.55,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "zach",
-        "score": 24.05,
+        "score": 145.1,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "john-b",
-        "score": 0.0,
+        "score": 116.45,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
@@ -67,39 +67,39 @@
     {
       "away": {
         "manager": "nick-stegman",
-        "score": 0.0,
+        "score": 109.75,
         "team_id": 3,
         "team_name": "MN Killers"
       },
       "home": {
         "manager": "bob",
-        "score": 0.0,
+        "score": 90.2,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "nicole",
-        "score": 0.0,
+        "score": 94.7,
         "team_id": 14,
         "team_name": "No Punt Intended"
       },
       "home": {
         "manager": "gabby",
-        "score": 0.0,
+        "score": 96.0,
         "team_id": 16,
         "team_name": "Gill"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     }
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-25T04:30:26Z",
+    "generated_at": "2026-12-27T21:30:22Z",
     "is_mock": false,
     "source": "espn"
   },

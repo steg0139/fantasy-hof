@@ -3509,7 +3509,7 @@
           },
           {
             "bottom": {
-              "score": null,
+              "score": 94.7,
               "seed": 11,
               "team_id": 14
             },
@@ -3525,7 +3525,7 @@
               "winner": "pick #5"
             },
             "top": {
-              "score": null,
+              "score": 96.0,
               "seed": 9,
               "team_id": 16
             },
@@ -3611,7 +3611,7 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": null,
+                  "score": 109.75,
                   "seed": 12,
                   "team_id": 3
                 },
@@ -3622,7 +3622,7 @@
                   "winner": "Final (pick #1 / #2)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 90.2,
                   "seed": 7,
                   "team_id": 13
                 },
@@ -3631,7 +3631,7 @@
               },
               {
                 "bottom": {
-                  "score": null,
+                  "score": 143.95,
                   "seed": 10,
                   "team_id": 2
                 },
@@ -3642,7 +3642,7 @@
                   "winner": "Final (pick #1 / #2)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 114.1,
                   "seed": 8,
                   "team_id": 7
                 },
@@ -3727,7 +3727,7 @@
           },
           {
             "bottom": {
-              "score": 5.4,
+              "score": 112.4,
               "seed": 5,
               "team_id": 11
             },
@@ -3743,7 +3743,7 @@
               "winner": "pick #7"
             },
             "top": {
-              "score": 16.3,
+              "score": 77.5,
               "seed": 3,
               "team_id": 1
             },
@@ -3829,7 +3829,7 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 24.05,
+                  "score": 145.1,
                   "seed": 6,
                   "team_id": 15
                 },
@@ -3840,7 +3840,7 @@
                   "winner": "Championship ($175 / $125)"
                 },
                 "top": {
-                  "score": 0.0,
+                  "score": 116.45,
                   "seed": 1,
                   "team_id": 6
                 },
@@ -3849,7 +3849,7 @@
               },
               {
                 "bottom": {
-                  "score": null,
+                  "score": 105.75,
                   "seed": 4,
                   "team_id": 17
                 },
@@ -3860,7 +3860,7 @@
                   "winner": "Championship ($175 / $125)"
                 },
                 "top": {
-                  "score": null,
+                  "score": 97.55,
                   "seed": 2,
                   "team_id": 4
                 },
@@ -3927,7 +3927,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-25T04:30:26Z",
+    "generated_at": "2026-12-27T21:30:22Z",
     "is_mock": false,
     "source": "espn"
   }

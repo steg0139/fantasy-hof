@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-21T05:00:28Z",
+    "generated_at": "2026-12-27T21:30:22Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -358,7 +358,7 @@
         "acquisition": "FA",
         "manager": "gabby",
         "player": "Kirk Cousins",
-        "points_for_team": 202.5,
+        "points_for_team": 218.8,
         "position": "QB"
       },
       {
@@ -366,7 +366,7 @@
         "acquisition": "WAIVER",
         "manager": "aidan",
         "player": "Braelon Allen",
-        "points_for_team": 189.3,
+        "points_for_team": 217.9,
         "position": "RB"
       },
       {

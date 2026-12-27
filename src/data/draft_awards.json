@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-25T04:30:26Z",
+    "generated_at": "2026-12-27T21:30:22Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1183,22 +1183,22 @@
           "pick": 19,
           "player": "A.J. Brown",
           "points": 29.9,
-          "pos_finish": 55,
+          "pos_finish": 54,
           "position": "WR",
           "price": null,
           "round": 2,
-          "score": 48.0
+          "score": 47.0
         },
         {
           "manager": "nicole",
           "pick": 15,
           "player": "Jeremiyah Love",
-          "points": 68.4,
-          "pos_finish": 51,
+          "points": 85.8,
+          "pos_finish": 50,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 43.0
+          "score": 42.0
         },
         {
           "manager": "kathleen",
@@ -1216,22 +1216,22 @@
           "pick": 14,
           "player": "Saquon Barkley",
           "points": 142.9,
-          "pos_finish": 33,
+          "pos_finish": 35,
           "position": "RB",
           "price": null,
           "round": 2,
-          "score": 26.0
+          "score": 28.0
         },
         {
           "manager": "gabby",
           "pick": 31,
           "player": "Travis Etienne Jr.",
-          "points": 131.4,
-          "pos_finish": 35,
+          "points": 141.1,
+          "pos_finish": 36,
           "position": "RB",
           "price": null,
           "round": 3,
-          "score": 20.0
+          "score": 21.0
         }
       ],
       "draft_type": "snake",
@@ -1240,7 +1240,7 @@
           "manager": "john-b",
           "pick": 146,
           "player": "T.J. Hockenson",
-          "points": 178.6,
+          "points": 189.9,
           "pos_finish": 7,
           "position": "TE",
           "price": null,
@@ -1262,23 +1262,23 @@
           "manager": "nicole",
           "pick": 130,
           "player": "Dalton Kincaid",
-          "points": 139.9,
-          "pos_finish": 11,
+          "points": 160.8,
+          "pos_finish": 9,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.89
+          "score": 10.91
         },
         {
           "manager": "aidan",
           "pick": 132,
           "player": "Trevor Lawrence",
           "points": 324.8,
-          "pos_finish": 11,
+          "pos_finish": 12,
           "position": "QB",
           "price": null,
           "round": 11,
-          "score": 10.89
+          "score": 10.88
         },
         {
           "manager": "bob",
