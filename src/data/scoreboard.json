@@ -3,13 +3,13 @@
     {
       "away": {
         "manager": "ryan-b",
-        "score": 112.4,
+        "score": 136.8,
         "team_id": 11,
         "team_name": "The Female's Dude"
       },
       "home": {
         "manager": "josh-s",
-        "score": 77.5,
+        "score": 95.15,
         "team_id": 1,
         "team_name": "Boring Dad"
       },
@@ -25,7 +25,7 @@
       },
       "home": {
         "manager": "aidan",
-        "score": 143.95,
+        "score": 132.7,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
@@ -35,13 +35,13 @@
     {
       "away": {
         "manager": "kathleen",
-        "score": 105.75,
+        "score": 124.9,
         "team_id": 17,
         "team_name": "Injury Report "
       },
       "home": {
         "manager": "john-i",
-        "score": 97.55,
+        "score": 108.85,
         "team_id": 4,
         "team_name": "Hydronym**"
       },
@@ -51,13 +51,13 @@
     {
       "away": {
         "manager": "zach",
-        "score": 145.1,
+        "score": 163.1,
         "team_id": 15,
         "team_name": "Essential Oils Are Dumb "
       },
       "home": {
         "manager": "john-b",
-        "score": 116.45,
+        "score": 154.15,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
@@ -73,7 +73,7 @@
       },
       "home": {
         "manager": "bob",
-        "score": 90.2,
+        "score": 125.4,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
@@ -89,7 +89,7 @@
       },
       "home": {
         "manager": "gabby",
-        "score": 96.0,
+        "score": 107.5,
         "team_id": 16,
         "team_name": "Gill"
       },
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-27T21:30:22Z",
+    "generated_at": "2026-12-28T01:00:11Z",
     "is_mock": false,
     "source": "espn"
   },
