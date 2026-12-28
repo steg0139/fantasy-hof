@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-28T01:00:11Z",
+    "generated_at": "2026-12-28T05:00:26Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1270,6 +1270,17 @@
           "score": 10.91
         },
         {
+          "manager": "aidan",
+          "pick": 132,
+          "player": "Trevor Lawrence",
+          "points": 344.7,
+          "pos_finish": 11,
+          "position": "QB",
+          "price": null,
+          "round": 11,
+          "score": 10.89
+        },
+        {
           "manager": "bob",
           "pick": 117,
           "player": "Isaiah Likely",
@@ -1279,17 +1290,6 @@
           "price": null,
           "round": 10,
           "score": 9.98
-        },
-        {
-          "manager": "josh-s",
-          "pick": 113,
-          "player": "Travis Kelce",
-          "points": 232.4,
-          "pos_finish": 5,
-          "position": "TE",
-          "price": null,
-          "round": 10,
-          "score": 9.95
         }
       ]
     }
