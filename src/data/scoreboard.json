@@ -50,10 +50,10 @@
     },
     {
       "away": {
-        "manager": "gabby",
+        "manager": "nick-stegman",
         "score": 0.0,
-        "team_id": 16,
-        "team_name": "Gill"
+        "team_id": 3,
+        "team_name": "MN Killers"
       },
       "home": {
         "manager": "jacob-stegman",
@@ -82,10 +82,10 @@
     },
     {
       "away": {
-        "manager": "nick-stegman",
+        "manager": "gabby",
         "score": 0.0,
-        "team_id": 3,
-        "team_name": "MN Killers"
+        "team_id": 16,
+        "team_name": "Gill"
       },
       "home": {
         "manager": "nicole",
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-29T10:50:57Z",
+    "generated_at": "2026-12-29T18:47:28Z",
     "is_mock": false,
     "source": "espn"
   },
