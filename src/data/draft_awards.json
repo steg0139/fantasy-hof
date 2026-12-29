@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-28T05:00:26Z",
+    "generated_at": "2026-12-29T04:30:27Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1251,23 +1251,23 @@
           "manager": "nicole",
           "pick": 135,
           "player": "Jared Goff",
-          "points": 363.2,
-          "pos_finish": 10,
+          "points": 380.9,
+          "pos_finish": 8,
           "position": "QB",
           "price": null,
           "round": 12,
-          "score": 11.9
+          "score": 11.92
         },
         {
           "manager": "nicole",
           "pick": 130,
           "player": "Dalton Kincaid",
           "points": 160.8,
-          "pos_finish": 9,
+          "pos_finish": 10,
           "position": "TE",
           "price": null,
           "round": 11,
-          "score": 10.91
+          "score": 10.9
         },
         {
           "manager": "aidan",
@@ -1284,7 +1284,7 @@
           "manager": "bob",
           "pick": 117,
           "player": "Isaiah Likely",
-          "points": 244.1,
+          "points": 270.3,
           "pos_finish": 2,
           "position": "TE",
           "price": null,
