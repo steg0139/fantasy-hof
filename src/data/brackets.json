@@ -3491,7 +3491,11 @@
         "notes": [],
         "placement_games": [
           {
-            "bottom": null,
+            "bottom": {
+              "score": null,
+              "seed": 12,
+              "team_id": 3
+            },
             "id": "L-PLACE-3",
             "label": "3rd place game",
             "no_espn_game": false,
@@ -3503,7 +3507,11 @@
               "loser": "pick #4",
               "winner": "pick #3"
             },
-            "top": null,
+            "top": {
+              "score": null,
+              "seed": 8,
+              "team_id": 7
+            },
             "week": 17,
             "winner_team_id": null
           },
@@ -3530,10 +3538,23 @@
               "team_id": 16
             },
             "week": 16,
-            "winner_team_id": null
+            "winner_team_id": 14
           }
         ],
-        "placements": [],
+        "placements": [
+          {
+            "manager": "nicole",
+            "overall_place": 11,
+            "place": 5,
+            "team_id": 14
+          },
+          {
+            "manager": "gabby",
+            "overall_place": 12,
+            "place": 6,
+            "team_id": 16
+          }
+        ],
         "rounds": [
           {
             "matchups": [
@@ -3627,7 +3648,7 @@
                   "team_id": 13
                 },
                 "week": 16,
-                "winner_team_id": null
+                "winner_team_id": 13
               },
               {
                 "bottom": {
@@ -3647,7 +3668,7 @@
                   "team_id": 7
                 },
                 "week": 16,
-                "winner_team_id": null
+                "winner_team_id": 2
               }
             ],
             "name": "Semifinal",
@@ -3656,14 +3677,22 @@
           {
             "matchups": [
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 10,
+                  "team_id": 2
+                },
                 "id": "L-R3-M1",
                 "no_espn_game": false,
                 "stakes": {
                   "loser": "pick #2",
                   "winner": "pick #1"
                 },
-                "top": null,
+                "top": {
+                  "score": null,
+                  "seed": 7,
+                  "team_id": 13
+                },
                 "week": 17,
                 "winner_team_id": null
               }
@@ -3709,7 +3738,11 @@
         "notes": [],
         "placement_games": [
           {
-            "bottom": null,
+            "bottom": {
+              "score": null,
+              "seed": 4,
+              "team_id": 17
+            },
             "id": "W-PLACE-3",
             "label": "3rd place game",
             "no_espn_game": false,
@@ -3721,7 +3754,11 @@
               "loser": "$0",
               "winner": "$60"
             },
-            "top": null,
+            "top": {
+              "score": null,
+              "seed": 1,
+              "team_id": 6
+            },
             "week": 17,
             "winner_team_id": null
           },
@@ -3748,7 +3785,7 @@
               "team_id": 1
             },
             "week": 16,
-            "winner_team_id": null
+            "winner_team_id": 11
           }
         ],
         "placements": [],
@@ -3845,7 +3882,7 @@
                   "team_id": 6
                 },
                 "week": 16,
-                "winner_team_id": null
+                "winner_team_id": 15
               },
               {
                 "bottom": {
@@ -3865,7 +3902,7 @@
                   "team_id": 4
                 },
                 "week": 16,
-                "winner_team_id": null
+                "winner_team_id": 4
               }
             ],
             "name": "Semifinal",
@@ -3874,14 +3911,22 @@
           {
             "matchups": [
               {
-                "bottom": null,
+                "bottom": {
+                  "score": null,
+                  "seed": 6,
+                  "team_id": 15
+                },
                 "id": "W-R3-M1",
                 "no_espn_game": false,
                 "stakes": {
                   "loser": "$125",
                   "winner": "$175"
                 },
-                "top": null,
+                "top": {
+                  "score": null,
+                  "seed": 2,
+                  "team_id": 4
+                },
                 "week": 17,
                 "winner_team_id": null
               }
@@ -3927,7 +3972,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-29T04:30:27Z",
+    "generated_at": "2026-12-29T10:50:57Z",
     "is_mock": false,
     "source": "espn"
   }

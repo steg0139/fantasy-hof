@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-22T11:00:28Z",
+    "generated_at": "2026-12-29T10:50:57Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -11611,6 +11611,72 @@
           },
           "is_playoff": true,
           "week": 15
+        },
+        {
+          "awards": {
+            "biggest_blowout": [
+              {
+                "manager": "ryan-b",
+                "opponent": "josh-s",
+                "opponent_score": 131.45,
+                "opponent_team_name": "Boring Dad",
+                "score": 174.35,
+                "team_name": "The Female's Dude"
+              }
+            ],
+            "closest_game": [
+              {
+                "manager": "zach",
+                "opponent": "john-b",
+                "opponent_score": 154.15,
+                "opponent_team_name": "Boyle's Ballers",
+                "score": 163.1,
+                "team_name": "Essential Oils Are Dumb "
+              }
+            ],
+            "fewest_points_in_win": [
+              {
+                "manager": "aidan",
+                "opponent": "jacob-stegman",
+                "opponent_score": 121.0,
+                "opponent_team_name": "Life Support",
+                "score": 144.8,
+                "team_name": "Punishing Penguins"
+              }
+            ],
+            "high_score": [
+              {
+                "manager": "john-i",
+                "opponent": "kathleen",
+                "opponent_score": 136.7,
+                "opponent_team_name": "Injury Report ",
+                "score": 175.15,
+                "team_name": "Hydronym**"
+              }
+            ],
+            "low_score": [
+              {
+                "manager": "gabby",
+                "opponent": "nicole",
+                "opponent_score": 149.65,
+                "opponent_team_name": "No Punt Intended",
+                "score": 107.5,
+                "team_name": "Gill"
+              }
+            ],
+            "most_points_in_loss": [
+              {
+                "manager": "john-b",
+                "opponent": "zach",
+                "opponent_score": 163.1,
+                "opponent_team_name": "Essential Oils Are Dumb ",
+                "score": 154.15,
+                "team_name": "Boyle's Ballers"
+              }
+            ]
+          },
+          "is_playoff": true,
+          "week": 16
         }
       ]
     }
