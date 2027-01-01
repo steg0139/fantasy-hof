@@ -1,7 +1,7 @@
 {
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-29T04:30:27Z",
+    "generated_at": "2027-01-01T04:30:25Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -1183,11 +1183,11 @@
           "pick": 19,
           "player": "A.J. Brown",
           "points": 29.9,
-          "pos_finish": 54,
+          "pos_finish": 55,
           "position": "WR",
           "price": null,
           "round": 2,
-          "score": 47.0
+          "score": 48.0
         },
         {
           "manager": "nicole",
@@ -1237,6 +1237,17 @@
       "draft_type": "snake",
       "steals": [
         {
+          "manager": "nicole",
+          "pick": 159,
+          "player": "Cam Little",
+          "points": 191.4,
+          "pos_finish": 1,
+          "position": "K",
+          "price": null,
+          "round": 14,
+          "score": 13.99
+        },
+        {
           "manager": "john-b",
           "pick": 146,
           "player": "T.J. Hockenson",
@@ -1279,17 +1290,6 @@
           "price": null,
           "round": 11,
           "score": 10.89
-        },
-        {
-          "manager": "bob",
-          "pick": 117,
-          "player": "Isaiah Likely",
-          "points": 270.3,
-          "pos_finish": 2,
-          "position": "TE",
-          "price": null,
-          "round": 10,
-          "score": 9.98
         }
       ]
     }

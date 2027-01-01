@@ -34,11 +34,11 @@
       "best_total": 24,
       "best_year": 2025,
       "claims": 51,
-      "free_agent_adds": 93,
+      "free_agent_adds": 95,
       "manager": "zach",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 144
+      "total": 146
     },
     {
       "best_total": 23,
@@ -64,21 +64,21 @@
       "best_total": 23,
       "best_year": 2023,
       "claims": 35,
-      "free_agent_adds": 88,
+      "free_agent_adds": 89,
       "manager": "john-i",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 123
+      "total": 124
     },
     {
       "best_total": 30,
       "best_year": 2021,
-      "claims": 57,
+      "claims": 58,
       "free_agent_adds": 59,
       "manager": "john-b",
       "seasons_counted": 8,
       "seasons_led": 0,
-      "total": 116
+      "total": 117
     },
     {
       "best_total": 26,
@@ -153,7 +153,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-29T10:50:57Z",
+    "generated_at": "2027-01-01T04:30:25Z",
     "is_mock": false,
     "source": "espn"
   },
@@ -845,15 +845,21 @@
         },
         {
           "claims": 5,
-          "free_agent_adds": 14,
+          "free_agent_adds": 16,
           "manager": "zach",
-          "total": 19
+          "total": 21
         },
         {
           "claims": 0,
           "free_agent_adds": 18,
           "manager": "gabby",
           "total": 18
+        },
+        {
+          "claims": 3,
+          "free_agent_adds": 14,
+          "manager": "john-i",
+          "total": 17
         },
         {
           "claims": 9,
@@ -869,21 +875,15 @@
         },
         {
           "claims": 3,
-          "free_agent_adds": 13,
-          "manager": "john-i",
-          "total": 16
-        },
-        {
-          "claims": 3,
           "free_agent_adds": 12,
           "manager": "nick-stegman",
           "total": 15
         },
         {
-          "claims": 6,
+          "claims": 7,
           "free_agent_adds": 7,
           "manager": "john-b",
-          "total": 13
+          "total": 14
         },
         {
           "claims": 1,
@@ -904,7 +904,7 @@
           "total": 5
         }
       ],
-      "total_moves": 200
+      "total_moves": 204
     }
   }
 }

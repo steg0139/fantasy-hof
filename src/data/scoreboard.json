@@ -41,12 +41,12 @@
       },
       "home": {
         "manager": "john-b",
-        "score": 0.0,
+        "score": 27.2,
         "team_id": 6,
         "team_name": "Boyle's Ballers"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -57,28 +57,28 @@
       },
       "home": {
         "manager": "jacob-stegman",
-        "score": 0.0,
+        "score": 34.6,
         "team_id": 7,
         "team_name": "Life Support"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
         "manager": "aidan",
-        "score": 0.0,
+        "score": 41.3,
         "team_id": 2,
         "team_name": "Punishing Penguins"
       },
       "home": {
         "manager": "bob",
-        "score": 0.0,
+        "score": 56.2,
         "team_id": 13,
         "team_name": "Minnesota Ugly Babies"
       },
       "is_playoff": true,
-      "status": "scheduled"
+      "status": "in_progress"
     },
     {
       "away": {
@@ -99,7 +99,7 @@
   ],
   "meta": {
     "current_year": 2026,
-    "generated_at": "2026-12-29T18:47:28Z",
+    "generated_at": "2027-01-01T04:30:25Z",
     "is_mock": false,
     "source": "espn"
   },
