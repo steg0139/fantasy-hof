@@ -3678,7 +3678,7 @@
             "matchups": [
               {
                 "bottom": {
-                  "score": 41.3,
+                  "score": 47.8,
                   "seed": 10,
                   "team_id": 2
                 },
@@ -3689,7 +3689,7 @@
                   "winner": "pick #1"
                 },
                 "top": {
-                  "score": 56.2,
+                  "score": 58.0,
                   "seed": 7,
                   "team_id": 13
                 },
@@ -3755,7 +3755,7 @@
               "winner": "$60"
             },
             "top": {
-              "score": 27.2,
+              "score": 30.6,
               "seed": 1,
               "team_id": 6
             },
@@ -3972,7 +3972,7 @@
   },
   "meta": {
     "current_year": 2026,
-    "generated_at": "2027-01-01T04:30:25Z",
+    "generated_at": "2027-01-01T08:10:33Z",
     "is_mock": false,
     "source": "espn"
   }
